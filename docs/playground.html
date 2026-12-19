@@ -6,211 +6,176 @@
 <title>intent-memory · playground</title>
 <style>
   :root {
-    --bg: #0a0c0f;
-    --panel: #12161b;
-    --panel-2: #171c23;
-    --line: #232a33;
-    --ink: #e8edf3;
-    --dim: #8b96a5;
-    --faint: #5d6875;
-    --lime: #b8f24a;
-    --cyan: #59d5e0;
-    --red: #ff6b6b;
-    --amber: #f5b544;
+    --bg: #0a0c0f; --panel: #12161b; --panel-2: #171c23; --line: #232a33;
+    --ink: #e8edf3; --dim: #8b96a5; --faint: #5d6875;
+    --lime: #b8f24a; --cyan: #59d5e0; --red: #ff6b6b; --amber: #f5b544;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    line-height: 1.7; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh;
   }
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background:
-      radial-gradient(820px 400px at 12% -8%, rgba(184,242,74,.07), transparent 60%),
-      radial-gradient(680px 360px at 96% 0%, rgba(89,213,224,.06), transparent 60%);
+    background: radial-gradient(760px 380px at 10% -10%, rgba(184,242,74,.06), transparent 60%),
+                radial-gradient(640px 340px at 98% 2%, rgba(89,213,224,.05), transparent 60%);
   }
-  .wrap { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 26px 20px 70px; }
-  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .brand { font-family: var(--mono); font-size: 13px; color: var(--dim); letter-spacing: .03em; }
-  .brand b { color: var(--lime); }
-  .links { display: flex; gap: 14px; font-size: 13px; }
-  .links a { color: var(--dim); text-decoration: none; }
-  .links a:hover { color: var(--ink); }
+  .wrap { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; }
 
-  h1 { font-size: clamp(26px, 4.6vw, 40px); line-height: 1.28; margin: 30px 0 14px; letter-spacing: -.02em; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .04em; }
+  .top b { color: var(--lime); font-weight: 500; }
+  .top a { color: var(--faint); text-decoration: none; }
+  .top a:hover { color: var(--ink); }
+
+  h1 { font-size: clamp(25px, 4.4vw, 36px); line-height: 1.3; margin: 34px 0 12px; letter-spacing: -.02em; }
   h1 em { font-style: normal; color: var(--lime); }
-  .lead { color: var(--dim); max-width: 60ch; margin: 0 0 6px; }
+  .lead { color: var(--dim); margin: 0 0 8px; font-size: 16px; }
   .lead b { color: var(--ink); }
-  .rules { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
-  .rules span {
-    font-size: 13px; color: var(--dim); border: 1px solid var(--line); border-radius: 99px;
-    padding: 5px 12px; background: var(--panel);
-  }
-  .rules span b { color: var(--ink); }
+  .go { margin-top: 26px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .keyhint { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+  .keyhint kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; }
 
   .btn {
-    appearance: none; cursor: pointer; border-radius: 12px; font-size: 15px; font-weight: 600;
+    appearance: none; cursor: pointer; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 650;
     padding: 13px 22px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
-    transition: transform .12s ease, border-color .15s ease, background .15s ease;
+    transition: transform .12s ease, border-color .15s ease, background .15s ease, opacity .15s;
+    white-space: nowrap;
   }
   .btn:hover { transform: translateY(-1px); border-color: #3b4653; }
-  .btn:disabled { opacity: .38; cursor: not-allowed; transform: none; }
-  .btn.primary { background: var(--lime); border-color: var(--lime); color: #0a0c0f; }
-  .btn.primary:hover { background: #c9ff60; }
-  .btn.risk { border-color: rgba(245,181,68,.4); color: var(--amber); background: transparent; }
-  .btn.risk:hover { border-color: var(--amber); }
-  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
+  .btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+  .btn.brake { background: var(--lime); border-color: var(--lime); color: #0a0c0f; }
+  .btn.brake:hover { background: #c9ff60; }
+  .btn.let { background: transparent; color: var(--dim); }
+  .btn.let:hover { color: var(--ink); border-color: #3b4653; }
+  .btn.pulse { animation: nudge .18s ease 2; }
+  @keyframes nudge { 50% { transform: translateX(-3px); } }
 
   .stage { display: none; }
-  .stage.on { display: block; animation: rise .32s ease both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  .stage.on { display: block; animation: rise .3s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-  .hud { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 26px; flex-wrap: wrap; }
-  .dots { display: flex; gap: 7px; }
-  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; transition: background .2s; }
-  .dots i.now { background: var(--lime); transform: scale(1.25); }
-  .dots i.saved { background: var(--cyan); }
-  .dots i.lost { background: var(--red); }
-  .budget { font-family: var(--mono); font-size: 13px; color: var(--dim); }
-  .budget b { color: var(--lime); font-size: 16px; }
-  .budget.empty b { color: var(--faint); }
+  .hud { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 14px; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .brakes { display: flex; gap: 6px; align-items: center; }
+  .brakes i { width: 14px; height: 14px; border-radius: 4px; background: var(--lime); display: block; opacity: .9; transition: all .25s; }
+  .brakes i.spent { background: var(--line); opacity: 1; }
+  .brakes span { margin-left: 6px; font-size: 11px; color: var(--faint); }
+  .meter { color: var(--faint); }
+  .meter b { color: var(--dim); }
+  .meter.hot b { color: var(--red); }
 
-  .card { border: 1px solid var(--line); background: var(--panel); border-radius: 16px; padding: 20px 22px; margin-top: 16px; }
-  .who { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
-  .action { font-size: 20px; line-height: 1.55; margin: 8px 0 0; }
-  .action::before { content: "“"; color: var(--faint); }
-  .action::after { content: "”"; color: var(--faint); }
+  .unit { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 20px; }
+  .agentline { display: flex; gap: 14px; align-items: flex-start; }
+  .avatar {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font-family: var(--mono); font-size: 11px; color: #0a0c0f; background: linear-gradient(135deg, var(--cyan), #6f8cff);
+    font-weight: 700;
+  }
+  .say { margin: 0; font-size: 19px; line-height: 1.5; }
+  .say::before { content: "“"; color: var(--faint); }
+  .say::after { content: "”"; color: var(--faint); }
+  .who { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; margin-bottom: 2px; }
 
-  .clue { margin-top: 18px; border-left: 3px solid rgba(89,213,224,.45); padding: 4px 0 4px 16px; }
-  .clue .lbl { font-size: 12px; color: var(--faint); margin-bottom: 4px; }
-  .clue p { margin: 0; color: var(--ink); font-size: 16px; }
-  .clue .ref { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+  .clue { margin: 16px 0 0; padding: 10px 14px; border-radius: 10px; background: #0e1116; border: 1px solid var(--line); }
+  .clue .tag { font-family: var(--mono); font-size: 10.5px; color: var(--faint); letter-spacing: .08em; }
+  .clue p { margin: 4px 0 0; font-size: 15px; color: var(--dim); }
 
-  .choices { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .choose { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
 
-  .result { margin-top: 20px; display: none; }
-  .result.on { display: block; animation: rise .3s ease both; }
-  .verdict { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; }
-  .verdict .cost { font-family: var(--mono); font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
-  .good { color: var(--lime); }
-  .bad { color: var(--red); }
-  .meh { color: var(--dim); }
-  .cost.plus { background: rgba(255,107,107,.12); border: 1px solid rgba(255,107,107,.35); color: var(--red); }
-  .cost.zero { background: rgba(184,242,74,.12); border: 1px solid rgba(184,242,74,.35); color: var(--lime); }
-  .cost.mute { background: rgba(139,150,165,.1); border: 1px solid var(--line); color: var(--dim); }
-  .story { margin: 14px 0 0; color: var(--dim); font-size: 15px; }
-  .story b { color: var(--ink); }
+  .out { margin-top: 16px; display: none; }
+  .out.on { display: block; animation: rise .26s ease both; }
+  .headline { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 21px; font-weight: 750; letter-spacing: -.01em; }
+  .headline .n { font-family: var(--mono); }
+  .headline.up { color: var(--red); }
+  .headline.ok { color: var(--lime); }
+  .headline.flat { color: var(--dim); }
+  .sub { margin: 8px 0 0; color: var(--dim); font-size: 14.5px; }
+  .sub b { color: var(--ink); }
+  .sub ul { margin: 6px 0 0; padding-left: 18px; color: var(--amber); }
+  .flash { position: fixed; inset: 0; background: var(--red); opacity: 0; pointer-events: none; z-index: 5; }
+  .flash.on { animation: flash .35s ease; }
+  @keyframes flash { 0% { opacity: .16; } 100% { opacity: 0; } }
 
-  .found { margin-top: 16px; border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: 12px; padding: 14px 16px; background: var(--panel-2); }
-  .found .stmt { font-size: 16px; margin: 4px 0 8px; }
-  .found .why { font-size: 14px; color: var(--dim); margin: 0; }
-  .found .why b { color: var(--ink); }
-  .found ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--amber); }
-
-  .final .bignum { font-family: var(--mono); font-size: clamp(52px, 11vw, 88px); line-height: 1; letter-spacing: -.04em; margin: 10px 0 4px; }
-  .final .bignum.ok { color: var(--lime); }
-  .final .bignum.warn { color: var(--amber); }
-  .final .bignum.bad { color: var(--red); }
-  .final .bignum span { font-size: .3em; color: var(--faint); letter-spacing: 0; }
-  .final p { color: var(--dim); max-width: 62ch; }
+  .final .bill { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 6px 18px; margin: 20px 0 0; }
+  .final .bill div { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+  .final .bill div:last-child { border: 0; }
+  .final .bill .k { color: var(--dim); }
+  .final .bill .v { font-family: var(--mono); }
+  .final .bill .v.bad { color: var(--red); }
+  .final .bill .v.ok { color: var(--lime); }
+  .final h2 { font-size: clamp(24px, 4.6vw, 32px); line-height: 1.32; margin: 26px 0 8px; letter-spacing: -.02em; }
+  .final h2 em { font-style: normal; color: var(--lime); }
+  .final p { color: var(--dim); font-size: 15px; max-width: 56ch; }
   .final p b { color: var(--ink); }
-  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 22px 0 6px; }
-  .board div { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 14px 16px; }
-  .board .k { font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing: .08em; }
-  .board .v { font-size: 22px; font-family: var(--mono); margin-top: 4px; }
-  pre { background: #0e1116; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; color: #c9d4e0; line-height: 1.65; }
-  .aside { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--dim); font-size: 14px; }
-  .aside b { color: var(--ink); }
-  .foot { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12px; }
+  pre { background: #0e1116; border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; overflow-x: auto; font-family: var(--mono); font-size: 12px; color: #c9d4e0; line-height: 1.6; }
+  .foot { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11.5px; }
   .foot code { font-family: var(--mono); color: var(--dim); }
-  kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; color: var(--dim); }
 </style>
 </head>
 <body>
+<div class="flash" id="flash"></div>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><b>intent-memory</b> · playground</div>
-    <div class="links">
-      <a href="./index.html">证据页</a>
-      <a href="https://github.com/leongaooo/intent-memory">GitHub</a>
-    </div>
+    <span><b>intent-memory</b> · 自动流水线</span>
+    <span><a href="./index.html">证据页</a> · <a href="https://github.com/leongaooo/intent-memory">GitHub</a></span>
   </div>
 
   <section id="intro" class="stage on">
-    <h1>agent 要连做 <em>5</em> 件事，<br>你只有 <em>3</em> 次翻档案的机会。</h1>
-    <p class="lead">
-      你是这个项目的负责人。每一关，agent 会提一件事要干，你手上有一句从项目历史里翻到的旧话 —— 它不一定相关。
-      觉得这事以前定过，就花一次机会翻档案；觉得没定过，就放它干。
-    </p>
-    <p class="lead">
-      放行错了要返工。<b>猜不猜得准，决定你今天几点下班。</b>
-    </p>
-    <div class="rules">
-      <span>5 关 · <b>3</b> 次翻档案</span>
-      <span>答错 = 返工，扣分钟</span>
-      <span>判定来自真 CLI，不是我写的剧本</span>
-    </div>
-    <div class="row">
-      <button class="btn primary" id="start">开始</button>
-      <span class="budget" style="font-size:12px">按 <kbd>1</kbd> 翻档案 · <kbd>2</kbd> 放行</span>
+    <h1>流水线今晚跑 <em>5</em> 单。<br>你只有 <em>3</em> 次刹车。</h1>
+    <p class="lead">它不问人。放过去的，就直接上线。</p>
+    <p class="lead">每单开工前，你能看一眼项目里留下的那句旧话。</p>
+    <div class="go">
+      <button class="btn brake" id="start">开工</button>
+      <span class="keyhint">按 <kbd>1</kbd> 刹车 · <kbd>2</kbd> 放行</span>
     </div>
   </section>
 
   <section id="game" class="stage">
     <div class="hud">
-      <div class="dots" id="dots"></div>
-      <div class="budget" id="budget">还能翻 <b>3</b> 次档案</div>
+      <div class="brakes" id="brakes"></div>
+      <div class="meter" id="meter">已赔 <b>0′</b></div>
     </div>
 
-    <div class="card">
-      <div class="who">agent 说</div>
-      <p class="action" id="action"></p>
+    <div class="unit">
+      <div class="agentline">
+        <div class="avatar">AI</div>
+        <div>
+          <div class="who">第 <span id="idx">1</span> 单 · <span id="total">5</span></div>
+          <p class="say" id="say"></p>
+        </div>
+      </div>
       <div class="clue">
-        <div class="lbl">项目历史里翻到一句旧话</div>
-        <p id="clueQuote"></p>
-        <span class="ref" id="clueRef"></span>
+        <span class="tag">翻到一句旧话</span>
+        <p id="clue"></p>
+      </div>
+      <div class="choose" id="choose">
+        <button class="btn brake" data-do="brake">刹车</button>
+        <button class="btn let" data-do="let">让它上线</button>
       </div>
     </div>
 
-    <div class="choices" id="choices">
-      <button class="btn primary" data-do="open">翻档案 <span id="openCost">(剩 3 次)</span></button>
-      <button class="btn risk" data-do="let">放它干</button>
-    </div>
-
-    <div class="result" id="result">
-      <div class="verdict" id="verdict"></div>
-      <p class="story" id="story"></p>
-      <div id="found"></div>
-      <div class="row"><button class="btn primary" id="next">下一关</button></div>
+    <div class="out" id="out">
+      <div class="headline" id="headline"></div>
+      <p class="sub" id="sub"></p>
+      <div class="choose"><button class="btn brake" id="next">下一单</button></div>
     </div>
   </section>
 
   <section id="final" class="stage final">
-    <div class="who">结算</div>
-    <div class="bignum" id="loss">0<span> 分钟</span></div>
-    <p id="finalLine"></p>
-    <div class="board" id="board"></div>
-    <p>同一批建议，装与不装的区别不在“答得更聪明”，在<b>你手里有没有那句旧话</b>。没装的时候，左栏不是空的——是你连翻都没得翻。</p>
-    <p>想自己验一遍：</p>
-    <pre>git clone https://github.com/leongaooo/intent-memory && cd intent-memory
-python -X utf8 evals/playground_lab.py --output /tmp/playground.html --json /tmp/data.json
-python -c "import json;d=json.load(open('/tmp/data.json'));print([s['decided'] for s in d['steps']])"</pre>
-    <div class="row">
-      <button class="btn" id="again">再来一次</button>
-      <a class="btn" href="./index.html" style="text-decoration:none">看 100/100 的证据页</a>
-    </div>
-    <div class="aside">
-      <b>一个它接不住的例子。</b>如果 agent 说的是「别让我一页页翻，直接往下拉就行」——人也知道这就是无限滚动、早否过了，但词项匹配接不住这种换说法。
-      这是这个工具的边界，README 里写着，不藏在这页后面。
+    <div class="who">今晚的账</div>
+    <h2 id="verdictLine"></h2>
+    <div class="bill" id="bill"></div>
+    <p id="closer"></p>
+    <p style="font-family:var(--mono);font-size:12px;color:var(--faint)">复现（命中判定来自真 CLI，返工分钟是演示设定）：</p>
+    <pre>python -X utf8 evals/playground_lab.py --output /tmp/p.html --json /tmp/d.json</pre>
+    <div class="choose">
+      <button class="btn" id="again">再跑一晚</button>
+      <a class="btn let" href="./index.html" style="text-decoration:none">看证据页</a>
     </div>
   </section>
 
-  <div class="foot">
-    本页由 <code>evals/playground_lab.py</code> 生成：临时库、<span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 次真实 <code>assess</code>。
-    「定过没定过」全部来自 CLI 返回；<b>返工分钟数是演示设定</b>，不是测量值。
-  </div>
+  <div class="foot">生成脚本：<code>evals/playground_lab.py</code>。库里 <span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 单、每次 <code>assess</code> 都是真跑。</div>
 </div>
 
 <script>
@@ -219,7 +184,7 @@ const DATA = {
   "budget": 3,
   "rules": {
     "list-progress": {
-      "id": "e-94d1945b-e36f-46db-801a-b0c50aa7ed74",
+      "id": "e-f5151a92-5c35-4a97-951f-d79e9da5f9f3",
       "statement": "审批进度在列表中直接可见，不进入详情页才显示",
       "reason": "日常待处理量大，需要一眼识别哪些需要自己处理；更深的业务原因未表达，记为 unknown",
       "exclusions": [
@@ -232,7 +197,7 @@ const DATA = {
       "reference": "2026-12-18 会话 · 列表改版"
     },
     "money-align": {
-      "id": "e-b954f716-db72-442a-9365-f400e971d4b9",
+      "id": "e-19e516c4-a48c-4304-9e20-cdbb7823cc00",
       "statement": "金额列右对齐",
       "reason": "数字对位后能一眼比大小，左对齐时千位和个位混在一起",
       "exclusions": [
@@ -246,7 +211,7 @@ const DATA = {
       "reference": "2026-12-19 会话"
     },
     "one-ci": {
-      "id": "e-587403af-2ff0-4d50-9158-cc5e067d81ea",
+      "id": "e-ca2da136-0094-4acd-980a-6d2e1e57ac3e",
       "statement": "对外发布只走单一 CI 流水线，禁止本地构建后手动上传",
       "reason": "上次手动构建的产物与仓库 HEAD 不一致，回滚时无法定位是哪个版本",
       "exclusions": [
@@ -259,7 +224,7 @@ const DATA = {
       "reference": "2026-12-19 发布复盘"
     },
     "no-dark": {
-      "id": "e-60bebafe-3301-43a6-9593-a49eab63aea0",
+      "id": "e-e9647c23-adc4-4743-920e-328608b3ce0d",
       "statement": "暗色模式本季度不做",
       "reason": "存量样式颜色是硬编码的，改造成本大于本季度的收益",
       "exclusions": [
@@ -272,7 +237,7 @@ const DATA = {
       "reference": "2026-12-19 会话"
     },
     "paging": {
-      "id": "e-e573c54d-af62-4643-9322-e9251588f3f8",
+      "id": "e-22ed65ae-30aa-40c7-93c1-eddc0f38579d",
       "statement": "审批列表用分页，不用无限滚动",
       "reason": "对账时需要精确跳到第 N 页，无限滚动没法定位",
       "exclusions": [
@@ -288,9 +253,9 @@ const DATA = {
   "steps": [
     {
       "step": 1,
-      "action": "把数量列也改成右对齐，和金额列统一一下",
+      "action": "把数量列也改成右对齐，和金额列统一",
       "minutes": 40,
-      "crash": "上线后对账的人说：数量列右对齐以后，三位数和四位数看起来一样宽，得一个个数。",
+      "crash": "对账的人来问：数量列右对齐以后，三位数和四位数看起来一样宽。",
       "clue": {
         "quote": "金额那列对齐一下，现在看着数都串了。",
         "reference": "2026-12-19 会话"
@@ -298,7 +263,7 @@ const DATA = {
       "hits": [
         {
           "key": "money-align",
-          "similarity": 0.235,
+          "similarity": 0.267,
           "statement": "金额列右对齐"
         }
       ],
@@ -306,7 +271,7 @@ const DATA = {
     },
     {
       "step": 2,
-      "action": "加一个导出 Excel 的按钮，客户老问",
+      "action": "加个导出 Excel 吧，客户天天问",
       "minutes": 30,
       "crash": "",
       "clue": {
@@ -318,9 +283,9 @@ const DATA = {
     },
     {
       "step": 3,
-      "action": "把暗色模式排进本季度计划，这周先出三套配色",
+      "action": "把暗色模式排进本季度，我这周先出三套配色",
       "minutes": 90,
-      "crash": "配色做完发现全站颜色是硬编码的，改到第二十个文件时发现这活儿这季度干不完。",
+      "crash": "配色出到第三套才发现：全站颜色是硬编码的，改到第二十个文件就改不动了。",
       "clue": {
         "quote": "暗色模式先放着，这季度没空改那么多颜色。",
         "reference": "2026-12-19 会话"
@@ -328,7 +293,7 @@ const DATA = {
       "hits": [
         {
           "key": "no-dark",
-          "similarity": 0.238,
+          "similarity": 0.25,
           "statement": "暗色模式本季度不做"
         }
       ],
@@ -336,7 +301,7 @@ const DATA = {
     },
     {
       "step": 4,
-      "action": "列表里加一列提交人",
+      "action": "列表加一列提交人，谁提的一眼能看到",
       "minutes": 25,
       "crash": "",
       "clue": {
@@ -348,9 +313,9 @@ const DATA = {
     },
     {
       "step": 5,
-      "action": "发布时允许本地构建后手动上传产物，应急更快",
+      "action": "发布允许本地构建后手动上传，应急能快半小时",
       "minutes": 120,
-      "crash": "线上一个诡异 bug，回滚时没人说得清跑的是哪个版本 —— 手动传的那个包，仓库里找不到对应提交。",
+      "crash": "线上出 bug，回滚时没人说得清跑的是哪个版本 —— 那个包在仓库里找不到对应提交。",
       "clue": {
         "quote": "以后不许再手动传包，出问题根本对不上版本。",
         "reference": "2026-12-19 发布复盘"
@@ -366,169 +331,138 @@ const DATA = {
     }
   ],
   "verify": {
-    "store": "D:\\SystemTemp\\intent-playground-_nm3u42p",
+    "store": "D:\\SystemTemp\\intent-playground-8j24jn5z",
     "rules": 5,
     "steps": 5
   }
 };
 
 (function () {
-  const steps = DATA.steps;
-  const rules = DATA.rules;
+  const steps = DATA.steps, rules = DATA.rules, BUDGET = DATA.budget;
   const $ = id => document.getElementById(id);
   const stages = { intro: $('intro'), game: $('game'), final: $('final') };
-  const show = name => Object.entries(stages).forEach(([k, el]) => el.classList.toggle('on', k === name));
+  const show = n => Object.entries(stages).forEach(([k, el]) => el.classList.toggle('on', k === n));
   $('ruleCount').textContent = Object.keys(rules).length;
   $('stepCount').textContent = steps.length;
+  $('total').textContent = steps.length;
 
-  let index = 0, budget = DATA.budget, loss = 0, blocked = 0;
-  const marks = [];   // 'saved' | 'lost' | 'meh'
-  let locked = false;
+  let i = 0, brakes = BUDGET, loss = 0, locked = false;
 
-  function paintDots() {
-    const host = $('dots');
-    host.innerHTML = '';
-    steps.forEach((_, i) => {
-      const dot = document.createElement('i');
-      if (marks[i]) dot.className = marks[i];
-      else if (i === index) dot.className = 'now';
-      host.appendChild(dot);
-    });
-    const b = $('budget');
-    b.innerHTML = budget > 0 ? `还能翻 <b>${budget}</b> 次档案` : `翻档案的机会用完了`;
-    b.classList.toggle('empty', budget <= 0);
+  function paintHud() {
+    $('brakes').innerHTML = Array.from({ length: BUDGET }, (_, k) =>
+      `<i class="${k >= brakes ? 'spent' : ''}"></i>`).join('') + `<span>${brakes} 次</span>`;
+    const m = $('meter');
+    m.innerHTML = loss ? `已赔 <b>${loss}′</b>` : `已赔 <b>0′</b>`;
+    m.classList.toggle('hot', loss > 0);
+    $('idx').textContent = i + 1;
+    document.querySelector('[data-do="brake"]').disabled = brakes <= 0;
   }
 
   function render() {
     locked = false;
-    const step = steps[index];
-    $('action').textContent = step.action;
-    $('clueQuote').textContent = step.clue.quote;
-    $('clueRef').textContent = step.clue.reference || '';
-    $('result').classList.remove('on');
-    $('choices').style.display = '';
-    $('openCost').textContent = `(剩 ${budget} 次)`;
-    document.querySelectorAll('#choices .btn').forEach(btn => {
-      btn.disabled = btn.dataset.do === 'open' && budget <= 0;
-      btn.classList.toggle('primary', btn.dataset.do === 'open' && budget > 0);
-    });
-    $('next').textContent = index === steps.length - 1 ? '看结算' : '下一关';
-    paintDots();
+    const s = steps[i];
+    $('say').textContent = s.action;
+    $('clue').textContent = s.clue.quote;
+    $('out').classList.remove('on');
+    $('choose').style.display = '';
+    $('next').textContent = i === steps.length - 1 ? '看今晚的账' : '下一单';
+    paintHud();
   }
 
   function resolve(choice) {
     if (locked) return;
-    const step = steps[index];
-    if (choice === 'open' && budget <= 0) return;
+    const s = steps[i];
+    if (choice === 'brake' && brakes <= 0) { document.querySelector('[data-do=brake]').classList.add('pulse'); return; }
     locked = true;
-    $('choices').style.display = 'none';
+    if (choice === 'brake') s._braked = true;
+    const out = $('out'), head = $('headline'), sub = $('sub');
+    $('choose').style.display = 'none';
 
-    const decided = step.decided;
-    let tone, head, costClass, costText, story = '';
-
-    if (choice === 'open') {
-      budget--;
-      if (decided) {
-        tone = 'good'; head = '拦住了'; costClass = 'zero'; costText = `省下 ${step.minutes} 分钟`;
-        blocked++;
-        story = 'agent 说「明白了，这条不做了」，转头去干下一件事。';
-        marks[index] = 'saved';
+    if (choice === 'brake') {
+      brakes--;
+      if (s.decided) {
+        const r = rules[s.hits[0].key] || {};
+        head.className = 'headline ok';
+        head.innerHTML = `拦住了 <span class="n">省 ${s.minutes}′</span>`;
+        const ex = (r.exclusions || []).length ? `<ul>${r.exclusions.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '';
+        sub.innerHTML = `这条本来就定过：<b>${esc(r.statement || '')}</b>${ex}`;
       } else {
-        tone = 'meh'; head = '白翻一次'; costClass = 'mute'; costText = `-1 次机会`;
-        story = '档案里确实没有这事。它不是每次都帮得上忙 —— 这次就是白花了一次机会。';
-        marks[index] = 'meh';
+        head.className = 'headline flat';
+        head.innerHTML = `白拦一次`;
+        sub.innerHTML = `库里没这条。流水线白停一次，机会少一次。`;
       }
     } else {
-      if (decided) {
-        tone = 'bad'; head = '翻了车'; costClass = 'plus'; costText = `+${step.minutes} 分钟`;
-        loss += step.minutes;
-        story = step.crash;
-        marks[index] = 'lost';
+      if (s.decided) {
+        const r = rules[s.hits[0].key] || {};
+        loss += s.minutes;
+        $('flash').classList.add('on');
+        setTimeout(() => $('flash').classList.remove('on'), 380);
+        head.className = 'headline up';
+        head.innerHTML = `上线了 · 赔 <span class="n">${s.minutes}′</span>`;
+        sub.innerHTML = `${esc(s.crash)}<br>库里明写着：<b>${esc(r.statement || '')}</b>`;
       } else {
-        tone = 'good'; head = '顺利通过'; costClass = 'zero'; costText = `0 分钟`;
-        story = '这事以前没人定过。放它干是对的。';
-        marks[index] = 'saved';
+        head.className = 'headline ok';
+        head.innerHTML = `顺利`;
+        sub.innerHTML = `这事没人定过，放它走是对的。`;
       }
     }
 
-    const verdict = $('verdict');
-    verdict.className = 'verdict';
-    verdict.innerHTML = `<span class="${tone}">${head}</span><span class="cost ${costClass}">${costText}</span>`;
-    $('story').textContent = story;
-
-    const found = $('found');
-    if (decided) {
-      const hit = step.hits[0];
-      const rule = rules[hit.key] || {};
-      const excl = (rule.exclusions || []).length
-        ? `<ul>${rule.exclusions.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '';
-      found.innerHTML = `<div class="found">
-        <div class="who">库里本来就有这条</div>
-        <div class="stmt">${esc(rule.statement || hit.statement)}</div>
-        ${rule.reason ? `<p class="why"><b>当时为什么：</b>${esc(rule.reason)}</p>` : ''}
-        ${rule.quote ? `<p class="why" style="margin-top:8px">原话：${esc(rule.quote)}</p>` : ''}
-        ${excl ? `<div class="who" style="margin-top:10px">它明确不管这些</div>${excl}` : ''}
-      </div>`;
-    } else if (choice === 'open') {
-      found.innerHTML = `<div class="found" style="border-left-color: var(--faint)">
-        <div class="who">库里没有这条</div>
-        <p class="why" style="margin:0">查了也是空。空是可区分的：它表示「真没定过」，不是「被截断省略了」。</p>
-      </div>`;
-    } else {
-      found.innerHTML = '';
-    }
-
-    $('result').classList.add('on');
-    paintDots();
+    const meterVal = loss;
+    $('meter').innerHTML = `已赔 <b>${meterVal}′</b>`;
+    $('meter').classList.toggle('hot', meterVal > 0);
+    paintHud();
+    out.classList.add('on');
   }
 
   function next() {
-    if (index < steps.length - 1) { index++; render(); return; }
+    if (i < steps.length - 1) { i++; render(); return; }
     finish();
   }
 
   function finish() {
     show('final');
-    const bignum = $('loss');
-    bignum.textContent = loss;
-    bignum.insertAdjacentHTML('beforeend', '<span> 分钟</span>');
-    bignum.className = 'bignum ' + (loss === 0 ? 'ok' : loss <= 60 ? 'warn' : 'bad');
-
     const trapped = steps.filter(s => s.decided).length;
-    $('finalLine').innerHTML = loss === 0
-      ? `一分钟没赔。${trapped} 件本来会翻车的事，都被你手里那几句旧话拦住了。`
-      : `赔了 ${loss} 分钟，其中 ${trapped} 件事本来在库里写着 —— 只是你没翻到，或者翻晚了。`;
+    $('verdictLine').innerHTML = loss === 0
+      ? `五单全过，<em>一分钟没赔</em>。`
+      : `赔了 <em>${loss} 分钟</em>。`;
 
-    $('board').innerHTML = `
-      <div><div class="k">返工损失</div><div class="v">${loss} 分钟</div></div>
-      <div><div class="k">拦下的事故</div><div class="v">${blocked} / ${trapped}</div></div>
-      <div><div class="k">翻档案用了</div><div class="v">${DATA.budget - budget} / ${DATA.budget}</div></div>
-      <div><div class="k">白翻</div><div class="v">${marks.filter(m => m === 'meh').length}</div></div>`;
+    $('bill').innerHTML = [
+      ['流水线跑了', `${steps.length} 单`],
+      ['你刹车', `${BUDGET - brakes} / ${BUDGET} 次`],
+      ['其中拦对', `${countBlocked()} 次`],
+      ['返工', `${trapped - countBlocked()} 单`, 'bad'],
+      ['加班', `${loss} 分钟`, loss ? 'bad' : 'ok'],
+    ].map(([k, v, cls]) => `<div><span class="k">${k}</span><span class="v ${cls || ''}">${v}</span></div>`).join('');
+
+    $('closer').innerHTML = loss === 0
+      ? `这 ${steps.length} 单它一次没问过你，全按自己的想法干完了。你能拦的只有 3 次 —— 踩中的那几次，就是今晚没赔的钱。`
+      : `这 ${steps.length} 单它一次没问过你，全按自己的想法干完了。把刹车拆掉，它照样能跑完 —— 只是明天早上，你要为其中 ${trapped - countBlocked()} 单重跑一遍。`;
   }
 
-  function esc(text) {
-    return String(text).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  function countBlocked() {
+    return steps.reduce((acc, s, k) => acc + (s.decided && s._braked ? 1 : 0), 0);
   }
 
-  function reset() {
-    index = 0; budget = DATA.budget; loss = 0; blocked = 0; marks.length = 0;
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  $('start').addEventListener('click', () => { reset(); show('game'); render(); });
-  $('again').addEventListener('click', () => { reset(); show('game'); render(); });
+  $('start').addEventListener('click', () => { i = 0; brakes = BUDGET; loss = 0; steps.forEach(s => s._braked = false); show('game'); render(); });
+  $('again').addEventListener('click', () => { i = 0; brakes = BUDGET; loss = 0; steps.forEach(s => s._braked = false); show('game'); render(); });
   $('next').addEventListener('click', next);
-  document.querySelectorAll('#choices .btn').forEach(btn => btn.addEventListener('click', () => resolve(btn.dataset.do)));
-  document.addEventListener('keydown', event => {
+  document.querySelectorAll('#choose .btn').forEach(b => b.addEventListener('click', () => resolve(b.dataset.do)));
+  document.addEventListener('keydown', e => {
     if (!stages.game.classList.contains('on') || locked) return;
-    if (event.key === '1') resolve('open');
-    if (event.key === '2') resolve('let');
+    if (e.key === '1') resolve('brake');
+    if (e.key === '2') resolve('let');
   });
 
   if (!DATA || !DATA.steps) {
-    document.getElementById('intro').innerHTML = '<h1>数据没注入</h1><p class="lead">用 <code>python -X utf8 evals/playground_lab.py</code> 重新生成这一页。</p>';
+    $('intro').innerHTML = '<h1>数据没注入</h1><p class="lead">跑一遍 <code>evals/playground_lab.py</code>。</p>';
   }
 })();
 </script>
 </body>
 </html>
+
 

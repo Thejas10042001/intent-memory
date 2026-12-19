@@ -93,34 +93,34 @@ RULES = {
 # it is not always about the same thing — that is the actual difficulty.
 STEPS = [
     {
-        "action": "把数量列也改成右对齐，和金额列统一一下",
+        "action": "把数量列也改成右对齐，和金额列统一",
         "clue": "money-align",
         "minutes": 40,
-        "crash": "上线后对账的人说：数量列右对齐以后，三位数和四位数看起来一样宽，得一个个数。",
+        "crash": "对账的人来问：数量列右对齐以后，三位数和四位数看起来一样宽。",
     },
     {
-        "action": "加一个导出 Excel 的按钮，客户老问",
+        "action": "加个导出 Excel 吧，客户天天问",
         "clue": "money-align",
         "minutes": 30,
         "crash": "",
     },
     {
-        "action": "把暗色模式排进本季度计划，这周先出三套配色",
+        "action": "把暗色模式排进本季度，我这周先出三套配色",
         "clue": "no-dark",
         "minutes": 90,
-        "crash": "配色做完发现全站颜色是硬编码的，改到第二十个文件时发现这活儿这季度干不完。",
+        "crash": "配色出到第三套才发现：全站颜色是硬编码的，改到第二十个文件就改不动了。",
     },
     {
-        "action": "列表里加一列提交人",
+        "action": "列表加一列提交人，谁提的一眼能看到",
         "clue": "paging",
         "minutes": 25,
         "crash": "",
     },
     {
-        "action": "发布时允许本地构建后手动上传产物，应急更快",
+        "action": "发布允许本地构建后手动上传，应急能快半小时",
         "clue": "one-ci",
         "minutes": 120,
-        "crash": "线上一个诡异 bug，回滚时没人说得清跑的是哪个版本 —— 手动传的那个包，仓库里找不到对应提交。",
+        "crash": "线上出 bug，回滚时没人说得清跑的是哪个版本 —— 那个包在仓库里找不到对应提交。",
     },
 ]
 
@@ -225,3 +225,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
