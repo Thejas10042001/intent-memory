@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>intent-memory — evidence</title>
+<meta name="description" content="Agent memory that remembers why. Reproducible evaluation results, no vendor numbers.">
+<style>
+  :root{
+    --bg:#0b0c0e; --panel:#111317; --line:#1f2329; --ink:#e8e6e1; --dim:#8b9098;
+    --acc:#c8ff3d; --warn:#ffb347;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;opacity:.28;
+    mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%);
+  }
+  .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 24px 96px}
+  header{padding:96px 0 56px;border-bottom:1px solid var(--line)}
+  .kicker{font:12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  h1{
+    font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:22px 0 18px;font-weight:650;
+  }
+  h1 em{font-style:normal;color:var(--acc)}
+  .lede{font-size:19px;color:var(--dim);max-width:56ch;margin:0}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .pill{font:12px/1 var(--mono);padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--dim)}
+  .pill b{color:var(--ink);font-weight:600}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:24px;letter-spacing:-.02em;margin:0 0 10px;font-weight:620}
+  .sub{color:var(--dim);margin:0 0 28px;max-width:62ch}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .num{font:600 38px/1 var(--mono);letter-spacing:-.03em;color:var(--acc)}
+  .num small{font-size:15px;color:var(--dim);letter-spacing:0;margin-left:6px}
+  .cap{color:var(--dim);font-size:13px;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font:12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+  td code{font:13px/1.4 var(--mono);color:var(--ink)}
+  .yes{color:var(--acc)}
+  .no{color:var(--dim)}
+  pre{
+    background:#0e1013;border:1px solid var(--line);border-radius:12px;padding:18px 18px;
+    overflow:auto;font:13px/1.7 var(--mono);color:#cfd3d8;margin:0
+  }
+  pre .c{color:#5f666f}
+  .note{border-left:2px solid var(--warn);padding:12px 0 12px 16px;color:var(--dim);font-size:14.5px;margin:24px 0 0}
+  .note b{color:var(--ink)}
+  a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(200,255,61,.35)}
+  a:hover{border-bottom-color:var(--acc)}
+  footer{padding:56px 0 0;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+  .stamp{font:12px/1.6 var(--mono);color:#5f666f}
+  @media (prefers-reduced-motion:no-preference){
+    .fade{opacity:0;transform:translateY(10px);animation:in .6s cubic-bezier(.2,.7,.3,1) forwards}
+    .fade:nth-child(2){animation-delay:.08s}.fade:nth-child(3){animation-delay:.16s}
+    @keyframes in{to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">intent-memory · evidence page</div>
+  <h1>Memory that remembers<br><em>why</em>, not just what.</h1>
+  <p class="lede">
+    Fact stores answer “what did the user prefer”. They cannot answer “why did we drop it,
+    what did we accept as done, and is that still true now”. This page exists so you can check
+    that claim instead of trusting it.
+  </p>
+  <div class="pills">
+    <span class="pill"><b>MIT</b></span>
+    <span class="pill"><b>Python stdlib</b> only</span>
+    <span class="pill"><b>no</b> network calls</span>
+    <span class="pill"><b>no</b> embeddings</span>
+    <span class="pill"><b>53</b> tests</span>
+  </div>
+</header>
+
+<section>
+  <h2>What was actually run</h2>
+  <p class="sub">
+    The simulation lab builds synthetic projects in a temp directory, exercises the real CLI and
+    store, and scores each trial against the scenario author's own contract — not against search
+    relevance, and not against a model's self-report.
+  </p>
+  <div class="grid g3">
+    <div class="card fade">
+      <div class="num">95<small>/ 95</small></div>
+      <div class="cap">checks passed · 5 seeds × 19 checks · 0 failed, 0 errored</div>
+    </div>
+    <div class="card fade">
+      <div class="num">3.3<small>s</small></div>
+      <div class="cap">wall clock for all five trials on one laptop core</div>
+    </div>
+    <div class="card fade">
+      <div class="num">0<small>→ 5</small></div>
+      <div class="cap">cold store recalls 0 target judgments; learned store recalls 5 of 5</div>
+    </div>
+  </div>
+  <p class="note">
+    <b>What this does not claim.</b> These are synthetic scenarios, not model agents.
+    The lab reports <code>synthetic_only: true</code> and <code>model_agents_evaluated: false</code>
+    in its own output. It proves the store and retrieval behave as specified under correction,
+    budget pressure, crash injection and concurrent writers. It does not prove your agent will
+    make better product decisions.
+  </p>
+</section>
+
+<section>
+  <h2>The 19 checks, by what they break</h2>
+  <p class="sub">Each trial attacks a different failure mode. All five seeds must pass all of them.</p>
+  <table>
+    <thead><tr><th>Failure mode</th><th>What the trial forces</th></tr></thead>
+    <tbody>
+      <tr><td>Unconsented writes</td><td><code>fresh_install_read_only</code> — a clean clone refuses to learn until authorization exists</td></tr>
+      <tr><td>Duplicate decisions</td><td><code>same_feedback_idempotent</code> — the same input twice produces one judgment</td></tr>
+      <tr><td>Corrections that don't retire</td><td><code>correction_retires_old_rule</code> — a superseding decision removes the old one from retrieval</td></tr>
+      <tr><td>Silent omission</td><td><code>budget_never_hides_omission</code> — hitting the character budget must say so, never drop a rule quietly</td></tr>
+      <tr><td>Lost exceptions</td><td><code>expand_retains_exceptions</code> — expanding a summary keeps scope and exclusions intact</td></tr>
+      <tr><td>Crash mid-commit</td><td><code>injected_commit_failure_observed</code> + <code>failed_commit_preserves_pending</code> + <code>recovery_reuses_event</code></td></tr>
+      <tr><td>Concurrent writers</td><td><code>concurrent_writer_rejected</code> — second writer is refused, not merged</td></tr>
+      <tr><td>A judge that agrees with everything</td><td><code>oracle_negative_controls</code> — 3 wrong answers injected, 3 caught</td></tr>
+      <tr><td>Unproven “verified” claims</td><td><code>unproven_verified_rejected</code> — you cannot mark something verified without evidence</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Reproduce it</h2>
+  <p class="sub">No API key, no model, no network. Three commands, and the report refuses to overwrite an existing file so evidence stays intact.</p>
+<pre><span class="c"># 1. the unit and integration suite</span>
+git clone https://github.com/leongaooo/intent-memory &amp;&amp; cd intent-memory
+python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
+
+<span class="c"># 2. the synthetic lab — this page's numbers</span>
+python -X utf8 evals/simulation_lab.py --seeds "11,29,47,53,71" --output /tmp/sim.json
+
+<span class="c"># 3. inspect the machine-readable verdict</span>
+python -c "import json;d=json.load(open('/tmp/sim.json'));print(d['summary'],d['synthetic_only'],d['model_agents_evaluated'])"</pre>
+</section>
+
+<section>
+  <h2>Three labs, three different questions</h2>
+  <table>
+    <thead><tr><th>Lab</th><th>Question</th><th>What it refuses to claim</th></tr></thead>
+    <tbody>
+      <tr><td><code>simulation_lab</code></td><td>Does the store obey its own contract under correction, budget, crash and concurrency?</td><td>Model quality. Runs offline; flags <code>synthetic_only</code>.</td></tr>
+      <tr><td><code>paired_lab</code></td><td>With answers sealed, does a learned store change task matching for the same task set?</td><td>Long-term causal benefit. before/after share tasks — only the store differs.</td></tr>
+      <tr><td><code>independent_lab</code></td><td>Does a separately-run executor still land the held-out task?</td><td>Anything the sealed-answer protocol cannot verify.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">
+    We publish the harness, not a leaderboard line. If the numbers here ever stop reproducing on
+    your machine, that is a bug in this project and worth an issue.
+  </p>
+</section>
+
+<section>
+  <h2>Install</h2>
+<pre>git clone https://github.com/leongaooo/intent-memory &amp;&amp; cd intent-memory
+python -X utf8 scripts/intent.py init
+
+<span class="c"># read-only MCP, so your agent can ask before it acts</span>
+claude mcp add intent-memory -- python -X utf8 "$PWD/scripts/mcp_server.py"</pre>
+</section>
+
+<footer>
+  <div>
+    <a href="https://github.com/leongaooo/intent-memory">github.com/leongaooo/intent-memory</a> ·
+    <a href="https://github.com/leongaooo/intent-memory/blob/main/README.md">README</a> ·
+    <a href="https://github.com/leongaooo/intent-memory/blob/main/docs/handbook.md">handbook</a>
+  </div>
+  <div class="stamp">
+    measured 2026-12-19 · commit ff2a393 · one Windows laptop, CPython 3.13<br>
+    synthetic · no model calls · raw report regenerable with the command above
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

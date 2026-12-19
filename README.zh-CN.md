@@ -13,6 +13,8 @@ intent-memory 存的是**判断**：结论、理由、适用范围、例外，�
 
 无服务、无数据库、无向量、无 API 调用。只用 Python 标准库。
 
+**可复现的评测结果：[leongaooo.github.io/intent-memory](https://leongaooo.github.io/intent-memory/)**
+
 ---
 
 ## 一条记录长什么样

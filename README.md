@@ -13,6 +13,8 @@ intent-memory stores **judgments** instead: a decision, the reason it was made, 
 
 No service. No database. No embeddings. No API calls. Python standard library only.
 
+**Reproducible results: [leongaooo.github.io/intent-memory](https://leongaooo.github.io/intent-memory/)**
+
 ---
 
 ## The shape of a record
