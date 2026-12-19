@@ -260,6 +260,13 @@
   .clue.pulled .tag { color: var(--lime); }
   .clue.miss { border-left-color: rgba(255,107,107,.75); }
   .clue.miss .tag { color: var(--red); }
+  /* 封条态：旧话就在库里，但没翻之前看不见 —— 高度不变，不推动按钮 */
+  .clue.sealed { border-left-color: rgba(120,132,156,.45); }
+  .clue.sealed .tag { color: rgba(150,162,184,.8); }
+  .clue.sealed p { color: transparent; text-shadow: 0 0 10px rgba(170,182,205,.5); user-select: none; }
+  .clue.pulled p, .clue.miss p { color: #cfd6e4; text-shadow: none; }
+  .clue.reveal p { animation: unveil .55s ease; }
+  @keyframes unveil { from { opacity: .15; } to { opacity: 1; } }
   .unit.shake { animation: shake .42s ease; }
   @keyframes shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
   .fill { position: relative; overflow: hidden; }
@@ -321,6 +328,7 @@
     <div class="stagebox">
       <h1>流水线今晚跑 <em>5</em> 单。<br>你只有 <em>3</em> 次刹车。</h1>
       <p class="lead">它不问人，放过去就直接上线。</p>
+      <p class="lead dim">今晚这 5 单，你今天可能也做过：调超时、降日志、改分页、升依赖、删分支。</p>
       <div class="roles">
         <span class="role you"><b>你</b> · intent-memory</span>
         <span class="vs">vs</span>
@@ -334,7 +342,7 @@
         <span class="ar">→</span>
         <span class="n">它落笔</span>
       </div>
-      <p class="flowcap">你刹车的每一次，就是 intent-memory 在它落笔前做的<strong>唯一一件事</strong>。真实使用里每单都自动查；演示把这件事做成稀缺物，你只有 3 次。</p>
+      <p class="flowcap">你每刹一次车，就是替它翻一次档案 —— 这是 intent-memory 在它落笔前做的<strong>唯一一件事</strong>。旧话一直躺在库里，翻它要花一次刹车；真实使用里每单都自动翻，演示把它做成了稀缺物，你只有 3 次。</p>
       <div class="go">
         <button class="btn primary" id="start">开工</button>
         <span class="keyhint"><kbd>1</kbd> 我决策 · <kbd>2</kbd> 它决策</span>
@@ -421,7 +429,7 @@
 
   <div class="foot">
     生成脚本 <code>evals/playground_lab.py</code>：库里 <span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 单，每次 <code>assess</code> 都是真跑。<br>
-    <b>边界</b>：词项匹配。同一件事换个说法就可能接不住 —— 「别让我一页页翻，直接往下拉就行」这句就命中不了那条分页规则。接不住时它不会编，只是沉默。
+    <b>边界</b>：词项匹配。同一件事换个说法就可能接不住 —— 「把接口超时从 5 秒调到 30 秒，最近老是超时」比「把接口超时从 5 秒调到 30 秒」只多六个字，前者命中不了超时那条，后者命中。接不住时它不会编，只是沉默。
   </div>
 </div>
 
@@ -466,8 +474,8 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     avatarEl.classList.remove('mine');
     avatarEl.textContent = '它';
     ownerEl.textContent = '决策权：它';
-    clueBox.className = 'clue';
-    clueTag.textContent = '库里那句旧话';
+    clueBox.className = 'clue sealed';
+    clueTag.textContent = '没翻档案，先别信这句';
     $('out').classList.remove('on');
     $('diff').style.display = 'none';
     $('choose').style.display = '';
@@ -509,17 +517,19 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
         head.className = 'headline ok';
         head.innerHTML = `拦住了 · 省 <span class="n">${s.minutes}′</span>`;
         sub.innerHTML = `这条本来就定过：<b>${esc(r.statement || '')}</b>`;
-        clueBox.className = 'clue pulled';
+        clueBox.className = 'clue pulled reveal';
         clueTag.textContent = '取出这一条';
         diffBlock('它改成', s);
       } else {
         head.className = 'headline flat';
         head.innerHTML = `白拦一次`;
         sub.innerHTML = `库里没这条。流水线白停一次，刹车少一次。`;
-        clueBox.className = 'clue miss';
+        clueBox.className = 'clue miss reveal';
         clueTag.textContent = '库里没有这条';
       }
     } else {
+      clueBox.className = 'clue reveal';
+      clueTag.textContent = '它没翻这句';
       if (s.decided) {
         const r = ruleOf(s);
         loss += s.minutes;
@@ -621,6 +631,11 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 </script>
 </body>
 </html>
+
+
+
+
+
 
 
 

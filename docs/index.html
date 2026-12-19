@@ -113,19 +113,19 @@
   <div class="take-in">
     <div class="kicker">一个晚上 · 第 1 单 · 23:41</div>
     <p class="promo">
-      它准备把这句话发上线：<span class="bad">把数量列也改成右对齐，和金额列统一</span>。<br>
-      落笔之前它查了一次，捞回来一天前你自己说过的半句
-      <mark>“金额那列对齐一下，现在看着数都串了”</mark>，
-      以及你当时顺手补的一条边界：<em>不推广到数量列</em>。<br>
-      于是它把动作改成了：<span class="good">只动金额列，数量列不碰</span>。
+      它准备把这句话发上线：<span class="bad">把接口超时从 5 秒调到 30 秒，最近老是超时</span>。<br>
+      落笔之前它查了一次，捞回来三月那次雪崩的复盘
+      <mark>“超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒”</mark>，
+      以及当时顺手写下的一条边界：<em>8 秒是上限，不是建议值</em>。<br>
+      于是它把动作改成了：<span class="good">超时不动，补一次带退避的重试</span>。
     </p>
     <p class="promo-en">
-      In English: it was about to ship a change; one query surfaced a decision from yesterday — plus the boundary you
-      added in passing — and the agent rewrote its own action before writing. Nobody was woken up.
+      In English: it was about to raise a timeout to 30s; one query surfaced the post-mortem of a March outage — plus the boundary that came with it
+      — and the agent rewrote its own action before writing. Nobody was woken up.
     </p>    <p class="punch">没有人被叫醒。</p>
     <div class="applied">
       <span>它主动应用的那条判断</span>
-      <code>金额列右对齐 · 不推广到数量列 · 2026-12-18 会话</code>
+      <code>接口超时 ≤ 8 秒 · 2026-03-11 雪崩复盘</code>
     </div>
   </div>
 </section>
@@ -139,7 +139,7 @@
   </p>
   <div class="grid g4">
     <div class="card fade">
-      <div class="num">250<small>分钟</small></div>
+      <div class="num">235<small>分钟</small></div>
       <div class="cap">一晚省下的返工时间 · 3 单 × 各自返工时长（演示设定）</div>
     </div>
     <div class="card fade">
@@ -263,6 +263,7 @@ claude mcp add intent-memory -- python -X utf8 "$PWD/scripts/mcp_server.py"</pre
 </div>
 </body>
 </html>
+
 
 
 

@@ -25,7 +25,7 @@ python -X utf8 scripts/intent.py brief --project demo-product   # 已经有哪�
 
 **这里的每个数字都能自己跑出来。** [证据页](https://leongaooo.github.io/intent-memory/)：20 项契约检查 × 5 个种子、60 个单测；报告里还有一段 `claims`，明说本项目**不**支持什么。
 
-**不想读，就想玩一下。** [演示页](https://leongaooo.github.io/intent-memory/playground.html)：无人值守的流水线今晚跑 5 单，你只有 3 次刹车。放过去它就上线，出事按分钟赔。命中与否来自真实 `assess`；返工分钟数是演示设定，页面上写明了。
+**不想读，就想玩一下。** [演示页](https://leongaooo.github.io/intent-memory/playground.html)：无人值守的流水线今晚跑 5 单——调超时、降日志、改分页、升依赖、删分支，这些你大概今天也做过——你只有 3 次刹车。放过去它就上线，出事按分钟赔。命中与否来自真实 `assess`；返工分钟数是演示设定，页面上写明了。
 
 **它不该用在哪儿：** 大语料语义召回（用 [Mem0](https://github.com/mem0ai/mem0) 或 [Zep](https://github.com/getzep/zep)）、从聊天里自动抽取记忆（本工具拒绝把猜测当权威存下）、任何多租户场景。如果你的问题是“找到那份对的文档”，这就是错的工具——对比图自己的图注里也这么写。
 
@@ -174,4 +174,5 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 MIT，见 [LICENSE](LICENSE)。
 
 内部设计与完整操作手册：[docs/handbook.md](docs/handbook.md)。
+
 

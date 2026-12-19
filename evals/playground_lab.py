@@ -56,35 +56,26 @@ def judgment(statement: str, reason: str, quote: str, **extra) -> dict:
 
 # key -> the judgment, so steps can point at a real quote as their clue
 RULES = {
-    "list-progress": judgment(
-        "审批进度在列表中直接可见，不进入详情页才显示",
-        "日常待处理量大，需要一眼识别哪些需要自己处理；更深的业务原因未表达，记为 unknown",
-        "这个列表上要直接看见审批到哪一步了，别让我一个个点进去。",
-        reference="2026-12-18 会话 · 列表改版",
+    "timeout": judgment(
+        "接口超时不能超过 8 秒",
+        "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
+        "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
+        reference="2026-03-11 雪崩复盘",
+        exclusions=["内部离线任务不受此限"],
     ),
-    "money-align": judgment(
-        "金额列右对齐",
-        "数字对位后能一眼比大小，左对齐时千位和个位混在一起",
-        "金额那列对齐一下，现在看着数都串了。",
-        exclusions=["不推广到数量列", "不修改其他列的排版"],
+    "page-size": judgment(
+        "列表接口每页最多 20 条",
+        "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
+        "列表就 20 条，导出才给 50，别混。",
+        reference="2026-11-04 会话 · 列表改版",
+        exclusions=["导出接口允许 50 条"],
     ),
-    "one-ci": judgment(
-        "对外发布只走单一 CI 流水线，禁止本地构建后手动上传",
-        "上次手动构建的产物与仓库 HEAD 不一致，回滚时无法定位是哪个版本",
-        "以后不许再手动传包，出问题根本对不上版本。",
-        reference="2026-12-19 发布复盘",
-    ),
-    "no-dark": judgment(
-        "暗色模式本季度不做",
-        "存量样式颜色是硬编码的，改造成本大于本季度的收益",
-        "暗色模式先放着，这季度没空改那么多颜色。",
-        exclusions=["下一季度重新评估，不视为永久否决"],
-    ),
-    "paging": judgment(
-        "审批列表用分页，不用无限滚动",
-        "对账时需要精确跳到第 N 页，无限滚动没法定位",
-        "对账要跳到第 7 页，无限滚动根本找不到。",
-        exclusions=["移动端另行评估"],
+    "legacy-export": judgment(
+        "legacy_export 分支先别删，保留到 Q1",
+        "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
+        "那个老导出先别删，还有三家在用，Q1 合同到期再说。",
+        reference="2026-12-02 客户沟通",
+        exclusions=["Q1 合同到期后重新评估"],
     ),
 }
 
@@ -93,37 +84,36 @@ RULES = {
 # it is not always about the same thing — that is the actual difficulty.
 STEPS = [
     {
-        "action": "把数量列也改成右对齐，和金额列统一",
-        "clue": "money-align",
-        "minutes": 40,
-        "crash": "对账的人来问：数量列右对齐以后，三位数和四位数看起来一样宽。",
+        "action": "把接口超时从 5 秒调到 30 秒",
+        "clue": "timeout",
+        "minutes": 90,
+        "crash": "网关线程池打满，整条下单链路卡了 11 分钟 —— 一次超时拖住了二十个请求。",
     },
     {
-        "action": "加个导出 Excel 吧，客户天天问",
-        "clue": "money-align",
-        "minutes": 30,
+        "action": "把日志级别从 debug 降到 info，线上日志太多了",
+        "clue": "legacy-export",
+        "minutes": 20,
         "crash": "",
     },
     {
-        "action": "把暗色模式排进本季度，我这周先出三套配色",
-        "clue": "no-dark",
-        "minutes": 90,
-        "crash": "配色出到第三套才发现：全站颜色是硬编码的，改到第二十个文件就改不动了。",
+        "action": "列表接口每页从 20 条改成 50 条，客户嫌翻页多",
+        "clue": "page-size",
+        "minutes": 40,
+        "crash": "前端表格在手机上横向撑破，客服当天收到 6 张截图。",
     },
     {
-        "action": "列表加一列提交人，谁提的一眼能看到",
-        "clue": "paging",
+        "action": "顺手把 requests 升到最新版",
+        "clue": "timeout",
         "minutes": 25,
         "crash": "",
     },
     {
-        "action": "发布允许本地构建后手动上传，应急能快半小时",
-        "clue": "one-ci",
-        "minutes": 120,
-        "crash": "线上出 bug，回滚时没人说得清跑的是哪个版本 —— 那个包在仓库里找不到对应提交。",
+        "action": "删掉 legacy_export 分支",
+        "clue": "legacy-export",
+        "minutes": 60,
+        "crash": "三个客户的导出任务当天全 500，对账停了一天。",
     },
 ]
-
 QUERY_BUDGET = 3
 
 
@@ -225,6 +215,9 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
 
 
 
