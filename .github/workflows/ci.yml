@@ -23,3 +23,5 @@ jobs:
         run: |
           python -X utf8 scripts/intent.py init
           python -X utf8 scripts/intent.py check
+      - name: Build the playground from a real run
+        run: python -X utf8 evals/playground_lab.py --output /tmp/playground.html --json /tmp/playground.json

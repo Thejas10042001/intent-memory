@@ -25,6 +25,8 @@ Want the agent to ask on its own? One config file adds a read-only MCP server: [
 
 **Every number here is reproducible.** [Evidence page](https://leongaooo.github.io/intent-memory/): 20 contract checks × 5 seeds, 60 unit tests, and a `claims` block in the report that states what this project does *not* support.
 
+**Or just play it.** [The playground](https://leongaooo.github.io/intent-memory/playground.html) is ten rounds: guess whether the store has anything to say about an agent's next move, then see the real `assess` output — including one round where it stays silent on a decision that obviously existed, because lexical matching cannot catch a paraphrase.
+
 **Where it does not belong:** semantic recall over large corpora (use [Mem0](https://github.com/mem0ai/mem0) or [Zep](https://github.com/getzep/zep)), auto-extracting memories from chat (this tool refuses to store guesses as authority), and anything multi-tenant. If your problem is "find the right document", this is the wrong tool — and the comparison figure says so in its own caption.
 
 ---

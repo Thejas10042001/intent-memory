@@ -25,6 +25,8 @@ python -X utf8 scripts/intent.py brief --project demo-product   # 已经有哪�
 
 **这里的每个数字都能自己跑出来。** [证据页](https://leongaooo.github.io/intent-memory/)：20 项契约检查 × 5 个种子、60 个单测；报告里还有一段 `claims`，明说本项目**不**支持什么。
 
+**不想读，就想玩一下。** [演示页](https://leongaooo.github.io/intent-memory/playground.html) 十轮：先猜“库里对 agent 这一步有没有话说”，再看真实 `assess` 输出；其中一轮它会对一条明明定过的事保持沉默——因为换了个说法，词项匹配接不住。
+
 **它不该用在哪儿：** 大语料语义召回（用 [Mem0](https://github.com/mem0ai/mem0) 或 [Zep](https://github.com/getzep/zep)）、从聊天里自动抽取记忆（本工具拒绝把猜测当权威存下）、任何多租户场景。如果你的问题是“找到那份对的文档”，这就是错的工具——对比图自己的图注里也这么写。
 
 ---
