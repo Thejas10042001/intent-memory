@@ -60,6 +60,25 @@
   .note b{color:var(--ink)}
   a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(200,255,61,.35)}
   a:hover{border-bottom-color:var(--acc)}
+  /* takeover */
+  .take{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;margin:44px 0 0;padding:44px 40px 36px;
+        background:radial-gradient(120% 120% at 10% 0%,rgba(200,255,61,.05),transparent 55%),var(--panel)}
+  .take .blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+  .take .b1{width:420px;height:300px;left:-80px;top:-120px;background:rgba(200,255,61,.16)}
+  .take .b2{width:360px;height:280px;right:-90px;bottom:-140px;background:rgba(89,213,224,.14)}
+  .take-in{position:relative;z-index:1}
+  .promo{font-size:clamp(19px,2.2vw,23px);line-height:1.78;margin:16px 0 0;color:#cfd2d6;max-width:60ch}
+  .promo .bad{color:#ff9b9b;text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(255,155,155,.55)}
+  .promo .good{color:var(--acc);font-weight:600}
+  .promo mark{background:rgba(200,255,61,.16);color:#eaffbe;padding:1px 5px;border-radius:5px;
+              box-shadow:0 0 26px -8px rgba(200,255,61,.65);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .promo em{font-style:normal;color:var(--ink);border-bottom:1px dashed rgba(232,230,225,.35)}
+  .promo-en{font-size:13px;line-height:1.75;color:#6f747c;margin:16px 0 0;max-width:62ch}`n  .punch{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;font-weight:600;margin:22px 0 0;color:var(--ink)}
+  .applied{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+  .applied span{font:11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .applied code{font:12.5px/1.6 var(--mono);color:var(--ink);background:#0e1013;border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .g4 .num{font-size:32px}
   footer{padding:56px 0 0;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
   .stamp{font:12px/1.6 var(--mono);color:#5f666f}
   @media (prefers-reduced-motion:no-preference){
@@ -89,6 +108,53 @@
     <span class="pill"><a href="./playground.html" style="color:inherit;text-decoration:none"><b>playground →</b> 5 单 · 3 次刹车</a></span>
   </div>
 </header>
+<section class="take">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="take-in">
+    <div class="kicker">一个晚上 · 第 1 单 · 23:41</div>
+    <p class="promo">
+      它准备把这句话发上线：<span class="bad">把数量列也改成右对齐，和金额列统一</span>。<br>
+      落笔之前它查了一次，捞回来一天前你自己说过的半句
+      <mark>“金额那列对齐一下，现在看着数都串了”</mark>，
+      以及你当时顺手补的一条边界：<em>不推广到数量列</em>。<br>
+      于是它把动作改成了：<span class="good">只动金额列，数量列不碰</span>。
+    </p>
+    <p class="promo-en">
+      In English: it was about to ship a change; one query surfaced a decision from yesterday — plus the boundary you
+      added in passing — and the agent rewrote its own action before writing. Nobody was woken up.
+    </p>    <p class="punch">没有人被叫醒。</p>
+    <div class="applied">
+      <span>它主动应用的那条判断</span>
+      <code>金额列右对齐 · 不推广到数量列 · 2026-12-18 会话</code>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>这一晚它替你争回来的</h2>
+  <p class="sub">
+    同一批 5 单、同一条流水线。命中判定来自真实的 <code>assess</code>（可复跑）；返工分钟是演示设定，
+    页面上每一处都标了，不当成测量值。
+  </p>
+  <div class="grid g4">
+    <div class="card fade">
+      <div class="num">250<small>分钟</small></div>
+      <div class="cap">一晚省下的返工时间 · 3 单 × 各自返工时长（演示设定）</div>
+    </div>
+    <div class="card fade">
+      <div class="num">3<small>→ 0 单</small></div>
+      <div class="cap">本来会返工的单数 → 落笔前被改写的单数</div>
+    </div>
+    <div class="card fade">
+      <div class="num">5<small>/ 5</small></div>
+      <div class="cap">每单落笔前都查过 · 打断你的次数：0</div>
+    </div>
+    <div class="card fade">
+      <div class="num">—</div>
+      <div class="cap">结果满意度：还没有真实用户样本，这里不编数字</div>
+    </div>
+  </div>
+</section>
 
 <section>
   <h2>What was actually run</h2>
@@ -196,4 +262,7 @@ claude mcp add intent-memory -- python -X utf8 "$PWD/scripts/mcp_server.py"</pre
 </div>
 </body>
 </html>
+
+
+
 

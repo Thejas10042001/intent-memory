@@ -213,7 +213,23 @@
   .foot code { font-family: var(--mono); color: var(--dim); }
   .foot b { color: var(--dim); font-weight: 500; }
 
-  @media (max-width: 520px) {
+  /* 固定游戏区：决策按钮原地不动，结果覆盖在同一块区域 */
+  #intro.on, #game.on { display: grid; place-items: center; min-height: calc(100vh - 200px); }
+  .stagebox { width: 100%; max-width: 664px; }
+  .hud { margin: 0 0 12px; }
+  .action { position: relative; height: 182px; margin-top: 18px; }
+  .choose { position: absolute; inset: 0; display: flex; gap: 12px; align-items: center; }
+  .pick {
+    flex: 1 1 0; height: 100px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px;
+    font-size: 19px; font-weight: 700; letter-spacing: -.01em; padding: 0 16px;
+  }
+  .pick .k, .pick kbd { font-size: 11px; }
+  .pick.brake { color: var(--lime); }
+  .out { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: flex-start; margin: 0; }
+  .out.on { display: flex; }
+  .orow { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .btn.sm { padding: 9px 15px; font-size: 13.5px; border-radius: 10px; box-shadow: none; }
+  .out .diff { margin: 12px 0 0; }  @media (max-width: 520px) {
     .choice { grid-template-columns: 1fr; }
     .diff .row { grid-template-columns: 1fr; }
     .diff .t { padding-bottom: 2px; background: transparent; }
@@ -229,9 +245,10 @@
   </div>
 
   <section id="intro" class="stage on">
-    <h1>流水线今晚跑 <em>5</em> 单。<br>你只有 <em>3</em> 次刹车。</h1>
-    <p class="lead">它不问人，放过去就直接上线。</p>
-    <p class="lead">每单开工前，你只能看一眼项目里留下的<strong>一句旧话</strong>。</p>
+    <div class="stagebox">
+      <h1>流水线今晚跑 <em>5</em> 单。<br>你只有 <em>3</em> 次刹车。</h1>
+      <p class="lead">它不问人，放过去就直接上线。</p>
+      <p class="lead">每单开工前，你只能看一眼项目里留下的<strong>一句旧话</strong>。</p>
       <div class="flow">
         <span class="n">它提议</span>
         <span class="ar">→</span>
@@ -239,53 +256,54 @@
         <span class="ar">→</span>
         <span class="n">它落笔</span>
       </div>
-      <p class="flowcap"><b>这一步就是技能全部的用武之地。</b>真实使用里每单都自动查；演示里把它做成了稀缺物，你只有 3 次。</p>    <div class="go">
-      <button class="btn primary" id="start">开工</button>
-      <span class="keyhint"><kbd>1</kbd> 拦 <kbd>2</kbd> 放</span>
+      <p class="flowcap"><b>这一步就是技能全部的用武之地。</b>真实使用里每单都自动查；演示里把它做成了稀缺物，你只有 3 次。</p>
+      <div class="go">
+        <button class="btn primary" id="start">开工</button>
+        <span class="keyhint"><kbd>1</kbd> 我决策 · <kbd>2</kbd> 它决策</span>
+      </div>
     </div>
   </section>
 
   <section id="game" class="stage">
-    <div class="hud">
-      <div class="rail" id="rail"></div>
-      <div class="side">
-        <div class="brakes" id="brakes"></div>
-        <div class="meter" id="meter">已赔 <b>0′</b></div>
-      </div>
-    </div>
-
-    <div class="unit">
-      <div class="agentline">
-        <div class="avatar">AI</div>
-        <div>
-          <div class="who">第 <span id="idx">1</span> 单 · 共 <span id="total">5</span> 单</div>
-          <p class="say" id="say"></p>
+    <div class="stagebox">
+      <div class="hud">
+        <div class="rail" id="rail"></div>
+        <div class="side">
+          <div class="brakes" id="brakes"></div>
+          <div class="meter" id="meter">已赔 <b>0′</b></div>
         </div>
       </div>
-      <div class="clue">
-        <span class="tag">库里那句旧话</span>
-        <p id="clue"></p>
-      </div>
-      <div class="choice" id="choose">
-        <button class="pick brake" data-do="brake">
-          <span class="k"><kbd>1</kbd> 拦住它</span>
-          <span class="d">先翻这句旧话，再让它动手</span>
-        </button>
-        <button class="pick let" data-do="let">
-          <span class="k"><kbd>2</kbd> 放它干</span>
-          <span class="d">不翻，它照自己的想法直接做</span>
-        </button>
-      </div>
-    </div>
 
-    <div class="out" id="out">
-      <div class="headline" id="headline"></div>
-      <p class="sub" id="sub"></p>
-      <div class="diff" id="diff" style="display:none"></div>
-      <div class="choice"><button class="btn primary" id="next">下一单</button></div>
+      <div class="unit">
+        <div class="agentline">
+          <div class="avatar">AI</div>
+          <div>
+            <div class="who">第 <span id="idx">1</span> 单 · 共 <span id="total">5</span> 单</div>
+            <p class="say" id="say"></p>
+          </div>
+        </div>
+        <div class="clue">
+          <span class="tag">库里那句旧话</span>
+          <p id="clue"></p>
+        </div>
+
+        <div class="action">
+          <div class="choose" id="choose">
+            <button class="pick brake" data-do="brake"><kbd>1</kbd> 我决策</button>
+            <button class="pick let" data-do="let"><kbd>2</kbd> 它决策</button>
+          </div>
+          <div class="out" id="out">
+            <div class="orow">
+              <div class="headline" id="headline"></div>
+              <button class="btn primary sm" id="next">下一单</button>
+            </div>
+            <p class="sub" id="sub"></p>
+            <div class="diff" id="diff" style="display:none"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
-
   <section id="final" class="stage final">
     <div class="who">今晚的账</div>
     <h2 id="verdictLine"></h2>
@@ -333,7 +351,7 @@ const DATA = {
   "budget": 3,
   "rules": {
     "list-progress": {
-      "id": "e-17d95e62-74ac-4c9d-8c97-ce33ff22bd8d",
+      "id": "e-2ff8d386-1143-4cca-97a0-36754138587e",
       "statement": "审批进度在列表中直接可见，不进入详情页才显示",
       "reason": "日常待处理量大，需要一眼识别哪些需要自己处理；更深的业务原因未表达，记为 unknown",
       "exclusions": [
@@ -346,7 +364,7 @@ const DATA = {
       "reference": "2026-12-18 会话 · 列表改版"
     },
     "money-align": {
-      "id": "e-53cf25bc-4dc3-4a8f-9f9b-222d0d68c21b",
+      "id": "e-e2e6799f-e531-48d6-ad0b-8e090c172116",
       "statement": "金额列右对齐",
       "reason": "数字对位后能一眼比大小，左对齐时千位和个位混在一起",
       "exclusions": [
@@ -360,7 +378,7 @@ const DATA = {
       "reference": "2026-12-19 会话"
     },
     "one-ci": {
-      "id": "e-349d8bb2-9d6c-40e3-bba9-c874f9384763",
+      "id": "e-a7d44f19-5fe2-42eb-b157-9c8a2db9195f",
       "statement": "对外发布只走单一 CI 流水线，禁止本地构建后手动上传",
       "reason": "上次手动构建的产物与仓库 HEAD 不一致，回滚时无法定位是哪个版本",
       "exclusions": [
@@ -373,7 +391,7 @@ const DATA = {
       "reference": "2026-12-19 发布复盘"
     },
     "no-dark": {
-      "id": "e-02e973eb-fe08-4160-badd-09414ecaa0ce",
+      "id": "e-4d654dcf-ac3a-49ee-910d-4981a59e0dbe",
       "statement": "暗色模式本季度不做",
       "reason": "存量样式颜色是硬编码的，改造成本大于本季度的收益",
       "exclusions": [
@@ -386,7 +404,7 @@ const DATA = {
       "reference": "2026-12-19 会话"
     },
     "paging": {
-      "id": "e-0ff76b4f-6b98-4f8d-9fbb-e272121d901e",
+      "id": "e-7452c61f-015a-465e-80c1-e3f2cf7f15b8",
       "statement": "审批列表用分页，不用无限滚动",
       "reason": "对账时需要精确跳到第 N 页，无限滚动没法定位",
       "exclusions": [
@@ -480,7 +498,7 @@ const DATA = {
     }
   ],
   "verify": {
-    "store": "D:\\SystemTemp\\intent-playground-83qpme30",
+    "store": "D:\\SystemTemp\\intent-playground-hc_tqp_g",
     "rules": 5,
     "steps": 5
   }
@@ -649,6 +667,10 @@ const DATA = {
 </script>
 </body>
 </html>
+
+
+
+
 
 
 
