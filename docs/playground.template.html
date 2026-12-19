@@ -760,7 +760,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     $('next').textContent = i === steps.length - 1 ? '看结论' : '下一个任务';
 
     if (s.decided) {
-      $('aRes').innerHTML = `${role.acted} · 多花 <em>${s.minutes} 分钟</em>`;
+      $('aRes').innerHTML = `${role.acted} · 多花 <em>${s.minutes}</em> 分钟`;
       $('aSub').textContent = s.crash || '';
     } else {
       $('aRes').innerHTML = '本来就没定过';
@@ -773,7 +773,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     if (open) {
       const r = ruleOf(s);
       if (s.decided) {
-        $('bRes').innerHTML = `拦住了 · 省 <em>${s.minutes} 分钟</em>`;
+        $('bRes').innerHTML = `拦住了 · 省 <em>${s.minutes}</em> 分钟`;
         $('bSub').innerHTML = `当初定过：<b>${esc(r.statement || '')}</b>`;
         $('bDiff').innerHTML =
           `<div class="row was"><span class="t">原计划</span><span class="x">${esc(s.action)}</span></div>` +
@@ -823,7 +823,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 
     $('verdictLine').className = 'good';
     $('verdictLine').innerHTML = sv
-      ? `装上它，这五件事省了 <em class="nw">${sv} 分钟</em>。`
+      ? `装上它，这五件事省了 <em class="nw">${sv}</em> 分钟。`
       : `五件事走完，你一次也没让它查。`;
     $('verdictNote').innerHTML = sv
       ? `不装，其中 ${dd.length} ${role.unit}会返工，多花 ${dm} 分钟；装上，动手前各查一句，${hit} ${role.unit}当场改掉。`

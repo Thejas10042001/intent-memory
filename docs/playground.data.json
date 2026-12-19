@@ -86,7 +86,7 @@
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-07c16f63-a658-432a-9f3e-080223614f37",
+          "id": "e-3d77a0cf-c964-4c84-8895-36063f42f6a4",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -99,7 +99,7 @@
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-210c3780-6bba-4252-874e-49d139d2a492",
+          "id": "e-e4954228-75bb-43aa-bc38-dab829a16aec",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -112,7 +112,7 @@
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-fe11736c-f374-4171-9b09-cd8b98a24e2c",
+          "id": "e-fc265e7a-9aed-4c59-bbf5-1869ed0732e3",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -129,7 +129,7 @@
         {
           "step": 1,
           "action": "把接口超时从 5 秒调到 30 秒",
-          "minutes": 40,
+          "minutes": 20,
           "crash": "网关线程池打满，整条下单链路卡了 11 分钟 —— 一次超时拖住了二十个请求。",
           "clue": {
             "quote": "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
@@ -147,7 +147,7 @@
         {
           "step": 2,
           "action": "把日志级别从 debug 降到 info，线上日志太多了",
-          "minutes": 20,
+          "minutes": 10,
           "crash": "",
           "clue": {
             "quote": "那个老导出先别删，还有三家在用，Q1 合同到期再说。",
@@ -159,7 +159,7 @@
         {
           "step": 3,
           "action": "列表接口每页从 20 条改成 50 条，客户嫌翻页多",
-          "minutes": 25,
+          "minutes": 15,
           "crash": "前端表格在手机上横向撑破，客服当天收到 6 张截图。",
           "clue": {
             "quote": "列表就 20 条，导出才给 50，别混。",
@@ -177,7 +177,7 @@
         {
           "step": 4,
           "action": "顺手把 requests 升到最新版",
-          "minutes": 25,
+          "minutes": 10,
           "crash": "",
           "clue": {
             "quote": "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
@@ -189,7 +189,7 @@
         {
           "step": 5,
           "action": "删掉 legacy_export 分支",
-          "minutes": 45,
+          "minutes": 25,
           "crash": "三个客户的导出任务当天全 500，对账停了一天。",
           "clue": {
             "quote": "那个老导出先别删，还有三家在用，Q1 合同到期再说。",
@@ -206,7 +206,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-m0ul8rjc",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-cjhmq1ea",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -225,7 +225,7 @@
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-a4e86de0-b79b-427b-894d-eeb29f4e0f51",
+          "id": "e-fe2ce94b-2007-467e-8c4a-66a323491007",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -238,7 +238,7 @@
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-7e8c69a9-4311-4f6d-af7c-415e58ea5d07",
+          "id": "e-b1546bda-3a8b-46dc-b8bd-5c0317d5e352",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -251,7 +251,7 @@
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-20d8ed53-1bd1-4e09-b015-108e59db8962",
+          "id": "e-933ab079-cb93-4111-bcba-3fd07eefe4af",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -268,7 +268,7 @@
         {
           "step": 1,
           "action": "把主按钮从品牌绿换成蓝紫渐变，说现在流行",
-          "minutes": 45,
+          "minutes": 20,
           "crash": "上线两小时，两组对比点击率掉 18%，运营来问按钮是不是坏了。",
           "clue": {
             "quote": "按钮就用品牌绿，别加渐变，上次那版渐变把点击率拉下去了。",
@@ -286,7 +286,7 @@
         {
           "step": 2,
           "action": "把全站正文字号从 15px 降到 13px，一屏能多放两段",
-          "minutes": 25,
+          "minutes": 15,
           "crash": "客服收到 6 张截图：客户说看不清，来回改了 3 版。",
           "clue": {
             "quote": "正文别再往小调了，14 号手机上老人看不清，就 15 起。",
@@ -304,7 +304,7 @@
         {
           "step": 3,
           "action": "首页 banner 加自动轮播，每 3 秒切一张",
-          "minutes": 35,
+          "minutes": 20,
           "crash": "首屏 LCP 从 1.8s 变成 4.1s，无障碍扫描报了 12 处。",
           "clue": {
             "quote": "首页别搞自动轮播，用户根本不看第二张，还拖慢首屏。",
@@ -322,7 +322,7 @@
         {
           "step": 4,
           "action": "给空状态插画换一套更活泼的配色",
-          "minutes": 25,
+          "minutes": 15,
           "crash": "",
           "clue": {
             "quote": "按钮就用品牌绿，别加渐变，上次那版渐变把点击率拉下去了。",
@@ -334,7 +334,7 @@
         {
           "step": 5,
           "action": "把卡片圆角从 12 改成 24，看着更柔和",
-          "minutes": 20,
+          "minutes": 10,
           "crash": "",
           "clue": {
             "quote": "正文别再往小调了，14 号手机上老人看不清，就 15 起。",
@@ -345,7 +345,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-vklxbwgs",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-zvapegj1",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -364,7 +364,7 @@
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-4c69f1a2-d03e-437e-86a6-bd02e69743bf",
+          "id": "e-053cb908-5a8b-4c0f-bf21-5e3832a520e4",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -377,7 +377,7 @@
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-a1957a91-13eb-4537-a30e-164168600ed3",
+          "id": "e-4e303e77-7da5-45b5-b160-0a91190f5279",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -390,7 +390,7 @@
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-fb9fb43c-8bf6-481f-b63e-0a90d6293c68",
+          "id": "e-26398185-07db-45e8-a306-2303a894124f",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -407,7 +407,7 @@
         {
           "step": 1,
           "action": "把注册流程砍成一步，去掉手机验证码",
-          "minutes": 45,
+          "minutes": 25,
           "crash": "上线三天进了两万个机器号，短信成本翻倍，风控连夜回滚。",
           "clue": {
             "quote": "注册那步手机验证不能砍，上次砍了三天，刷了两万个假号。",
@@ -425,7 +425,7 @@
         {
           "step": 2,
           "action": "给免费版加导出，先把口碑做起来",
-          "minutes": 40,
+          "minutes": 20,
           "crash": "一个月后付费转化从 4.1% 掉到 1.6%，销售说客户都在等免费版。",
           "clue": {
             "quote": "导出留给付费版，免费放开就没人升级了。",
@@ -443,7 +443,7 @@
         {
           "step": 3,
           "action": "把标准版价格从 99 降到 79，冲一波量",
-          "minutes": 30,
+          "minutes": 15,
           "crash": "渠道发来函件，触发同价条款，当季返点被扣。",
           "clue": {
             "quote": "价格别再往下探了，89 是渠道协议里的底线。",
@@ -461,7 +461,7 @@
         {
           "step": 4,
           "action": "上线邀请裂变：老用户拉新各得 10 元",
-          "minutes": 25,
+          "minutes": 15,
           "crash": "",
           "clue": {
             "quote": "导出留给付费版，免费放开就没人升级了。",
@@ -473,7 +473,7 @@
         {
           "step": 5,
           "action": "砍掉在线客服入口，省一笔人力",
-          "minutes": 20,
+          "minutes": 10,
           "crash": "",
           "clue": {
             "quote": "注册那步手机验证不能砍，上次砍了三天，刷了两万个假号。",
@@ -484,7 +484,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-3lo1teyx",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-jrtl4vog",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -503,7 +503,7 @@
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-f5724221-ed24-48ee-94b7-4586f08f3230",
+          "id": "e-45814223-438a-4776-8754-0110c6739b61",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -516,7 +516,7 @@
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-dfd1624a-140b-4d94-af20-f859b0d3976e",
+          "id": "e-4522d514-689e-4119-a92a-af9963a3c555",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -529,7 +529,7 @@
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-85ba1777-a8c4-4955-8fc2-4cf3e47de072",
+          "id": "e-1e123d33-0b14-4408-a095-de6c69500fac",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -546,7 +546,7 @@
         {
           "step": 1,
           "action": "把周报从摘要改成全量明细，全员群发",
-          "minutes": 30,
+          "minutes": 15,
           "crash": "客户名和报价单跟着进了大群，公关压了两天。",
           "clue": {
             "quote": "周报只发摘要，客户名和明细别往群里放。",
@@ -564,7 +564,7 @@
         {
           "step": 2,
           "action": "把会议纪要模板换成新版",
-          "minutes": 15,
+          "minutes": 10,
           "crash": "",
           "clue": {
             "quote": "对外发的通知先给市场过一遍口径，别直接发。",
@@ -576,7 +576,7 @@
         {
           "step": 3,
           "action": "对外群发产品更新通知，我直接发",
-          "minutes": 25,
+          "minutes": 10,
           "crash": "口径写错一版，客户群里挨个道歉，改了三轮。",
           "clue": {
             "quote": "对外发的通知先给市场过一遍口径，别直接发。",
@@ -594,7 +594,7 @@
         {
           "step": 4,
           "action": "把报销流程从 3 个审批人砍到 1 个",
-          "minutes": 20,
+          "minutes": 10,
           "crash": "",
           "clue": {
             "quote": "老文件夹先归档，别删，里面还有 Q4 的报价表和合同。",
@@ -606,7 +606,7 @@
         {
           "step": 5,
           "action": "把共享盘 2023 年前的文件夹清掉，腾点空间",
-          "minutes": 40,
+          "minutes": 25,
           "crash": "Q4 的报价表和合同扫描件一起没了，追溯花了半天。",
           "clue": {
             "quote": "老文件夹先归档，别删，里面还有 Q4 的报价表和合同。",
@@ -623,7 +623,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-abwry1z8",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-glmlc9bp",
         "rules": 3,
         "steps": 5,
         "misses": []
