@@ -223,7 +223,7 @@ python -c "import json;d=json.load(open('/tmp/data.json'));print([r['expected'] 
   </section>
 
   <div class="foot">
-    本页由 <code>evals/playground_lab.py</code> 生成：临时目录里建库、写入 6 条判断、跑 7 次 <code>assess</code>，把真实返回注入模板。
+    本页由 <code>evals/playground_lab.py</code> 生成：临时目录里建库、写入 <span id="ruleCount">6</span> 条判断、跑 <span id="roundCount">10</span> 次 <code>assess</code>，把真实返回注入模板。
     库一改，这页就跟着改；页面上的相似度数字是词项重叠算出来的，不是人工编的。
     <span class="pill">no network · no model · stdlib only</span>
   </div>
@@ -241,6 +241,8 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   const stages = { intro: $('intro'), game: $('game'), final: $('final') };
   const TOTAL = rounds.length;
   document.querySelectorAll('.total').forEach(el => { el.textContent = TOTAL; });
+  $('ruleCount').textContent = DATA.rules.length;
+  $('roundCount').textContent = TOTAL;
   const show = name => Object.entries(stages).forEach(([k, el]) => el.classList.toggle('on', k === name));
 
   function paintChrome() {

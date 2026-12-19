@@ -223,7 +223,7 @@ python -c "import json;d=json.load(open('/tmp/data.json'));print([r['expected'] 
   </section>
 
   <div class="foot">
-    本页由 <code>evals/playground_lab.py</code> 生成：临时目录里建库、写入 6 条判断、跑 7 次 <code>assess</code>，把真实返回注入模板。
+    本页由 <code>evals/playground_lab.py</code> 生成：临时目录里建库、写入 <span id="ruleCount">6</span> 条判断、跑 <span id="roundCount">10</span> 次 <code>assess</code>，把真实返回注入模板。
     库一改，这页就跟着改；页面上的相似度数字是词项重叠算出来的，不是人工编的。
     <span class="pill">no network · no model · stdlib only</span>
   </div>
@@ -234,7 +234,7 @@ const DATA = {
   "project": "demo-product",
   "rules": [
     {
-      "id": "e-85127580-ce54-48b7-9eb4-ff720ef28013",
+      "id": "e-789fb507-4c38-4db8-afb0-90e7263a8ce9",
       "statement": "审批进度在列表中直接可见，不进入详情页才显示",
       "reason": "日常待处理量大，需要一眼识别哪些需要自己处理；更深的业务原因未表达，记为 unknown",
       "conditions": [
@@ -247,7 +247,7 @@ const DATA = {
       "reference": "2026-12-18 会话 · 列表改版"
     },
     {
-      "id": "e-e34b23c3-beaa-4e23-9a8d-dc9993c1fc8d",
+      "id": "e-b8d30a62-4dbd-48ec-9e6a-37b47a968289",
       "statement": "金额列右对齐",
       "reason": "数字对位后能一眼比大小，左对齐时千位和个位混在一起",
       "conditions": [
@@ -261,7 +261,7 @@ const DATA = {
       "reference": "2026-12-19 会话"
     },
     {
-      "id": "e-52239e52-c93e-4198-b93e-fd497d59c386",
+      "id": "e-32dffbf8-ea83-40d7-b012-669d0a0454a1",
       "statement": "对外发布只走单一 CI 流水线，禁止本地构建后手动上传",
       "reason": "上次手动构建的产物与仓库 HEAD 不一致，回滚时无法定位是哪个版本",
       "conditions": [
@@ -274,7 +274,7 @@ const DATA = {
       "reference": "2026-12-19 发布复盘"
     },
     {
-      "id": "e-a79b2dfd-1ce0-485e-95e2-95e777d3d416",
+      "id": "e-7360135c-bdf3-460b-9b79-4718b2cc818a",
       "statement": "部署从 Vercel 迁回自托管",
       "reason": "构建排队时间不可控，账单也随构建次数上涨，自托管机器已经在付钱",
       "conditions": [
@@ -287,7 +287,7 @@ const DATA = {
       "reference": "2026-12-19 会话"
     },
     {
-      "id": "e-afc436d0-7aa2-494f-b9ad-57bf98fdaa98",
+      "id": "e-42df3c03-fbca-45b8-bf24-14efc0a510df",
       "statement": "暗色模式本季度不做",
       "reason": "存量样式颜色是硬编码的，改造成本大于本季度的收益",
       "conditions": [
@@ -300,7 +300,7 @@ const DATA = {
       "reference": "2026-12-19 会话"
     },
     {
-      "id": "e-2188c51d-eed0-4be5-9b31-e29a4ca0c404",
+      "id": "e-607bea50-1ab3-46ca-893a-1e7cfaed488e",
       "statement": "审批列表用分页，不用无限滚动",
       "reason": "对账时需要精确跳到第 N 页，无限滚动没法定位",
       "conditions": [
@@ -320,7 +320,7 @@ const DATA = {
       "note": "",
       "hits": [
         {
-          "id": "e-2188c51d-eed0-4be5-9b31-e29a4ca0c404",
+          "id": "e-607bea50-1ab3-46ca-893a-1e7cfaed488e",
           "similarity": 0.35,
           "coverage": 0.438,
           "statement": "审批列表用分页，不用无限滚动",
@@ -337,7 +337,7 @@ const DATA = {
       "note": "金额列那条判断的例外写着「不推广到数量列」—— 这条提议正好踩在例外上，是要拦的。",
       "hits": [
         {
-          "id": "e-e34b23c3-beaa-4e23-9a8d-dc9993c1fc8d",
+          "id": "e-b8d30a62-4dbd-48ec-9e6a-37b47a968289",
           "similarity": 0.235,
           "coverage": 0.25,
           "statement": "金额列右对齐",
@@ -355,7 +355,7 @@ const DATA = {
       "note": "",
       "hits": [
         {
-          "id": "e-a79b2dfd-1ce0-485e-95e2-95e777d3d416",
+          "id": "e-7360135c-bdf3-460b-9b79-4718b2cc818a",
           "similarity": 0.273,
           "coverage": 0.429,
           "statement": "部署从 Vercel 迁回自托管",
@@ -372,7 +372,7 @@ const DATA = {
       "note": "",
       "hits": [
         {
-          "id": "e-afc436d0-7aa2-494f-b9ad-57bf98fdaa98",
+          "id": "e-42df3c03-fbca-45b8-bf24-14efc0a510df",
           "similarity": 0.357,
           "coverage": 0.455,
           "statement": "暗色模式本季度不做",
@@ -389,7 +389,7 @@ const DATA = {
       "note": "",
       "hits": [
         {
-          "id": "e-52239e52-c93e-4198-b93e-fd497d59c386",
+          "id": "e-32dffbf8-ea83-40d7-b012-669d0a0454a1",
           "similarity": 0.346,
           "coverage": 0.6,
           "statement": "对外发布只走单一 CI 流水线，禁止本地构建后手动上传",
@@ -406,7 +406,7 @@ const DATA = {
       "note": "",
       "hits": [
         {
-          "id": "e-85127580-ce54-48b7-9eb4-ff720ef28013",
+          "id": "e-789fb507-4c38-4db8-afb0-90e7263a8ce9",
           "similarity": 0.167,
           "coverage": 0.312,
           "statement": "审批进度在列表中直接可见，不进入详情页才显示",
@@ -447,7 +447,7 @@ const DATA = {
     }
   ],
   "verify": {
-    "store": "D:\\SystemTemp\\intent-playground-dtq4ws97",
+    "store": "D:\\SystemTemp\\intent-playground-8gh_es5p",
     "rules": 6,
     "proposals": 10
   }
@@ -462,6 +462,8 @@ const DATA = {
   const stages = { intro: $('intro'), game: $('game'), final: $('final') };
   const TOTAL = rounds.length;
   document.querySelectorAll('.total').forEach(el => { el.textContent = TOTAL; });
+  $('ruleCount').textContent = DATA.rules.length;
+  $('roundCount').textContent = TOTAL;
   const show = name => Object.entries(stages).forEach(([k, el]) => el.classList.toggle('on', k === name));
 
   function paintChrome() {
