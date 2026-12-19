@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-label="intent-memory reproducible comparison">
+  <defs>
+    <style>
+      .bg{fill:#0b0c0e}
+      .card{fill:#111317;stroke:#1f2329}
+      .kick{fill:#8b9098;font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:2.4px}
+      .h1{fill:#e8e6e1;font:600 30px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+      .h1a{fill:#c8ff3d}
+      .sub{fill:#8b9098;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+      .num{fill:#c8ff3d;font:600 26px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .numu{fill:#8b9098;font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .lab{fill:#8b9098;font:12px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+      .th{fill:#8b9098;font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:1.2px}
+      .cell{fill:#d7dade;font:12.5px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+      .yes{fill:#c8ff3d;font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .part{fill:#ffb347;font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .no{fill:#555b63;font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .foot{fill:#5f666f;font:11px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+      .rule{stroke:#1f2329}
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="720"/>
+
+  <text class="kick" x="40" y="46">INTENT-MEMORY · REPRODUCIBLE COMPARISON · 2026-12-19</text>
+  <text class="h1" x="40" y="86">用可复跑的数字比<tspan class="h1a">，</tspan>不用跑分比</text>
+  <text class="sub" x="40" y="110">左边全部可在你的机器上用一条命令复现；右边的能力标注来自各项目公开文档，我们没有在本机实测它们。</text>
+
+  <!-- measured cards -->
+  <g>
+    <rect class="card" x="40" y="132" width="288" height="74" rx="10"/>
+    <text class="num" x="60" y="170">0</text><text class="numu" x="60" y="190">运行时依赖 · 纯标准库</text>
+
+    <rect class="card" x="336" y="132" width="288" height="74" rx="10"/>
+    <text class="num" x="356" y="170">0</text><text class="numu" x="356" y="190">网络与模型调用</text>
+
+    <rect class="card" x="632" y="132" width="288" height="74" rx="10"/>
+    <text class="num" x="652" y="170">172<tspan class="numu"> ms</tspan></text><text class="numu" x="652" y="190">全新目录 init 到可查询</text>
+
+    <rect class="card" x="40" y="218" width="288" height="74" rx="10"/>
+    <text class="num" x="60" y="256">53</text><text class="numu" x="60" y="276">测试 · 4.2 s · 全绿</text>
+
+    <rect class="card" x="336" y="218" width="288" height="74" rx="10"/>
+    <text class="num" x="356" y="256">95/95</text><text class="numu" x="356" y="276">合成评测 · 5 seeds · 3.3 s</text>
+
+    <rect class="card" x="632" y="218" width="288" height="74" rx="10"/>
+    <text class="num" x="652" y="256">314<tspan class="numu"> KB</tspan></text><text class="numu" x="652" y="276">整个仓库 · 1486 行 Python</text>
+  </g>
+
+  <line class="rule" x1="40" y1="320" x2="920" y2="320"/>
+  <text class="th" x="40" y="348">能力覆盖 · 不是排名</text>
+
+  <!-- matrix header -->
+  <text class="th" x="40" y="380">维度</text>
+  <text class="th" x="300" y="380" text-anchor="middle">intent-memory</text>
+  <text class="th" x="424" y="380" text-anchor="middle">Mem0</text>
+  <text class="th" x="538" y="380" text-anchor="middle">Zep</text>
+  <text class="th" x="648" y="380" text-anchor="middle">Letta</text>
+  <text class="th" x="790" y="380" text-anchor="middle">agent-decision</text>
+  <text class="th" x="790" y="394" text-anchor="middle">-memory</text>
+  <line class="rule" x1="40" y1="402" x2="920" y2="402"/>
+
+  <!-- rows -->
+  <g>
+    <text class="cell" x="40" y="428">存储"判断 + 理由"，而非事实</text>
+    <text class="yes" x="300" y="428" text-anchor="middle">✓</text>
+    <text class="no"  x="424" y="428" text-anchor="middle">—</text>
+    <text class="part" x="538" y="428" text-anchor="middle">~</text>
+    <text class="part" x="648" y="428" text-anchor="middle">~</text>
+    <text class="yes" x="790" y="428" text-anchor="middle">✓</text>
+
+    <text class="cell" x="40" y="462">显式替代链（supersede）</text>
+    <text class="yes" x="300" y="462" text-anchor="middle">✓</text>
+    <text class="part" x="424" y="462" text-anchor="middle">~</text>
+    <text class="yes" x="538" y="462" text-anchor="middle">✓</text>
+    <text class="yes" x="648" y="462" text-anchor="middle">✓</text>
+    <text class="yes" x="790" y="462" text-anchor="middle">✓</text>
+
+    <text class="cell" x="40" y="496">判断绑定验收证据</text>
+    <text class="yes" x="300" y="496" text-anchor="middle">✓</text>
+    <text class="no"  x="424" y="496" text-anchor="middle">—</text>
+    <text class="no"  x="538" y="496" text-anchor="middle">—</text>
+    <text class="no"  x="648" y="496" text-anchor="middle">—</text>
+    <text class="part" x="790" y="496" text-anchor="middle">~</text>
+
+    <text class="cell" x="40" y="530">纯本地文件，无服务依赖</text>
+    <text class="yes" x="300" y="530" text-anchor="middle">✓</text>
+    <text class="no"  x="424" y="530" text-anchor="middle">—</text>
+    <text class="no"  x="538" y="530" text-anchor="middle">—</text>
+    <text class="no"  x="648" y="530" text-anchor="middle">—</text>
+    <text class="yes" x="790" y="530" text-anchor="middle">✓</text>
+
+    <text class="cell" x="40" y="564">默认拒绝写入，需显式授权</text>
+    <text class="yes" x="300" y="564" text-anchor="middle">✓</text>
+    <text class="no"  x="424" y="564" text-anchor="middle">—</text>
+    <text class="no"  x="538" y="564" text-anchor="middle">—</text>
+    <text class="no"  x="648" y="564" text-anchor="middle">—</text>
+    <text class="no"  x="790" y="564" text-anchor="middle">—</text>
+
+    <text class="cell" x="40" y="598">自带可复跑评测装置</text>
+    <text class="yes" x="300" y="598" text-anchor="middle">✓</text>
+    <text class="no"  x="424" y="598" text-anchor="middle">—</text>
+    <text class="no"  x="538" y="598" text-anchor="middle">—</text>
+    <text class="no"  x="648" y="598" text-anchor="middle">—</text>
+    <text class="no"  x="790" y="598" text-anchor="middle">—</text>
+  </g>
+
+  <line class="rule" x1="40" y1="618" x2="920" y2="618"/>
+  <text class="foot" x="40" y="642">✓ 具备　~ 部分或需自行组合　— 无公开支持　右侧四列依据各自公开文档与 README，2026-12-19 核对，未在本机实测；若与事实不符，请开 issue，我们立刻修正。</text>
+  <text class="foot" x="40" y="660">我们只主张覆盖范围不同，不主张检索质量优于任何项目。Mem0 / Zep / Letta / agent-decision-memory 都是更成熟的项目，这里的对比是为了说明边界，不是为了排名。</text>
+  <text class="foot" x="40" y="678">本仓库自测数据全部可复跑：python -X utf8 -m unittest discover -s evals -p "test_*.py" ｜ python -X utf8 evals/simulation_lab.py --seeds "11,29,47,53,71" --output /tmp/sim.json</text>
+  <text class="foot" x="40" y="700">github.com/leongaooo/intent-memory　·　MIT　·　CPython 3.13 / Windows 11　·　synthetic_only: true，model_agents_evaluated: false</text>
+</svg>
