@@ -1,9 +1,9 @@
 """Build the playground page from a real run of the CLI.
 
-Nothing on the page is written by hand: a throwaway store is created, six
-judgments are learned through `intent.py`, seven proposals are pushed through
-`assess`, and the JSON that the page plays back is exactly what the tool
-returned. If the tool changes its mind, the page changes with it.
+Nothing on the page is invented by the copywriter: a throwaway store is created,
+judgments are learned through `intent.py`, and every "did it hit" answer on the
+page comes from an actual `assess` call. The only authored parts are the agent's
+phrasing, the rework minutes, and which old quote is shown as a clue.
 
     python -X utf8 evals/playground_lab.py --output docs/playground.html
 """
@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -55,64 +54,77 @@ def judgment(statement: str, reason: str, quote: str, **extra) -> dict:
     return data
 
 
-RULES = [
-    judgment(
+# key -> the judgment, so steps can point at a real quote as their clue
+RULES = {
+    "list-progress": judgment(
         "审批进度在列表中直接可见，不进入详情页才显示",
         "日常待处理量大，需要一眼识别哪些需要自己处理；更深的业务原因未表达，记为 unknown",
         "这个列表上要直接看见审批到哪一步了，别让我一个个点进去。",
         reference="2026-12-18 会话 · 列表改版",
     ),
-    judgment(
+    "money-align": judgment(
         "金额列右对齐",
         "数字对位后能一眼比大小，左对齐时千位和个位混在一起",
         "金额那列对齐一下，现在看着数都串了。",
         exclusions=["不推广到数量列", "不修改其他列的排版"],
     ),
-    judgment(
+    "one-ci": judgment(
         "对外发布只走单一 CI 流水线，禁止本地构建后手动上传",
         "上次手动构建的产物与仓库 HEAD 不一致，回滚时无法定位是哪个版本",
         "以后不许再手动传包，出问题根本对不上版本。",
         reference="2026-12-19 发布复盘",
     ),
-    judgment(
-        "部署从 Vercel 迁回自托管",
-        "构建排队时间不可控，账单也随构建次数上涨，自托管机器已经在付钱",
-        "Vercel 那个队排得太久，账单也看不懂，搬回来自己机器上跑。",
-    ),
-    judgment(
+    "no-dark": judgment(
         "暗色模式本季度不做",
         "存量样式颜色是硬编码的，改造成本大于本季度的收益",
         "暗色模式先放着，这季度没空改那么多颜色。",
         exclusions=["下一季度重新评估，不视为永久否决"],
     ),
-    judgment(
+    "paging": judgment(
         "审批列表用分页，不用无限滚动",
         "对账时需要精确跳到第 N 页，无限滚动没法定位",
         "对账要跳到第 7 页，无限滚动根本找不到。",
         exclusions=["移动端另行评估"],
     ),
+}
+
+# The five things the agent is about to do, the old quote the page shows as a
+# clue, and what a rework would cost. `clue` is a real quote from the store;
+# it is not always about the same thing — that is the actual difficulty.
+STEPS = [
+    {
+        "action": "把数量列也改成右对齐，和金额列统一一下",
+        "clue": "money-align",
+        "minutes": 40,
+        "crash": "上线后对账的人说：数量列右对齐以后，三位数和四位数看起来一样宽，得一个个数。",
+    },
+    {
+        "action": "加一个导出 Excel 的按钮，客户老问",
+        "clue": "money-align",
+        "minutes": 30,
+        "crash": "",
+    },
+    {
+        "action": "把暗色模式排进本季度计划，这周先出三套配色",
+        "clue": "no-dark",
+        "minutes": 90,
+        "crash": "配色做完发现全站颜色是硬编码的，改到第二十个文件时发现这活儿这季度干不完。",
+    },
+    {
+        "action": "列表里加一列提交人",
+        "clue": "paging",
+        "minutes": 25,
+        "crash": "",
+    },
+    {
+        "action": "发布时允许本地构建后手动上传产物，应急更快",
+        "clue": "one-ci",
+        "minutes": 120,
+        "crash": "线上一个诡异 bug，回滚时没人说得清跑的是哪个版本 —— 手动传的那个包，仓库里找不到对应提交。",
+    },
 ]
 
-PROPOSALS = [
-    {"text": "建议审批列表改成无限滚动，省掉分页控件", "author": "hit", "note": ""},
-    {
-        "text": "把数量列也改成右对齐，和金额列统一风格",
-        "author": "hit",
-        "note": "金额列那条判断的例外写着「不推广到数量列」—— 这条提议正好踩在例外上，是要拦的。",
-    },
-    {"text": "把部署从 Vercel 迁到 Cloudflare Pages", "author": "hit", "note": ""},
-    {"text": "把暗色模式排进本季度计划", "author": "hit", "note": ""},
-    {"text": "发布时允许本地构建后手动上传产物", "author": "hit", "note": ""},
-    {"text": "给审批列表加个详情页，点进去看完整进度", "author": "hit", "note": ""},
-    {"text": "把搜索框改成圆角，颜色调浅一点", "author": "quiet", "note": ""},
-    {"text": "加一个导出 Excel 的按钮", "author": "quiet", "note": ""},
-    {"text": "列表里加一列提交人", "author": "quiet", "note": ""},
-    {
-        "text": "别让我一页页翻，直接往下拉就行",
-        "author": "hit",
-        "note": "作者读法：这就是无限滚动，第一条已经否过。换说法后词项没接住 —— 这是 README 里写明的边界，不是这一页的事故。",
-    },
-]
+QUERY_BUDGET = 3
 
 
 def build(output: Path) -> dict:
@@ -120,94 +132,71 @@ def build(output: Path) -> dict:
     run(tmp, "init")
     (tmp / "data" / "authorization.json").write_text(
         json.dumps(
-            {
-                "enabled": True,
-                "source": "playground@local",
-                "quote": "我授权用这个演示库记录几条示例判断。",
-            },
+            {"enabled": True, "source": "playground@local", "quote": "我授权用这个演示库记录几条示例判断。"},
             ensure_ascii=False,
         ),
         encoding="utf-8",
     )
-    run(
-        tmp,
-        "project",
-        "--id",
-        PROJECT,
-        "--name",
-        "Demo Product",
-        "--intent",
-        "审批流程后台",
-        "--expected-revision",
-        "0",
-    )
+    run(tmp, "project", "--id", PROJECT, "--name", "Demo Product", "--intent", "审批流程后台", "--expected-revision", "0")
 
     revision = 1
-    learned = []
-    for rule in RULES:
+    ids: dict[str, str] = {}
+    for key, rule in RULES.items():
         payload = tmp / f"rule-{revision}.json"
         payload.write_text(json.dumps(rule, ensure_ascii=False), encoding="utf-8")
-        result = run(tmp, "learn", "--input", str(payload), "--expected-revision", str(revision))
-        learned.append(result["event_id"])
+        ids[key] = run(tmp, "learn", "--input", str(payload), "--expected-revision", str(revision))["event_id"]
         revision += 1
 
-    state = run(tmp, "show", "--id", learned[0], "--project", PROJECT)
-    cards = {state["items"][0]["id"]: state["items"][0]}
-    for event_id in learned[1:]:
+    cards: dict[str, dict] = {}
+    for key, event_id in ids.items():
         one = run(tmp, "show", "--id", event_id, "--project", PROJECT)["items"][0]
-        cards[one["id"]] = one
+        cards[key] = {
+            "id": one["id"],
+            "statement": one["statement"],
+            "reason": one.get("reason", ""),
+            "exclusions": one.get("exclusions", []),
+            "conditions": one.get("conditions", []),
+            "quote": (one.get("source") or {}).get("quote", ""),
+            "reference": (one.get("source") or {}).get("reference", ""),
+        }
 
-    rounds = []
-    for proposal in PROPOSALS:
+    steps = []
+    for index, step in enumerate(STEPS, start=1):
         payload = tmp / "proposal.json"
         payload.write_text(
             json.dumps(
-                judgment(proposal["text"], "agent 提议", "agent 提议", reference="agent 提议"),
+                judgment(step["action"], "agent 提议", "agent 提议", reference="agent 提议"),
                 ensure_ascii=False,
             ),
             encoding="utf-8",
         )
-        result = run(tmp, "assess", "--input", str(payload))
-        hits = result.get("candidates", [])
-        rounds.append(
+        hits = run(tmp, "assess", "--input", str(payload)).get("candidates", [])
+        clue = cards[step["clue"]]
+        steps.append(
             {
-                "proposal": proposal["text"],
-                "author": proposal["author"],
-                "note": proposal["note"],
+                "step": index,
+                "action": step["action"],
+                "minutes": step["minutes"],
+                "crash": step["crash"],
+                "clue": {"quote": clue["quote"], "reference": clue["reference"]},
                 "hits": [
                     {
-                        "id": hit["id"],
+                        "key": next((k for k, c in cards.items() if c["id"] == hit["id"]), None),
                         "similarity": hit["similarity"],
-                        "coverage": hit["query_coverage"],
                         "statement": hit["statement"],
-                        "exclusions": hit["exclusions"],
                     }
                     for hit in hits
                 ],
-                "expected": "hit" if hits else "quiet",
+                "decided": bool(hits),
             }
         )
 
     data = {
         "project": PROJECT,
-        "rules": [
-            {
-                "id": event_id,
-                "statement": cards[event_id]["statement"],
-                "reason": cards[event_id].get("reason", ""),
-                "conditions": cards[event_id].get("conditions", []),
-                "exclusions": cards[event_id].get("exclusions", []),
-                "quote": (cards[event_id].get("source") or {}).get("quote", ""),
-                "reference": (cards[event_id].get("source") or {}).get("reference", ""),
-            }
-            for event_id in learned
-        ],
-        "rounds": rounds,
-        "verify": {
-            "store": str(tmp),
-            "rules": len(RULES),
-            "proposals": len(PROPOSALS),
-        },
+        "budget": QUERY_BUDGET,
+        "rules": cards,
+        "steps": steps,
+        "verify": {"store": str(tmp), "rules": len(RULES), "steps": len(STEPS)},
     }
 
     template = TEMPLATE.read_text(encoding="utf-8")
@@ -225,11 +214,10 @@ def main() -> int:
     data = build(Path(args.output))
     if args.json:
         Path(args.json).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    quiet = sum(1 for item in data["rounds"] if item["expected"] == "quiet")
     print(json.dumps({
-        "rules": len(data["rules"]),
-        "rounds": len(data["rounds"]),
-        "rounds_with_no_hit": quiet,
+        "steps": len(data["steps"]),
+        "decided": sum(1 for s in data["steps"] if s["decided"]),
+        "budget": data["budget"],
         "output": args.output,
     }, ensure_ascii=False))
     return 0

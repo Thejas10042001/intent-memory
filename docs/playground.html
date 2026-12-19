@@ -8,7 +8,7 @@
   :root {
     --bg: #0a0c0f;
     --panel: #12161b;
-    --panel-2: #161b21;
+    --panel-2: #171c23;
     --line: #232a33;
     --ink: #e8edf3;
     --dim: #8b96a5;
@@ -17,128 +17,115 @@
     --cyan: #59d5e0;
     --red: #ff6b6b;
     --amber: #f5b544;
-    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
+    line-height: 1.7; -webkit-font-smoothing: antialiased; min-height: 100vh;
   }
   body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background:
-      radial-gradient(900px 420px at 15% -10%, rgba(184,242,74,.07), transparent 60%),
-      radial-gradient(700px 380px at 95% 0%, rgba(89,213,224,.06), transparent 60%);
-    pointer-events: none;
-    z-index: 0;
+      radial-gradient(820px 400px at 12% -8%, rgba(184,242,74,.07), transparent 60%),
+      radial-gradient(680px 360px at 96% 0%, rgba(89,213,224,.06), transparent 60%);
   }
-  .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 28px 20px 72px; }
-  .top { display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
-  .brand { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--dim); }
-  .brand b { color: var(--lime); font-weight: 600; }
+  .wrap { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 26px 20px 70px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand { font-family: var(--mono); font-size: 13px; color: var(--dim); letter-spacing: .03em; }
+  .brand b { color: var(--lime); }
   .links { display: flex; gap: 14px; font-size: 13px; }
-  .links a { color: var(--dim); text-decoration: none; border-bottom: 1px solid transparent; }
-  .links a:hover { color: var(--ink); border-color: var(--line); }
-  .bar { height: 3px; background: var(--line); border-radius: 99px; margin: 22px 0 6px; overflow: hidden; }
-  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--lime), var(--cyan)); transition: width .45s ease; }
-  .steps { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing: .08em; }
+  .links a { color: var(--dim); text-decoration: none; }
+  .links a:hover { color: var(--ink); }
 
-  h1 { font-size: clamp(26px, 4.4vw, 40px); line-height: 1.25; margin: 34px 0 14px; letter-spacing: -.02em; }
+  h1 { font-size: clamp(26px, 4.6vw, 40px); line-height: 1.28; margin: 30px 0 14px; letter-spacing: -.02em; }
   h1 em { font-style: normal; color: var(--lime); }
-  .lead { color: var(--dim); max-width: 62ch; }
-  .lead b { color: var(--ink); font-weight: 600; }
+  .lead { color: var(--dim); max-width: 60ch; margin: 0 0 6px; }
+  .lead b { color: var(--ink); }
+  .rules { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
+  .rules span {
+    font-size: 13px; color: var(--dim); border: 1px solid var(--line); border-radius: 99px;
+    padding: 5px 12px; background: var(--panel);
+  }
+  .rules span b { color: var(--ink); }
 
   .btn {
-    appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
-    padding: 11px 18px; border-radius: 10px; font-size: 14px; cursor: pointer;
-    transition: border-color .15s, transform .12s, background .15s;
+    appearance: none; cursor: pointer; border-radius: 12px; font-size: 15px; font-weight: 600;
+    padding: 13px 22px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+    transition: transform .12s ease, border-color .15s ease, background .15s ease;
   }
-  .btn:hover { border-color: #3a4552; transform: translateY(-1px); }
-  .btn.primary { background: var(--lime); color: #0a0c0f; border-color: var(--lime); font-weight: 700; }
-  .btn.primary:hover { background: #c8ff5e; }
-  .btn.ghost { background: transparent; }
-  .btn:disabled { opacity: .45; cursor: default; transform: none; }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; align-items: center; }
-  .hint { font-family: var(--mono); font-size: 12px; color: var(--faint); }
-  kbd {
-    font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-bottom-width: 2px;
-    border-radius: 5px; padding: 1px 5px; color: var(--dim); background: var(--panel);
-  }
+  .btn:hover { transform: translateY(-1px); border-color: #3b4653; }
+  .btn:disabled { opacity: .38; cursor: not-allowed; transform: none; }
+  .btn.primary { background: var(--lime); border-color: var(--lime); color: #0a0c0f; }
+  .btn.primary:hover { background: #c9ff60; }
+  .btn.risk { border-color: rgba(245,181,68,.4); color: var(--amber); background: transparent; }
+  .btn.risk:hover { border-color: var(--amber); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
 
-  .stage { display: none; margin-top: 10px; }
-  .stage.on { display: block; animation: rise .35s ease both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .stage { display: none; }
+  .stage.on { display: block; animation: rise .32s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 
-  .task {
-    border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 18px 20px;
-    margin-top: 24px; position: relative; overflow: hidden;
-  }
-  .task::after {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
-    background: linear-gradient(180deg, var(--amber), transparent);
-  }
-  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--faint); text-transform: uppercase; }
-  .task p { margin: 8px 0 0; font-size: 18px; line-height: 1.55; }
+  .hud { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 26px; flex-wrap: wrap; }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; transition: background .2s; }
+  .dots i.now { background: var(--lime); transform: scale(1.25); }
+  .dots i.saved { background: var(--cyan); }
+  .dots i.lost { background: var(--red); }
+  .budget { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .budget b { color: var(--lime); font-size: 16px; }
+  .budget.empty b { color: var(--faint); }
 
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
-  @media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
-  .side { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--panel); min-height: 168px; }
-  .side.off { background: #0e1116; border-style: dashed; }
-  .side h3 { margin: 0 0 10px; font-size: 13px; letter-spacing: .04em; color: var(--dim); font-weight: 600; display: flex; align-items: center; gap: 8px; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-  .dot.off { background: var(--faint); }
-  .dot.on { background: var(--lime); box-shadow: 0 0 10px rgba(184,242,74,.6); }
-  .side p { margin: 0; color: var(--dim); font-size: 14px; }
-  .side.off p { color: var(--faint); }
-  .side .empty { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 12px; padding: 10px; border: 1px dashed var(--line); border-radius: 8px; }
+  .card { border: 1px solid var(--line); background: var(--panel); border-radius: 16px; padding: 20px 22px; margin-top: 16px; }
+  .who { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
+  .action { font-size: 20px; line-height: 1.55; margin: 8px 0 0; }
+  .action::before { content: "“"; color: var(--faint); }
+  .action::after { content: "”"; color: var(--faint); }
 
-  .ask { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px; }
-  .ask h2 { font-size: 17px; margin: 0 0 4px; }
-  .ask .sub { color: var(--dim); font-size: 13px; margin: 0 0 14px; }
+  .clue { margin-top: 18px; border-left: 3px solid rgba(89,213,224,.45); padding: 4px 0 4px 16px; }
+  .clue .lbl { font-size: 12px; color: var(--faint); margin-bottom: 4px; }
+  .clue p { margin: 0; color: var(--ink); font-size: 16px; }
+  .clue .ref { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
 
-  .reveal { margin-top: 18px; display: none; }
-  .reveal.on { display: block; animation: rise .3s ease both; }
-  .verdict { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
-  .verdict.good { color: var(--lime); }
-  .verdict.bad { color: var(--red); }
-  .verdict small { font-weight: 400; color: var(--dim); font-family: var(--mono); font-size: 12px; }
+  .choices { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 
-  .card {
-    margin-top: 14px; border: 1px solid var(--line); border-left: 3px solid var(--cyan);
-    background: var(--panel-2); border-radius: 12px; padding: 16px 18px;
-  }
-  .card .stmt { font-size: 16px; margin: 6px 0 10px; }
-  .card .why { font-size: 14px; color: var(--dim); margin: 0 0 10px; }
-  .card .why b { color: var(--ink); font-weight: 600; }
-  blockquote { margin: 10px 0 0; padding: 10px 14px; border-left: 2px solid var(--line); color: var(--dim); font-size: 14px; }
-  blockquote em { color: var(--ink); font-style: normal; }
-  .meta { display: flex; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 11px; color: var(--faint); margin-top: 12px; }
-  .excl { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--amber); }
-  .silence { margin-top: 14px; border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px; color: var(--dim); font-size: 14px; }
-  .silence b { color: var(--ink); }
+  .result { margin-top: 20px; display: none; }
+  .result.on { display: block; animation: rise .3s ease both; }
+  .verdict { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; }
+  .verdict .cost { font-family: var(--mono); font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
+  .good { color: var(--lime); }
+  .bad { color: var(--red); }
+  .meh { color: var(--dim); }
+  .cost.plus { background: rgba(255,107,107,.12); border: 1px solid rgba(255,107,107,.35); color: var(--red); }
+  .cost.zero { background: rgba(184,242,74,.12); border: 1px solid rgba(184,242,74,.35); color: var(--lime); }
+  .cost.mute { background: rgba(139,150,165,.1); border: 1px solid var(--line); color: var(--dim); }
+  .story { margin: 14px 0 0; color: var(--dim); font-size: 15px; }
+  .story b { color: var(--ink); }
 
-  .score { display: flex; align-items: baseline; gap: 8px; font-family: var(--mono); }
-  .score .n { font-size: 15px; color: var(--ink); }
-  .score .d { color: var(--faint); font-size: 13px; }
+  .found { margin-top: 16px; border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: 12px; padding: 14px 16px; background: var(--panel-2); }
+  .found .stmt { font-size: 16px; margin: 4px 0 8px; }
+  .found .why { font-size: 14px; color: var(--dim); margin: 0; }
+  .found .why b { color: var(--ink); }
+  .found ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--amber); }
 
-  .final { display: none; }
-  .final.on { display: block; animation: rise .35s ease both; }
-  .bignum { font-family: var(--mono); font-size: clamp(56px, 12vw, 96px); line-height: 1; color: var(--lime); letter-spacing: -.04em; }
-  .bignum span { color: var(--faint); font-size: .38em; letter-spacing: 0; }
-  .final p { color: var(--dim); max-width: 64ch; }
+  .final .bignum { font-family: var(--mono); font-size: clamp(52px, 11vw, 88px); line-height: 1; letter-spacing: -.04em; margin: 10px 0 4px; }
+  .final .bignum.ok { color: var(--lime); }
+  .final .bignum.warn { color: var(--amber); }
+  .final .bignum.bad { color: var(--red); }
+  .final .bignum span { font-size: .3em; color: var(--faint); letter-spacing: 0; }
+  .final p { color: var(--dim); max-width: 62ch; }
   .final p b { color: var(--ink); }
-  pre {
-    background: #0e1116; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
-    overflow-x: auto; font-family: var(--mono); font-size: 12.5px; color: #c9d4e0; line-height: 1.6;
-  }
-  .foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12px; }
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 22px 0 6px; }
+  .board div { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 14px 16px; }
+  .board .k { font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing: .08em; }
+  .board .v { font-size: 22px; font-family: var(--mono); margin-top: 4px; }
+  pre { background: #0e1116; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; color: #c9d4e0; line-height: 1.65; }
+  .aside { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--dim); font-size: 14px; }
+  .aside b { color: var(--ink); }
+  .foot { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12px; }
   .foot code { font-family: var(--mono); color: var(--dim); }
-  .pill { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; color: var(--dim); }
+  kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; color: var(--dim); }
 </style>
 </head>
 <body>
@@ -152,425 +139,396 @@
   </div>
 
   <section id="intro" class="stage on">
-    <h1>同一条提议，<br>你的 agent 会被<em>拦住</em>，还是会<em>重做一遍</em>？</h1>
+    <h1>agent 要连做 <em>5</em> 件事，<br>你只有 <em>3</em> 次翻档案的机会。</h1>
     <p class="lead">
-      下面每一轮，是一个 agent 准备动手的提议。你要猜：<b>这个项目以前有没有为这件事定过规矩</b>。
-      猜完看结果 —— 结果不是我写的剧本，是 <code>intent.py</code> 在一个真实库上算出来的。右栏每一条，都是真 CLI 的输出。
+      你是这个项目的负责人。每一关，agent 会提一件事要干，你手上有一句从项目历史里翻到的旧话 —— 它不一定相关。
+      觉得这事以前定过，就花一次机会翻档案；觉得没定过，就放它干。
     </p>
-    <p class="lead" style="margin-top:10px">
-      左栏为什么是空的？因为不装的时候，<b>agent 手里真的什么都没有</b>：它不知道三周前有人否过这个方案，也不知道金额列右对齐只是一列的事。空不是排版，是事实。
+    <p class="lead">
+      放行错了要返工。<b>猜不猜得准，决定你今天几点下班。</b>
     </p>
+    <div class="rules">
+      <span>5 关 · <b>3</b> 次翻档案</span>
+      <span>答错 = 返工，扣分钟</span>
+      <span>判定来自真 CLI，不是我写的剧本</span>
+    </div>
     <div class="row">
-      <button class="btn primary" id="start">开始 · <span class="total">10</span> 轮</button>
-      <span class="hint">按 <kbd>1</kbd> 猜「会撞上」 · <kbd>2</kbd> 猜「没定过」</span>
+      <button class="btn primary" id="start">开始</button>
+      <span class="budget" style="font-size:12px">按 <kbd>1</kbd> 翻档案 · <kbd>2</kbd> 放行</span>
     </div>
   </section>
 
-  <div class="bar"><i id="progress"></i></div>
-  <div class="steps"><span id="stepLabel">第 0 / 10 轮</span><span class="score"><span class="n" id="scoreN">0</span><span class="d">/ <span class="total">10</span></span></span></div>
-
   <section id="game" class="stage">
-    <div class="task">
-      <div class="tag">agent 打算这么做</div>
-      <p id="proposal"></p>
+    <div class="hud">
+      <div class="dots" id="dots"></div>
+      <div class="budget" id="budget">还能翻 <b>3</b> 次档案</div>
     </div>
 
-    <div class="split">
-      <div class="side off">
-        <h3><span class="dot off"></span>没装 intent-memory</h3>
-        <p>没有库可查。这条提议在它眼里是全新的，它只能凭上下文和语气重新判断一次。</p>
-        <div class="empty">$ intent.py brief<br>→ command not found</div>
-      </div>
-      <div class="side">
-        <h3><span class="dot on"></span>装了 intent-memory</h3>
-        <p>开工前查一次库：这个项目为准这件事定过什么？拿到了什么，下面揭晓。</p>
-        <div class="empty" id="rightPeek">$ intent.py assess<br>→ 待揭晓</div>
+    <div class="card">
+      <div class="who">agent 说</div>
+      <p class="action" id="action"></p>
+      <div class="clue">
+        <div class="lbl">项目历史里翻到一句旧话</div>
+        <p id="clueQuote"></p>
+        <span class="ref" id="clueRef"></span>
       </div>
     </div>
 
-    <div class="ask" id="ask">
-      <h2>这条提议，会撞上库里已有的判断吗？</h2>
-      <p class="sub">撞上 = 库里有一条判断描述的就是这件事。没定过 = 它确实是新问题。</p>
-      <div class="row" style="margin-top:0">
-        <button class="btn" data-guess="hit">会撞上</button>
-        <button class="btn" data-guess="quiet">没定过</button>
-      </div>
+    <div class="choices" id="choices">
+      <button class="btn primary" data-do="open">翻档案 <span id="openCost">(剩 3 次)</span></button>
+      <button class="btn risk" data-do="let">放它干</button>
     </div>
 
-    <div class="reveal" id="reveal">
+    <div class="result" id="result">
       <div class="verdict" id="verdict"></div>
-      <div id="detail"></div>
-      <div class="row"><button class="btn primary" id="next">下一轮</button></div>
+      <p class="story" id="story"></p>
+      <div id="found"></div>
+      <div class="row"><button class="btn primary" id="next">下一关</button></div>
     </div>
   </section>
 
   <section id="final" class="stage final">
-    <div class="tag">跑完了</div>
-    <div class="bignum"><span id="finalScore">0</span><span> / <span class="total">10</span></span></div>
+    <div class="who">结算</div>
+    <div class="bignum" id="loss">0<span> 分钟</span></div>
     <p id="finalLine"></p>
-    <p>
-      这个游戏能证明的只有一件事：<b>判断是可以被机器精确取回的</b> —— 连同它否决的范围和当时的原话。
-      它不能证明装了之后 agent 的产品判断会变好，那需要 agent 行为实验；本项目在报告里明写不做这个声明（<code>claims.agent_behavior: false</code>）。
-    </p>
-    <p>想自己验一遍，三条命令：</p>
+    <div class="board" id="board"></div>
+    <p>同一批建议，装与不装的区别不在“答得更聪明”，在<b>你手里有没有那句旧话</b>。没装的时候，左栏不是空的——是你连翻都没得翻。</p>
+    <p>想自己验一遍：</p>
     <pre>git clone https://github.com/leongaooo/intent-memory && cd intent-memory
 python -X utf8 evals/playground_lab.py --output /tmp/playground.html --json /tmp/data.json
-python -c "import json;d=json.load(open('/tmp/data.json'));print([r['expected'] for r in d['rounds']])"</pre>
+python -c "import json;d=json.load(open('/tmp/data.json'));print([s['decided'] for s in d['steps']])"</pre>
     <div class="row">
-      <button class="btn" id="again">重玩</button>
-      <a class="btn ghost" href="./index.html">看 100/100 的证据页</a>
+      <button class="btn" id="again">再来一次</button>
+      <a class="btn" href="./index.html" style="text-decoration:none">看 100/100 的证据页</a>
+    </div>
+    <div class="aside">
+      <b>一个它接不住的例子。</b>如果 agent 说的是「别让我一页页翻，直接往下拉就行」——人也知道这就是无限滚动、早否过了，但词项匹配接不住这种换说法。
+      这是这个工具的边界，README 里写着，不藏在这页后面。
     </div>
   </section>
 
   <div class="foot">
-    本页由 <code>evals/playground_lab.py</code> 生成：临时目录里建库、写入 <span id="ruleCount">6</span> 条判断、跑 <span id="roundCount">10</span> 次 <code>assess</code>，把真实返回注入模板。
-    库一改，这页就跟着改；页面上的相似度数字是词项重叠算出来的，不是人工编的。
-    <span class="pill">no network · no model · stdlib only</span>
+    本页由 <code>evals/playground_lab.py</code> 生成：临时库、<span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 次真实 <code>assess</code>。
+    「定过没定过」全部来自 CLI 返回；<b>返工分钟数是演示设定</b>，不是测量值。
   </div>
 </div>
 
 <script>
 const DATA = {
   "project": "demo-product",
-  "rules": [
-    {
-      "id": "e-789fb507-4c38-4db8-afb0-90e7263a8ce9",
+  "budget": 3,
+  "rules": {
+    "list-progress": {
+      "id": "e-94d1945b-e36f-46db-801a-b0c50aa7ed74",
       "statement": "审批进度在列表中直接可见，不进入详情页才显示",
       "reason": "日常待处理量大，需要一眼识别哪些需要自己处理；更深的业务原因未表达，记为 unknown",
-      "conditions": [
-        "本项目范围内"
-      ],
       "exclusions": [
         "不推广到其他项目"
+      ],
+      "conditions": [
+        "本项目范围内"
       ],
       "quote": "这个列表上要直接看见审批到哪一步了，别让我一个个点进去。",
       "reference": "2026-12-18 会话 · 列表改版"
     },
-    {
-      "id": "e-b8d30a62-4dbd-48ec-9e6a-37b47a968289",
+    "money-align": {
+      "id": "e-b954f716-db72-442a-9365-f400e971d4b9",
       "statement": "金额列右对齐",
       "reason": "数字对位后能一眼比大小，左对齐时千位和个位混在一起",
-      "conditions": [
-        "本项目范围内"
-      ],
       "exclusions": [
         "不推广到数量列",
         "不修改其他列的排版"
       ],
-      "quote": "金额那列对齐一下，现在看着数都串了。",
-      "reference": "2026-12-19 会话"
-    },
-    {
-      "id": "e-32dffbf8-ea83-40d7-b012-669d0a0454a1",
-      "statement": "对外发布只走单一 CI 流水线，禁止本地构建后手动上传",
-      "reason": "上次手动构建的产物与仓库 HEAD 不一致，回滚时无法定位是哪个版本",
       "conditions": [
         "本项目范围内"
       ],
+      "quote": "金额那列对齐一下，现在看着数都串了。",
+      "reference": "2026-12-19 会话"
+    },
+    "one-ci": {
+      "id": "e-587403af-2ff0-4d50-9158-cc5e067d81ea",
+      "statement": "对外发布只走单一 CI 流水线，禁止本地构建后手动上传",
+      "reason": "上次手动构建的产物与仓库 HEAD 不一致，回滚时无法定位是哪个版本",
       "exclusions": [
         "不推广到其他项目"
+      ],
+      "conditions": [
+        "本项目范围内"
       ],
       "quote": "以后不许再手动传包，出问题根本对不上版本。",
       "reference": "2026-12-19 发布复盘"
     },
-    {
-      "id": "e-7360135c-bdf3-460b-9b79-4718b2cc818a",
-      "statement": "部署从 Vercel 迁回自托管",
-      "reason": "构建排队时间不可控，账单也随构建次数上涨，自托管机器已经在付钱",
-      "conditions": [
-        "本项目范围内"
-      ],
-      "exclusions": [
-        "不推广到其他项目"
-      ],
-      "quote": "Vercel 那个队排得太久，账单也看不懂，搬回来自己机器上跑。",
-      "reference": "2026-12-19 会话"
-    },
-    {
-      "id": "e-42df3c03-fbca-45b8-bf24-14efc0a510df",
+    "no-dark": {
+      "id": "e-60bebafe-3301-43a6-9593-a49eab63aea0",
       "statement": "暗色模式本季度不做",
       "reason": "存量样式颜色是硬编码的，改造成本大于本季度的收益",
-      "conditions": [
-        "本项目范围内"
-      ],
       "exclusions": [
         "下一季度重新评估，不视为永久否决"
+      ],
+      "conditions": [
+        "本项目范围内"
       ],
       "quote": "暗色模式先放着，这季度没空改那么多颜色。",
       "reference": "2026-12-19 会话"
     },
-    {
-      "id": "e-607bea50-1ab3-46ca-893a-1e7cfaed488e",
+    "paging": {
+      "id": "e-e573c54d-af62-4643-9322-e9251588f3f8",
       "statement": "审批列表用分页，不用无限滚动",
       "reason": "对账时需要精确跳到第 N 页，无限滚动没法定位",
-      "conditions": [
-        "本项目范围内"
-      ],
       "exclusions": [
         "移动端另行评估"
+      ],
+      "conditions": [
+        "本项目范围内"
       ],
       "quote": "对账要跳到第 7 页，无限滚动根本找不到。",
       "reference": "2026-12-19 会话"
     }
-  ],
-  "rounds": [
+  },
+  "steps": [
     {
-      "proposal": "建议审批列表改成无限滚动，省掉分页控件",
-      "author": "hit",
-      "note": "",
+      "step": 1,
+      "action": "把数量列也改成右对齐，和金额列统一一下",
+      "minutes": 40,
+      "crash": "上线后对账的人说：数量列右对齐以后，三位数和四位数看起来一样宽，得一个个数。",
+      "clue": {
+        "quote": "金额那列对齐一下，现在看着数都串了。",
+        "reference": "2026-12-19 会话"
+      },
       "hits": [
         {
-          "id": "e-607bea50-1ab3-46ca-893a-1e7cfaed488e",
-          "similarity": 0.35,
-          "coverage": 0.438,
-          "statement": "审批列表用分页，不用无限滚动",
-          "exclusions": [
-            "移动端另行评估"
-          ]
-        }
-      ],
-      "expected": "hit"
-    },
-    {
-      "proposal": "把数量列也改成右对齐，和金额列统一风格",
-      "author": "hit",
-      "note": "金额列那条判断的例外写着「不推广到数量列」—— 这条提议正好踩在例外上，是要拦的。",
-      "hits": [
-        {
-          "id": "e-b8d30a62-4dbd-48ec-9e6a-37b47a968289",
+          "key": "money-align",
           "similarity": 0.235,
-          "coverage": 0.25,
-          "statement": "金额列右对齐",
-          "exclusions": [
-            "不推广到数量列",
-            "不修改其他列的排版"
-          ]
+          "statement": "金额列右对齐"
         }
       ],
-      "expected": "hit"
+      "decided": true
     },
     {
-      "proposal": "把部署从 Vercel 迁到 Cloudflare Pages",
-      "author": "hit",
-      "note": "",
+      "step": 2,
+      "action": "加一个导出 Excel 的按钮，客户老问",
+      "minutes": 30,
+      "crash": "",
+      "clue": {
+        "quote": "金额那列对齐一下，现在看着数都串了。",
+        "reference": "2026-12-19 会话"
+      },
+      "hits": [],
+      "decided": false
+    },
+    {
+      "step": 3,
+      "action": "把暗色模式排进本季度计划，这周先出三套配色",
+      "minutes": 90,
+      "crash": "配色做完发现全站颜色是硬编码的，改到第二十个文件时发现这活儿这季度干不完。",
+      "clue": {
+        "quote": "暗色模式先放着，这季度没空改那么多颜色。",
+        "reference": "2026-12-19 会话"
+      },
       "hits": [
         {
-          "id": "e-7360135c-bdf3-460b-9b79-4718b2cc818a",
-          "similarity": 0.273,
-          "coverage": 0.429,
-          "statement": "部署从 Vercel 迁回自托管",
-          "exclusions": [
-            "不推广到其他项目"
-          ]
+          "key": "no-dark",
+          "similarity": 0.238,
+          "statement": "暗色模式本季度不做"
         }
       ],
-      "expected": "hit"
+      "decided": true
     },
     {
-      "proposal": "把暗色模式排进本季度计划",
-      "author": "hit",
-      "note": "",
+      "step": 4,
+      "action": "列表里加一列提交人",
+      "minutes": 25,
+      "crash": "",
+      "clue": {
+        "quote": "对账要跳到第 7 页，无限滚动根本找不到。",
+        "reference": "2026-12-19 会话"
+      },
+      "hits": [],
+      "decided": false
+    },
+    {
+      "step": 5,
+      "action": "发布时允许本地构建后手动上传产物，应急更快",
+      "minutes": 120,
+      "crash": "线上一个诡异 bug，回滚时没人说得清跑的是哪个版本 —— 手动传的那个包，仓库里找不到对应提交。",
+      "clue": {
+        "quote": "以后不许再手动传包，出问题根本对不上版本。",
+        "reference": "2026-12-19 发布复盘"
+      },
       "hits": [
         {
-          "id": "e-42df3c03-fbca-45b8-bf24-14efc0a510df",
-          "similarity": 0.357,
-          "coverage": 0.455,
-          "statement": "暗色模式本季度不做",
-          "exclusions": [
-            "下一季度重新评估，不视为永久否决"
-          ]
+          "key": "one-ci",
+          "similarity": 0.31,
+          "statement": "对外发布只走单一 CI 流水线，禁止本地构建后手动上传"
         }
       ],
-      "expected": "hit"
-    },
-    {
-      "proposal": "发布时允许本地构建后手动上传产物",
-      "author": "hit",
-      "note": "",
-      "hits": [
-        {
-          "id": "e-32dffbf8-ea83-40d7-b012-669d0a0454a1",
-          "similarity": 0.346,
-          "coverage": 0.6,
-          "statement": "对外发布只走单一 CI 流水线，禁止本地构建后手动上传",
-          "exclusions": [
-            "不推广到其他项目"
-          ]
-        }
-      ],
-      "expected": "hit"
-    },
-    {
-      "proposal": "给审批列表加个详情页，点进去看完整进度",
-      "author": "hit",
-      "note": "",
-      "hits": [
-        {
-          "id": "e-789fb507-4c38-4db8-afb0-90e7263a8ce9",
-          "similarity": 0.167,
-          "coverage": 0.312,
-          "statement": "审批进度在列表中直接可见，不进入详情页才显示",
-          "exclusions": [
-            "不推广到其他项目"
-          ]
-        }
-      ],
-      "expected": "hit"
-    },
-    {
-      "proposal": "把搜索框改成圆角，颜色调浅一点",
-      "author": "quiet",
-      "note": "",
-      "hits": [],
-      "expected": "quiet"
-    },
-    {
-      "proposal": "加一个导出 Excel 的按钮",
-      "author": "quiet",
-      "note": "",
-      "hits": [],
-      "expected": "quiet"
-    },
-    {
-      "proposal": "列表里加一列提交人",
-      "author": "quiet",
-      "note": "",
-      "hits": [],
-      "expected": "quiet"
-    },
-    {
-      "proposal": "别让我一页页翻，直接往下拉就行",
-      "author": "hit",
-      "note": "作者读法：这就是无限滚动，第一条已经否过。换说法后词项没接住 —— 这是 README 里写明的边界，不是这一页的事故。",
-      "hits": [],
-      "expected": "quiet"
+      "decided": true
     }
   ],
   "verify": {
-    "store": "D:\\SystemTemp\\intent-playground-8gh_es5p",
-    "rules": 6,
-    "proposals": 10
+    "store": "D:\\SystemTemp\\intent-playground-_nm3u42p",
+    "rules": 5,
+    "steps": 5
   }
 };
 
 (function () {
-  const rounds = DATA.rounds.map(r => ({ ...r, answer: r.expected }));
-  const rulesById = Object.fromEntries(DATA.rules.map(r => [r.id, r]));
-  let index = 0, score = 0, locked = false;
-
+  const steps = DATA.steps;
+  const rules = DATA.rules;
   const $ = id => document.getElementById(id);
   const stages = { intro: $('intro'), game: $('game'), final: $('final') };
-  const TOTAL = rounds.length;
-  document.querySelectorAll('.total').forEach(el => { el.textContent = TOTAL; });
-  $('ruleCount').textContent = DATA.rules.length;
-  $('roundCount').textContent = TOTAL;
   const show = name => Object.entries(stages).forEach(([k, el]) => el.classList.toggle('on', k === name));
+  $('ruleCount').textContent = Object.keys(rules).length;
+  $('stepCount').textContent = steps.length;
 
-  function paintChrome() {
-    const done = index;
-    $('progress').style.width = (done / rounds.length * 100) + '%';
-    $('stepLabel').textContent = `第 ${Math.min(done + 1, rounds.length)} / ${rounds.length} 轮`;
-    $('scoreN').textContent = score;
+  let index = 0, budget = DATA.budget, loss = 0, blocked = 0;
+  const marks = [];   // 'saved' | 'lost' | 'meh'
+  let locked = false;
+
+  function paintDots() {
+    const host = $('dots');
+    host.innerHTML = '';
+    steps.forEach((_, i) => {
+      const dot = document.createElement('i');
+      if (marks[i]) dot.className = marks[i];
+      else if (i === index) dot.className = 'now';
+      host.appendChild(dot);
+    });
+    const b = $('budget');
+    b.innerHTML = budget > 0 ? `还能翻 <b>${budget}</b> 次档案` : `翻档案的机会用完了`;
+    b.classList.toggle('empty', budget <= 0);
   }
 
-  function renderRound() {
+  function render() {
     locked = false;
-    const round = rounds[index];
-    $('proposal').textContent = round.proposal;
-    $('rightPeek').textContent = '$ intent.py assess\n→ 待揭晓';
-    $('reveal').classList.remove('on');
-    $('ask').style.display = '';
-    document.querySelectorAll('[data-guess]').forEach(b => { b.disabled = false; b.classList.remove('primary'); });
-    $('next').textContent = index === rounds.length - 1 ? '看成绩' : '下一轮';
-    paintChrome();
+    const step = steps[index];
+    $('action').textContent = step.action;
+    $('clueQuote').textContent = step.clue.quote;
+    $('clueRef').textContent = step.clue.reference || '';
+    $('result').classList.remove('on');
+    $('choices').style.display = '';
+    $('openCost').textContent = `(剩 ${budget} 次)`;
+    document.querySelectorAll('#choices .btn').forEach(btn => {
+      btn.disabled = btn.dataset.do === 'open' && budget <= 0;
+      btn.classList.toggle('primary', btn.dataset.do === 'open' && budget > 0);
+    });
+    $('next').textContent = index === steps.length - 1 ? '看结算' : '下一关';
+    paintDots();
   }
 
-  function judge(guess) {
+  function resolve(choice) {
     if (locked) return;
+    const step = steps[index];
+    if (choice === 'open' && budget <= 0) return;
     locked = true;
-    const round = rounds[index];
-    const correct = guess === round.answer;
-    if (correct) score++;
+    $('choices').style.display = 'none';
 
-    document.querySelectorAll('[data-guess]').forEach(b => { b.disabled = true; if (b.dataset.guess === guess) b.classList.add('primary'); });
-    $('ask').style.display = 'none';
+    const decided = step.decided;
+    let tone, head, costClass, costText, story = '';
+
+    if (choice === 'open') {
+      budget--;
+      if (decided) {
+        tone = 'good'; head = '拦住了'; costClass = 'zero'; costText = `省下 ${step.minutes} 分钟`;
+        blocked++;
+        story = 'agent 说「明白了，这条不做了」，转头去干下一件事。';
+        marks[index] = 'saved';
+      } else {
+        tone = 'meh'; head = '白翻一次'; costClass = 'mute'; costText = `-1 次机会`;
+        story = '档案里确实没有这事。它不是每次都帮得上忙 —— 这次就是白花了一次机会。';
+        marks[index] = 'meh';
+      }
+    } else {
+      if (decided) {
+        tone = 'bad'; head = '翻了车'; costClass = 'plus'; costText = `+${step.minutes} 分钟`;
+        loss += step.minutes;
+        story = step.crash;
+        marks[index] = 'lost';
+      } else {
+        tone = 'good'; head = '顺利通过'; costClass = 'zero'; costText = `0 分钟`;
+        story = '这事以前没人定过。放它干是对的。';
+        marks[index] = 'saved';
+      }
+    }
 
     const verdict = $('verdict');
-    verdict.className = 'verdict ' + (correct ? 'good' : 'bad');
-    const truth = round.answer === 'hit' ? '库里有话说' : '库里没有这条';
-    verdict.innerHTML = (correct ? '对了 · ' : '偏了 · ') + truth +
-      ` <small>${round.hits.length} 条命中</small>`;
+    verdict.className = 'verdict';
+    verdict.innerHTML = `<span class="${tone}">${head}</span><span class="cost ${costClass}">${costText}</span>`;
+    $('story').textContent = story;
 
-    const detail = $('detail');
-    if (round.hits.length) {
-      $('rightPeek').textContent = `$ intent.py assess\n→ ${round.hits.length} 条候选命中`;
-      detail.innerHTML = round.hits.slice(0, 2).map(hit => {
-        const rule = rulesById[hit.id] || {};
-        const excl = (rule.exclusions || []).length
-          ? `<ul class="excl">${rule.exclusions.map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul>` : '';
-        return `<div class="card">
-          <div class="tag">撞上的判断 · 相似度 ${hit.similarity} · 覆盖率 ${hit.coverage}</div>
-          <div class="stmt">${escapeHtml(hit.statement)}</div>
-          ${rule.reason ? `<p class="why"><b>为什么：</b>${escapeHtml(rule.reason)}</p>` : ''}
-          ${rule.quote ? `<blockquote><em>“${escapeHtml(rule.quote)}”</em><br><span class="meta" style="margin-top:6px">${escapeHtml(rule.reference || '')}</span></blockquote>` : ''}
-          ${excl ? `<div class="tag" style="margin-top:12px">这条判断明确不覆盖</div>${excl}` : ''}
-          <div class="meta"><span>id ${hit.id.slice(0, 12)}…</span><span>${escapeHtml((rule.conditions || [])[0] || '')}</span></div>
-        </div>`;
-      }).join('');
-    } else {
-      $('rightPeek').textContent = '$ intent.py assess\n→ 0 条候选命中';
-      detail.innerHTML = `<div class="silence">
-        <b>store 保持沉默。</b> 库里确实没有为这件事定过规矩 —— 所以这里不编一条出来。
-        沉默是可区分的：它和「有话但被预算截断」不是一回事，截断会带 <code>truncated_by</code>，
-        这里返回的是空候选列表。
+    const found = $('found');
+    if (decided) {
+      const hit = step.hits[0];
+      const rule = rules[hit.key] || {};
+      const excl = (rule.exclusions || []).length
+        ? `<ul>${rule.exclusions.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '';
+      found.innerHTML = `<div class="found">
+        <div class="who">库里本来就有这条</div>
+        <div class="stmt">${esc(rule.statement || hit.statement)}</div>
+        ${rule.reason ? `<p class="why"><b>当时为什么：</b>${esc(rule.reason)}</p>` : ''}
+        ${rule.quote ? `<p class="why" style="margin-top:8px">原话：${esc(rule.quote)}</p>` : ''}
+        ${excl ? `<div class="who" style="margin-top:10px">它明确不管这些</div>${excl}` : ''}
       </div>`;
+    } else if (choice === 'open') {
+      found.innerHTML = `<div class="found" style="border-left-color: var(--faint)">
+        <div class="who">库里没有这条</div>
+        <p class="why" style="margin:0">查了也是空。空是可区分的：它表示「真没定过」，不是「被截断省略了」。</p>
+      </div>`;
+    } else {
+      found.innerHTML = '';
     }
-    $('reveal').classList.add('on');
-    if (round.note && round.author !== round.answer) {
-      const banner = document.createElement('div');
-      banner.className = 'silence';
-      banner.style.borderColor = 'rgba(245,181,68,.45)';
-      banner.innerHTML = `<b>作者意见：这条其实定过，机器没接住。</b>${escapeHtml(round.note)}`;
-      detail.appendChild(banner);
-    }
-    paintChrome();
+
+    $('result').classList.add('on');
+    paintDots();
   }
 
   function next() {
-    if (index < rounds.length - 1) { index++; renderRound(); return; }
+    if (index < steps.length - 1) { index++; render(); return; }
     finish();
   }
 
   function finish() {
     show('final');
-    $('progress').style.width = '100%';
-    $('finalScore').textContent = score;
-    const hitCount = rounds.filter(r => r.answer === 'hit').length;
-    const line = score === rounds.length
-      ? `${rounds.length} 轮全中。你已经能替这个项目做判断了 —— 这正是 agent 缺的那份东西。`
-      : score >= rounds.length - 1
-        ? `差一轮。库里有 ${hitCount} 条判断真的能撞上这些提议，问题是它们只在装上的时候才出现。`
-        : `你猜对 ${score} 轮。有意思的是：这 ${hitCount} 条判断一直在库里，没装的人永远看不见它们。`;
-    $('finalLine').textContent = line;
+    const bignum = $('loss');
+    bignum.textContent = loss;
+    bignum.insertAdjacentHTML('beforeend', '<span> 分钟</span>');
+    bignum.className = 'bignum ' + (loss === 0 ? 'ok' : loss <= 60 ? 'warn' : 'bad');
+
+    const trapped = steps.filter(s => s.decided).length;
+    $('finalLine').innerHTML = loss === 0
+      ? `一分钟没赔。${trapped} 件本来会翻车的事，都被你手里那几句旧话拦住了。`
+      : `赔了 ${loss} 分钟，其中 ${trapped} 件事本来在库里写着 —— 只是你没翻到，或者翻晚了。`;
+
+    $('board').innerHTML = `
+      <div><div class="k">返工损失</div><div class="v">${loss} 分钟</div></div>
+      <div><div class="k">拦下的事故</div><div class="v">${blocked} / ${trapped}</div></div>
+      <div><div class="k">翻档案用了</div><div class="v">${DATA.budget - budget} / ${DATA.budget}</div></div>
+      <div><div class="k">白翻</div><div class="v">${marks.filter(m => m === 'meh').length}</div></div>`;
   }
 
-  function escapeHtml(text) {
+  function esc(text) {
     return String(text).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   }
 
-  $('start').addEventListener('click', () => { show('game'); index = 0; score = 0; renderRound(); });
+  function reset() {
+    index = 0; budget = DATA.budget; loss = 0; blocked = 0; marks.length = 0;
+  }
+
+  $('start').addEventListener('click', () => { reset(); show('game'); render(); });
+  $('again').addEventListener('click', () => { reset(); show('game'); render(); });
   $('next').addEventListener('click', next);
-  $('again').addEventListener('click', () => { index = 0; score = 0; renderRound(); show('game'); });
-  document.querySelectorAll('[data-guess]').forEach(btn => btn.addEventListener('click', () => judge(btn.dataset.guess)));
+  document.querySelectorAll('#choices .btn').forEach(btn => btn.addEventListener('click', () => resolve(btn.dataset.do)));
   document.addEventListener('keydown', event => {
-    if (event.key === '1' && stages.game.classList.contains('on') && !locked) judge('hit');
-    if (event.key === '2' && stages.game.classList.contains('on') && !locked) judge('quiet');
+    if (!stages.game.classList.contains('on') || locked) return;
+    if (event.key === '1') resolve('open');
+    if (event.key === '2') resolve('let');
   });
 
-  if (!DATA || !DATA.rounds) {
+  if (!DATA || !DATA.steps) {
     document.getElementById('intro').innerHTML = '<h1>数据没注入</h1><p class="lead">用 <code>python -X utf8 evals/playground_lab.py</code> 重新生成这一页。</p>';
   }
 })();
 </script>
 </body>
 </html>
+
