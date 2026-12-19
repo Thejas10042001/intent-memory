@@ -71,6 +71,16 @@ python -X utf8 scripts/intent.py brief --project demo-product --query "审批 �
 
 `brief` returns the statements, conditions and exceptions in scope under a character budget — not a wall of text. `show --id <event>` is what expands the reason and the original quote, so reasons stay one step away rather than bloating every prompt.
 
+## Use it from your agent (MCP, read-only)
+
+The retrieval half is exposed over MCP so any client can ask before it acts:
+
+```bash
+claude mcp add intent-memory -- python -X utf8 /absolute/path/to/intent-memory/scripts/mcp_server.py
+```
+
+Three tools: `memory_brief`, `memory_show`, `memory_check`. The server is **read-only** — writing stays on the CLI behind explicit authorization, so mounting it cannot silently mutate your store.
+
 ## Commands
 
 | Command | What it answers |

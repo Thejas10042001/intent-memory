@@ -71,6 +71,16 @@ python -X utf8 scripts/intent.py brief --project demo-product --query "审批 �
 
 `brief` 在字符预算内返回结论、条件和例外；理由和原始原话用 `show --id` 展开——放在一步之外，而不是每次塞进 prompt。
 
+## 接到智能体里（MCP，只读）
+
+检索那一半已按 MCP 暴露，任何客户端都能在做之前先问一句：
+
+```bash
+claude mcp add intent-memory -- python -X utf8 /绝对路径/intent-memory/scripts/mcp_server.py
+```
+
+三个工具：`memory_brief`、`memory_show`、`memory_check`。服务**只读**——写入仍走 CLI，且必须显式授权；挂载它不会偷偷改你的库。
+
 ## 命令
 
 | 命令 | 回答什么 |

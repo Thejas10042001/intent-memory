@@ -6,7 +6,7 @@
   },
   "data_revision": null,
   "files": {
-    "intent-memory/README.md": "af1f894a040175a6ee46d50812508d0d3d2b4cab763dbc4fd419108305e8481e",
+    "intent-memory/README.md": "a36b26b4379fdad6ba2db7495464d4f2e902680c7c399ab439ed78ada8194d75",
     "intent-memory/SKILL.md": "46bd4682ae7de8856302a196a6923bda3d8341e5c15ee2e5ee99f55ad8734d64",
     "intent-memory/evals/evals.json": "a345ece4663adb25c50fff0b54735b0c41b96c08700409b928798713ccf26c10",
     "intent-memory/evals/independent_lab.py": "2a6e963ac351b732cf953becbe94beb13a191c4a4ee90f6bae3eb3e7e948bbe8",
@@ -35,6 +35,7 @@
     "intent-memory/templates/learning-receipt.json": "15279b8249d5c660e09255e646b4991fba5663b08acf15731bb0f246e271a4ab",
     "intent-memory/templates/outcome.json": "f9b10bd7121a02af48d1240d0473407adbeeae1ec34b7b85c45ff249b2a625d4",
     "intent-memory/scripts/capabilities.py": "6ba326d76e3cb2513dab82fb1934b5fa216f8f248aea46a69a4f53fc2daeb987",
-    "intent-memory/scripts/intent.py": "140cbed77c109f795e1197dec6c26149051fe24296ddf405b3b243168efb7c81"
+    "intent-memory/scripts/intent.py": "140cbed77c109f795e1197dec6c26149051fe24296ddf405b3b243168efb7c81",
+    "intent-memory/scripts/mcp_server.py": "e4baabcfb5ba6701e8cd22a72076e52e14cfbeb1fcd9ec040b91ca54094cde24"
   }
 }
