@@ -127,7 +127,9 @@ The repository ships the harness, not a leaderboard number:
 
 - `evals/paired_lab.py` — two fresh executors, one on an empty store and one on a synthetic learned store, same task inventory. Differences in task matching are recorded; they are **not** claimed as business value.
 - `evals/independent_lab.py` — tasks revealed round by round, answers sealed, a separate executor handles the held-out work.
-- `evals/simulation_lab.py` — multi-round learning, correction, project isolation, budget, and crash recovery, plus negative controls for the judge.
+- `evals/simulation_lab.py` — 20 contract checks per seed: multi-round learning, correction, project isolation, budget, crash recovery, concurrent writers, negative controls for the judge, and an equal-length distractor control so a "0 → 5" recall delta cannot be a prompt-length effect.
+
+The lab's own report carries a `claims` block listing what it can and cannot support (`improvement_over_cold: existence_only`, `agent_behavior: false`). Read that before reading the numbers: it is the boundary of the result, not a disclaimer.
 
 Run them yourself:
 

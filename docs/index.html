@@ -98,11 +98,11 @@
   </p>
   <div class="grid g3">
     <div class="card fade">
-      <div class="num">95<small>/ 95</small></div>
-      <div class="cap">checks passed · 5 seeds × 19 checks · 0 failed, 0 errored</div>
+      <div class="num">100<small>/ 100</small></div>
+      <div class="cap">checks passed · 5 seeds × 20 checks · 0 failed, 0 errored</div>
     </div>
     <div class="card fade">
-      <div class="num">3.3<small>s</small></div>
+      <div class="num">4.2<small>s</small></div>
       <div class="cap">wall clock for all five trials on one laptop core</div>
     </div>
     <div class="card fade">
@@ -115,12 +115,14 @@
     The lab reports <code>synthetic_only: true</code> and <code>model_agents_evaluated: false</code>
     in its own output. It proves the store and retrieval behave as specified under correction,
     budget pressure, crash injection and concurrent writers. It does not prove your agent will
-    make better product decisions.
+    make better product decisions. It also does not run an agent-behaviour placebo — the report
+    says so itself: <code>improvement_over_cold: existence_only</code>. The distractor check only
+    shows that length alone cannot manufacture a hit.
   </p>
 </section>
 
 <section>
-  <h2>The 19 checks, by what they break</h2>
+  <h2>The 20 checks, by what they break</h2>
   <p class="sub">Each trial attacks a different failure mode. All five seeds must pass all of them.</p>
   <table>
     <thead><tr><th>Failure mode</th><th>What the trial forces</th></tr></thead>
@@ -133,6 +135,7 @@
       <tr><td>Crash mid-commit</td><td><code>injected_commit_failure_observed</code> + <code>failed_commit_preserves_pending</code> + <code>recovery_reuses_event</code></td></tr>
       <tr><td>Concurrent writers</td><td><code>concurrent_writer_rejected</code> — second writer is refused, not merged</td></tr>
       <tr><td>A judge that agrees with everything</td><td><code>oracle_negative_controls</code> — 3 wrong answers injected, 3 caught</td></tr>
+      <tr><td>Length mistaken for content</td><td><code>equal_length_distractors_keep_recall</code> — five same-length unrelated rules are added; the target must still be the thing recalled, so the 0 → 5 delta cannot be a prompt-length effect</td></tr>
       <tr><td>Unproven “verified” claims</td><td><code>unproven_verified_rejected</code> — you cannot mark something verified without evidence</td></tr>
     </tbody>
   </table>

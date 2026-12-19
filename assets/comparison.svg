@@ -41,7 +41,7 @@
     <text class="num" x="60" y="256">60</text><text class="numu" x="60" y="276">测试 · 全绿 · 无网络</text>
 
     <rect class="card" x="336" y="218" width="288" height="74" rx="10"/>
-    <text class="num" x="356" y="256">95/95</text><text class="numu" x="356" y="276">合成评测 · 5 seeds · 3.3 s</text>
+    <text class="num" x="356" y="256">100/100</text><text class="numu" x="356" y="276">合成评测 · 5 seeds · 4.2 s</text>
 
     <rect class="card" x="632" y="218" width="288" height="74" rx="10"/>
     <text class="num" x="652" y="256">314<tspan class="numu"> KB</tspan></text><text class="numu" x="652" y="276">整个仓库 · 1486 行 Python</text>

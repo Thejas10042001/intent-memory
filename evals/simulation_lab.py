@@ -153,6 +153,30 @@ class Trial:
         self.metrics["warm_required_recalled"] = not violations
         self.metrics["warm_context_chars"] = len(json.dumps(warm, ensure_ascii=False))
 
+        # 等长干扰对照：与目标判断等长、同结构、但无关的规则。
+        # 这不能替代 ALFWorld 式安慰剂（那测的是智能体行为），它只回答一个更窄
+        # 的问题：「0 → 5 的差距是不是文本变长造成的」。答案必须来自检索命中，
+        # 而不是上下文里多了一堆结构相同的字。
+        distractors = ("设备编号校准", "接口超时重试", "日志轮转周期")
+        target_length = len(original["statement"])
+        for index, source in enumerate(distractors):
+            self.save(
+                feedback(
+                    "alpha",
+                    (source * 4)[:target_length],
+                    f"synthetic-equal-length-{index}",
+                )
+            )
+        bloated = self.brief(query)
+        bloat_violations = oracle(bloated["rules"], wanted, forbidden)
+        self.expect(
+            "equal_length_distractors_keep_recall",
+            not bloat_violations,
+            {"violations": bloat_violations, "distractors": len(distractors)},
+        )
+        self.metrics["warm_recall_with_equal_length_distractors"] = not bloat_violations
+        self.metrics["distractor_count"] = len(distractors)
+
         # 噪音与纠正交错，避免只检验空库中的单条记录。
         for index in range(self.random.randint(8, 14)):
             self.save(
@@ -395,6 +419,21 @@ def run_lab(seeds: list[int]) -> dict:
         "schema_version": 1,
         "synthetic_only": True,
         "model_agents_evaluated": False,
+        # 这些限制不是免责声明，是结论边界：读数字前必须先读它们。
+        "claims": {
+            "agent_behavior": False,
+            "improvement_over_cold": "existence_only",
+            "placebo_control": "equal_length_distractors_not_agent_placebo",
+            "can_support": [
+                "存储在纠正、预算、崩溃、并发下遵守自身契约",
+                "等长无关规则不会凭空制造命中",
+            ],
+            "cannot_support": [
+                "智能体因此做出更好的产品决策",
+                "相对其他记忆系统的效果优势",
+                "提示长度效应是否影响下游模型（需要 ALFWorld 式安慰剂对照）",
+            ],
+        },
         "seeds": seeds,
         "trials": results,
         "summary": {

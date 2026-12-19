@@ -127,7 +127,9 @@ claude mcp add intent-memory -- python -X utf8 /绝对路径/intent-memory/scrip
 
 - `evals/paired_lab.py`：两个全新执行者，一个空库、一个合成学习库，跑同一批任务；只记录任务匹配差异，**不**声称为业务收益。
 - `evals/independent_lab.py`：任务逐轮揭示、答案封存，预留任务由另一个执行者处理。
-- `evals/simulation_lab.py`：多轮学习、纠偏、项目隔离、预算和崩溃恢复，外加判定器的错误负对照。
+- `evals/simulation_lab.py`：每个种子 20 项契约检查——多轮学习、纠偏、项目隔离、预算、崩溃恢复、并发写者、判定器错误负对照，外加一个「等长干扰」对照，让「0 → 5」的召回差不可能是提示长度造成的。
+
+报告自带 `claims` 区块，写清它能支撑什么、不能支撑什么（`improvement_over_cold: existence_only`、`agent_behavior: false`）。先读它再读数字：那是结论的边界，不是免责声明。
 
 自己跑：
 
