@@ -284,7 +284,7 @@
 
   .out { opacity: 0; pointer-events: none; transition: opacity .3s; display: flex; flex-direction: column; }
   .out.on { opacity: 1; pointer-events: auto; }
-  .orow { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .orow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; }
   .headline { font-size: clamp(30px, 3vw, 44px); font-weight: 900; letter-spacing: -.03em; line-height: 1.15; }
   .headline .n { font-family: var(--mono); }
   .headline.ok { color: var(--lime); text-shadow: 0 0 50px rgba(201,255,61,.5); }
@@ -386,15 +386,34 @@
   .tr .trb { margin-top:14px; flex:1; }
   .tr .trb > b { display:block; font-size:24px; font-weight:900; letter-spacing:-.02em; }
   .tr .trb > b em { font-style:normal; font-family:var(--mono); }
-  .tr .trb { display:flex; flex-direction:column; justify-content:center; }
+  .tr .trb { display:flex; flex-direction:column; justify-content:flex-start; }
   .tr.bad .trb > b { color:var(--red); }
   .tr.good .trb > b { color:var(--lime); }
   .tr .trb p { margin:10px 0 0; font-size:15.5px; line-height:1.55; color:var(--dim); }
   .tr .trb p b { color:var(--ink); }
-  .tr.locked .trb, .tr.locked .trh { visibility:hidden; }
-  .lockmask { position:absolute; inset:0; border-radius:18px; display:grid; place-items:center; text-align:center; padding:24px; font-size:15px; line-height:1.6; color:var(--faint); background:rgba(9,11,22,.9); }
+  .tr.locked .trb, .tr.locked .trh { display:none; }
+  .tr.locked { justify-content:center; }
+  .lockmask { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; padding:10px 0; color:var(--faint); }
   .tr:not(.locked) .lockmask { display:none; }
-  .lockmask b { display:block; color:var(--lime); font-size:16px; }
+  .lockIn { display:flex; flex-direction:column; align-items:center; gap:8px; max-width:340px; }
+  .lockT { margin:0; font-size:19px; font-weight:800; color:var(--ink); letter-spacing:-.01em; line-height:1.4; }
+  .lockS { margin:0; font-size:14.5px; color:var(--faint); line-height:1.55; }
+  .cta {
+    position:relative; margin-top:14px; display:inline-flex; align-items:center; gap:10px;
+    padding:13px 26px; border-radius:99px; border:1px solid rgba(201,255,61,.75); cursor:pointer;
+    background:linear-gradient(160deg, rgba(201,255,61,.26), rgba(201,255,61,.07)); color:#eaffb4;
+    font:inherit; font-size:17px; font-weight:800; letter-spacing:.01em;
+    box-shadow:0 0 0 0 rgba(201,255,61,.5), 0 22px 60px -30px rgba(201,255,61,1);
+    animation:ctaPulse 2.4s ease-in-out infinite; transition:transform .18s, box-shadow .18s;
+  }
+  .cta i { font-style:normal; transition:transform .2s; }
+  .cta:hover { transform:translateY(-2px); box-shadow:0 0 0 4px rgba(201,255,61,.16), 0 30px 70px -26px rgba(201,255,61,1); }
+  .cta:hover i { transform:translateX(4px); }
+  .cta:active { transform:scale(.97); }
+  @keyframes ctaPulse {
+    0%,100% { box-shadow:0 0 0 0 rgba(201,255,61,.38), 0 22px 60px -30px rgba(201,255,61,.9); }
+    50% { box-shadow:0 0 0 7px rgba(201,255,61,0), 0 26px 64px -26px rgba(201,255,61,1); }
+  }
   .unit.pop { animation:cardIn .34s cubic-bezier(.16,1,.3,1) both; }
   .tr .diff { margin-top:12px; }
   .tr .diff .row { grid-template-columns:78px 1fr; padding:9px 12px; }
@@ -430,7 +449,7 @@
     .strip .cell { padding: 12px 4px; border-radius: 12px; }
     .strip .cell span:first-child { font-size: 11px; }
     .strip .cell b { font-size: 15px; margin: 4px 0 1px; letter-spacing: -.04em; }
-    .strip .cell span:last-child { font-size: 11.5px; }
+    .strip .cell span:last-child { font-size: 10px; letter-spacing: -.01em; }
     .unit { padding: 22px 18px 24px; border-radius: 22px; }
     .avatar { width: 52px; height: 52px; border-radius: 16px; font-size: 20px; }
     .say { min-height: 2.7em; font-size: 23px; }
@@ -447,7 +466,6 @@
     .choose, .out { position: static; inset: auto; }
     .out { display: none; }
     .out.on { display: flex; }
-    .orow { display: contents; }
     #headline { order: 1; }
     .out .sub { order: 2; }
     .out .diff { order: 3; }
@@ -455,7 +473,8 @@
     .headline { font-size: 27px; }
     .out .sub { font-size: 16px; }
     .handover { display: none; }
-    .orow .btn { align-self: flex-start; padding: 12px 24px; font-size: 17px; }
+    .orow { margin-top:18px; }
+    .orow .btn { padding: 12px 26px; font-size: 17px; }
     .bill > div { font-size: 16px; padding: 13px 16px; }
     .closer { font-size: 17px; }
     .cmp .lab { font-size: 16px; }
@@ -557,11 +576,17 @@
             <div class="tr good locked" id="trB">
               <div class="trh"><span class="dotr"></span>装了 · 动手前先查一句</div>
               <div class="trb"><b id="bRes"></b><p id="bSub"></p><div class="diff" id="bDiff" style="display:none"></div></div>
-              <div class="lockmask" id="lockMask"><span>同一件事，装上之后会怎样？<b>拨开开关看看</b></span></div>
+              <div class="lockmask" id="lockMask">
+                <div class="lockIn">
+                  <p class="lockT">装上之后，同一件事会怎样？</p>
+                  <p class="lockS">动手前先查一句：当初定过的，当场改回来。</p>
+                  <button class="cta" id="lockBtn"><span>装上看看</span><i>→</i></button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="orow"><button class="btn primary" id="next">下一件</button><span class="keyhint" id="nextHint">按空格继续</span></div>
+          <div class="orow"><button class="btn primary" id="next">下一个任务</button><span class="keyhint" id="nextHint">按空格继续</span></div>
         </div>
       </div>
     </div>
@@ -692,7 +717,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-23c95320-420a-4a68-bbea-8fd8721ff3f4",
+          "id": "e-21110b6a-e3e6-47c5-abb8-df3144a987ab",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -705,7 +730,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-22e225e4-fb33-4eab-88c3-ac4c085c0f22",
+          "id": "e-02e4d8e6-a81a-41d0-a992-475f9f174559",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -718,7 +743,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-4d32ee81-111f-4f07-902d-6fd8c58f404f",
+          "id": "e-5471f6be-1601-400b-8107-b186a37786e7",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -812,7 +837,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-9i7h_2ym",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-kwitt42r",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -831,7 +856,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-6a94267e-b5d3-4e79-bb55-d53b7b6aecc9",
+          "id": "e-3dadc204-fe49-4888-b250-de98137d8405",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -844,7 +869,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-7e41ada5-c260-464d-8ea8-c43c8043caee",
+          "id": "e-1243a649-ccd7-4be9-b019-b039919e7708",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -857,7 +882,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-e9ba0ce6-4abd-4fa8-a2aa-11acff9b2f14",
+          "id": "e-ee23c2fc-0cf0-45cc-9aad-523640294120",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -951,7 +976,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-pw78iqcf",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-t6buip8i",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -970,7 +995,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-e3b0e11a-b528-4fb5-a943-1275eb7af9a0",
+          "id": "e-a24e60e1-ccda-4728-a568-969ac794fee2",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -983,7 +1008,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-7b1e4954-1005-4ef2-845f-464672a5ab39",
+          "id": "e-abd5c7a6-2288-4c49-8ed0-11290e48d0e6",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -996,7 +1021,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-e5378b53-36f5-461b-9d1d-be63da56f127",
+          "id": "e-c6d4bd60-2ec8-4bd3-bc3c-64e63445a472",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -1090,7 +1115,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-y_agbu7k",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-iz6bf1bg",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1109,7 +1134,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-ffd08358-9cd3-4950-961c-5d6d34a747f4",
+          "id": "e-6fe7d3e8-479b-463f-acbc-4cdfb7f22319",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -1122,7 +1147,7 @@ const DATA = {
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-058829f4-01ef-43cd-9d2a-3c1bf283def5",
+          "id": "e-189d8a5e-05f9-4178-8ff6-4928ff5ad9a1",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -1135,7 +1160,7 @@ const DATA = {
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-c644cc8f-376e-4fc9-9b5a-c7500da966d4",
+          "id": "e-c40057fd-8f00-42c1-82ef-44e240a8b93d",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -1229,7 +1254,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-m08_xwxc",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-t80xfp7u",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1342,18 +1367,19 @@ const DATA = {
     const sv = savedMin(), ls = lostMin();
     const m = $('meter');
     m.className = 'meter' + (ls ? ' hot' : ' good');
-    m.innerHTML = ls ? `多花 <b>${ls}′</b>` : `省下 <b>${sv}′</b>`;
+    m.innerHTML = ls ? `多花 <b>${ls} 分钟</b>` : `省下 <b>${sv} 分钟</b>`;
+    const h = $('nextHint');
+    if (h) h.textContent = swOn ? '按空格继续' : '点「装上看看」，或按 S';
   }
 
   function render() {
     const s = steps[i];
     typeSay(s.action);
     $('owner').textContent = '它准备动手';
-    $('next').textContent = i === steps.length - 1 ? '看结论'
-      : (roleKey === 'dev' ? '下一单' : roleKey === 'design' ? '下一版' : roleKey === 'pm' ? '下一个提案' : '下一件');
+    $('next').textContent = i === steps.length - 1 ? '看结论' : '下一个任务';
 
     if (s.decided) {
-      $('aRes').innerHTML = `${role.acted} · 多花 <em>${s.minutes}′</em>`;
+      $('aRes').innerHTML = `${role.acted} · 多花 <em>${s.minutes} 分钟</em>`;
       $('aSub').textContent = s.crash || '';
     } else {
       $('aRes').innerHTML = '本来就没定过';
@@ -1366,7 +1392,7 @@ const DATA = {
     if (open) {
       const r = ruleOf(s);
       if (s.decided) {
-        $('bRes').innerHTML = `拦住了 · 省 <em>${s.minutes}′</em>`;
+        $('bRes').innerHTML = `拦住了 · 省 <em>${s.minutes} 分钟</em>`;
         $('bSub').innerHTML = `当初定过：<b>${esc(r.statement || '')}</b>`;
         $('bDiff').innerHTML =
           `<div class="row was"><span class="t">原计划</span><span class="x">${esc(s.action)}</span></div>` +
@@ -1425,7 +1451,7 @@ const DATA = {
     $('strip').innerHTML = steps.map((s, k) => {
       const kind = !s.decided ? 'free' : (s._open ? 'you' : 'it');
       const label = kind === 'free' ? '没定过' : (kind === 'you' ? '装了' : '没装');
-      const val = kind === 'free' ? '—' : s.minutes + '′';
+      const val = kind === 'free' ? '—' : s.minutes + ' 分钟';
       return `<div class="cell ${kind}" style="animation-delay:${(0.07 * k).toFixed(2)}s"><span>${k + 1}</span><b>${label}</b><span>${val}</span></div>`;
     }).join('');
 
@@ -1512,6 +1538,7 @@ const DATA = {
   });
   document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.addEventListener('click', () => pickJob(c.dataset.role)));
   $('sw').addEventListener('click', e => { e.preventDefault(); flip(!swOn); });
+  $('lockBtn').addEventListener('click', () => flip(true));
   $('again').addEventListener('click', () => { $('jobq').value = ''; show('intro'); });
   $('next').addEventListener('click', next);
   nextHintInit();
