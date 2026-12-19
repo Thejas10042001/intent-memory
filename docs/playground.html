@@ -425,9 +425,9 @@
   <section id="intro" class="stage on">
     <div class="brief on" id="b0">
       <div class="meta"><span>intent-memory · 体验页</span><i>·</i><span>五个日常任务 · 两遍对照</span></div>
-      <h1>装上这个技能，<br><em>它少犯错，你少返工。</em></h1>
-      <p class="sayline">用五个真实的工作任务，跟着它把决策过程走一遍：哪一步它想直接动手，哪一步该有人拦一下。你要做的只有一件事——在它动手之前，把当初那句话翻到它眼前。</p>
-      <p class="sayline">走完你会看到：<b>省下多少返工时间</b>，以及这个技能在<b>哪几个关键时刻</b>真的起了作用。它还会自己长——你每确认一条判断，它下次就多知道一处该停的地方。</p>
+      <h1>它自己决策，<br><em>你少返工。</em></h1>
+      <p class="sayline">五个真实任务，看它哪一步停、哪一步走——你只做一件事：把当初那句话递到它眼前。
+        <span class="fine">判断会攒下来：用得越久，它在该停的地方停得越准。</span></p>
       <p class="pickLbl">先选：你今天在哪个岗位上试？</p>
       <div class="pickrole roles" id="pickrole-role">
         <button class="rcard role" data-role="dev">
@@ -656,7 +656,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-a5def203-3fe3-43e9-918f-49e60c2431be",
+          "id": "e-748398b6-98e0-452d-aefd-46eba88fbf7f",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -669,7 +669,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-aa95189a-39b7-4001-8323-3b2f1593e2e0",
+          "id": "e-3ed4bd6e-abd9-49de-adcb-d3a5c3714fc3",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -682,7 +682,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-8139d1b5-912a-4cb4-a8e3-026f60bd6be9",
+          "id": "e-03e8067f-3c72-446c-93e7-e23223f32a26",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -776,7 +776,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-o_g1n2u_",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-kavlor8c",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -795,7 +795,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-4bcf5dee-551b-4814-835e-b0fcbdc30f7d",
+          "id": "e-d8469473-20ee-45ce-a9b3-c99e11900cc9",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -808,7 +808,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-de4e2053-168a-4cf9-9dd2-165dff13a4ec",
+          "id": "e-3059610f-3a20-4af6-b884-964b0423875b",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -821,7 +821,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-65e1fb2d-582c-4e07-949f-a196c328e8e3",
+          "id": "e-e99acc0f-f327-43e6-b8ad-bdf2505f2c9a",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -915,7 +915,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-c27wfat8",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-nzwvn7ee",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -934,7 +934,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-7aeca9f4-9975-45b6-bfff-f1a0a4c16ec1",
+          "id": "e-2c07206b-c06b-450d-ad16-4e3349964acf",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -947,7 +947,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-75294254-248b-43d1-aa76-2bdb4a1f0ab4",
+          "id": "e-67d83c1f-aa40-4ee1-94b0-85de6db6fea0",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -960,7 +960,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-0f6b9d83-fcb7-46f1-be5d-71ae61cddc58",
+          "id": "e-e6598567-fef0-4b9d-b1c3-ba8f2b7bbd9a",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -1054,7 +1054,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-c04ydaav",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-ah6p95rs",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1073,7 +1073,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-ebabd36e-4798-447e-b08b-5ff9314de655",
+          "id": "e-08719853-f496-4f65-9e52-2f2ecc22b781",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -1086,7 +1086,7 @@ const DATA = {
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-6ebce0b8-3d0f-4eb8-a480-73825b53fa91",
+          "id": "e-97fd9059-0d2c-4a6f-b557-0faefe8384ab",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -1099,7 +1099,7 @@ const DATA = {
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-192f9133-ff4d-416d-b5bb-c22ffe8c1e6f",
+          "id": "e-ae943411-8d27-4a45-b586-ec9604aed6f5",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -1193,7 +1193,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-p9rpp03q",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-5_o2kxza",
         "rules": 3,
         "steps": 5,
         "misses": []
