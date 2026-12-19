@@ -191,6 +191,9 @@ class IntentTests(unittest.TestCase):
         state = intent.load_state(self.root)
         brief = intent.build_brief(state, [], "角度", "alpha")
         self.assertEqual([r["id"] for r in brief["rules"]], [global_id, local_id])
+        self.assertEqual(
+            [r["kind"] for r in brief["rules"]], ["preference", "project-decision"]
+        )
         self.assertEqual(brief["rules"][1]["exclusions"], event["exclusions"])
         self.assertNotIn("quote", json.dumps(brief))
         other = intent.build_brief(state, [], "角度", None)

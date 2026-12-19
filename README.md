@@ -1,21 +1,34 @@
 # intent-memory
 
-**Agent memory that remembers *why* — not just *what*.**
+**Agent memory that keeps the judgment, not just the conclusion.**
 
-Most memory layers store facts and preferences: *"the user prefers Postgres."* They fall apart the moment you ask something that actually decides a task:
+Ask your agent these, then watch what it does:
 
 - Why did we drop Vercel last month?
 - What did we agree counts as "done" for this screen?
 - Is that call still valid now that we moved to a monorepo?
 - We hit this exact bug before — what did fixing it break?
 
-intent-memory stores **judgments** instead: a decision, the reason it was made, the scope it applies to, the exceptions, and the evidence that proved it — with an explicit history of what superseded what. Then it hands the relevant ones back to your coding agent before it starts work.
+A facts-and-preferences store answers none of them. It remembers *"we use Postgres"*, loses the *why*, and three weeks later a fresh session proposes MySQL with a straight face. You pay for the same decision twice, and nobody can tell you when it was settled.
 
-No service. No database. No embeddings. No API calls. Python standard library only.
+intent-memory stores the decision **with** its reason, scope, exceptions and the quote it came from — plus an explicit `supersedes` history, so "we changed our mind, and here is what replaced it" stays readable a year later. Your agent asks `brief` before it starts work and gets back only what applies.
 
-**Reproducible results: [leongaooo.github.io/intent-memory](https://leongaooo.github.io/intent-memory/)**
+No service, no database, no embeddings, no API calls, no model calls. Python standard library, 314 KB.
+
+```bash
+git clone https://github.com/leongaooo/intent-memory && cd intent-memory
+python -X utf8 scripts/intent.py init
+python -X utf8 scripts/intent.py brief --project demo-product   # what already applies?
+```
+
+Want the agent to ask on its own? One config file adds a read-only MCP server: [`examples/claude-code/`](examples/claude-code/). Writes still go through the CLI, and only with an authorization file — that is the point, not an inconvenience.
+
+**Every number here is reproducible.** [Evidence page](https://leongaooo.github.io/intent-memory/): 20 contract checks × 5 seeds, 60 unit tests, and a `claims` block in the report that states what this project does *not* support.
+
+**Where it does not belong:** semantic recall over large corpora (use [Mem0](https://github.com/mem0ai/mem0) or [Zep](https://github.com/getzep/zep)), auto-extracting memories from chat (this tool refuses to store guesses as authority), and anything multi-tenant. If your problem is "find the right document", this is the wrong tool — and the comparison figure says so in its own caption.
 
 ---
+
 
 ## The shape of a record
 
@@ -43,7 +56,7 @@ No service. No database. No embeddings. No API calls. Python standard library on
 ## 60 seconds
 
 ```bash
-git clone https://github.com/<you>/intent-memory.git
+git clone https://github.com/leongaooo/intent-memory.git
 cd intent-memory
 python -X utf8 scripts/intent.py init
 ```
@@ -71,7 +84,9 @@ python -X utf8 scripts/intent.py learn  --input examples/feedback-demo.json --ex
 python -X utf8 scripts/intent.py brief --project demo-product --query "审批 列表 状态"
 ```
 
-`brief` returns the statements, conditions and exceptions in scope under a character budget — not a wall of text. `show --id <event>` is what expands the reason and the original quote, so reasons stay one step away rather than bloating every prompt.
+The gate covers registering a project too — do the authorization step before step 1, or you will meet `Learning disabled`.
+
+`brief` returns the statements, conditions, exceptions and kind in scope under a character budget — not a wall of text. `show --id <event>` is what expands the reason and the original quote, so reasons stay one step away rather than bloating every prompt.
 
 When something is left out, `brief` says why and never silently shortens: `truncated_by` is `"budget"` (the budget stopped it), `"limit"` (the `--limit` ceiling did), or `null` (nothing omitted). `deferred_count` counts the omitted rules, and `budget_exceeded` is reserved for the narrower case where even the global rules alone do not fit — read it together with `truncated_by`, never alone.
 
@@ -84,6 +99,8 @@ claude mcp add intent-memory -- python -X utf8 /absolute/path/to/intent-memory/s
 ```
 
 Three tools: `memory_brief`, `memory_show`, `memory_check`. The server is **read-only** — writing stays on the CLI behind explicit authorization, so mounting it cannot silently mutate your store.
+
+Step-by-step walkthrough with a real seed judgment and what to expect in a session: [`examples/claude-code/`](examples/claude-code/).
 
 ## Commands
 

@@ -1,21 +1,34 @@
 # intent-memory
 
-**记住“为什么不那么做”的智能体记忆。**
+**智能体记忆要保住的是判断，不只是结论。**
 
-现有记忆层大多存事实和偏好：*“用户偏好 Postgres。”* 但真正决定一次任务成败的问题，它们答不上来：
+开工前先问你的智能体这四句，看它怎么答：
 
 - 上个月为什么砍掉 Vercel？
 - 这个页面当时约定“做完”的标准是什么？
 - 迁到 monorepo 之后，那条判断还成立吗？
 - 这个 bug 之前踩过——当时修完又崩了什么？
 
-intent-memory 存的是**判断**：结论、理由、适用范围、例外，以及当时验过它的证据；再加上明确的替代链（谁 supersede 了谁）。开工前，它把当前适用的那几条交给编码智能体。
+存事实和偏好的记忆层，一句都答不上。它记住了“我们用 Postgres”，却丢了为什么；三周后新开一个会话，它会一本正经地提议换 MySQL。同一个决定你付两次钱，而且没人说得清它是什么时候定的。
 
-无服务、无数据库、无向量、无 API 调用。只用 Python 标准库。
+intent-memory 把决定连同理由、范围、例外和原话一起存下来，再记一条 `supersedes` 替代链——一年后还读得懂“我们改主意了，换成了什么”。智能体开工前问一句 `brief`，拿回来的只有当前适用的那几条。
 
-**可复现的评测结果：[leongaooo.github.io/intent-memory](https://leongaooo.github.io/intent-memory/)**
+无服务、无数据库、无向量、无 API 调用、不调模型。纯 Python 标准库，314 KB。
+
+```bash
+git clone https://github.com/leongaooo/intent-memory && cd intent-memory
+python -X utf8 scripts/intent.py init
+python -X utf8 scripts/intent.py brief --project demo-product   # 已经有哪些判断适用？
+```
+
+想让智能体自己来问？一个配置文件就能挂上只读的 MCP 服务：[`examples/claude-code/`](examples/claude-code/)。写入仍然只走 CLI，而且必须先有授权文件——这是设计，不是不便。
+
+**这里的每个数字都能自己跑出来。** [证据页](https://leongaooo.github.io/intent-memory/)：20 项契约检查 × 5 个种子、60 个单测；报告里还有一段 `claims`，明说本项目**不**支持什么。
+
+**它不该用在哪儿：** 大语料语义召回（用 [Mem0](https://github.com/mem0ai/mem0) 或 [Zep](https://github.com/getzep/zep)）、从聊天里自动抽取记忆（本工具拒绝把猜测当权威存下）、任何多租户场景。如果你的问题是“找到那份对的文档”，这就是错的工具——对比图自己的图注里也这么写。
 
 ---
+
 
 ## 一条记录长什么样
 

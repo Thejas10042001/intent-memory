@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "intent-memory": {
+      "command": "python",
+      "args": [
+        "-X",
+        "utf8",
+        "/absolute/path/to/intent-memory/scripts/mcp_server.py"
+      ]
+    }
+  }
+}

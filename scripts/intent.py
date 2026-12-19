@@ -483,6 +483,7 @@ def rule_card(rule: dict) -> dict:
     """摘要保留完整判断、条件和例外；原因及原话通过 show 按需展开。"""
     return {
         "id": rule["id"],
+        "kind": rule.get("kind") or "unknown",
         "scope": rule.get("project_id") or "global",
         "statement": rule["statement"],
         "conditions": rule["conditions"],
