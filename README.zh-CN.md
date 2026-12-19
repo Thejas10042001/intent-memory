@@ -1,0 +1,135 @@
+# intent-memory
+
+**记住“为什么不那么做”的智能体记忆。**
+
+现有记忆层大多存事实和偏好：*“用户偏好 Postgres。”* 但真正决定一次任务成败的问题，它们答不上来：
+
+- 上个月为什么砍掉 Vercel？
+- 这个页面当时约定“做完”的标准是什么？
+- 迁到 monorepo 之后，那条判断还成立吗？
+- 这个 bug 之前踩过——当时修完又崩了什么？
+
+intent-memory 存的是**判断**：结论、理由、适用范围、例外，以及当时验过它的证据；再加上明确的替代链（谁 supersede 了谁）。开工前，它把当前适用的那几条交给编码智能体。
+
+无服务、无数据库、无向量、无 API 调用。只用 Python 标准库。
+
+---
+
+## 一条记录长什么样
+
+```json
+{
+  "kind": "preference",
+  "scope": "project",
+  "project_id": "demo-product",
+  "statement": "审批进度在列表中直接可见，不进入详情页才显示",
+  "reason": "用户说明日常处理量大，需要一眼识别待处理项；更深的业务原因未表达，记为 unknown",
+  "conditions": ["日常审批列表的批量处理场景"],
+  "exclusions": ["不推广到其他项目"],
+  "source": {
+    "type": "explicit_user",
+    "reference": "2026-12-18 会话",
+    "quote": "这个列表上要直接看见审批到哪一步了。"
+  },
+  "supersedes": null,
+  "status": "active"
+}
+```
+
+`reason` 和 `source.quote` 是必填。只有结论没有理由的不是判断，是猜测——这个工具不允许猜测以权威身份入库；理由缺失就写 `unknown`，不编。
+
+## 60 秒跑通
+
+```bash
+git clone https://github.com/<you>/intent-memory.git
+cd intent-memory
+python -X utf8 scripts/intent.py init
+```
+
+写入默认关闭。用自己的授权记录打开：
+
+```bash
+cp templates/authorization.json data/authorization.json
+# 把 enabled 改成 true，填 source（会话/任务标识）和 quote（用户真实原话）
+```
+
+然后：
+
+```bash
+# 1. 登记项目范围
+python -X utf8 scripts/intent.py project \
+  --id demo-product --name "示例产品" \
+  --intent "审批流程后台" --expected-revision 0
+
+# 2. 先查重，再落盘
+python -X utf8 scripts/intent.py assess --input examples/feedback-demo.json
+python -X utf8 scripts/intent.py learn  --input examples/feedback-demo.json --expected-revision 1
+
+# 3. 下次开工前问一遍
+python -X utf8 scripts/intent.py brief --project demo-product --query "审批 列表 状态"
+```
+
+`brief` 在字符预算内返回结论、条件和例外；理由和原始原话用 `show --id` 展开——放在一步之外，而不是每次塞进 prompt。
+
+## 命令
+
+| 命令 | 回答什么 |
+|---|---|
+| `brief` | 这次任务已经有哪些适用判断，预算内？ |
+| `show` | 当时为什么这么定，谁定的，依据是什么？ |
+| `assess` | 这条新输入是重复、变体，还是冲突？ |
+| `learn` | 原子提交一条新判断，带 revision 校验 |
+| `review` | 这个事件到底应用了没有？ |
+| `outcome` | 复用的判断在实践里站住了没有？ |
+| `assets` | 哪些验证过的模块 / 踩坑 / 流程可以复用？ |
+
+## 和现成记忆层比
+
+| | intent-memory | Mem0 | Zep | Letta | agent-decision-memory |
+|---|---|---|---|---|---|
+| 存储单元 | 判断 + 理由 + 范围 + 例外 | 事实、偏好 | 时序事实 | 智能体自己编辑的记忆文件 | ADR 记录 |
+| 能回答“为什么不选 X” | 能 | 不能 | 部分 | 取决于智能体写了什么 | 能 |
+| 显式替代链 | 有 | 部分（Dream，后台） | 有（双时态） | 有（git 历史） | 有 |
+| 绑定验收证据 | 有 | 无 | 无 | 无 | 关联测试 |
+| 运行时 | 本地文件，标准库 | 服务 / 向量库 | 图数据库 | 自有 runtime | 仓库内 markdown |
+| 联网调用 | 无 | 有 | 有 | 有 | 无 |
+| 自带 A/B 评测 | 有 | 厂商自测 | 厂商自测 | 无 | 无 |
+
+这是一个比记忆平台窄得多的工具，而且是刻意的。要做百万文档的多租户语义召回，去用 Mem0 或 Zep；如果你反复付的代价是“同一个决定被重新讨论一遍”，那是它们没覆盖的那一层。
+
+## 给证据，不给口号
+
+仓库里给的是评测装置，不是一个跑分数字：
+
+- `evals/paired_lab.py`：两个全新执行者，一个空库、一个合成学习库，跑同一批任务；只记录任务匹配差异，**不**声称为业务收益。
+- `evals/independent_lab.py`：任务逐轮揭示、答案封存，预留任务由另一个执行者处理。
+- `evals/simulation_lab.py`：多轮学习、纠偏、项目隔离、预算和崩溃恢复，外加判定器的错误负对照。
+
+自己跑：
+
+```bash
+python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
+```
+
+53 个测试，不联网，不调模型。
+
+## 设计约束
+
+- **写入必须显式授权。** 沉默不算同意；公开克隆默认只读。
+- **inbox 只追加。** 原始事件不覆盖，状态由事件派生并带 revision。
+- **单写者。** 每次提交都过锁和 revision；崩溃遗留的锁必须由确认无写进程的人手工清理。
+- **不静默自我修改。** 不重写自己的规则、宿主的规则或平台记忆。
+- **天然可迁移。** 一个目录，`data/` 装下全部；删掉 `data/` 不留痕迹。
+
+## 限制
+
+- 检索是词匹配，不是向量。确定、免费，但字面——换个说法的同义表达会漏。
+- 单用户、文件式。不是多租户，不是服务，不做跨机最终一致。
+- 不会自动捕获。智能体必须主动调 `learn`；忘了调，判断就丢了。
+- 文档以中文为主，英文文档是翻译中的版本。
+
+## 许可
+
+MIT，见 [LICENSE](LICENSE)。
+
+内部设计与完整操作手册：[docs/handbook.md](docs/handbook.md)。

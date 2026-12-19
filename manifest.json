@@ -1,0 +1,40 @@
+{
+  "mode": "public",
+  "version": {
+    "skill_version": "0.6.2",
+    "data_schema_version": 1
+  },
+  "data_revision": null,
+  "files": {
+    "intent-memory/README.md": "af1f894a040175a6ee46d50812508d0d3d2b4cab763dbc4fd419108305e8481e",
+    "intent-memory/SKILL.md": "46bd4682ae7de8856302a196a6923bda3d8341e5c15ee2e5ee99f55ad8734d64",
+    "intent-memory/evals/evals.json": "a345ece4663adb25c50fff0b54735b0c41b96c08700409b928798713ccf26c10",
+    "intent-memory/evals/independent_lab.py": "2a6e963ac351b732cf953becbe94beb13a191c4a4ee90f6bae3eb3e7e948bbe8",
+    "intent-memory/evals/paired_lab.py": "b4b601d01f77a0aee2b6227b3c426ad4b3936e3ab250b2c9a672295ebac1446e",
+    "intent-memory/evals/simulation_lab.py": "be95f8a7f26ee1e9ae6c9c7704cab0ad9330241e9fbfc36fb41950c6c3ce890d",
+    "intent-memory/evals/test_capabilities.py": "2303b25402f57d43dc60238538cd77f076d4cd6eb90db2fa6a580b6163679d78",
+    "intent-memory/evals/test_intent.py": "921d8f304376ea87fc6b04bef61b8100a64dbd552a9d96de7176d937c7093678",
+    "intent-memory/version.json": "f5771da4b24e3c66e82a6a75c97d0992a3421c4b11f8319cf07dc8aadca36b71",
+    "intent-memory/references/capabilities.md": "75c67eb01ecf88625582441ae83c8f4e6b613acad29bd131618de246400d8a6b",
+    "intent-memory/references/collaboration.md": "e2e5d97b60cc3d24388399749ccdb5956075192e00de9c218f3e38e29950d767",
+    "intent-memory/references/decision-policy.md": "f7ac730e6e038d4cf3f99e81ce2b4cbcbdd37044502636788021cc21de92ea07",
+    "intent-memory/references/efficiency.md": "25e661f7afc0d4b5ed7913adf078c73bda3a11a1ab95bc71214e80c4f76f1b54",
+    "intent-memory/references/learning-agent.md": "301336b4f65ecfa614c2409f28c14e94bceedcfe61ae9b14c955576a3b9c23c1",
+    "intent-memory/references/learning-policy.md": "df84ea692d0174ac20f87c8d5d9948a4c97881817577011abc6d7d8342b329b4",
+    "intent-memory/references/portability.md": "2fb4d5b54f0731d33c799b36a6b5e160580f88c829aa430420075bb8a98ef288",
+    "intent-memory/references/simulation.md": "fc7681951b4ec836445414cdf196bb68c8338da4a16f1a05aa41728fc4aa0e6f",
+    "intent-memory/references/ui-collaboration.md": "789105e4e438bbb0a29ca756a82231ce534696fff88a7bce34c7c1f5842767aa",
+    "intent-memory/templates/authorization.json": "d08860cfb02e530cc76aad0cca58b748bfb069470226ee082d8300b4fa16db91",
+    "intent-memory/templates/capability-module.json": "0acfe04aaf2ec47d5d1923bfbc80fb2264867c5401950ed0bd1c02a70873c3c5",
+    "intent-memory/templates/capability-pitfall.json": "ee8d20fb5caf4907019d4a921ac486501886763c3d3566f1d421daa436d43b92",
+    "intent-memory/templates/capability-use.json": "947d809efec5b926b83c3d010f7460415bec0107f35d332b2324da086a5b02a6",
+    "intent-memory/templates/capability-workflow.json": "6b9c710d41e48d8818858719b546ddea5daf1e1f5322a1a50ef53180f741ee33",
+    "intent-memory/templates/capability.json": "2491ca82c104365add104e1f9cd4d8652e7dbc432b93a043f84922542e62e56c",
+    "intent-memory/templates/feedback.json": "2ef8d09801efb40fa088f8b5144b0d2961e4ebf873f2d2a6364dc58b62a45613",
+    "intent-memory/templates/learning-handoff.json": "89985e5765362dd9dc6babbd2e6d67aa0073ad25d8aa875911ba737d8eb8b5b5",
+    "intent-memory/templates/learning-receipt.json": "15279b8249d5c660e09255e646b4991fba5663b08acf15731bb0f246e271a4ab",
+    "intent-memory/templates/outcome.json": "f9b10bd7121a02af48d1240d0473407adbeeae1ec34b7b85c45ff249b2a625d4",
+    "intent-memory/scripts/capabilities.py": "6ba326d76e3cb2513dab82fb1934b5fa216f8f248aea46a69a4f53fc2daeb987",
+    "intent-memory/scripts/intent.py": "140cbed77c109f795e1197dec6c26149051fe24296ddf405b3b243168efb7c81"
+  }
+}

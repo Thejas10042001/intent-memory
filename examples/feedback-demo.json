@@ -1,0 +1,18 @@
+{
+  "kind": "preference",
+  "operation": "upsert",
+  "scope": "project",
+  "project_id": "demo-product",
+  "statement": "审批进度在列表中直接可见，不进入详情页才显示",
+  "reason": "用户说明日常处理量大，需要一眼识别待处理项；更深的业务原因未表达，记为 unknown",
+  "conditions": ["日常审批列表的批量处理场景"],
+  "exclusions": ["不推广到其他项目", "移动端窄屏另行验证"],
+  "source": {
+    "type": "explicit_user",
+    "reference": "2026-12-18 会话 · 列表改版",
+    "quote": "这个列表上要直接看见审批到哪一步了。"
+  },
+  "status": "active",
+  "supersedes": null,
+  "target": null
+}

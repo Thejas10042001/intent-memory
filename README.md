@@ -1,0 +1,135 @@
+# intent-memory
+
+**Agent memory that remembers *why* — not just *what*.**
+
+Most memory layers store facts and preferences: *"the user prefers Postgres."* They fall apart the moment you ask something that actually decides a task:
+
+- Why did we drop Vercel last month?
+- What did we agree counts as "done" for this screen?
+- Is that call still valid now that we moved to a monorepo?
+- We hit this exact bug before — what did fixing it break?
+
+intent-memory stores **judgments** instead: a decision, the reason it was made, the scope it applies to, the exceptions, and the evidence that proved it — with an explicit history of what superseded what. Then it hands the relevant ones back to your coding agent before it starts work.
+
+No service. No database. No embeddings. No API calls. Python standard library only.
+
+---
+
+## The shape of a record
+
+```json
+{
+  "kind": "preference",
+  "scope": "project",
+  "project_id": "demo-product",
+  "statement": "审批进度要在列表里直接可见，不点进详情",
+  "reason": "用户明确说日常要快速识别待处理项；原始原因未表达，标为 unknown",
+  "conditions": ["日常审批处理场景"],
+  "exclusions": ["不推广到其他项目"],
+  "source": {
+    "type": "explicit_user",
+    "reference": "2026-12-18 会话",
+    "quote": "这个列表上要直接看见审批到哪一步了。"
+  },
+  "supersedes": null,
+  "status": "active"
+}
+```
+
+`reason` and `source.quote` are mandatory. A conclusion without a reason is not a judgment, it is a guess — and this tool refuses to store guesses as authority. Unknown reasons are stored as `unknown` rather than invented.
+
+## 60 seconds
+
+```bash
+git clone https://github.com/<you>/intent-memory.git
+cd intent-memory
+python -X utf8 scripts/intent.py init
+```
+
+Writes are off by default. Turn them on with your own authorization record:
+
+```bash
+cp templates/authorization.json data/authorization.json
+# set enabled=true, source=<session or task id>, quote=<what the user actually said>
+```
+
+Then:
+
+```bash
+# 1. register the project scope
+python -X utf8 scripts/intent.py project \
+  --id demo-product --name "Demo Product" \
+  --intent "审批流程后台" --expected-revision 0
+
+# 2. save a judgment (checked for duplicates first)
+python -X utf8 scripts/intent.py assess --input examples/feedback-demo.json
+python -X utf8 scripts/intent.py learn  --input examples/feedback-demo.json --expected-revision 1
+
+# 3. before the next task, ask what already applies
+python -X utf8 scripts/intent.py brief --project demo-product --query "审批 列表 状态"
+```
+
+`brief` returns the statements, conditions and exceptions in scope under a character budget — not a wall of text. `show --id <event>` is what expands the reason and the original quote, so reasons stay one step away rather than bloating every prompt.
+
+## Commands
+
+| Command | What it answers |
+|---|---|
+| `brief` | What already applies to this task, within budget? |
+| `show` | Why was this decided, by whom, with what evidence? |
+| `assess` | Is this new input a duplicate, a variant, or a conflict? |
+| `learn` | Commit a new judgment, atomically, under revision control |
+| `review` | Did this specific event actually get applied? |
+| `outcome` | Did the reused judgment hold up in practice? |
+| `assets` | Which verified modules / pitfalls / workflows are reusable? |
+
+## Why not just use an existing memory layer
+
+| | intent-memory | Mem0 | Zep | Letta | agent-decision-memory |
+|---|---|---|---|---|---|
+| Unit stored | judgment + reason + scope + exceptions | facts, preferences | temporal facts | agent-edited memory files | ADR records |
+| Answers "why not X" | yes | no | partial | depends on what the agent wrote | yes |
+| Explicit supersede chain | yes | partial (Dream, background) | yes (bi-temporal) | yes (git history) | yes |
+| Acceptance evidence attached | yes | no | no | no | linked to tests |
+| Runtime | local files, stdlib | service / vector store | graph DB | its own runtime | repo-local markdown |
+| Network calls | none | yes | yes | yes | none |
+| Ships A/B evaluation harness | yes | vendor benchmarks | vendor benchmarks | no | no |
+
+This is a narrower tool than a memory platform, and deliberately so. If you need multi-tenant semantic recall over millions of documents, use Mem0 or Zep. If what keeps costing you is re-deciding settled questions, this is the layer those tools do not cover.
+
+## Evidence, not claims
+
+The repository ships the harness, not a leaderboard number:
+
+- `evals/paired_lab.py` — two fresh executors, one on an empty store and one on a synthetic learned store, same task inventory. Differences in task matching are recorded; they are **not** claimed as business value.
+- `evals/independent_lab.py` — tasks revealed round by round, answers sealed, a separate executor handles the held-out work.
+- `evals/simulation_lab.py` — multi-round learning, correction, project isolation, budget, and crash recovery, plus negative controls for the judge.
+
+Run them yourself:
+
+```bash
+python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
+```
+
+53 tests, no network, no model calls.
+
+## Design commitments
+
+- **Writes require explicit authorization.** Silence is not consent; a public clone starts read-only.
+- **Append-only inbox.** Raw events are never overwritten; state is derived and revisioned.
+- **Single writer.** Lock + revision check on every commit; a crashed lock must be cleared by a human who has verified no writer is alive.
+- **No silent self-modification.** The tool never rewrites its own rules, the host's rules, or platform memory.
+- **Portable by construction.** One directory, `data/` holds everything; delete `data/` and nothing is left behind.
+
+## Limits
+
+- Retrieval is keyword matching, not embeddings. Deterministic and free, but literal — synonyms in a different language will miss.
+- Single user, file-based. Not multi-tenant, not a service, not eventually consistent across machines.
+- Nothing is captured automatically. The agent has to call `learn`; forgetting to call it means the judgment is lost.
+- Documentation is Chinese-first; the English docs are a translation in progress.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+Internal design notes and the full operating handbook: [docs/handbook.md](docs/handbook.md).
