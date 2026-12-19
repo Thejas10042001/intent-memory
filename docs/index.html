@@ -1,272 +1,535 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>intent-memory — evidence</title>
-<meta name="description" content="Agent memory that remembers why. Reproducible evaluation results, no vendor numbers.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>intent-memory — 记得为什么，而不只是结论</title>
+<meta name="description" content="Agent 的记忆不该只留结论。intent-memory 把判断连同理由、原话、例外与验收绑定一起存下来，写之前递到模型眼前。零依赖、只读 MCP、60 个测试、100/100 checks。">
+<meta name="theme-color" content="#07060d">
+<link rel="canonical" href="https://leongaooo.github.io/intent-memory/">
+<meta property="og:title" content="intent-memory — 记得为什么">
+<meta property="og:description" content="把判断连同理由、原话、例外一起存下来；写之前递到模型眼前。">
 <style>
   :root{
-    --bg:#0b0c0e; --panel:#111317; --line:#1f2329; --ink:#e8e6e1; --dim:#8b9098;
-    --acc:#c8ff3d; --warn:#ffb347;
+    --bg:#07060d; --bg2:#0c0a16; --panel:#100d1e; --line:#221d3a;
+    --ink:#f2f0ff; --dim:#9a95b8; --mute:#6b6590;
+    --violet:#7a5cff; --cyan:#2de2ff; --lime:#c9ff3d; --red:#ff3b6b; --amber:#ffb347;
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{
     margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    -webkit-font-smoothing:antialiased;
+    font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:64px 64px;opacity:.28;
-    mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%);
-    -webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%);
+  ::selection{background:rgba(122,92,255,.45);color:#fff}
+  #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+  .glowbg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(50% 40% at 15% -5%,rgba(122,92,255,.28),transparent 70%),
+      radial-gradient(45% 35% at 90% 8%,rgba(45,226,255,.14),transparent 70%),
+      radial-gradient(60% 45% at 50% 110%,rgba(201,255,61,.08),transparent 70%);
   }
-  .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 24px 96px}
-  header{padding:96px 0 56px;border-bottom:1px solid var(--line)}
-  .kicker{font:12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px 72px}
+  a{color:inherit}
+  .k{font:11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:88px 0 48px;position:relative;overflow:hidden}
+  .scrollcue{
+    display:flex;align-items:center;gap:9px;margin-top:40px;
+    font:11px/1 var(--mono);letter-spacing:.2em;color:#57517a;text-transform:uppercase;
+  }
+  .scrollcue::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,#57517a,transparent)}
+  .hero > *{position:relative;z-index:1}
+  .tag{
+    align-self:flex-start;
+    display:inline-flex;align-items:center;gap:10px;font:12px/1 var(--mono);letter-spacing:.14em;
+    color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:rgba(16,13,30,.6);
+    backdrop-filter:blur(6px);
+  }
+  .tag .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
   h1{
-    font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:22px 0 18px;font-weight:650;
+    font-size:clamp(38px,8.6vw,86px);line-height:1.06;letter-spacing:-.035em;font-weight:750;
+    margin:26px 0 0;text-wrap:balance;
   }
-  h1 em{font-style:normal;color:var(--acc)}
-  .lede{font-size:19px;color:var(--dim);max-width:56ch;margin:0}
-  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-  .pill{font:12px/1 var(--mono);padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--dim)}
-  .pill b{color:var(--ink);font-weight:600}
-  section{padding:56px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:24px;letter-spacing:-.02em;margin:0 0 10px;font-weight:620}
-  .sub{color:var(--dim);margin:0 0 28px;max-width:62ch}
-  .grid{display:grid;gap:14px}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .num{font:600 38px/1 var(--mono);letter-spacing:-.03em;color:var(--acc)}
-  .num small{font-size:15px;color:var(--dim);letter-spacing:0;margin-left:6px}
-  .cap{color:var(--dim);font-size:13px;margin-top:10px}
-  table{width:100%;border-collapse:collapse;font-size:14.5px}
-  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font:12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
-  td code{font:13px/1.4 var(--mono);color:var(--ink)}
-  .yes{color:var(--acc)}
-  .no{color:var(--dim)}
+  h1 .glow{
+    background:linear-gradient(96deg,var(--violet) 0%,#b39bff 38%,var(--cyan) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 34px rgba(122,92,255,.45));
+  }
+  .lede{font-size:clamp(17px,2.3vw,21px);line-height:1.78;color:#c6c1e0;max-width:44ch;margin:26px 0 0;text-wrap:pretty}
+  .lede b{color:#fff;font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 0}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    font-size:17px;font-weight:650;letter-spacing:.01em;padding:16px 24px;border-radius:14px;
+    border:1px solid transparent;transition:transform .18s ease,box-shadow .25s ease,background .25s;
+    will-change:transform;
+  }
+  .btn:active{transform:translateY(1px) scale(.995)}
+  .btn.primary{
+    background:linear-gradient(180deg,#9b83ff,#6a4bf0);color:#fff;
+    box-shadow:0 10px 34px -10px rgba(122,92,255,.9),inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .btn.primary:hover{box-shadow:0 16px 44px -10px rgba(122,92,255,1),inset 0 1px 0 rgba(255,255,255,.3)}
+  .btn.ghost{background:rgba(255,255,255,.03);border-color:#2c2550;color:#d9d4f2}
+  .btn.ghost:hover{background:rgba(255,255,255,.06)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:30px 0 0;font:12px/1.6 var(--mono);color:var(--mute)}
+  .meta i{font-style:normal;color:var(--lime)}
+
+  section{padding:72px 0;border-top:1px solid var(--line);position:relative}
+  h2{font-size:clamp(26px,5vw,40px);line-height:1.2;letter-spacing:-.025em;margin:14px 0 12px;font-weight:720;text-wrap:balance}
+  .sub{color:var(--dim);max-width:52ch;margin:0 0 32px;font-size:16.5px}
+  .sub b{color:#e6e2ff}
+
+  /* ---------- record card ---------- */
+  .split{display:grid;gap:28px}
+  @media(min-width:860px){.split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}}
+  .rec{
+    position:relative;border-radius:20px;padding:26px 24px;
+    background:linear-gradient(165deg,rgba(122,92,255,.13),rgba(16,13,30,.9) 42%),var(--panel);
+    border:1px solid #2b2450;
+    box-shadow:0 30px 80px -40px rgba(122,92,255,.7),inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .rec::before{
+    content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+    background:linear-gradient(120deg,rgba(45,226,255,.10),transparent 40%);
+  }
+  .rec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .rec-h .id{font:11px/1 var(--mono);color:var(--mute);letter-spacing:.1em}
+  .badge{font:11px/1 var(--mono);padding:6px 9px;border-radius:6px;background:rgba(201,255,61,.12);color:var(--lime);border:1px solid rgba(201,255,61,.3)}
+  .fld{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;padding:13px 0;border-top:1px dashed #2a2448}
+  .fld:first-of-type{border-top:0}
+  .fld .lbl{font:11px/1.9 var(--mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+  .fld .val{font-size:16px;line-height:1.62;color:#e7e3ff}
+  .fld .val.q{color:#ffe7a3}
+  .fld .val em{font-style:normal;color:var(--dim);font-size:14px;display:block;margin-top:2px}
+  .fld .val .x{color:#ff9bb0}
+  .anno{color:var(--dim);font-size:15.5px;line-height:1.8}
+  .anno p{margin:0 0 14px}
+  .anno b{color:#fff}
+  .anno .hl{color:var(--cyan)}
+
+  /* ---------- intercept ---------- */
+  .night{
+    border:1px solid #2a2450;border-radius:22px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(20,16,38,.9),rgba(9,7,17,.95));
+  }
+  .night .top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #221d3a;font:11.5px/1 var(--mono);color:var(--mute);letter-spacing:.08em}
+  .night .top .sig{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+  .night .body{padding:26px 22px 30px}
+  .beat{display:grid;grid-template-columns:34px 1fr;gap:16px;padding:16px 0;position:relative}
+  .beat + .beat::before{content:"";position:absolute;left:16px;top:-4px;height:16px;width:1px;background:#2c2550}
+  .beat .n{
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    font:600 13px/1 var(--mono);color:#cbbdff;background:rgba(122,92,255,.14);border:1px solid #3a2f6b;
+  }
+  .beat .t{font:11px/1 var(--mono);color:var(--mute);letter-spacing:.1em;margin-bottom:7px}
+  .beat p{margin:0;font-size:16.5px;line-height:1.72;color:#dcd7f5}
+  .say{color:#ff9bb0;text-decoration:line-through;text-decoration-color:rgba(255,155,176,.5)}
+  .quote{
+    display:block;margin:12px 0 0;padding:16px 18px;border-radius:14px;
+    background:rgba(255,231,163,.06);border-left:3px solid #ffd166;color:#ffe9b0;
+    font-size:17.5px;line-height:1.7;min-height:56px;
+  }
+  .quote .cursor{display:inline-block;width:9px;height:19px;background:var(--lime);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .fixed{color:var(--lime);font-weight:650}
+  .nobody{margin:22px 0 0;font-size:clamp(22px,4.6vw,30px);font-weight:700;letter-spacing:-.02em}
+  .nobody span{color:var(--lime)}
+
+  /* ---------- numbers ---------- */
+  .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media(min-width:760px){.nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+  .num{
+    border:1px solid var(--line);border-radius:16px;padding:20px 18px;background:rgba(16,13,30,.7);
+    position:relative;overflow:hidden;
+  }
+  .num::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--violet),var(--cyan));opacity:.6}
+  .num .v{font:700 clamp(30px,6vw,42px)/1 var(--mono);letter-spacing:-.04em;color:#fff}
+  .num .v small{font-size:14px;color:var(--dim);letter-spacing:0;margin-left:4px;font-weight:500}
+  .num .c{color:var(--dim);font-size:13.5px;line-height:1.55;margin-top:10px}
   pre{
-    background:#0e1013;border:1px solid var(--line);border-radius:12px;padding:18px 18px;
-    overflow:auto;font:13px/1.7 var(--mono);color:#cfd3d8;margin:0
+    max-width:100%;
+    background:#0a0814;border:1px solid #241f40;border-radius:14px;padding:18px 18px;
+    overflow:auto;font:13px/1.85 var(--mono);color:#cfc9ea;margin:22px 0 0;
   }
-  pre .c{color:#5f666f}
-  .note{border-left:2px solid var(--warn);padding:12px 0 12px 16px;color:var(--dim);font-size:14.5px;margin:24px 0 0}
-  .note b{color:var(--ink)}
-  a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(200,255,61,.35)}
-  a:hover{border-bottom-color:var(--acc)}
-  /* takeover */
-  .take{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;margin:44px 0 0;padding:44px 40px 36px;
-        background:radial-gradient(120% 120% at 10% 0%,rgba(200,255,61,.05),transparent 55%),var(--panel)}
-  .take .blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
-  .take .b1{width:420px;height:300px;left:-80px;top:-120px;background:rgba(200,255,61,.16)}
-  .take .b2{width:360px;height:280px;right:-90px;bottom:-140px;background:rgba(89,213,224,.14)}
-  .take-in{position:relative;z-index:1}
-  .promo{font-size:clamp(19px,2.2vw,23px);line-height:1.78;margin:16px 0 0;color:#cfd2d6;max-width:60ch}
-  .promo .bad{color:#ff9b9b;text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(255,155,155,.55)}
-  .promo .good{color:var(--acc);font-weight:600}
-  .promo mark{background:rgba(200,255,61,.16);color:#eaffbe;padding:1px 5px;border-radius:5px;
-              box-shadow:0 0 26px -8px rgba(200,255,61,.65);box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .promo em{font-style:normal;color:var(--ink);border-bottom:1px dashed rgba(232,230,225,.35)}
-  .promo-en{font-size:13px;line-height:1.75;color:#6f747c;margin:16px 0 0;max-width:62ch}`n  .punch{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;font-weight:600;margin:22px 0 0;color:var(--ink)}
-  .applied{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-  .applied span{font:11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-  .applied code{font:12.5px/1.6 var(--mono);color:var(--ink);background:#0e1013;border:1px solid var(--line);border-radius:8px;padding:7px 11px}
-  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-  .g4 .num{font-size:32px}
-  footer{padding:56px 0 0;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
-  .stamp{font:12px/1.6 var(--mono);color:#5f666f}
-  @media (prefers-reduced-motion:no-preference){
-    .fade{opacity:0;transform:translateY(10px);animation:in .6s cubic-bezier(.2,.7,.3,1) forwards}
-    .fade:nth-child(2){animation-delay:.08s}.fade:nth-child(3){animation-delay:.16s}
-    @keyframes in{to{opacity:1;transform:none}}
+  pre .c{color:#5d5780}
+  pre .g{color:var(--lime)}
+  .note{color:var(--mute);font-size:13.5px;line-height:1.75;margin:16px 0 0}
+  .note a{color:#b9a8ff}
+
+  /* ---------- not the same ---------- */
+  .row{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:20px 0;border-top:1px solid var(--line);
+  }
+  @media(min-width:760px){.row{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}}
+  .row:first-of-type{border-top:0}
+  .row .what{font:11.5px/1.6 var(--mono);color:var(--mute);letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
+  .row .them{color:#8f89ad;font-size:15.5px;line-height:1.7}
+  .row .us{color:#e9e5ff;font-size:15.5px;line-height:1.7}
+  .row .them::before{content:"它们";display:block;font:10.5px/1 var(--mono);letter-spacing:.16em;color:#5f5880;margin-bottom:5px}
+  .row .us::before{content:"我们";display:block;font:10.5px/1 var(--mono);letter-spacing:.16em;color:rgba(201,255,61,.75);margin-bottom:5px}
+  .row .them,.row .us{font-size:16px}
+  
+
+  /* ---------- limits ---------- */
+  .limits{border:1px solid #3a2340;border-radius:18px;padding:24px 22px;background:rgba(255,59,107,.035)}
+  .limits h3{margin:0 0 14px;font-size:18px;letter-spacing:-.01em}
+  .limits ul{margin:0;padding:0;list-style:none}
+  .limits li{padding:12px 0;border-top:1px dashed #2e2340;color:#cfc9e6;font-size:15.5px;line-height:1.7;display:grid;grid-template-columns:22px 1fr;gap:10px}
+  .limits li:first-child{border-top:0}
+  .limits li::before{content:"—";color:var(--red)}
+  .limits code{font:12.5px/1.6 var(--mono);color:#ffb3c4}
+
+  /* ---------- install ---------- */
+  .inst{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:820px){.inst{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}}
+  .inst .box{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(16,13,30,.6);min-width:0}
+  .inst h4{margin:0 0 12px;font:12px/1 var(--mono);letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+  .inst pre{margin:0}
+
+  @media(max-width:560px){
+    .cta{flex-direction:column;align-items:stretch}
+    .btn{justify-content:center}
+  }
+  @media(max-width:640px){
+    pre{font-size:11.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+    .hero{padding:72px 0 40px}
+    .fld{grid-template-columns:56px minmax(0,1fr)}
+  }
+  footer{border-top:1px solid var(--line);padding:40px 0 0;display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:flex-start}
+  footer a{color:#b9a8ff;text-decoration:none;border-bottom:1px solid rgba(185,168,255,.3)}
+  footer a:hover{border-bottom-color:#b9a8ff}
+  footer .links{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}
+  footer .stamp{font:12px/1.8 var(--mono);color:#57517a;max-width:40ch}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  body.calm .reveal{opacity:1;transform:none;transition:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .quote .cursor{animation:none}
   }
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="glowbg" aria-hidden="true"></div>
+
 <div class="wrap">
 
-<header>
-  <div class="kicker">intent-memory · evidence page</div>
-  <h1>Memory that remembers<br><em>why</em>, not just what.</h1>
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="tag"><span class="dot"></span> intent-memory · MIT · v0.6.3</div>
+  <h1>它记得的不是结论，<br><span class="glow">是当初为什么。</span></h1>
   <p class="lede">
-    Fact stores answer “what did the user prefer”. They cannot answer “why did we drop it,
-    what did we accept as done, and is that still true now”. This page exists so you can check
-    that claim instead of trusting it.
+    丢给任何记忆库一句话，它都会还你「超时 8 秒」。<br>
+    真正救命的是后半句：<b>谁在三月那次雪崩后写的，什么情况下不适用。</b>
   </p>
-  <div class="pills">
-    <span class="pill"><b>MIT</b></span>
-    <span class="pill"><b>Python stdlib</b> only</span>
-    <span class="pill"><b>no</b> network calls</span>
-    <span class="pill"><b>no</b> embeddings</span>
-    <span class="pill"><b>60</b> tests</span>
-    <span class="pill"><a href="./playground.html" style="color:inherit;text-decoration:none"><b>playground →</b> 5 单 · 3 次刹车</a></span>
+  <div class="cta">
+    <a class="btn primary" href="#run">60 秒跑一遍 →</a>
+    <a class="btn ghost" href="./playground.html">进 playground，当一次它</a>
   </div>
+  <div class="meta">
+    <span><i>零依赖</i> Python stdlib</span>
+    <span><i>只读</i> MCP</span>
+    <span><i>可复跑</i> 100/100 checks</span>
+    <span><i>不联网</i> 无 embedding</span>
+  </div>
+  <div class="scrollcue">往下 · 一条判断长什么样</div>
 </header>
-<section class="take">
-  <div class="blob b1"></div><div class="blob b2"></div>
-  <div class="take-in">
-    <div class="kicker">一个晚上 · 第 1 单 · 23:41</div>
-    <p class="promo">
-      它准备把这句话发上线：<span class="bad">把接口超时从 5 秒调到 30 秒，最近老是超时</span>。<br>
-      落笔之前它查了一次，捞回来三月那次雪崩的复盘
-      <mark>“超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒”</mark>，
-      以及当时顺手写下的一条边界：<em>8 秒是上限，不是建议值</em>。<br>
-      于是它把动作改成了：<span class="good">超时不动，补一次带退避的重试</span>。
-    </p>
-    <p class="promo-en">
-      In English: it was about to raise a timeout to 30s; one query surfaced the post-mortem of a March outage — plus the boundary that came with it
-      — and the agent rewrote its own action before writing. Nobody was woken up.
-    </p>    <p class="punch">没有人被叫醒。</p>
-    <div class="applied">
-      <span>它主动应用的那条判断</span>
-      <code>接口超时 ≤ 8 秒 · 2026-03-11 雪崩复盘</code>
+
+<!-- ================= 一条判断 ================= -->
+<section id="record">
+  <div class="k">01 · record</div>
+  <h2>库里存的不是一句话，是一条能追溯的判断</h2>
+  <p class="sub">六个字段缺一不可。少任何一个，它就会在半年后变成一句没人敢改、也没人知道为什么的规矩。</p>
+
+  <div class="split">
+    <div class="rec reveal">
+      <div class="rec-h">
+        <span class="id">J-2026-03-11-timeout</span>
+        <span class="badge">active</span>
+      </div>
+      <div class="fld"><div class="lbl">判断</div><div class="val">接口超时上限 8 秒，不是建议值</div></div>
+      <div class="fld"><div class="lbl">理由</div><div class="val">三月雪崩：调到 30 秒，网关线程池被打满，11 分钟全站 5xx</div></div>
+      <div class="fld"><div class="lbl">原话</div><div class="val q">“超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。”<em>— 2026-03-11 复盘会，本人</em></div></div>
+      <div class="fld"><div class="lbl">例外</div><div class="val">内部离线任务不受此限；<span class="x">外部流量一律适用</span></div></div>
+      <div class="fld"><div class="lbl">替代链</div><div class="val">若确需更长：改为「8 秒上限 + 带退避重试」，<em>不是放宽上限</em></div></div>
+      <div class="fld"><div class="lbl">验收</div><div class="val">改动落库时附带一次压测截图；没有截图不允许标 verified</div></div>
+    </div>
+
+    <div class="anno reveal">
+      <p><b>为什么要有「原话」。</b> 摘要一定会走形。半年后有人问「8 秒是拍脑袋还是算过」，只有原话能回答；也只有原话能让他相信这不是某个人今天的偏好。</p>
+      <p><b>为什么要有「例外」。</b> 没有例外的规则会被当成万能；第一次被误用，团队就会把它整条删掉。</p>
+      <p><b>为什么要有「替代链」。</b> 只说「不许」，人就会绕。给出<span class="hl">同样安全但能解决问题</span>的那条路，规则才活得下去。</p>
+      <p><b>为什么「验收」必须绑证据。</b> 没有证据的 verified 等于没验证；这是库里唯一会拒绝写入的状态。</p>
     </div>
   </div>
 </section>
 
-<section>
-  <h2>这一晚它替你争回来的</h2>
-  <p class="sub">
-    这里的「它」始终是一个没有记忆的模型；替它把旧话递过去的那一下，才是 intent-memory。
-    同一批 5 单、同一条流水线。命中判定来自真实的 <code>assess</code>（可复跑）；返工分钟是演示设定，
-    页面上每一处都标了，不当成测量值。
-  </p>
-  <div class="grid g4">
-    <div class="card fade">
-      <div class="num">190<small>分钟</small></div>
-      <div class="cap">一晚省下的返工时间 · 3 单 × 各自返工时长（演示设定）</div>
-    </div>
-    <div class="card fade">
-      <div class="num">3<small>→ 0 单</small></div>
-      <div class="cap">本来会返工的单数 → 落笔前被改写的单数</div>
-    </div>
-    <div class="card fade">
-      <div class="num">5<small>/ 5</small></div>
-      <div class="cap">每单落笔前都查过 · 打断你的次数：0</div>
-    </div>
-    <div class="card fade">
-      <div class="num">—</div>
-      <div class="cap">结果满意度：还没有真实用户样本，这里不编数字</div>
+<!-- ================= 拦截现场 ================= -->
+<section id="night">
+  <div class="k">02 · the moment it pays off</div>
+  <h2>它生效的那一秒，是在落笔之前</h2>
+  <p class="sub">不是搜给你看，也不是提醒你一句。是它自己要动手了，<b>在写下去之前</b>被自己的旧判断拦住，然后改了动作。</p>
+
+  <div class="night reveal">
+    <div class="top"><span class="sig"></span> 23:41 · 订单服务 · agent 正在执行「修复超时」</div>
+    <div class="body">
+      <div class="beat">
+        <div class="n">1</div>
+        <div><div class="t">它准备写的</div>
+          <p><span class="say">把接口超时从 5 秒调到 30 秒，最近老是超时</span></p></div>
+      </div>
+      <div class="beat">
+        <div class="n">2</div>
+        <div><div class="t">落笔前查了一次 · 12ms</div>
+          <p>捞出 2026-03-11 的雪崩复盘，和当时顺手写下的边界：</p>
+          <blockquote class="quote" id="quote"><span class="cursor"></span></blockquote></div>
+      </div>
+      <div class="beat">
+        <div class="n">3</div>
+        <div><div class="t">动作被改写</div>
+          <p>超时不动，改为 <span class="fixed">补一次带退避的重试</span>。同一个问题，不再拿网关的命去换。</p></div>
+      </div>
+      <div class="beat">
+        <div class="n">4</div>
+        <div><div class="t">结果</div>
+          <p>凌晨没有人被叫醒。第二天也没人知道发生过这件事。</p></div>
+      </div>
     </div>
   </div>
+  <p class="nobody">这就是<span>没人被叫醒</span>的那一晚。</p>
+  <p class="note">想自己按一次？<a href="./playground.html">playground 里 5 单、3 次刹车</a>，你可以选当它，也可以选当「没装的它」。</p>
 </section>
 
-<section>
-  <h2>What was actually run</h2>
-  <p class="sub">
-    The simulation lab builds synthetic projects in a temp directory, exercises the real CLI and
-    store, and scores each trial against the scenario author's own contract — not against search
-    relevance, and not against a model's self-report.
-  </p>
-  <div class="grid g3">
-    <div class="card fade">
-      <div class="num">100<small>/ 100</small></div>
-      <div class="cap">checks passed · 5 seeds × 20 checks · 0 failed, 0 errored</div>
-    </div>
-    <div class="card fade">
-      <div class="num">4.2<small>s</small></div>
-      <div class="cap">wall clock for all five trials on one laptop core</div>
-    </div>
-    <div class="card fade">
-      <div class="num">0<small>→ 5</small></div>
-      <div class="cap">cold store recalls 0 target judgments; learned store recalls 5 of 5</div>
-    </div>
+<!-- ================= 数字 ================= -->
+<section id="run">
+  <div class="k">03 · measured, not claimed</div>
+  <h2>页面上的每个数字，你都能自己跑出来</h2>
+  <p class="sub">没有 API key，没有模型调用，不联网。跑不通就是我们的 bug，值得开 issue。</p>
+
+  <div class="nums">
+    <div class="num reveal"><div class="v" data-n="60">0</div><div class="c">个单测，全过<br>零依赖，纯 stdlib</div></div>
+    <div class="num reveal"><div class="v" data-n="100" data-suffix="/100">0</div><div class="c">checks passed<br>5 组种子 × 20 项攻击</div></div>
+    <div class="num reveal"><div class="v" data-n="4.2" data-dec="1"><small>s</small></div><div class="c">五轮全跑完<br>单核笔记本</div></div>
+    <div class="num reveal"><div class="v" data-n="0">0</div><div class="c">冷库能召回的目标判断<br>learn 之后 5 / 5</div></div>
   </div>
-  <p class="note">
-    <b>What this does not claim.</b> These are synthetic scenarios, not model agents.
-    The lab reports <code>synthetic_only: true</code> and <code>model_agents_evaluated: false</code>
-    in its own output. It proves the store and retrieval behave as specified under correction,
-    budget pressure, crash injection and concurrent writers. It does not prove your agent will
-    make better product decisions. It also does not run an agent-behaviour placebo — the report
-    says so itself: <code>improvement_over_cold: existence_only</code>. The distractor check only
-    shows that length alone cannot manufacture a hit.
-  </p>
-</section>
 
-<section>
-  <h2>The 20 checks, by what they break</h2>
-  <p class="sub">Each trial attacks a different failure mode. All five seeds must pass all of them.</p>
-  <table>
-    <thead><tr><th>Failure mode</th><th>What the trial forces</th></tr></thead>
-    <tbody>
-      <tr><td>Unconsented writes</td><td><code>fresh_install_read_only</code> — a clean clone refuses to learn until authorization exists</td></tr>
-      <tr><td>Duplicate decisions</td><td><code>same_feedback_idempotent</code> — the same input twice produces one judgment</td></tr>
-      <tr><td>Corrections that don't retire</td><td><code>correction_retires_old_rule</code> — a superseding decision removes the old one from retrieval</td></tr>
-      <tr><td>Silent omission</td><td><code>budget_never_hides_omission</code> — hitting the character budget must say so, never drop a rule quietly</td></tr>
-      <tr><td>Lost exceptions</td><td><code>expand_retains_exceptions</code> — expanding a summary keeps scope and exclusions intact</td></tr>
-      <tr><td>Crash mid-commit</td><td><code>injected_commit_failure_observed</code> + <code>failed_commit_preserves_pending</code> + <code>recovery_reuses_event</code></td></tr>
-      <tr><td>Concurrent writers</td><td><code>concurrent_writer_rejected</code> — second writer is refused, not merged</td></tr>
-      <tr><td>A judge that agrees with everything</td><td><code>oracle_negative_controls</code> — 3 wrong answers injected, 3 caught</td></tr>
-      <tr><td>Length mistaken for content</td><td><code>equal_length_distractors_keep_recall</code> — five same-length unrelated rules are added; the target must still be the thing recalled, so the 0 → 5 delta cannot be a prompt-length effect</td></tr>
-      <tr><td>Unproven “verified” claims</td><td><code>unproven_verified_rejected</code> — you cannot mark something verified without evidence</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section>
-  <h2>Reproduce it</h2>
-  <p class="sub">No API key, no model, no network. Three commands, and the report refuses to overwrite an existing file so evidence stays intact.</p>
-<pre><span class="c"># 1. the unit and integration suite</span>
+<pre class="reveal"><span class="c"># 1. 测试套件（约 5 秒）</span>
 git clone https://github.com/leongaooo/intent-memory &amp;&amp; cd intent-memory
-python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
+python -X utf8 -m unittest discover -s evals -p "test_*.py"
 
-<span class="c"># 2. the synthetic lab — this page's numbers</span>
+<span class="c"># 2. 跑出这页的数字（合成实验，会拒绝覆盖已有文件）</span>
 python -X utf8 evals/simulation_lab.py --seeds "11,29,47,53,71" --output /tmp/sim.json
-
-<span class="c"># 3. inspect the machine-readable verdict</span>
-python -c "import json;d=json.load(open('/tmp/sim.json'));print(d['summary'],d['synthetic_only'],d['model_agents_evaluated'])"</pre>
+python -c "import json;d=json.load(open('/tmp/sim.json'));print(d['summary'])"</pre>
+  <p class="note">它自己会声明边界：<code>synthetic_only: true</code>、<code>model_agents_evaluated: false</code>、<code>improvement_over_cold: existence_only</code>。合成场景证明的是「存储在纠错、预算、崩溃、并发下守不守约」，不是「你的 agent 会变聪明」。<a href="./evidence.html">完整证据与 20 项攻击清单 →</a></p>
 </section>
 
-<section>
-  <h2>Three labs, three different questions</h2>
-  <table>
-    <thead><tr><th>Lab</th><th>Question</th><th>What it refuses to claim</th></tr></thead>
-    <tbody>
-      <tr><td><code>simulation_lab</code></td><td>Does the store obey its own contract under correction, budget, crash and concurrency?</td><td>Model quality. Runs offline; flags <code>synthetic_only</code>.</td></tr>
-      <tr><td><code>paired_lab</code></td><td>With answers sealed, does a learned store change task matching for the same task set?</td><td>Long-term causal benefit. before/after share tasks — only the store differs.</td></tr>
-      <tr><td><code>independent_lab</code></td><td>Does a separately-run executor still land the held-out task?</td><td>Anything the sealed-answer protocol cannot verify.</td></tr>
-    </tbody>
-  </table>
-  <p class="note">
-    We publish the harness, not a leaderboard line. If the numbers here ever stop reproducing on
-    your machine, that is a bug in this project and worth an issue.
-  </p>
+<!-- ================= 不是一类 ================= -->
+<section id="diff">
+  <div class="k">04 · category</div>
+  <h2>它和 mem0 / Zep 不是一类东西</h2>
+  <p class="sub">它们解决「记得住」；我们解决「敢不敢按它动手」。同一句话，两边存下来的东西根本不是一回事。</p>
+
+  <div class="row reveal"><div class="what">存什么</div><div class="them">事实、偏好、会话摘要</div><div class="us">判断 + 理由 + 原话 + 例外 + 替代链 + 验收绑定</div></div>
+  <div class="row reveal"><div class="what">怎么找回</div><div class="them">向量相似度，换一种说法也能命中</div><div class="us">词项与原话对齐，可解释、可复算；<b>换说法会漏，这是已知代价</b></div></div>
+  <div class="row reveal"><div class="what">谁做决定</div><div class="them">召回结果直接进上下文，模型自己看着办</div><div class="us">只递到眼前，不替它决定；写入先过授权与项目闸</div></div>
+  <div class="row reveal"><div class="what">装不下时</div><div class="them">静默截断，没人知道少了什么</div><div class="us"><code>budget_exceeded</code> / <code>truncated_by</code> 必须一起报</div></div>
+  <div class="row reveal"><div class="what">怎么证明</div><div class="them">平台 dashboard 与商业口径</div><div class="us">60 个测试、100/100 checks，命令在页面上</div></div>
+
+  <p class="note">同行很能打：mem0 70.7k stars、$24M、自称 20 万开发者；cognee 34k、Letta 25.7k。我们 0 star、0 外部用户——差的是分发和实证，不是这一层的设计。差距自己列在<a href="https://github.com/leongaooo/intent-memory">仓库</a>里，不藏着。</p>
 </section>
 
-<section>
-  <h2>Install</h2>
-<pre>git clone https://github.com/leongaooo/intent-memory &amp;&amp; cd intent-memory
-python -X utf8 scripts/intent.py init
+<!-- ================= limits ================= -->
+<section id="limits">
+  <div class="k">05 · what it won't do</div>
+  <h2>它明确不做的事</h2>
+  <p class="sub">一个只有优点页面的项目，通常没有跑过真实场景。</p>
+  <div class="limits reveal">
+    <h3>公开的边界</h3>
+    <ul>
+      <li><span>不做语义召回。<code>“把超时调到 30 秒”</code> 命中；多六个字 <code>“最近老是超时”</code> 就命中不了（0.27 → 0.235）。这是词项匹配的代价，我们不假装没有。</span></li>
+      <li><span>不是托管服务，没有账号、没有团队协作，也没有图谱。单位是「一个项目」，不是「一个组织」。</span></li>
+      <li><span>不写你的仓库。MCP 是只读的，它只会把旧话递到模型面前。</span></li>
+      <li><span>没有真实用户样本之前，满意度那一格就写「—」。不编数字，也不拿点赞当证据。</span></li>
+    </ul>
+  </div>
+</section>
 
-<span class="c"># read-only MCP, so your agent can ask before it acts</span>
-claude mcp add intent-memory -- python -X utf8 "$PWD/scripts/mcp_server.py"</pre>
+<!-- ================= install ================= -->
+<section id="install">
+  <div class="k">06 · install</div>
+  <h2>装进你的 agent，只要两条命令</h2>
+  <div class="inst">
+    <div class="box reveal">
+      <h4>1 · 初始化</h4>
+<pre>git clone https://github.com/leongaooo/intent-memory
+cd intent-memory
+python -X utf8 scripts/intent.py init</pre>
+    </div>
+    <div class="box reveal">
+      <h4>2 · 接成只读 MCP</h4>
+<pre>claude mcp add intent-memory -- \
+  python -X utf8 "$PWD/scripts/mcp_server.py"</pre>
+      <p class="note">顺序不能反：init → 授权 → 建项目 → learn。写入闸会拒绝跳步，这是接入时真实撞到过的。</p>
+    </div>
+  </div>
 </section>
 
 <footer>
-  <div>
-    <a href="https://github.com/leongaooo/intent-memory">github.com/leongaooo/intent-memory</a> ·
-    <a href="https://github.com/leongaooo/intent-memory/blob/main/README.md">README</a> ·
+  <div class="links">
+    <a href="https://github.com/leongaooo/intent-memory">GitHub</a>
+    <a href="https://github.com/leongaooo/intent-memory/blob/main/README.zh-CN.md">README</a>
     <a href="https://github.com/leongaooo/intent-memory/blob/main/docs/handbook.md">handbook</a>
+    <a href="./playground.html">playground</a>
+    <a href="./evidence.html">评测证据</a>
   </div>
   <div class="stamp">
-    measured 2026-12-19 · commit ff2a393 · one Windows laptop, CPython 3.13<br>
-    synthetic · no model calls · raw report regenerable with the command above
+    数字复跑于 2026-12-19 · CPython 3.13 · 无模型调用<br>
+    synthetic lab，原始报告可用页面上的命令重新生成。
   </div>
 </footer>
 
 </div>
+
+<script>
+(function(){
+  var calm = /[?&]calm=1/.test(location.search) ||
+    (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (calm) document.body.classList.add('calm');
+
+  /* ---------- particles ---------- */
+  var cv = document.getElementById('fx');
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext('2d'), W=0, H=0, DPR=Math.min(window.devicePixelRatio||1, 2);
+    var pts = [], N = 62, mx=-9999, my=-9999, t=0, raf=null;
+    function size(){
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+    }
+    function seed(){
+      pts = [];
+      var n = window.innerWidth < 700 ? 34 : N;
+      for (var i=0;i<n;i++) pts.push({
+        x: Math.random()*W, y: Math.random()*H,
+        vx:(Math.random()-.5)*.16, vy:(Math.random()-.5)*.16,
+        r: Math.random()*1.6+.6, h: Math.random()<.28 ? 186 : 255
+      });
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      for (var i=0;i<pts.length;i++){
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x<-20) p.x=W+20; if (p.x>W+20) p.x=-20;
+        if (p.y<-20) p.y=H+20; if (p.y>H+20) p.y=-20;
+        // pointer repulsion
+        var dx=p.x-mx, dy=p.y-my, d2=dx*dx+dy*dy;
+        if (d2 < 14000 && d2 > 1){ var f=(14000-d2)/14000; p.x += dx/Math.sqrt(d2)*f*1.7; p.y += dy/Math.sqrt(d2)*f*1.7; }
+        for (var j=i+1;j<pts.length;j++){
+          var q=pts[j], ax=p.x-q.x, ay=p.y-q.y, dd=ax*ax+ay*ay;
+          if (dd < 12000){
+            var a=(1-dd/12000)*.30;
+            ctx.strokeStyle = 'rgba(122,92,255,'+a.toFixed(3)+')';
+            ctx.lineWidth = .7;
+            ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+          }
+        }
+        ctx.beginPath();
+        ctx.fillStyle = p.h===186 ? 'rgba(45,226,255,.75)' : 'rgba(180,160,255,.7)';
+        ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
+      }
+    }
+    function loop(){ t++; draw(); raf = requestAnimationFrame(loop); }
+    size(); seed();
+    if (calm){ draw(); } else { loop(); }
+    var rt;
+    window.addEventListener('resize', function(){
+      clearTimeout(rt);
+      rt = setTimeout(function(){ size(); seed(); if(calm) draw(); }, 150);
+    });
+    window.addEventListener('pointermove', function(e){ mx=e.clientX; my=e.clientY; }, {passive:true});
+    window.addEventListener('pointerleave', function(){ mx=my=-9999; });
+    document.addEventListener('visibilitychange', function(){
+      if (calm) return;
+      if (document.hidden){ cancelAnimationFrame(raf); }
+      else { cancelAnimationFrame(raf); loop(); }
+    });
+  }
+
+  /* ---------- reveal ---------- */
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window && !calm){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- count up ---------- */
+  function countUp(el){
+    var target = parseFloat(el.getAttribute('data-n'));
+    var dec = parseInt(el.getAttribute('data-dec')||'0',10);
+    var suffix = el.getAttribute('data-suffix')||'';
+    var small = el.querySelector('small');
+    if (calm || target === 0){ el.textContent = (target===0?'0':target.toFixed(dec)) + suffix; if(small) el.appendChild(small); return; }
+    var t0 = performance.now(), dur = 900;
+    function step(now){
+      var k = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-k,3);
+      el.textContent = (target*e).toFixed(dec) + suffix;
+      if (small) el.appendChild(small);
+      if (k<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var nums = [].slice.call(document.querySelectorAll('[data-n]'));
+  if ('IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ countUp(e.target); io2.unobserve(e.target); } });
+    }, {threshold:.5});
+    nums.forEach(function(n){ io2.observe(n); });
+  } else nums.forEach(countUp);
+
+  /* ---------- typewriter quote ---------- */
+  var quote = document.getElementById('quote');
+  var text = '“超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。”';
+  if (quote){
+    var cur = quote.querySelector('.cursor');
+    if (calm){ quote.textContent = text; }
+    else {
+      var started = false;
+      var run = function(){
+        started = true;
+        var i = 0;
+        (function tick(){
+          if (i <= text.length){
+            quote.textContent = text.slice(0,i);
+            quote.appendChild(cur);
+            i++;
+            setTimeout(tick, 26);
+          }
+        })();
+      };
+      if ('IntersectionObserver' in window){
+        var io3 = new IntersectionObserver(function(es){
+          es.forEach(function(e){ if(e.isIntersecting && !started){ run(); io3.disconnect(); } });
+        }, {threshold:.4});
+        io3.observe(quote);
+      } else run();
+    }
+  }
+})();
+</script>
 </body>
 </html>
-
-
-
-
-
-
-

@@ -23,7 +23,7 @@ python -X utf8 scripts/intent.py brief --project demo-product   # 已经有哪�
 
 想让智能体自己来问？一个配置文件就能挂上只读的 MCP 服务：[`examples/claude-code/`](examples/claude-code/)。写入仍然只走 CLI，而且必须先有授权文件——这是设计，不是不便。
 
-**这里的每个数字都能自己跑出来。** [证据页](https://leongaooo.github.io/intent-memory/)：20 项契约检查 × 5 个种子、60 个单测；报告里还有一段 `claims`，明说本项目**不**支持什么。
+**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、60 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
 
 **不想读，就想玩一下。** [演示页](https://leongaooo.github.io/intent-memory/playground.html)：先选你站哪边（你来把关、3 次刹车，或者它自己上、0 次刹车），然后无人值守的流水线今晚跑 5 单——调超时、降日志、改分页、升依赖、删分支，这些你大概今天也做过——你只有 3 次刹车。放过去它就上线，出事按分钟赔。命中与否来自真实 `assess`；返工分钟数是演示设定，页面上写明了。
 

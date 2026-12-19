@@ -23,7 +23,7 @@ python -X utf8 scripts/intent.py brief --project demo-product   # what already a
 
 Want the agent to ask on its own? One config file adds a read-only MCP server: [`examples/claude-code/`](examples/claude-code/). Writes still go through the CLI, and only with an authorization file — that is the point, not an inconvenience.
 
-**Every number here is reproducible.** [Evidence page](https://leongaooo.github.io/intent-memory/): 20 contract checks × 5 seeds, 60 unit tests, and a `claims` block in the report that states what this project does *not* support.
+**Every number here is reproducible.** [The project page](https://leongaooo.github.io/intent-memory/) shows what one stored judgment actually looks like and the moment it pays off; the [evidence page](https://leongaooo.github.io/intent-memory/evidence.html) has the 20 contract checks × 5 seeds, 60 unit tests, and a `claims` block in the report that states what this project does *not* support.
 
 **Or just play it.** [The playground](https://leongaooo.github.io/intent-memory/playground.html): pick a side first (you, with three brakes — or the model, with none), then an unattended pipeline runs five very ordinary tickets tonight — bump a timeout, quiet the logs, change a page size, upgrade a dependency, delete a branch — and you get three brakes. Let a decided one through and it ships, then comes back as rework minutes. Hit/miss comes from a real `assess` call on a store the lab builds; the rework minutes are a demo assumption and the page says so.
 
