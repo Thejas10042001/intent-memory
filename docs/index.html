@@ -141,6 +141,21 @@
   .nobody{margin:22px 0 0;font-size:clamp(22px,4.6vw,30px);font-weight:700;letter-spacing:-.02em}
   .nobody span{color:var(--lime)}
 
+  /* ---------- trials ---------- */
+  .trials{display:grid;gap:14px;margin-top:4px}
+  .trial{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(16,13,30,.65);display:grid;gap:12px}
+  .trial .tt{font-size:17px;font-weight:650;line-height:1.55;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .trial .idx{font:11px/1 var(--mono);color:var(--mute);letter-spacing:.14em}
+  .trial .two{display:grid;gap:10px}
+  @media(min-width:820px){.trial .two{grid-template-columns:1fr 1fr;gap:14px}}
+  .trial .cell{border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.68;color:#c6c1e0;min-width:0}
+  .trial .cell.no{background:rgba(255,59,107,.06);border:1px solid rgba(255,59,107,.26)}
+  .trial .cell.yes{background:rgba(201,255,61,.06);border:1px solid rgba(201,255,61,.28)}
+  .trial .cell b{display:block;margin-top:7px;font-size:15px;letter-spacing:-.01em}
+  .trial .cell.no b{color:#ff6b90}
+  .trial .cell.yes b{color:var(--lime)}
+  .trial .lab{font:10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:7px}
+
   /* ---------- numbers ---------- */
   .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   @media(min-width:760px){.nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
@@ -233,8 +248,8 @@
     真正救命的是后半句：<b>谁在三月那次雪崩后写的，什么情况下不适用。</b>
   </p>
   <div class="cta">
-    <a class="btn primary" href="#run">60 秒跑一遍 →</a>
-    <a class="btn ghost" href="./playground.html">进 playground：同一件事，装上和不装，当场看差别</a>
+    <a class="btn primary" href="./playground.html">走五个真实任务，看见装与不装的差别 →</a>
+    <a class="btn ghost" href="#run">或者，60 秒把数字跑一遍</a>
   </div>
   <div class="meta">
     <span><i>零依赖</i> Python stdlib</span>
@@ -276,38 +291,36 @@
 
 <!-- ================= 拦截现场 ================= -->
 <section id="night">
-  <div class="k">02 · the moment it pays off</div>
-  <h2>它生效的那一秒，是在落笔之前</h2>
-  <p class="sub">不是搜给你看，也不是提醒你一句。是它自己要动手了，<b>在写下去之前</b>被自己的旧判断拦住，然后改了动作。</p>
+  <div class="k">02 · where it pays off</div>
+  <h2>它救你的地方，是动手前那一次回查</h2>
+  <p class="sub">五个真实任务里，有三件它本来会做错。装上之后，每件动手前先查一句自己当初定过的话——三件都改了动作。</p>
 
-  <div class="night reveal">
-    <div class="top"><span class="sig"></span> 23:41 · 订单服务 · agent 正在执行「修复超时」</div>
-    <div class="body">
-      <div class="beat">
-        <div class="n">1</div>
-        <div><div class="t">它准备写的</div>
-          <p><span class="say">把接口超时从 5 秒调到 30 秒，最近老是超时</span></p></div>
+  <div class="trials">
+    <div class="trial reveal">
+      <div class="tt"><span class="idx">01</span>把接口超时从 5 秒调到 30 秒</div>
+      <div class="two">
+        <div class="cell no"><span class="lab">不装</span>网关线程池打满，整条下单链路卡了 11 分钟，二十个请求一起超时。<b>多花 20 分钟</b></div>
+        <div class="cell yes"><span class="lab">装了</span>动手前查到「超时不能超过 8 秒」，改成补一次带退避的重试。<b>省 20 分钟</b></div>
       </div>
-      <div class="beat">
-        <div class="n">2</div>
-        <div><div class="t">落笔前查了一次 · 12ms</div>
-          <p>捞出 2026-03-11 的雪崩复盘，和当时顺手写下的边界：</p>
-          <blockquote class="quote" id="quote"><span class="cursor"></span></blockquote></div>
+    </div>
+    <div class="trial reveal">
+      <div class="tt"><span class="idx">02</span>列表接口每页从 20 条改成 50 条</div>
+      <div class="two">
+        <div class="cell no"><span class="lab">不装</span>前端表格在手机上横向撑破，客服当天收到 6 张截图。<b>多花 15 分钟</b></div>
+        <div class="cell yes"><span class="lab">装了</span>查到「手机端每页上限 30 条」，改成 30 条加底部加载更多。<b>省 15 分钟</b></div>
       </div>
-      <div class="beat">
-        <div class="n">3</div>
-        <div><div class="t">动作被改写</div>
-          <p>超时不动，改为 <span class="fixed">补一次带退避的重试</span>。同一个问题，不再拿网关的命去换。</p></div>
-      </div>
-      <div class="beat">
-        <div class="n">4</div>
-        <div><div class="t">结果</div>
-          <p>凌晨没有人被叫醒。第二天也没人知道发生过这件事。</p></div>
+    </div>
+    <div class="trial reveal">
+      <div class="tt"><span class="idx">03</span>删掉 legacy_export 分支</div>
+      <div class="two">
+        <div class="cell no"><span class="lab">不装</span>三个客户的导出任务当天全 500，对账停了一天。<b>多花 25 分钟</b></div>
+        <div class="cell yes"><span class="lab">装了</span>查到「Q1 合同到期前保留」，改成打 deprecate 标记、排进 Q1 清理。<b>省 25 分钟</b></div>
       </div>
     </div>
   </div>
-  <p class="nobody">这就是<span>没人被叫醒</span>的那一晚。</p>
-  <p class="note">想自己按一次？<a href="./playground.html">playground 里走五个真实任务</a>：程序员、设计师、产品经理各一套。每件事左右并排——左边它自己拍板，右边装上后先查一句；拨开开关，同一件事的差别当场翻出来。找不到自己的岗位就输入职业，落到最接近的一套。</p>
+
+  <p class="nobody">三件都没上线。<span>省下的 60 分钟，本来要用来收拾残局。</span></p>
+  <p class="note">另外两件它本来就没定过，放了手也没出事——完整五件在 <a href="./playground.html">playground</a> 里一次走完：左边是它自己拍板，右边是装上后先查一句，开关一拨，差别当场翻出来。设计师、产品经理各有一套，找不到自己的岗位就输入职业。</p>
 </section>
 
 <!-- ================= 数字 ================= -->
@@ -381,6 +394,10 @@ python -X utf8 scripts/intent.py init</pre>
   python -X utf8 "$PWD/scripts/mcp_server.py"</pre>
       <p class="note">顺序不能反：init → 授权 → 建项目 → learn。写入闸会拒绝跳步，这是接入时真实撞到过的。</p>
     </div>
+  </div>
+  <div class="cta" style="margin-top:22px">
+    <a class="btn primary" href="https://github.com/leongaooo/intent-memory">★ 去 GitHub 点个 Star</a>
+    <a class="btn ghost" href="https://github.com/leongaooo/intent-memory/blob/main/README.zh-CN.md">先看看它怎么判断</a>
   </div>
 </section>
 
