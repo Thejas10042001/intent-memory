@@ -81,67 +81,32 @@
   .btn.pulse { animation: nudge .22s ease 2; }
   @keyframes nudge { 50% { transform: translateX(-5px); } }
 
-  /* ---------- 开场 ---------- */
-  .hero { padding: clamp(20px, 6vh, 78px) 0 0; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 14px;
-    letter-spacing: .16em; text-transform: uppercase; color: var(--cyan);
-    border: 1px solid rgba(45,226,255,.3); background: rgba(45,226,255,.07);
-    padding: 8px 16px; border-radius: 999px; box-shadow: 0 0 40px -18px rgba(45,226,255,.9);
+  /* ---------- 开场：任务简报（分步） ---------- */
+  .brief { display: none; max-width: 920px; padding: clamp(16px, 9vh, 108px) 0 0; }
+  .brief.on { display: block; animation: briefIn .5s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes briefIn { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-family: var(--mono); font-size: 14px; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
+  .meta span:first-child { color: var(--cyan); }
+  .meta i { font-style: normal; color: rgba(255,255,255,.2); }
+  .brief h1 { margin: 26px 0 0; font-size: clamp(38px, 5vw, 74px); line-height: 1.06; letter-spacing: -.04em; }
+  .brief h1 em { font-style: normal; color: var(--lime); text-shadow: 0 0 60px rgba(201,255,61,.42); }
+  .brief .sayline { margin: 20px 0 0; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.6; color: var(--dim); max-width: 800px; }
+  .brief .sayline b { color: var(--ink); }
+  .pickrole { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 32px 0 0; max-width: 900px; }
+  .rcard {
+    appearance: none; cursor: pointer; text-align: left; font: inherit; color: var(--ink); position: relative;
+    border: 1px solid var(--line); border-radius: 20px; padding: 26px 26px 24px; min-height: 168px;
+    background: linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.012));
+    transition: transform .18s cubic-bezier(.2,.8,.3,1), border-color .22s, box-shadow .22s, background .22s;
   }
-  .hero h1 {
-    margin: 26px 0 0; font-size: clamp(44px, 6.6vw, 96px); line-height: 1.02; letter-spacing: -.045em;
-  }
-  .hero h1 .l1, .hero h1 .l2 { display: block; overflow: hidden; }
-  .hero h1 .l1 > span, .hero h1 .l2 > span { display: block; animation: heroRise 1s cubic-bezier(.16,1,.3,1) both; }
-  .hero h1 .l2 > span { animation-delay: .12s; }
-  @keyframes heroRise { from { transform: translateY(105%); opacity: 0; } to { transform: none; opacity: 1; } }
-  .hero h1 em {
-    font-style: normal; color: var(--lime);
-    text-shadow: 0 0 44px rgba(201,255,61,.55), 0 0 110px rgba(201,255,61,.22);
-  }
-  .hero h1 .grad {
-    background: linear-gradient(96deg, #ffffff, #cfe0ff 34%, var(--violet-l) 78%, var(--cyan));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .hero .sub { margin: 22px 0 0; font-size: clamp(19px, 1.6vw, 23px); color: var(--dim); max-width: 780px; }
-  .hero .sub b { color: var(--ink); }
-
-  .roles { display: flex; align-items: stretch; gap: 16px; margin: 34px 0 0; flex-wrap: wrap; }
-  .role {
-    position: relative; flex: 1 1 300px; display: flex; align-items: center; gap: 16px;
-    padding: 20px 24px; border-radius: var(--r); border: 1px solid var(--line);
-    background: var(--panel); backdrop-filter: blur(14px);
-    animation: cardIn .8s cubic-bezier(.16,1,.3,1) both .3s;
-  }
-  .role .tag { width: 46px; height: 46px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 22px; font-weight: 850; }
-  .role.you { border-color: rgba(201,255,61,.5); box-shadow: 0 0 0 1px rgba(201,255,61,.16), 0 26px 60px -40px rgba(201,255,61,.9); }
-  .role.you .tag { background: linear-gradient(150deg, #e2ff8a, var(--lime)); color: #131a06; box-shadow: 0 10px 26px -12px rgba(201,255,61,.95); }
-  .role.them .tag { background: linear-gradient(150deg, #8fd8ff, #5b8cff); color: #06121f; box-shadow: 0 10px 26px -12px rgba(91,140,255,.9); }
-  .role .txt b { display: block; font-size: 21px; letter-spacing: -.02em; }
-  .role .txt span { display: block; font-size: 16px; color: var(--dim); margin-top: 2px; }
-  .role .vs { position: absolute; left: -30px; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 15px; color: var(--faint); }
+  .rcard b { display: block; font-size: 27px; font-weight: 850; letter-spacing: -.025em; }
+  .rcard .d { display: block; margin-top: 10px; font-size: 16.5px; color: var(--dim); line-height: 1.55; }
+  .rcard .rk { position: absolute; top: 20px; right: 22px; font-family: var(--mono); font-size: 13px; color: var(--faint); border: 1px solid var(--line-hi); border-radius: 7px; padding: 1px 7px; }
+  .rcard:hover { transform: translateY(-3px); border-color: var(--line-hi); }
+  .rcard.sel { border-color: rgba(201,255,61,.8); background: linear-gradient(160deg, rgba(201,255,61,.17), rgba(201,255,61,.03)); box-shadow: 0 0 0 1px rgba(201,255,61,.4), 0 34px 80px -52px rgba(201,255,61,1); }
+  .rcard.sel b { color: #eaffb4; }
+  .rcard.sel .d { color: #cfdda9; }
   @keyframes cardIn { from { transform: translateY(26px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
-
-  .flow { display: flex; align-items: center; gap: 14px; margin: 30px 0 0; flex-wrap: wrap; }
-  .flow .n {
-    padding: 14px 22px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.035);
-    font-size: 18px; font-weight: 750; color: var(--dim);
-    animation: cardIn .7s cubic-bezier(.16,1,.3,1) both;
-  }
-  .flow .n:nth-child(1) { animation-delay: .42s; }
-  .flow .n:nth-child(3) { animation-delay: .54s; }
-  .flow .n:nth-child(5) { animation-delay: .66s; }
-  .flow .n.hi {
-    color: #10160a; border-color: rgba(201,255,61,.8);
-    background: linear-gradient(150deg, #e6ff9a, var(--lime));
-    box-shadow: 0 0 0 1px rgba(201,255,61,.3), 0 22px 50px -24px rgba(201,255,61,.95);
-    animation: cardIn .7s cubic-bezier(.16,1,.3,1) .54s both, breathe 3.6s ease-in-out 1.2s infinite;
-  }
-  @keyframes breathe { 50% { box-shadow: 0 0 0 1px rgba(201,255,61,.45), 0 0 60px -10px rgba(201,255,61,.85); } }
-  .flow .ar { color: var(--faint); font-size: 22px; }
-  .hero .cap { margin: 22px 0 0; font-size: 17px; color: var(--faint); max-width: 860px; }
-  .hero .cap b { color: var(--dim); }
   .go { margin-top: 38px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
   .go .keyhint { font-size: 15px; color: var(--faint); }
 
@@ -360,10 +325,10 @@
 
   @media (max-width: 860px) {
     .wrap { padding: 18px 16px 64px; }
-    .hero h1 { font-size: clamp(34px, 9.4vw, 54px); }
-    .hero .sub { font-size: 18px; }
-    .roles { gap: 12px; }
-    .role { padding: 16px 18px; }
+    .brief h1 { font-size: clamp(32px, 8.4vw, 46px); }
+    .brief .sayline { font-size: 18px; }
+    .pickrole { grid-template-columns: 1fr; }
+    .rcard { min-height: 0; padding: 22px 20px; }
     .hud { flex-wrap: wrap; gap: 12px; }
     .rail i { width: 30px; height: 6px; }
     .rail span { font-size: 14px; margin-left: 4px; }
@@ -402,30 +367,27 @@
   </div>
 
   <section id="intro" class="stage on">
-    <div class="hero">
-      <span class="eyebrow">无人值守 · 5 单 · 3 次刹车</span>
-      <h1>
-        <span class="l1"><span>流水线今晚跑 <em>5</em> 单，</span></span>
-        <span class="l2"><span class="grad">你只有 <em>3</em> 次刹车。</span></span>
-      </h1>
-      <p class="sub">它不问人，放过去就直接上线。这 5 单都是你今天可能做过的：<b>调超时、降日志、改分页、升依赖、删分支</b>。</p>
+    <div class="brief on" id="b0">
+      <div class="meta"><span>任务简报</span><i>·</i><span>订单服务 · 5 单</span><i>·</i><span>3 次刹车</span></div>
+      <h1>今晚你当<br><em>intent-memory</em>。</h1>
+      <p class="sayline">它是个没有记忆的模型：5 单它自己写、自己上。你只在这 5 次落笔前有份 —— <b>3 次机会</b>，把项目里那句旧话递到它眼前。</p>
+      <div class="go"><button class="btn primary" id="next0">下一步</button></div>
+    </div>
 
-      <div class="roles">
-        <div class="role you"><span class="tag">你</span><div class="txt"><b>intent-memory</b><span>手里是项目攒了半年的判断</span></div></div>
-        <div class="role them"><span class="tag">它</span><div class="txt"><b>一个没有记忆的模型</b><span>每单只看得见眼前这一句需求</span></div></div>
+    <div class="brief" id="b1">
+      <div class="meta"><span>第 2 步 · 选角色</span><i>·</i><span>只能选一个</span></div>
+      <h1>你站哪边？</h1>
+      <div class="pickrole" id="pickrole">
+        <button class="rcard" data-mode="guard">
+          <span class="rk">1</span><b>我 · 把关</b>
+          <span class="d">3 次刹车。每单先翻档案，它看过旧话再落笔。</span>
+        </button>
+        <button class="rcard" data-mode="solo">
+          <span class="rk">2</span><b>它 · 自己上</b>
+          <span class="d">0 次刹车。一次档案都不翻 —— 这就是没装的样子。</span>
+        </button>
       </div>
-
-      <div class="flow">
-        <span class="n">它提议</span><span class="ar">→</span>
-        <span class="n hi">翻一句旧话</span><span class="ar">→</span>
-        <span class="n">它落笔</span>
-      </div>
-      <p class="cap">你每刹一次车，就是替它翻一次档案 —— 这是它落笔前做的<b>唯一一件事</b>。旧话一直躺在库里，翻它要花一次刹车；真实使用里每单自动翻，演示把它做成了稀缺物。</p>
-
-      <div class="go">
-        <button class="btn primary" id="start">开工</button>
-        <span class="keyhint"><kbd>1</kbd> 我决策 · <kbd>2</kbd> 它决策</span>
-      </div>
+      <div class="go"><button class="btn primary" id="start" disabled>开工</button><span class="keyhint" id="roleHint">先点一个角色</span></div>
     </div>
   </section>
 
@@ -500,7 +462,7 @@
         <div class="meta" id="cmpBMeta"></div>
       </div>
       <div class="bar">
-        <div class="lab"><span class="t"><b>你今晚</b> · 只有 3 次刹车</span><span class="v" id="cmpCVal"></span></div>
+        <div class="lab"><span class="t" id="cmpCTitle"><b>你今晚</b> · 只有 3 次刹车</span><span class="v" id="cmpCVal"></span></div>
         <div class="track"><div class="fill you" id="cmpC"></div></div>
         <div class="meta" id="cmpCMeta"></div>
       </div>
@@ -740,9 +702,11 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     $('verdictLine').innerHTML = loss
       ? `这一晚，赔了 <em>${loss} 分钟</em>。`
       : `这一晚，<em>一分钟没赔</em>。`;
-    $('verdictNote').innerHTML = loss
-      ? `其中 ${rework} 单本来能在库里查到，你没拦住 —— 或者刹在了别的地方。`
-      : `每一单你都刹在了对的地方。代价是：三次刹车全用掉了。`;
+    $('verdictNote').innerHTML = mode === 'solo'
+      ? `对照组：一次档案都没翻，五单全凭它自己想 —— 这就是「没装」的样子。`
+      : (loss
+        ? `其中 ${rework} 单本来能在库里查到，你没拦住 —— 或者刹在了别的地方。`
+        : `每一单你都刹在了对的地方。代价是：三次刹车全用掉了。`);
 
     $('strip').innerHTML = steps.map((s, k) => {
       const kind = !s.decided ? 'free' : (s._braked ? 'you' : 'it');
@@ -756,7 +720,10 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     $('cmpBVal').textContent = '0 分钟';
     $('cmpBMeta').textContent = `开工前逐单查，${dd} 单当场被改写，一次不用刹车`;
     $('cmpCVal').textContent = loss + ' 分钟';
-    $('cmpCMeta').textContent = `你只来得及看 ${BUDGET - brakes} 次，拦对 ${hit} 次`;
+    $('cmpCTitle').innerHTML = mode === 'solo' ? '<b>你今晚</b> · 0 次刹车' : '<b>你今晚</b> · 只有 3 次刹车';
+    $('cmpCMeta').textContent = mode === 'solo'
+      ? '这一局你选了「它自己上」：0 次刹车，档案一次没翻'
+      : `你只来得及看 ${BUDGET - brakes} 次，拦对 ${hit} 次`;
     requestAnimationFrame(() => {
       $('cmpA').style.width = Math.round(dm / worst * 100) + '%';
       $('cmpB').style.width = '1.4%';
@@ -765,7 +732,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 
     $('bill').innerHTML = [
       ['流水线跑了', `${steps.length} 单`],
-      ['你刹车', `${BUDGET - brakes} / ${BUDGET} 次`],
+      ['你刹车', mode === 'solo' ? '0 次' : `${BUDGET - brakes} / ${BUDGET} 次`],
       ['其中拦对', `${hit} 次`],
       ['返工', `${rework} 单`, rework ? 'bad' : 'ok'],
       ['加班', `${loss} 分钟`, loss ? 'bad' : 'ok'],
@@ -779,8 +746,27 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   function reset() {
     i = 0; brakes = BUDGET; loss = 0; steps.forEach(s => s._braked = false);
   }
-  $('start').addEventListener('click', () => { reset(); show('game'); render(); });
-  $('again').addEventListener('click', () => { reset(); show('game'); render(); });
+  /* ---- 开场两屏：交代 → 选角色 ---- */
+  let mode = 'guard';
+  const b0 = $('b0'), b1 = $('b1');
+  const briefTo = n => { b0.classList.toggle('on', n === 0); b1.classList.toggle('on', n === 1); };
+  const pickRole = m => {
+    mode = m;
+    document.querySelectorAll('.rcard').forEach(c => c.classList.toggle('sel', c.dataset.mode === m));
+    $('start').disabled = false;
+    $('roleHint').textContent = m === 'guard' ? '开工后每单由你决定：翻档案，还是放它走' : '开工后你会看到「没装」的那五单';
+  };
+  $('next0').addEventListener('click', () => briefTo(1));
+  document.querySelectorAll('.rcard').forEach(c => c.addEventListener('click', () => pickRole(c.dataset.mode)));
+
+  function startGame() {
+    reset();
+    if (mode === 'solo') brakes = 0;
+    show('game');
+    render();
+  }
+  $('start').addEventListener('click', () => { if (!$('start').disabled) startGame(); });
+  $('again').addEventListener('click', () => { briefTo(1); show('intro'); });
   $('next').addEventListener('click', next);
   document.querySelectorAll('#choose .pick').forEach(b => {
     b.addEventListener('click', () => resolve(b.dataset.do));
@@ -790,6 +776,15 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     });
   });
   document.addEventListener('keydown', e => {
+    if (stages.intro.classList.contains('on')) {
+      if (b0.classList.contains('on') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); briefTo(1); return; }
+      if (b1.classList.contains('on')) {
+        if (e.key === '1') pickRole('guard');
+        if (e.key === '2') pickRole('solo');
+        if (e.key === 'Enter' && !$('start').disabled) startGame();
+      }
+      return;
+    }
     if (!stages.game.classList.contains('on') || locked) return;
     if (e.key === '1') resolve('brake');
     if (e.key === '2') resolve('let');

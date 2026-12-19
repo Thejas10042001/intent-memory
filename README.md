@@ -25,7 +25,7 @@ Want the agent to ask on its own? One config file adds a read-only MCP server: [
 
 **Every number here is reproducible.** [Evidence page](https://leongaooo.github.io/intent-memory/): 20 contract checks × 5 seeds, 60 unit tests, and a `claims` block in the report that states what this project does *not* support.
 
-**Or just play it.** [The playground](https://leongaooo.github.io/intent-memory/playground.html): an unattended pipeline runs five very ordinary tickets tonight — bump a timeout, quiet the logs, change a page size, upgrade a dependency, delete a branch — and you get three brakes. Let a decided one through and it ships, then comes back as rework minutes. Hit/miss comes from a real `assess` call on a store the lab builds; the rework minutes are a demo assumption and the page says so.
+**Or just play it.** [The playground](https://leongaooo.github.io/intent-memory/playground.html): pick a side first (you, with three brakes — or the model, with none), then an unattended pipeline runs five very ordinary tickets tonight — bump a timeout, quiet the logs, change a page size, upgrade a dependency, delete a branch — and you get three brakes. Let a decided one through and it ships, then comes back as rework minutes. Hit/miss comes from a real `assess` call on a store the lab builds; the rework minutes are a demo assumption and the page says so.
 
 **Where it does not belong:** semantic recall over large corpora (use [Mem0](https://github.com/mem0ai/mem0) or [Zep](https://github.com/getzep/zep)), auto-extracting memories from chat (this tool refuses to store guesses as authority), and anything multi-tenant. If your problem is "find the right document", this is the wrong tool — and the comparison figure says so in its own caption.
 
