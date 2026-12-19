@@ -105,6 +105,15 @@
   .rcard .eg { display: block; margin-top: 10px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .02em; color: var(--faint); }
   .pickrole.roles { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1080px; }
   .pickrole.roles .rcard b { font-size: 30px; }
+  .rcard .ok { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; border: 1px solid rgba(201,255,61,.42); color: var(--lime); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; vertical-align: 1px; }
+  .jobinput { margin: 26px 0 0; max-width: 1080px; }
+  .ji-row { display: flex; gap: 12px; align-items: stretch; }
+  .ji-row input { flex: 1; min-width: 0; background: rgba(8,10,22,.82); border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; height: 58px; color: var(--text); font: inherit; font-size: 16.5px; outline: none; transition: border-color .18s, box-shadow .18s; }
+  .ji-row input::placeholder { color: var(--faint); }
+  .ji-row input:focus { border-color: rgba(45,226,255,.55); box-shadow: 0 0 0 3px rgba(45,226,255,.12); }
+  .ji-note { margin: 10px 0 0; font-size: 14px; color: var(--faint); line-height: 1.6; }
+  .ji-note b { color: var(--lime); }
+  @media (max-width: 640px) { .ji-row { flex-direction: column; } .ji-row input { height: 52px; font-size: 15.5px; } }
   @media (max-width: 980px) { .pickrole.roles { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
     .pickrole.roles { gap: 12px; margin-top: 22px; }
@@ -413,7 +422,7 @@
       <div class="pickrole roles" id="pickrole-role">
         <button class="rcard role" data-role="dev">
           <span class="rk">1</span><b>程序员</b>
-          <span class="d">5 个开发任务 · 订单服务</span>
+          <span class="d">5 个开发任务 · 订单服务<span class="ok">已校对</span></span>
           <span class="eg">改超时 / 调分页 / 升依赖 / 删旧分支</span>
         </button>
         <button class="rcard role" data-role="design">
@@ -426,6 +435,13 @@
           <span class="d">5 个提案 · 订阅工具</span>
           <span class="eg">砍注册步骤 / 开导出 / 降价 / 做裂变</span>
         </button>
+      </div>
+      <div class="jobinput">
+        <div class="ji-row">
+          <input id="jobq" type="text" placeholder="或者输入你的职业：运营 / 财务 / 客服 / 测试…" autocomplete="off" spellcheck="false">
+          <button class="btn" id="jobgo">按这个开一晚</button>
+        </div>
+        <p class="ji-note" id="jobnote">输入的职业会落到最接近的一套班次（程序员 / 设计师 / 产品与运营 / 通用职能），不会现场编故事。</p>
       </div>
       <div class="go"><button class="btn primary" id="next0" disabled>下一步</button><span class="keyhint" id="rolePickHint">先选一个岗位</span></div>
     </div>
@@ -661,7 +677,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     $('out').classList.remove('on');
     $('diff').style.display = 'none';
     $('choose').style.display = '';
-    $('next').textContent = i === steps.length - 1 ? '看今晚的账' : (roleKey === 'dev' ? '下一单' : roleKey === 'design' ? '下一版' : '下一个提案');
+    $('next').textContent = i === steps.length - 1 ? '看今晚的账' : (roleKey === 'dev' ? '下一单' : roleKey === 'design' ? '下一版' : roleKey === 'pm' ? '下一个提案' : '下一件');
     unit.style.animation = 'none';
     void unit.offsetWidth;
     unit.style.animation = '';
@@ -833,6 +849,34 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     $('roleEcho').textContent = role.role + ' · ' + role.headline.replace('今天你要过的，是 ', '');
   };
   $('next0').addEventListener('click', () => { if (!$('next0').disabled) briefTo(1); });
+  const matchJob = raw => {
+    const q = String(raw || '').trim().toLowerCase();
+    if (!q) return null;
+    let best = null, bestLen = 0;
+    for (const [key, job] of Object.entries(DATA.jobs || {})) {
+      for (const w of job.keywords) {
+        if (q.includes(w) && w.length > bestLen) { best = key; bestLen = w.length; }
+      }
+    }
+    return best;
+  };
+  const jobGo = () => {
+    const raw = $('jobq').value.trim();
+    if (!raw) { $('jobnote').innerHTML = '先写一个职业，比如「运营」。'; return; }
+    const hit = matchJob(raw);
+    const key = hit || 'general';
+    pickJob(key);
+    const short = role.headline.replace('今天你要过的，是 ', '');
+    $('jobnote').innerHTML = hit
+      ? `<b>「${esc(raw)}」</b> → 按「${role.role} · ${short}」这一班走。`
+      : `没匹配到更细的，<b>「${esc(raw)}」</b> 先按「${role.role}」这一班走 — 五件事都是团队日常，看一眼就知道像不像你的活。`;
+    $('roleEcho').textContent = `「${raw}」→ ${role.role} · ${short}`;
+    briefTo(1);
+  };
+  $('jobgo').addEventListener('click', jobGo);
+  $('jobq').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); jobGo(); }
+  });
   document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.addEventListener('click', () => pickJob(c.dataset.role)));
   document.querySelectorAll('#pickrole-mode .rcard').forEach(c => c.addEventListener('click', () => pickMode(c.dataset.mode)));
 

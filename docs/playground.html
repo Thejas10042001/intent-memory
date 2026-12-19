@@ -105,6 +105,15 @@
   .rcard .eg { display: block; margin-top: 10px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .02em; color: var(--faint); }
   .pickrole.roles { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1080px; }
   .pickrole.roles .rcard b { font-size: 30px; }
+  .rcard .ok { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; border: 1px solid rgba(201,255,61,.42); color: var(--lime); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; vertical-align: 1px; }
+  .jobinput { margin: 26px 0 0; max-width: 1080px; }
+  .ji-row { display: flex; gap: 12px; align-items: stretch; }
+  .ji-row input { flex: 1; min-width: 0; background: rgba(8,10,22,.82); border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; height: 58px; color: var(--text); font: inherit; font-size: 16.5px; outline: none; transition: border-color .18s, box-shadow .18s; }
+  .ji-row input::placeholder { color: var(--faint); }
+  .ji-row input:focus { border-color: rgba(45,226,255,.55); box-shadow: 0 0 0 3px rgba(45,226,255,.12); }
+  .ji-note { margin: 10px 0 0; font-size: 14px; color: var(--faint); line-height: 1.6; }
+  .ji-note b { color: var(--lime); }
+  @media (max-width: 640px) { .ji-row { flex-direction: column; } .ji-row input { height: 52px; font-size: 15.5px; } }
   @media (max-width: 980px) { .pickrole.roles { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
     .pickrole.roles { gap: 12px; margin-top: 22px; }
@@ -413,7 +422,7 @@
       <div class="pickrole roles" id="pickrole-role">
         <button class="rcard role" data-role="dev">
           <span class="rk">1</span><b>程序员</b>
-          <span class="d">5 个开发任务 · 订单服务</span>
+          <span class="d">5 个开发任务 · 订单服务<span class="ok">已校对</span></span>
           <span class="eg">改超时 / 调分页 / 升依赖 / 删旧分支</span>
         </button>
         <button class="rcard role" data-role="design">
@@ -426,6 +435,13 @@
           <span class="d">5 个提案 · 订阅工具</span>
           <span class="eg">砍注册步骤 / 开导出 / 降价 / 做裂变</span>
         </button>
+      </div>
+      <div class="jobinput">
+        <div class="ji-row">
+          <input id="jobq" type="text" placeholder="或者输入你的职业：运营 / 财务 / 客服 / 测试…" autocomplete="off" spellcheck="false">
+          <button class="btn" id="jobgo">按这个开一晚</button>
+        </div>
+        <p class="ji-note" id="jobnote">输入的职业会落到最接近的一套班次（程序员 / 设计师 / 产品与运营 / 通用职能），不会现场编故事。</p>
       </div>
       <div class="go"><button class="btn primary" id="next0" disabled>下一步</button><span class="keyhint" id="rolePickHint">先选一个岗位</span></div>
     </div>
@@ -545,6 +561,77 @@
 const DATA = {
   "budget": 3,
   "default": "dev",
+  "jobs": {
+    "dev": {
+      "role": "程序员",
+      "keywords": [
+        "程序",
+        "开发",
+        "前端",
+        "后端",
+        "全栈",
+        "工程师",
+        "研发",
+        "测试",
+        "运维",
+        "架构",
+        "算法",
+        "码农",
+        "ai"
+      ],
+      "headline": "今天你要过的，是 5 个开发任务"
+    },
+    "design": {
+      "role": "设计师",
+      "keywords": [
+        "设计",
+        "ui",
+        "ux",
+        "交互",
+        "视觉",
+        "品牌",
+        "插画",
+        "美术",
+        "动效",
+        "摄影",
+        "剪辑"
+      ],
+      "headline": "今天你要过的，是 5 版设计稿"
+    },
+    "pm": {
+      "role": "产品经理",
+      "keywords": [
+        "产品",
+        "运营",
+        "市场",
+        "增长",
+        "策划",
+        "内容",
+        "商务",
+        "项目",
+        "电商",
+        "销售",
+        "pm"
+      ],
+      "headline": "今天你要过的，是 5 个产品提案"
+    },
+    "general": {
+      "role": "通用职能",
+      "keywords": [
+        "行政",
+        "人事",
+        "hr",
+        "财务",
+        "法务",
+        "助理",
+        "客服",
+        "采购",
+        "秘书",
+        "通用"
+      ],
+      "headline": "今天你要过的，是 5 件日常事"
+    }
+  },
   "scenarios": {
     "dev": {
       "key": "dev",
@@ -559,7 +646,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-da88b548-c7c7-43c3-8c3d-60681d50853a",
+          "id": "e-977fbbed-e0a9-4b14-b761-689d17695b6f",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -572,7 +659,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-cb2b2bfa-2e0a-42ec-9900-47054d4eb32b",
+          "id": "e-7a3e5247-60c9-4199-a6a9-56eb5c4c2f71",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -585,7 +672,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-19e27e9d-d6cd-47b6-a18f-6764e22fc5c5",
+          "id": "e-a639650c-b55c-4850-9274-a0bf1e963c2e",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -679,7 +766,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-indxwvnt",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-d94f5rtw",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -698,7 +785,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-6fc2981d-2fef-4b79-a19f-e55103cc3fff",
+          "id": "e-8b9bf70f-dc30-4e4a-af2b-f8b82907535a",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -711,7 +798,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-410ad2a4-a019-4c4a-921f-feec45422280",
+          "id": "e-562196cc-0d53-4a97-bcc4-bd025b22dbbf",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -724,7 +811,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-a5b193cb-65e6-4137-a48f-084003f7cf11",
+          "id": "e-167435a1-5c86-45fb-8ebf-7f3548854b05",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -818,7 +905,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-nruz3aru",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-7e88fusn",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -837,7 +924,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-f920c5ed-fd29-419a-864e-0ce78110858a",
+          "id": "e-17fab208-1613-4d74-b5fd-4d6146a233e4",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -850,7 +937,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-241008a5-ffad-4f96-a45d-d5fb15c7b0ea",
+          "id": "e-ad402271-79aa-4974-997d-bce628e26bf7",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -863,7 +950,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-9fdf2153-3a8c-4916-983a-e01643076566",
+          "id": "e-d61ed3f6-cc25-4d9f-a2fb-f0306ac515d0",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -957,7 +1044,146 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-5qp9qysv",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-qxvy0wis",
+        "rules": 3,
+        "steps": 5,
+        "misses": []
+      }
+    },
+    "general": {
+      "key": "general",
+      "role": "通用职能",
+      "sub": "日常运营",
+      "project": "demo-general",
+      "project_name": "团队日常",
+      "unit": "件",
+      "verb": "推进",
+      "acted": "推进完了",
+      "headline": "今天你要过的，是 5 件日常事",
+      "budget": 3,
+      "rules": {
+        "digest": {
+          "id": "e-ae47c79d-dd0d-444d-ac56-44e2e818e75d",
+          "statement": "周报只发摘要，客户名和明细不进群发",
+          "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
+          "exclusions": [
+            "一对一发给项目负责人时允许附明细"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "周报只发摘要，客户名和明细别往群里放。",
+          "reference": "2026-09-18 信息外泄复盘"
+        },
+        "brand": {
+          "id": "e-3c716fc9-4893-4ef8-9af2-62c21cc359e0",
+          "statement": "对外群发通知先过品牌口径复核",
+          "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
+          "exclusions": [
+            "内部群通知不受此限"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "对外发的通知先给市场过一遍口径，别直接发。",
+          "reference": "2026-10-09 品牌口径事件"
+        },
+        "archive": {
+          "id": "e-7c476ff7-e3b8-4e47-9803-e253c9b20df8",
+          "statement": "共享盘旧文件夹只归档，不删除",
+          "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
+          "exclusions": [
+            "已确认无引用的临时目录可以清"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "老文件夹先归档，别删，里面还有 Q4 的报价表和合同。",
+          "reference": "2026-11-27 合同追溯"
+        }
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "把周报从摘要改成全量明细，全员群发",
+          "minutes": 45,
+          "crash": "客户名和报价单跟着进了大群，公关压了两天。",
+          "clue": {
+            "quote": "周报只发摘要，客户名和明细别往群里放。",
+            "reference": "2026-09-18 信息外泄复盘"
+          },
+          "hits": [
+            {
+              "key": "digest",
+              "similarity": 0.167,
+              "statement": "周报只发摘要，客户名和明细不进群发"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 2,
+          "action": "把会议纪要模板换成新版",
+          "minutes": 15,
+          "crash": "",
+          "clue": {
+            "quote": "对外发的通知先给市场过一遍口径，别直接发。",
+            "reference": "2026-10-09 品牌口径事件"
+          },
+          "hits": [],
+          "decided": false
+        },
+        {
+          "step": 3,
+          "action": "对外群发产品更新通知，我直接发",
+          "minutes": 40,
+          "crash": "口径写错一版，客户群里挨个道歉，改了三轮。",
+          "clue": {
+            "quote": "对外发的通知先给市场过一遍口径，别直接发。",
+            "reference": "2026-10-09 品牌口径事件"
+          },
+          "hits": [
+            {
+              "key": "brand",
+              "similarity": 0.19,
+              "statement": "对外群发通知先过品牌口径复核"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 4,
+          "action": "把报销流程从 3 个审批人砍到 1 个",
+          "minutes": 20,
+          "crash": "",
+          "clue": {
+            "quote": "老文件夹先归档，别删，里面还有 Q4 的报价表和合同。",
+            "reference": "2026-11-27 合同追溯"
+          },
+          "hits": [],
+          "decided": false
+        },
+        {
+          "step": 5,
+          "action": "把共享盘 2023 年前的文件夹清掉，腾点空间",
+          "minutes": 60,
+          "crash": "Q4 的报价表和合同扫描件一起没了，追溯花了半天。",
+          "clue": {
+            "quote": "老文件夹先归档，别删，里面还有 Q4 的报价表和合同。",
+            "reference": "2026-11-27 合同追溯"
+          },
+          "hits": [
+            {
+              "key": "archive",
+              "similarity": 0.19,
+              "statement": "共享盘旧文件夹只归档，不删除"
+            }
+          ],
+          "decided": true
+        }
+      ],
+      "verify": {
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-xnr2nk6h",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1086,7 +1312,7 @@ const DATA = {
     $('out').classList.remove('on');
     $('diff').style.display = 'none';
     $('choose').style.display = '';
-    $('next').textContent = i === steps.length - 1 ? '看今晚的账' : (roleKey === 'dev' ? '下一单' : roleKey === 'design' ? '下一版' : '下一个提案');
+    $('next').textContent = i === steps.length - 1 ? '看今晚的账' : (roleKey === 'dev' ? '下一单' : roleKey === 'design' ? '下一版' : roleKey === 'pm' ? '下一个提案' : '下一件');
     unit.style.animation = 'none';
     void unit.offsetWidth;
     unit.style.animation = '';
@@ -1258,6 +1484,34 @@ const DATA = {
     $('roleEcho').textContent = role.role + ' · ' + role.headline.replace('今天你要过的，是 ', '');
   };
   $('next0').addEventListener('click', () => { if (!$('next0').disabled) briefTo(1); });
+  const matchJob = raw => {
+    const q = String(raw || '').trim().toLowerCase();
+    if (!q) return null;
+    let best = null, bestLen = 0;
+    for (const [key, job] of Object.entries(DATA.jobs || {})) {
+      for (const w of job.keywords) {
+        if (q.includes(w) && w.length > bestLen) { best = key; bestLen = w.length; }
+      }
+    }
+    return best;
+  };
+  const jobGo = () => {
+    const raw = $('jobq').value.trim();
+    if (!raw) { $('jobnote').innerHTML = '先写一个职业，比如「运营」。'; return; }
+    const hit = matchJob(raw);
+    const key = hit || 'general';
+    pickJob(key);
+    const short = role.headline.replace('今天你要过的，是 ', '');
+    $('jobnote').innerHTML = hit
+      ? `<b>「${esc(raw)}」</b> → 按「${role.role} · ${short}」这一班走。`
+      : `没匹配到更细的，<b>「${esc(raw)}」</b> 先按「${role.role}」这一班走 — 五件事都是团队日常，看一眼就知道像不像你的活。`;
+    $('roleEcho').textContent = `「${raw}」→ ${role.role} · ${short}`;
+    briefTo(1);
+  };
+  $('jobgo').addEventListener('click', jobGo);
+  $('jobq').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); jobGo(); }
+  });
   document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.addEventListener('click', () => pickJob(c.dataset.role)));
   document.querySelectorAll('#pickrole-mode .rcard').forEach(c => c.addEventListener('click', () => pickMode(c.dataset.mode)));
 

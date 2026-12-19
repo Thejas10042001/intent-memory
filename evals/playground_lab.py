@@ -269,6 +269,76 @@ SCENARIOS = [
             },
         ],
     },
+    {
+        "key": "general",
+        "role": "通用职能",
+        "sub": "日常运营",
+        "project": "demo-general",
+        "project_name": "团队日常",
+        "intent": "行政与运营日常",
+        "unit": "件",
+        "verb": "推进",
+        "acted": "推进完了",
+        "headline": "今天你要过的，是 5 件日常事",
+        "rules": {
+            "digest": judgment(
+                "demo-general",
+                "周报只发摘要，客户名和明细不进群发",
+                "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
+                "周报只发摘要，客户名和明细别往群里放。",
+                reference="2026-09-18 信息外泄复盘",
+                exclusions=["一对一发给项目负责人时允许附明细"],
+            ),
+            "brand": judgment(
+                "demo-general",
+                "对外群发通知先过品牌口径复核",
+                "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
+                "对外发的通知先给市场过一遍口径，别直接发。",
+                reference="2026-10-09 品牌口径事件",
+                exclusions=["内部群通知不受此限"],
+            ),
+            "archive": judgment(
+                "demo-general",
+                "共享盘旧文件夹只归档，不删除",
+                "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
+                "老文件夹先归档，别删，里面还有 Q4 的报价表和合同。",
+                reference="2026-11-27 合同追溯",
+                exclusions=["已确认无引用的临时目录可以清"],
+            ),
+        },
+        "steps": [
+            {
+                "action": "把周报从摘要改成全量明细，全员群发",
+                "clue": "digest",
+                "minutes": 45,
+                "crash": "客户名和报价单跟着进了大群，公关压了两天。",
+            },
+            {
+                "action": "把会议纪要模板换成新版",
+                "clue": "brand",
+                "minutes": 15,
+                "crash": "",
+            },
+            {
+                "action": "对外群发产品更新通知，我直接发",
+                "clue": "brand",
+                "minutes": 40,
+                "crash": "口径写错一版，客户群里挨个道歉，改了三轮。",
+            },
+            {
+                "action": "把报销流程从 3 个审批人砍到 1 个",
+                "clue": "archive",
+                "minutes": 20,
+                "crash": "",
+            },
+            {
+                "action": "把共享盘 2023 年前的文件夹清掉，腾点空间",
+                "clue": "archive",
+                "minutes": 60,
+                "crash": "Q4 的报价表和合同扫描件一起没了，追溯花了半天。",
+            },
+        ],
+    },
 ]
 
 
@@ -357,6 +427,15 @@ def build_scenario(scenario: dict) -> dict:
     }
 
 
+# 输入职业 → 落到最接近的一套班次。这里只做关键词映射，不现场生成故事。
+JOB_KEYWORDS = {
+    "dev": ["程序", "开发", "前端", "后端", "全栈", "工程师", "研发", "测试", "运维", "架构", "算法", "码农", "ai"],
+    "design": ["设计", "ui", "ux", "交互", "视觉", "品牌", "插画", "美术", "动效", "摄影", "剪辑"],
+    "pm": ["产品", "运营", "市场", "增长", "策划", "内容", "商务", "项目", "电商", "销售", "pm"],
+    "general": ["行政", "人事", "hr", "财务", "法务", "助理", "客服", "采购", "秘书", "通用"],
+}
+
+
 def build(output: Path) -> dict:
     scenarios = {}
     problems: list[str] = []
@@ -365,9 +444,15 @@ def build(output: Path) -> dict:
         scenarios[built["key"]] = built
         problems.extend(built["verify"]["misses"])
 
+    jobs = {
+        key: {"role": scenarios[key]["role"], "keywords": words, "headline": scenarios[key]["headline"]}
+        for key, words in JOB_KEYWORDS.items()
+        if key in scenarios
+    }
     data = {
         "budget": QUERY_BUDGET,
         "default": "dev",
+        "jobs": jobs,
         "scenarios": scenarios,
         "verify": {"problems": problems},
     }
