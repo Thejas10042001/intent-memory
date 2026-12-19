@@ -677,6 +677,185 @@
   }
   .btn.primary:hover{ filter:brightness(1.05); }
   .btn{ border-radius:15px; }
+
+  /* ================= v3：工程纸面（去光效 / 去玻璃 / 去渐变文字） ================= */
+  :root{
+    --bg:#08090c; --panel:#0d0e13; --line:#1e2129; --line-hi:#333845;
+    --ink:#f1f2f4; --dim:#9aa1ad; --faint:#6d7480;
+    --lime:#c9ff3d; --lime-dk:#9ccc1f; --red:#ff5c73; --gold:#d8b45a;
+  }
+  body{ background:var(--bg); }
+  body::before{
+    background:
+      radial-gradient(1200px 420px at 50% -20%, rgba(255,255,255,.05), transparent 70%),
+      linear-gradient(180deg,#0b0d12 0%, #08090c 46%, #06070a 100%);
+  }
+  body::after{ opacity:.28; background-size:3px 3px; }
+  #fx{ display:none !important; }
+  .grid-l{ background-size:120px 120px; background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px); }
+  .top .brand .dot{ animation:none; border-radius:2px; box-shadow:none; background:var(--lime); }
+
+  h1,h2,h3{ letter-spacing:-.045em; font-weight:800; }
+  .brief h1{ font-size:clamp(38px,4.9vw,68px); line-height:1.05; letter-spacing:-.05em; }
+  .brief h1 em{
+    background:none; -webkit-background-clip:border-box; background-clip:border-box;
+    color:var(--lime); -webkit-text-fill-color:var(--lime); filter:none; text-shadow:none;
+  }
+  .final h2 em, .final h2.bad em{ text-shadow:none; }
+  .meta span:first-child{ color:var(--dim); }
+  .meta{ letter-spacing:.14em; }
+
+  /* 卡片：实底 + 细边，小圆角 */
+  .rcard,.stagebox,.tr,.final .box,.install,.cmp,.bill{
+    border:1px solid var(--line) !important;
+    background:var(--panel) !important;
+    box-shadow:none !important;
+    border-radius:12px !important;
+  }
+  .rcard{ border-radius:12px; }
+  .rcard:hover{ border-color:var(--line-hi); background:#101219; }
+  .rcard.sel{ border-color:rgba(201,255,61,.6); background:#0f130a; }
+  .rcard .rk{ border-radius:4px; border-color:var(--line); color:var(--faint); }
+  .rcard b{ letter-spacing:-.035em; }
+  .rcard .d{ color:var(--dim); }
+  .rcard .eg{ color:var(--faint); font-size:12px; letter-spacing:.06em; }
+  .pickrole.roles .rcard::after{
+    border-radius:50%; border-color:var(--line-hi); color:var(--dim);
+  }
+  .pickrole.roles .rcard:hover::after, .pickrole.roles .rcard.sel::after{
+    background:var(--lime); border-color:var(--lime); color:#0a0c06; transform:none;
+  }
+
+  /* 按钮：实色、小圆角、无光晕 */
+  .btn{ border-radius:8px; border-color:var(--line-hi); background:#12141b; box-shadow:none; font-weight:700; }
+  .btn:hover{ transform:none; border-color:#4a5162; background:#171a22; box-shadow:none; }
+  .btn.primary{
+    background:var(--lime); border-color:var(--lime); color:#0a0c06;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .btn.primary:hover{ background:#d6ff66; border-color:#d6ff66; filter:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.45); }
+  .btn.primary:disabled{ background:transparent; border-color:#2a2f1a; color:#6e7a4f; box-shadow:none; }
+  .btn.ghost{ background:transparent; border-color:var(--line-hi); color:var(--dim); }
+  .btn.ghost:hover{ background:#12141b; color:var(--ink); }
+
+  /* 输入框 */
+  .ji-row input{ border-radius:8px; background:#0b0d12; border-color:var(--line); height:52px; }
+  .ji-row input:focus{ border-color:#5b6478; box-shadow:none; }
+
+  /* 开关：方形 */
+  .sw{ border:0; background:transparent; padding:0; gap:10px; }
+  .sw.on{ background:transparent; box-shadow:none; }
+  .sw-b{ width:38px; height:20px; border-radius:3px; background:#262a33; box-shadow:none; }
+  .sw-b::after{ width:14px; height:14px; border-radius:2px; background:#9aa1ad; box-shadow:none; top:3px; left:3px; }
+  .sw.on .sw-b{ background:var(--lime); box-shadow:none; }
+  .sw.on .sw-b::after{ transform:translateX(18px); background:#0a0c06; box-shadow:none; }
+  .sw-t{ font-weight:700; }
+
+  /* 进度：方块刻度 */
+  .rail{ gap:6px; }
+  .rail i{ width:26px; height:6px; border-radius:2px; background:#1c1f27; }
+  .rail i.done{ background:#3c4453; }
+  .rail i.now{ background:var(--lime); box-shadow:none; transform:none; }
+  .rail span{ color:var(--faint); font-size:14px; }
+
+  /* 对局卡 */
+  .unit{ border-radius:14px !important; border:1px solid var(--line) !important; background:var(--panel) !important;
+    box-shadow:none !important; backdrop-filter:none !important; padding:30px 32px 32px; }
+  .unit::before{ display:none; }
+  .unit.mine{ border-color:rgba(201,255,61,.45) !important; box-shadow:none !important; }
+  .hud{ padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:22px; }
+  .who{ color:var(--faint); letter-spacing:.08em; font-size:13px; }
+  .say, #say, .unit .say{ letter-spacing:-.03em; }
+
+  .tr{ border-radius:10px !important; border-left-width:3px !important; }
+  .tr.bad{ background:#100d12 !important; border-color:var(--line) !important; border-left-color:var(--red) !important; }
+  .tr.good{ background:#0d1108 !important; border-color:var(--line) !important; border-left-color:var(--lime) !important; }
+  .trh{ font-size:12.5px; letter-spacing:.1em; color:var(--faint); text-transform:uppercase; }
+  .trb > b{ letter-spacing:-.03em; }
+  .tr.bad .trb > b{ color:var(--red); }
+  .tr.good .trb > b{ color:var(--lime); }
+  .trb > p{ color:var(--dim); }
+  .diff{ border-radius:8px; }
+  .cta{ border-radius:8px; }
+
+  /* 首屏档案卡：一张真的纸 */
+  .filecard{
+    background:#ece8dd !important; border:1px solid #d5cfbe !important;
+    border-radius:4px; transform:rotate(-1.2deg);
+    box-shadow:7px 7px 0 rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.4) inset;
+    color:#2b2a26; font-size:12.5px;
+  }
+  .filecard .fc-h{ color:#8c8577; border-bottom:1px dashed #c9c2b1; }
+  .filecard .fc-b{ color:#4b6b12; border-color:#a9bd7d; background:#e3ebd2; letter-spacing:.08em; }
+  .filecard .fc-r{ border-bottom:1px dashed #cfc8b7; }
+  .filecard .fc-r span{ color:#8c8577; }
+  .filecard .fc-q{ background:#f7f2e4; border-left:2px solid var(--gold); color:#4a4534; }
+  @keyframes fcIn{ from{ opacity:0; transform:rotate(-1.2deg) translateY(10px);} to{ opacity:1; transform:rotate(-1.2deg);} }
+
+  /* 结算 */
+  .final .kicker{ color:var(--faint); }
+  .strip .cell{ background:#0d0e13 !important; border:1px solid var(--line) !important; border-radius:8px; }
+  .strip .cell.you{ border-color:rgba(201,255,61,.45) !important; background:#0f130a !important; }
+  .strip .cell.it{ border-color:rgba(255,92,115,.4) !important; background:#120d10 !important; }
+  .cmp{ border-radius:12px !important; }
+  .cmp .hd{ color:var(--faint); }
+  .cmp .track{ border-radius:2px; height:10px; background:#191c23; }
+  .cmp .fill{ border-radius:2px; box-shadow:none !important; }
+  .cmp .fill.none{ background:var(--red); }
+  .cmp .fill.good{ background:var(--lime); }
+  .cmp .fill.you{ background:#5f6b82; }
+  .bill{ border-radius:10px !important; }
+  .bill > div{ border-top-color:var(--line); }
+  .install{ border:1px solid rgba(201,255,61,.28) !important; border-radius:12px !important; background:#0d1108 !important; }
+  .install .inT{ font-weight:800; letter-spacing:-.03em; }
+  .foot{ border-top-color:var(--line); }
+
+
+  /* v3 收口 */
+  .pickrole.roles .rcard::after{ display:none; }
+  .pickrole.roles .rcard{ padding:24px 24px 22px; min-height:150px; }
+  .pickrole.roles .rcard b{ font-size:29px; }
+  .pickrole.roles .rcard .d{ margin-top:9px; font-size:15.5px; color:#a8aeba; }
+  .pickrole.roles .rcard .eg{ margin-top:8px; padding-right:0; font-size:12px; }
+  .pickLbl{
+    display:flex; align-items:center; gap:10px; color:#a8aeba;
+    font-size:12.5px; letter-spacing:.18em; text-transform:uppercase;
+  }
+  .pickLbl::after{ content:""; flex:1; height:1px; background:var(--line); }
+  @media (max-width:640px){
+    .pickrole.roles .rcard{ min-height:0; padding:12px 14px; }
+    .pickrole.roles .rcard b{ font-size:21px; }
+    .pickrole.roles .rcard .d{ margin-top:0; font-size:14px; }
+    .pickrole.roles .rcard .eg{ display:none; }
+    .pickLbl{ margin-top:20px; font-size:12px; }
+  }
+  .btn.primary:disabled{ border-color:#39421f; color:#8d9a63; }
+  body{ color:#eef0f3; }
+  .brief .sayline{ color:#b3bac6; }
+  .brief .sayline .hook{ color:#f2f4f7; }
+  .final .note, .closer, .trb > p{ color:#a8aeba; }
+  .foot{ color:var(--faint); }
+
+  /* v3 对局页收口 */
+  .say{ min-height:0 !important; font-size:clamp(24px,2.3vw,34px); }
+  .hud{ border-bottom:0; padding:0 4px; margin-bottom:14px; }
+  .unit{ padding:26px 32px 28px !important; }
+  .unit .duo{ margin-top:18px; }
+  .duo{ align-items:stretch; }
+  .tr{ border:0 !important; border-left:3px solid transparent !important; padding:18px 20px; min-height:140px; }
+  .tr .trb{ justify-content:flex-start; }
+  .tr .trb > b{ margin-top:4px; }
+  .tr .trb > b{ font-size:26px; }
+  .meter b, .meter.hot b{ text-shadow:none !important; }
+  .rail i.now{ box-shadow:none; }
+  .sw.on .sw-b::after{ box-shadow:none; }
+  .diff .row{ background:#0a0c10 !important; border-color:var(--line) !important; }
+  /* 关掉剩余光晕 */
+  .num, .badge, .dotr, .cta, .lockBtn{ box-shadow:none; }
+  .final h2 em{ color:var(--lime); }
+  .final h2.bad em{ color:var(--red); }
 </style>
 </head>
 <body>
@@ -905,7 +1084,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-ca3df8c3-6243-4fff-85e3-b78a3868ec9a",
+          "id": "e-b9ab177a-aee3-4700-8346-e3cb565ab3b2",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -918,7 +1097,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-f9826d63-a7b5-4d2d-86e8-bb8b4c2d9590",
+          "id": "e-a70e8d2f-59f9-4451-bda3-5fb852a35f43",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -931,7 +1110,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-00e99904-fe3c-4875-bbc0-fab380273a43",
+          "id": "e-37e17714-5441-41aa-96bc-60a9afba3754",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -1025,7 +1204,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-myxbgbzd",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-x450uerb",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1044,7 +1223,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-361d365c-4d51-45d4-bb6d-1de7cbcb0332",
+          "id": "e-5d15c740-4720-4957-b400-3d69bb92c2de",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -1057,7 +1236,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-0c8bacf4-2727-4a7e-bda2-5b74e688abe8",
+          "id": "e-3d5fb31f-b5db-41f4-b57a-eef3d138b541",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -1070,7 +1249,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-f6cfee5c-8972-458d-bda3-b78ddce015e9",
+          "id": "e-97a9e00a-7880-4d34-a264-cb2d21c72ce2",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -1164,7 +1343,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-61y30xn8",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-b_6l265w",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1183,7 +1362,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-c578cbe1-0cc4-46aa-aac8-5392b21541d0",
+          "id": "e-b2de97ca-73da-4ce3-bc25-53f259c9369d",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -1196,7 +1375,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-635463d9-ff08-445d-8757-ee649df0c486",
+          "id": "e-4bbf1a3b-b586-4984-899f-a2c94e57b6a0",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -1209,7 +1388,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-b1c15526-e1d6-4801-90f0-e62daa8bdfcb",
+          "id": "e-35fca75b-9916-4fa1-9493-95664b2ee78e",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -1303,7 +1482,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-sehlkb0_",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-xb13_567",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1322,7 +1501,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-3181dd97-5b81-4aa5-b286-76a3677a32d8",
+          "id": "e-667304ef-5e18-43c1-8bb5-856d0374d338",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -1335,7 +1514,7 @@ const DATA = {
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-b4c8405f-616e-4533-86a2-7b48bff44fcc",
+          "id": "e-11dbd9c6-06ef-4f06-be44-f3e1591142e7",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -1348,7 +1527,7 @@ const DATA = {
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-fc161536-97ea-43a0-a002-488157f1390a",
+          "id": "e-915c457a-7cb0-4b6a-8ae1-7312af2b28aa",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -1442,7 +1621,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-m8afo7wg",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-lq9n47fl",
         "rules": 3,
         "steps": 5,
         "misses": []
