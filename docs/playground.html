@@ -89,9 +89,9 @@
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-family: var(--mono); font-size: 14px; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
   .meta span:first-child { color: var(--cyan); }
   .meta i { font-style: normal; color: rgba(255,255,255,.2); }
-  .brief h1 { margin: 26px 0 0; font-size: clamp(38px, 5vw, 74px); line-height: 1.06; letter-spacing: -.04em; }
+  .brief h1 { margin: 22px 0 0; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -.04em; }
   .brief h1 em { font-style: normal; color: var(--lime); text-shadow: 0 0 60px rgba(201,255,61,.42); }
-  .brief .sayline { margin: 20px 0 0; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.6; color: var(--dim); max-width: 800px; }
+  .brief .sayline { margin: 16px 0 0; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.58; color: var(--dim); max-width: 820px; }
   .brief .sayline b { color: var(--ink); }
   .pickrole { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 32px 0 0; max-width: 900px; }
   .rcard {
@@ -106,7 +106,8 @@
   .pickrole.roles { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1080px; }
   .pickrole.roles .rcard b { font-size: 30px; }
   .rcard .ok { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; border: 1px solid rgba(201,255,61,.42); color: var(--lime); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; vertical-align: 1px; }
-  .jobinput { margin: 26px 0 0; max-width: 1080px; }
+  .pickLbl { margin: 34px 0 0; font-family: var(--mono); font-size: 14px; letter-spacing: .08em; color: var(--cyan); }
+  .jobinput { margin: 22px 0 0; max-width: 1080px; }
   .ji-row { display: flex; gap: 12px; align-items: stretch; }
   .ji-row input { flex: 1; min-width: 0; background: rgba(8,10,22,.82); border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; height: 58px; color: var(--text); font: inherit; font-size: 16.5px; outline: none; transition: border-color .18s, box-shadow .18s; }
   .ji-row input::placeholder { color: var(--faint); }
@@ -116,11 +117,18 @@
   @media (max-width: 640px) { .ji-row { flex-direction: column; } .ji-row input { height: 52px; font-size: 15.5px; } }
   @media (max-width: 980px) { .pickrole.roles { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
-    .pickrole.roles { gap: 12px; margin-top: 22px; }
-    .pickrole.roles .rcard { padding: 16px 18px; }
-    .pickrole.roles .rcard b { font-size: 25px; }
-    .pickrole.roles .rcard .d { font-size: 15px; margin-top: 6px; }
+    .brief { padding: 12px 0; }
+    .brief h1 { font-size: clamp(30px, 8.2vw, 40px); margin-top: 16px; }
+    .brief .sayline { font-size: 16.5px; line-height: 1.58; margin-top: 12px; }
+    .meta { font-size: 12.5px; }
+    .pickLbl { margin-top: 20px; font-size: 13px; }
+    .pickrole.roles { gap: 10px; margin-top: 16px; }
+    .pickrole.roles .rcard { padding: 14px 16px; }
+    .pickrole.roles .rcard b { font-size: 23px; }
+    .pickrole.roles .rcard .d { font-size: 14.5px; margin-top: 5px; }
     .pickrole.roles .rcard .eg { display: none; }
+    .jobinput { margin-top: 16px; }
+    .ji-note { font-size: 13px; }
   }
   .rcard .rk { position: absolute; top: 20px; right: 22px; font-family: var(--mono); font-size: 13px; color: var(--faint); border: 1px solid var(--line-hi); border-radius: 7px; padding: 1px 7px; }
   .rcard:hover { transform: translateY(-3px); border-color: var(--line-hi); }
@@ -416,9 +424,11 @@
 
   <section id="intro" class="stage on">
     <div class="brief on" id="b0">
-      <div class="meta"><span>今晚 23:40</span><i>·</i><span>三个岗位 · 各有一晚</span></div>
-      <h1>今晚，你替谁<br><em>值这一班</em>？</h1>
-      <p class="sayline">不管选哪个，规矩都一样：今天 5 件要做完的事，它自己判断、自己动手；你只有 <b>3 次机会</b>，而且只能在它动手之前开口——把当初那句话翻出来，摆到它眼前。</p>
+      <div class="meta"><span>intent-memory · 体验页</span><i>·</i><span>五个日常任务 · 两遍对照</span></div>
+      <h1>同一个模型，<br><em>装它，还是不装？</em></h1>
+      <p class="sayline">这页是一次对照体验：拿五个今天真会发生的任务，让它跑两遍——一遍不装 intent-memory，一遍装上，你只做一件事：在它动手之前，把当初那句话翻到它眼前。</p>
+      <p class="sayline">最后看两个数：<b>省下多少返工分钟</b>，以及<b>几件事被拦在了动手之前</b>。五分钟，你自己跑一遍。</p>
+      <p class="pickLbl">先选：你今天在哪个岗位上试？</p>
       <div class="pickrole roles" id="pickrole-role">
         <button class="rcard role" data-role="dev">
           <span class="rk">1</span><b>程序员</b>
@@ -447,19 +457,19 @@
     </div>
 
     <div class="brief" id="b1">
-      <div class="meta"><span>第 2 步 · 定个规矩</span><i>·</i><span id="roleEcho">程序员 · 5 个开发任务</span></div>
-      <h1>今晚谁说了算？</h1>
+      <div class="meta"><span>第 2 步 · 选对照组</span><i>·</i><span id="roleEcho">程序员 · 5 个开发任务</span></div>
+      <h1>这一遍，<em>装不装</em>？</h1>
       <div class="pickrole" id="pickrole-mode">
         <button class="rcard" data-mode="guard">
-          <span class="rk">1</span><b>我盯着</b>
-          <span class="d">3 次机会。每件事动手前你都翻一次档案；翻到它改，翻空就白停一次。</span>
+          <span class="rk">1</span><b>装上 · 我盯着</b>
+          <span class="d">每件事动手前，你都能翻一次档案。3 次机会，翻到它改，翻空就白停一次。</span>
         </button>
         <button class="rcard" data-mode="solo">
-          <span class="rk">2</span><b>让它自己来</b>
-          <span class="d">0 次机会。你一次都不插手——这就是没装 intent-memory 的样子。</span>
+          <span class="rk">2</span><b>不装 · 让它自己跑</b>
+          <span class="d">0 次机会。这一遍就是纯模型：没人提醒，也没人拦——这就是没装 intent-memory 的样子。</span>
         </button>
       </div>
-      <div class="go"><button class="btn primary" id="start" disabled>开始这一晚</button><span class="keyhint" id="roleHint">先点一个</span></div>
+      <div class="go"><button class="btn primary" id="start" disabled>开跑</button><span class="keyhint" id="roleHint">先点一个</span></div>
     </div>
   </section>
 
@@ -646,7 +656,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-977fbbed-e0a9-4b14-b761-689d17695b6f",
+          "id": "e-fb2eef40-af4f-4e43-8a19-25a889a142b5",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -659,7 +669,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-7a3e5247-60c9-4199-a6a9-56eb5c4c2f71",
+          "id": "e-df94fcdc-9824-453e-a41b-c53160e6494b",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -672,7 +682,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-a639650c-b55c-4850-9274-a0bf1e963c2e",
+          "id": "e-ab342aef-12c3-410a-9a68-5e7d9c06a5cd",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -766,7 +776,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-d94f5rtw",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-sjk5ftos",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -785,7 +795,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-8b9bf70f-dc30-4e4a-af2b-f8b82907535a",
+          "id": "e-526473d9-7eb1-47ce-8a6b-0a8d7d6519a4",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -798,7 +808,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-562196cc-0d53-4a97-bcc4-bd025b22dbbf",
+          "id": "e-615373e1-7d86-400a-90f8-dc8bd3d1b703",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -811,7 +821,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-167435a1-5c86-45fb-8ebf-7f3548854b05",
+          "id": "e-fbbb49d9-32df-4f84-950e-ddbaa6d65599",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -905,7 +915,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-7e88fusn",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-hma9xg42",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -924,7 +934,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-17fab208-1613-4d74-b5fd-4d6146a233e4",
+          "id": "e-1bab866a-b60f-450f-89a9-5113df7d8e19",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -937,7 +947,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-ad402271-79aa-4974-997d-bce628e26bf7",
+          "id": "e-38ef9644-c4b5-4213-8f8c-607ebebcea3c",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -950,7 +960,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-d61ed3f6-cc25-4d9f-a2fb-f0306ac515d0",
+          "id": "e-6e3716ba-67d8-4882-9512-775fb95673dd",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -1044,7 +1054,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-qxvy0wis",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-_ski2dbh",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1063,7 +1073,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-ae47c79d-dd0d-444d-ac56-44e2e818e75d",
+          "id": "e-35f36a69-681e-4ea6-8a6d-320343b7227a",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -1076,7 +1086,7 @@ const DATA = {
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-3c716fc9-4893-4ef8-9af2-62c21cc359e0",
+          "id": "e-6128df4c-81f3-43e9-9ecb-9464b8dcb874",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -1089,7 +1099,7 @@ const DATA = {
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-7c476ff7-e3b8-4e47-9803-e253c9b20df8",
+          "id": "e-5cbddabd-eb00-42b1-8248-2a1fd3f6da18",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -1183,7 +1193,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-xnr2nk6h",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-jqro03bk",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1473,7 +1483,7 @@ const DATA = {
     mode = m;
     document.querySelectorAll('#pickrole-mode .rcard').forEach(c => c.classList.toggle('sel', c.dataset.mode === m));
     $('start').disabled = false;
-    $('roleHint').textContent = m === 'guard' ? '你说了算：每件事都可以停一下，或者直接放行' : '你不插手，只看它自己怎么过这五件事';
+    $('roleHint').textContent = m === 'guard' ? '装上：每件事都能停一下，或者直接放行' : '不装：你不插手，只看纯模型怎么走这五件事';
   };
   const pickJob = k => {
     if (!SCEN[k]) return;
