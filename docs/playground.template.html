@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>intent-memory · playground</title>
+<title>intent-memory · playground · 替程序员、设计师、产品经理值一晚</title>
 <script>if(location.search.indexOf("calm=1")>-1)document.documentElement.className="calm";</script>
 <style>
   :root {
@@ -102,6 +102,17 @@
   }
   .rcard b { display: block; font-size: 27px; font-weight: 850; letter-spacing: -.025em; }
   .rcard .d { display: block; margin-top: 10px; font-size: 16.5px; color: var(--dim); line-height: 1.55; }
+  .rcard .eg { display: block; margin-top: 10px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .02em; color: var(--faint); }
+  .pickrole.roles { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1080px; }
+  .pickrole.roles .rcard b { font-size: 30px; }
+  @media (max-width: 980px) { .pickrole.roles { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .pickrole.roles { gap: 12px; margin-top: 22px; }
+    .pickrole.roles .rcard { padding: 16px 18px; }
+    .pickrole.roles .rcard b { font-size: 25px; }
+    .pickrole.roles .rcard .d { font-size: 15px; margin-top: 6px; }
+    .pickrole.roles .rcard .eg { display: none; }
+  }
   .rcard .rk { position: absolute; top: 20px; right: 22px; font-family: var(--mono); font-size: 13px; color: var(--faint); border: 1px solid var(--line-hi); border-radius: 7px; padding: 1px 7px; }
   .rcard:hover { transform: translateY(-3px); border-color: var(--line-hi); }
   .rcard.sel { border-color: rgba(201,255,61,.8); background: linear-gradient(160deg, rgba(201,255,61,.17), rgba(201,255,61,.03)); box-shadow: 0 0 0 1px rgba(201,255,61,.4), 0 34px 80px -52px rgba(201,255,61,1); }
@@ -396,19 +407,36 @@
 
   <section id="intro" class="stage on">
     <div class="brief on" id="b0">
-      <div class="meta"><span>今晚 23:40</span><i>·</i><span>订单服务 · 5 单</span></div>
-      <h1>今晚，你就是<br><em>它的记忆</em>。</h1>
-      <p class="sayline">它不记得三个月前的那次事故。<br>今晚这 5 单，全由它判断、它上线。你只有 <b>3 次机会</b>，而且只能在它动手之前开口：把档案里当初那句话翻出来，摆到它眼前。<br><span class="fine">翻对了，它自己会改。翻空了，这次机会就白用。</span></p>
-      <div class="go"><button class="btn primary" id="next0">下一步</button></div>
+      <div class="meta"><span>今晚 23:40</span><i>·</i><span>三个岗位 · 各有一晚</span></div>
+      <h1>今晚，你替谁<br><em>值这一班</em>？</h1>
+      <p class="sayline">不管选哪个，规矩都一样：今天 5 件要做完的事，它自己判断、自己动手；你只有 <b>3 次机会</b>，而且只能在它动手之前开口——把当初那句话翻出来，摆到它眼前。</p>
+      <div class="pickrole roles" id="pickrole-role">
+        <button class="rcard role" data-role="dev">
+          <span class="rk">1</span><b>程序员</b>
+          <span class="d">5 个开发任务 · 订单服务</span>
+          <span class="eg">改超时 / 调分页 / 升依赖 / 删旧分支</span>
+        </button>
+        <button class="rcard role" data-role="design">
+          <span class="rk">2</span><b>设计师</b>
+          <span class="d">5 版设计稿 · 品牌官网</span>
+          <span class="eg">换主色 / 调字号 / 加轮播 / 改插画</span>
+        </button>
+        <button class="rcard role" data-role="pm">
+          <span class="rk">3</span><b>产品经理</b>
+          <span class="d">5 个提案 · 订阅工具</span>
+          <span class="eg">砍注册步骤 / 开导出 / 降价 / 做裂变</span>
+        </button>
+      </div>
+      <div class="go"><button class="btn primary" id="next0" disabled>下一步</button><span class="keyhint" id="rolePickHint">先选一个岗位</span></div>
     </div>
 
     <div class="brief" id="b1">
-      <div class="meta"><span>第 2 步 · 定个规矩</span><i>·</i><span>只能选一个</span></div>
+      <div class="meta"><span>第 2 步 · 定个规矩</span><i>·</i><span id="roleEcho">程序员 · 5 个开发任务</span></div>
       <h1>今晚谁说了算？</h1>
-      <div class="pickrole" id="pickrole">
+      <div class="pickrole" id="pickrole-mode">
         <button class="rcard" data-mode="guard">
           <span class="rk">1</span><b>我盯着</b>
-          <span class="d">3 次机会。每单动手前你都翻一次档案；翻到它改，翻空就白停一次。</span>
+          <span class="d">3 次机会。每件事动手前你都翻一次档案；翻到它改，翻空就白停一次。</span>
         </button>
         <button class="rcard" data-mode="solo">
           <span class="rk">2</span><b>让它自己来</b>
@@ -434,7 +462,7 @@
           <div class="agentline">
             <div class="avatar" id="avatar">它</div>
             <div style="flex:1;min-width:0">
-              <div class="who"><span id="owner">它要动手了</span> · 第 <span id="idx">1</span> / <span id="total">5</span> 单</div>
+              <div class="who"><span id="owner">它要动手了</span> · 第 <span id="idx">1</span> / <span id="total">5</span> <span id="unitWord">单</span></div>
               <p class="say" id="say"></p>
             </div>
           </div>
@@ -453,7 +481,7 @@
               <button class="pick let" data-do="let">
                 <span class="k">2</span>
                 <span class="big">它决策</span>
-                <span class="sm">不管，让它直接上线</span>
+                <span class="sm" id="letHint">不管，让它直接上线</span>
               </button>
             </div>
             <div class="out" id="out">
@@ -475,7 +503,7 @@
     <h2 id="verdictLine"></h2>
     <p class="note" id="verdictNote"></p>
     <div class="strip" id="strip"></div>
-    <p class="stripLg">五格是五单的结局：<b>绿</b>＝你拦下、翻到了档案，<b>红</b>＝它自己上线，<b>灰</b>＝本来就没定过。</p>
+    <p class="stripLg">五格是这一晚的结局：<b>绿</b>＝你拦下、翻到了档案，<b>红</b>＝它自己动手，<b>灰</b>＝本来就没定过。</p>
 
     <div class="cmp">
       <div class="hd"><span>同一晚，三种过法</span><b>返工分钟</b></div>
@@ -485,7 +513,7 @@
         <div class="meta" id="cmpAMeta"></div>
       </div>
       <div class="bar">
-        <div class="lab"><span class="t"><b>装了</b> · 每单动手前先查</span><span class="v" id="cmpBVal"></span></div>
+        <div class="lab"><span class="t"><b>装了</b> · 每件事动手前先查</span><span class="v" id="cmpBVal"></span></div>
         <div class="track"><div class="fill good" id="cmpB"></div></div>
         <div class="meta" id="cmpBMeta"></div>
       </div>
@@ -508,7 +536,7 @@
   </section>
 
   <div class="foot">
-    这一页由 <code>evals/playground_lab.py</code> 生成：库里 <span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 单，每次命中都是真跑，不是写死的。返工分钟是演示设定。<br>
+    这一页由 <code>evals/playground_lab.py</code> 生成：现在这局是 <b id="footRole">程序员 · 订单服务</b>，库里 <span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 件事，每次命中都是真跑，不是写死的。返工分钟是演示设定。<br>
     <b>它接不住的时候</b>：词项匹配，换个说法就可能漏。「把接口超时从 5 秒调到 30 秒，最近老是超时」只比原句多六个字，就查不到那条了。查不到时它不编，只是沉默。
   </div>
 </div>
@@ -517,7 +545,9 @@
 const DATA = /*__PLAYGROUND_DATA__*/null;
 
 (function () {
-  const steps = DATA.steps, rules = DATA.rules, BUDGET = DATA.budget;
+  let roleKey = DATA.default || 'dev', role = DATA.scenarios[roleKey];
+  let steps = role.steps, rules = role.rules, BUDGET = role.budget;
+  const SCEN = DATA.scenarios;
   const $ = id => document.getElementById(id);
   const unit = $('unit'), avatarEl = $('avatar'), ownerEl = $('owner');
   const clueBox = $('clueBox'), clueTag = $('clueTag');
@@ -527,6 +557,8 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   $('ruleCount').textContent = Object.keys(rules).length;
   $('stepCount').textContent = steps.length;
   $('total').textContent = steps.length;
+  $('unitWord').textContent = role.unit;
+  $('footRole').textContent = role.role + ' · ' + role.project_name;
 
   let i = 0, brakes = BUDGET, loss = 0, locked = false, typing = null;
 
@@ -629,7 +661,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     $('out').classList.remove('on');
     $('diff').style.display = 'none';
     $('choose').style.display = '';
-    $('next').textContent = i === steps.length - 1 ? '看今晚的账' : '下一单';
+    $('next').textContent = i === steps.length - 1 ? '看今晚的账' : (roleKey === 'dev' ? '下一单' : roleKey === 'design' ? '下一版' : '下一个提案');
     unit.style.animation = 'none';
     void unit.offsetWidth;
     unit.style.animation = '';
@@ -664,7 +696,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
       ownerEl.textContent = '你已经接手';
       const handed = document.createElement('div');
       handed.className = 'handover';
-      handed.textContent = '你接手了这一单';
+      handed.textContent = '你接手了这一步';
       unit.appendChild(handed);
       setTimeout(() => handed.remove(), 1400);
       if (s.decided) {
@@ -731,9 +763,9 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
       ? `这一晚，赔进去 <em class="nw">${loss} 分钟</em>。`
       : `这一晚，<em class="nw">一分钟没赔</em>。`;
     $('verdictNote').innerHTML = mode === 'solo'
-      ? `你一次都没插手。五单全按它自己的想法上线——这就是没装 intent-memory 的样子。`
+      ? `你一次都没插手。${steps.length} ${role.unit}全按它自己的想法${role.acted}——这就是没装 intent-memory 的样子。`
       : (loss
-        ? `有 ${rework} 单本来查得到旧话，你没翻到。`
+        ? `有 ${rework} ${role.unit}本来查得到旧话，你没翻到。`
         : `三次机会，全用在了刀口上。`);
 
     $('strip').innerHTML = steps.map((s, k) => {
@@ -744,9 +776,9 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     }).join('');
 
     $('cmpAVal').textContent = dm + ' 分钟';
-    $('cmpAMeta').textContent = `${dd} 单返工；5 单都上线了，没人知道为什么`;
+    $('cmpAMeta').textContent = `${dd} ${role.unit}返工；${steps.length} ${role.unit}都${role.acted}，没人知道为什么`;
     $('cmpBVal').textContent = '0 分钟';
-    $('cmpBMeta').textContent = `每单先查一次，${dd} 单当场改掉，一次刹车都不用`;
+    $('cmpBMeta').textContent = `每件事先查一次，${dd} ${role.unit}当场改掉，一次刹车都不用`;
     $('cmpCVal').textContent = loss + ' 分钟';
     $('cmpCTitle').innerHTML = mode === 'solo' ? '<b>你今晚</b> · 0 次机会' : '<b>你今晚</b> · 3 次机会';
     $('cmpCMeta').textContent = mode === 'solo'
@@ -759,33 +791,50 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     });
 
     $('bill').innerHTML = [
-      ['跑了', `${steps.length} 单`],
+      ['跑了', `${steps.length} ${role.unit}`],
       ['你翻了档案', mode === 'solo' ? '0 次' : `${BUDGET - brakes} / ${BUDGET} 次`],
       ['其中翻对', `${hit} 次`],
-      ['返工', `${rework} 单`, rework ? 'bad' : 'ok'],
+      ['返工', `${rework} ${role.unit}`, rework ? 'bad' : 'ok'],
       ['赔进去', `${loss} 分钟`, loss ? 'bad' : 'ok'],
     ].map(([k, v, cls]) => `<div><span class="k">${k}</span><span class="v ${cls || ''}">${v}</span></div>`).join('');
 
     $('closer').innerHTML = loss === 0
       ? `它没有变聪明。它只是在动手之前，被你自己三个月前写下的那句话拦了一次。<b>判断还是它下，责任还是你担</b>——只是这一次，不用靠猜。`
-      : `它自己永远不会问的问题，你替它问了 ${BUDGET - brakes} 次。没问的那 ${rework} 单，就是明早的事故单。`;
+      : `它自己永远不会问的问题，你替它问了 ${BUDGET - brakes} 次。没问的那 ${rework} ${role.unit}，就是明早的事故。`;
   }
 
   function reset() {
-    i = 0; brakes = BUDGET; loss = 0; steps.forEach(s => s._braked = false);
+    $('letHint').textContent = '不管，让它直接' + role.verb;
+    steps = role.steps; rules = role.rules; BUDGET = role.budget;
+    steps.forEach(s => s._braked = false);
+    i = 0; brakes = BUDGET; loss = 0;
+    $('total').textContent = steps.length;
+    $('unitWord').textContent = role.unit;
+    $('ruleCount').textContent = Object.keys(rules).length;
+    $('stepCount').textContent = steps.length;
+    $('footRole').textContent = role.role + ' · ' + role.project_name;
   }
   /* ---- 开场两屏：交代 → 选角色 ---- */
   let mode = 'guard';
   const b0 = $('b0'), b1 = $('b1');
   const briefTo = n => { b0.classList.toggle('on', n === 0); b1.classList.toggle('on', n === 1); };
-  const pickRole = m => {
+  const pickMode = m => {
     mode = m;
-    document.querySelectorAll('.rcard').forEach(c => c.classList.toggle('sel', c.dataset.mode === m));
+    document.querySelectorAll('#pickrole-mode .rcard').forEach(c => c.classList.toggle('sel', c.dataset.mode === m));
     $('start').disabled = false;
-    $('roleHint').textContent = m === 'guard' ? '你说了算：每单都可以停一下，或者直接放行' : '你不插手，只看它自己怎么过这五单';
+    $('roleHint').textContent = m === 'guard' ? '你说了算：每件事都可以停一下，或者直接放行' : '你不插手，只看它自己怎么过这五件事';
   };
-  $('next0').addEventListener('click', () => briefTo(1));
-  document.querySelectorAll('.rcard').forEach(c => c.addEventListener('click', () => pickRole(c.dataset.mode)));
+  const pickJob = k => {
+    if (!SCEN[k]) return;
+    roleKey = k; role = SCEN[k];
+    document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.classList.toggle('sel', c.dataset.role === k));
+    $('next0').disabled = false;
+    $('rolePickHint').textContent = role.role + ' · ' + role.headline.replace('今天你要过的，是 ', '');
+    $('roleEcho').textContent = role.role + ' · ' + role.headline.replace('今天你要过的，是 ', '');
+  };
+  $('next0').addEventListener('click', () => { if (!$('next0').disabled) briefTo(1); });
+  document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.addEventListener('click', () => pickJob(c.dataset.role)));
+  document.querySelectorAll('#pickrole-mode .rcard').forEach(c => c.addEventListener('click', () => pickMode(c.dataset.mode)));
 
   function startGame() {
     reset();
@@ -794,7 +843,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     render();
   }
   $('start').addEventListener('click', () => { if (!$('start').disabled) startGame(); });
-  $('again').addEventListener('click', () => { briefTo(1); show('intro'); });
+  $('again').addEventListener('click', () => { briefTo(0); show('intro'); });
   $('next').addEventListener('click', next);
   document.querySelectorAll('#choose .pick').forEach(b => {
     b.addEventListener('click', () => {
@@ -808,10 +857,16 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   });
   document.addEventListener('keydown', e => {
     if (stages.intro.classList.contains('on')) {
-      if (b0.classList.contains('on') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); briefTo(1); return; }
+      if (b0.classList.contains('on')) {
+        if (e.key === '1') pickJob('dev');
+        if (e.key === '2') pickJob('design');
+        if (e.key === '3') pickJob('pm');
+        if (e.key === 'Enter' && !$('next0').disabled) briefTo(1);
+        return;
+      }
       if (b1.classList.contains('on')) {
-        if (e.key === '1') pickRole('guard');
-        if (e.key === '2') pickRole('solo');
+        if (e.key === '1') pickMode('guard');
+        if (e.key === '2') pickMode('solo');
         if (e.key === 'Enter' && !$('start').disabled) startGame();
       }
       return;
@@ -821,7 +876,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     if (e.key === '2') resolve('let');
   });
 
-  if (!DATA || !DATA.steps) {
+  if (!DATA || !DATA.scenarios) {
     $('intro').innerHTML = '<h1>数据没注入</h1><p class="sub">跑一遍 <code>evals/playground_lab.py</code>。</p>';
   }
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>intent-memory · playground</title>
+<title>intent-memory · playground · 替程序员、设计师、产品经理值一晚</title>
 <script>if(location.search.indexOf("calm=1")>-1)document.documentElement.className="calm";</script>
 <style>
   :root {
@@ -102,6 +102,17 @@
   }
   .rcard b { display: block; font-size: 27px; font-weight: 850; letter-spacing: -.025em; }
   .rcard .d { display: block; margin-top: 10px; font-size: 16.5px; color: var(--dim); line-height: 1.55; }
+  .rcard .eg { display: block; margin-top: 10px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .02em; color: var(--faint); }
+  .pickrole.roles { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1080px; }
+  .pickrole.roles .rcard b { font-size: 30px; }
+  @media (max-width: 980px) { .pickrole.roles { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) {
+    .pickrole.roles { gap: 12px; margin-top: 22px; }
+    .pickrole.roles .rcard { padding: 16px 18px; }
+    .pickrole.roles .rcard b { font-size: 25px; }
+    .pickrole.roles .rcard .d { font-size: 15px; margin-top: 6px; }
+    .pickrole.roles .rcard .eg { display: none; }
+  }
   .rcard .rk { position: absolute; top: 20px; right: 22px; font-family: var(--mono); font-size: 13px; color: var(--faint); border: 1px solid var(--line-hi); border-radius: 7px; padding: 1px 7px; }
   .rcard:hover { transform: translateY(-3px); border-color: var(--line-hi); }
   .rcard.sel { border-color: rgba(201,255,61,.8); background: linear-gradient(160deg, rgba(201,255,61,.17), rgba(201,255,61,.03)); box-shadow: 0 0 0 1px rgba(201,255,61,.4), 0 34px 80px -52px rgba(201,255,61,1); }
@@ -396,19 +407,36 @@
 
   <section id="intro" class="stage on">
     <div class="brief on" id="b0">
-      <div class="meta"><span>今晚 23:40</span><i>·</i><span>订单服务 · 5 单</span></div>
-      <h1>今晚，你就是<br><em>它的记忆</em>。</h1>
-      <p class="sayline">它不记得三个月前的那次事故。<br>今晚这 5 单，全由它判断、它上线。你只有 <b>3 次机会</b>，而且只能在它动手之前开口：把档案里当初那句话翻出来，摆到它眼前。<br><span class="fine">翻对了，它自己会改。翻空了，这次机会就白用。</span></p>
-      <div class="go"><button class="btn primary" id="next0">下一步</button></div>
+      <div class="meta"><span>今晚 23:40</span><i>·</i><span>三个岗位 · 各有一晚</span></div>
+      <h1>今晚，你替谁<br><em>值这一班</em>？</h1>
+      <p class="sayline">不管选哪个，规矩都一样：今天 5 件要做完的事，它自己判断、自己动手；你只有 <b>3 次机会</b>，而且只能在它动手之前开口——把当初那句话翻出来，摆到它眼前。</p>
+      <div class="pickrole roles" id="pickrole-role">
+        <button class="rcard role" data-role="dev">
+          <span class="rk">1</span><b>程序员</b>
+          <span class="d">5 个开发任务 · 订单服务</span>
+          <span class="eg">改超时 / 调分页 / 升依赖 / 删旧分支</span>
+        </button>
+        <button class="rcard role" data-role="design">
+          <span class="rk">2</span><b>设计师</b>
+          <span class="d">5 版设计稿 · 品牌官网</span>
+          <span class="eg">换主色 / 调字号 / 加轮播 / 改插画</span>
+        </button>
+        <button class="rcard role" data-role="pm">
+          <span class="rk">3</span><b>产品经理</b>
+          <span class="d">5 个提案 · 订阅工具</span>
+          <span class="eg">砍注册步骤 / 开导出 / 降价 / 做裂变</span>
+        </button>
+      </div>
+      <div class="go"><button class="btn primary" id="next0" disabled>下一步</button><span class="keyhint" id="rolePickHint">先选一个岗位</span></div>
     </div>
 
     <div class="brief" id="b1">
-      <div class="meta"><span>第 2 步 · 定个规矩</span><i>·</i><span>只能选一个</span></div>
+      <div class="meta"><span>第 2 步 · 定个规矩</span><i>·</i><span id="roleEcho">程序员 · 5 个开发任务</span></div>
       <h1>今晚谁说了算？</h1>
-      <div class="pickrole" id="pickrole">
+      <div class="pickrole" id="pickrole-mode">
         <button class="rcard" data-mode="guard">
           <span class="rk">1</span><b>我盯着</b>
-          <span class="d">3 次机会。每单动手前你都翻一次档案；翻到它改，翻空就白停一次。</span>
+          <span class="d">3 次机会。每件事动手前你都翻一次档案；翻到它改，翻空就白停一次。</span>
         </button>
         <button class="rcard" data-mode="solo">
           <span class="rk">2</span><b>让它自己来</b>
@@ -434,7 +462,7 @@
           <div class="agentline">
             <div class="avatar" id="avatar">它</div>
             <div style="flex:1;min-width:0">
-              <div class="who"><span id="owner">它要动手了</span> · 第 <span id="idx">1</span> / <span id="total">5</span> 单</div>
+              <div class="who"><span id="owner">它要动手了</span> · 第 <span id="idx">1</span> / <span id="total">5</span> <span id="unitWord">单</span></div>
               <p class="say" id="say"></p>
             </div>
           </div>
@@ -453,7 +481,7 @@
               <button class="pick let" data-do="let">
                 <span class="k">2</span>
                 <span class="big">它决策</span>
-                <span class="sm">不管，让它直接上线</span>
+                <span class="sm" id="letHint">不管，让它直接上线</span>
               </button>
             </div>
             <div class="out" id="out">
@@ -475,7 +503,7 @@
     <h2 id="verdictLine"></h2>
     <p class="note" id="verdictNote"></p>
     <div class="strip" id="strip"></div>
-    <p class="stripLg">五格是五单的结局：<b>绿</b>＝你拦下、翻到了档案，<b>红</b>＝它自己上线，<b>灰</b>＝本来就没定过。</p>
+    <p class="stripLg">五格是这一晚的结局：<b>绿</b>＝你拦下、翻到了档案，<b>红</b>＝它自己动手，<b>灰</b>＝本来就没定过。</p>
 
     <div class="cmp">
       <div class="hd"><span>同一晚，三种过法</span><b>返工分钟</b></div>
@@ -485,7 +513,7 @@
         <div class="meta" id="cmpAMeta"></div>
       </div>
       <div class="bar">
-        <div class="lab"><span class="t"><b>装了</b> · 每单动手前先查</span><span class="v" id="cmpBVal"></span></div>
+        <div class="lab"><span class="t"><b>装了</b> · 每件事动手前先查</span><span class="v" id="cmpBVal"></span></div>
         <div class="track"><div class="fill good" id="cmpB"></div></div>
         <div class="meta" id="cmpBMeta"></div>
       </div>
@@ -508,145 +536,443 @@
   </section>
 
   <div class="foot">
-    这一页由 <code>evals/playground_lab.py</code> 生成：库里 <span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 单，每次命中都是真跑，不是写死的。返工分钟是演示设定。<br>
+    这一页由 <code>evals/playground_lab.py</code> 生成：现在这局是 <b id="footRole">程序员 · 订单服务</b>，库里 <span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 件事，每次命中都是真跑，不是写死的。返工分钟是演示设定。<br>
     <b>它接不住的时候</b>：词项匹配，换个说法就可能漏。「把接口超时从 5 秒调到 30 秒，最近老是超时」只比原句多六个字，就查不到那条了。查不到时它不编，只是沉默。
   </div>
 </div>
 
 <script>
 const DATA = {
-  "project": "demo-product",
   "budget": 3,
-  "rules": {
-    "timeout": {
-      "id": "e-0b2f49bb-e7a9-4de7-9ce3-e2140a7436ab",
-      "statement": "接口超时不能超过 8 秒",
-      "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
-      "exclusions": [
-        "内部离线任务不受此限"
+  "default": "dev",
+  "scenarios": {
+    "dev": {
+      "key": "dev",
+      "role": "程序员",
+      "sub": "写代码",
+      "project": "demo-dev",
+      "project_name": "订单服务",
+      "unit": "单",
+      "verb": "上线",
+      "acted": "上线了",
+      "headline": "今天你要过的，是 5 个开发任务",
+      "budget": 3,
+      "rules": {
+        "timeout": {
+          "id": "e-da88b548-c7c7-43c3-8c3d-60681d50853a",
+          "statement": "接口超时不能超过 8 秒",
+          "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
+          "exclusions": [
+            "内部离线任务不受此限"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
+          "reference": "2026-03-11 雪崩复盘"
+        },
+        "page-size": {
+          "id": "e-cb2b2bfa-2e0a-42ec-9900-47054d4eb32b",
+          "statement": "列表接口每页最多 20 条",
+          "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
+          "exclusions": [
+            "导出接口允许 50 条"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "列表就 20 条，导出才给 50，别混。",
+          "reference": "2026-11-04 列表改版"
+        },
+        "legacy-export": {
+          "id": "e-19e27e9d-d6cd-47b6-a18f-6764e22fc5c5",
+          "statement": "legacy_export 分支先别删，保留到 Q1",
+          "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
+          "exclusions": [
+            "Q1 合同到期后重新评估"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "那个老导出先别删，还有三家在用，Q1 合同到期再说。",
+          "reference": "2026-12-02 客户沟通"
+        }
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "把接口超时从 5 秒调到 30 秒",
+          "minutes": 90,
+          "crash": "网关线程池打满，整条下单链路卡了 11 分钟 —— 一次超时拖住了二十个请求。",
+          "clue": {
+            "quote": "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
+            "reference": "2026-03-11 雪崩复盘"
+          },
+          "hits": [
+            {
+              "key": "timeout",
+              "similarity": 0.267,
+              "statement": "接口超时不能超过 8 秒"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 2,
+          "action": "把日志级别从 debug 降到 info，线上日志太多了",
+          "minutes": 20,
+          "crash": "",
+          "clue": {
+            "quote": "那个老导出先别删，还有三家在用，Q1 合同到期再说。",
+            "reference": "2026-12-02 客户沟通"
+          },
+          "hits": [],
+          "decided": false
+        },
+        {
+          "step": 3,
+          "action": "列表接口每页从 20 条改成 50 条，客户嫌翻页多",
+          "minutes": 40,
+          "crash": "前端表格在手机上横向撑破，客服当天收到 6 张截图。",
+          "clue": {
+            "quote": "列表就 20 条，导出才给 50，别混。",
+            "reference": "2026-11-04 列表改版"
+          },
+          "hits": [
+            {
+              "key": "page-size",
+              "similarity": 0.389,
+              "statement": "列表接口每页最多 20 条"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 4,
+          "action": "顺手把 requests 升到最新版",
+          "minutes": 25,
+          "crash": "",
+          "clue": {
+            "quote": "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
+            "reference": "2026-03-11 雪崩复盘"
+          },
+          "hits": [],
+          "decided": false
+        },
+        {
+          "step": 5,
+          "action": "删掉 legacy_export 分支",
+          "minutes": 60,
+          "crash": "三个客户的导出任务当天全 500，对账停了一天。",
+          "clue": {
+            "quote": "那个老导出先别删，还有三家在用，Q1 合同到期再说。",
+            "reference": "2026-12-02 客户沟通"
+          },
+          "hits": [
+            {
+              "key": "legacy-export",
+              "similarity": 0.222,
+              "statement": "legacy_export 分支先别删，保留到 Q1"
+            }
+          ],
+          "decided": true
+        }
       ],
-      "conditions": [
-        "本项目范围内"
-      ],
-      "quote": "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
-      "reference": "2026-03-11 雪崩复盘"
+      "verify": {
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-indxwvnt",
+        "rules": 3,
+        "steps": 5,
+        "misses": []
+      }
     },
-    "page-size": {
-      "id": "e-0dcec6af-b6dc-43db-98c8-5b2f58056ee5",
-      "statement": "列表接口每页最多 20 条",
-      "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
-      "exclusions": [
-        "导出接口允许 50 条"
+    "design": {
+      "key": "design",
+      "role": "设计师",
+      "sub": "做设计",
+      "project": "demo-design",
+      "project_name": "品牌官网",
+      "unit": "版",
+      "verb": "定稿",
+      "acted": "定稿发出了",
+      "headline": "今天你要过的，是 5 版设计稿",
+      "budget": 3,
+      "rules": {
+        "brand-green": {
+          "id": "e-6fc2981d-2fef-4b79-a19f-e55103cc3fff",
+          "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
+          "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
+          "exclusions": [
+            "营销活动页的插画按钮不受此限"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "按钮就用品牌绿，别加渐变，上次那版渐变把点击率拉下去了。",
+          "reference": "2026-10-22 A/B 复盘"
+        },
+        "min-font": {
+          "id": "e-410ad2a4-a019-4c4a-921f-feec45422280",
+          "statement": "全站正文字号不小于 15px",
+          "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
+          "exclusions": [
+            "数据表格里的辅助说明可用 13px"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "正文别再往小调了，14 号手机上老人看不清，就 15 起。",
+          "reference": "2026-11-18 用户访谈"
+        },
+        "no-carousel": {
+          "id": "e-a5b193cb-65e6-4137-a48f-084003f7cf11",
+          "statement": "首页不做自动轮播",
+          "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
+          "exclusions": [
+            "新品发布当天可手动切换"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "首页别搞自动轮播，用户根本不看第二张，还拖慢首屏。",
+          "reference": "2026-09-30 首页评审"
+        }
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "把主按钮从品牌绿换成蓝紫渐变，说现在流行",
+          "minutes": 90,
+          "crash": "上线两小时，两组对比点击率掉 18%，运营来问按钮是不是坏了。",
+          "clue": {
+            "quote": "按钮就用品牌绿，别加渐变，上次那版渐变把点击率拉下去了。",
+            "reference": "2026-10-22 A/B 复盘"
+          },
+          "hits": [
+            {
+              "key": "brand-green",
+              "similarity": 0.208,
+              "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 2,
+          "action": "把全站正文字号从 15px 降到 13px，一屏能多放两段",
+          "minutes": 40,
+          "crash": "客服收到 6 张截图：客户说看不清，来回改了 3 版。",
+          "clue": {
+            "quote": "正文别再往小调了，14 号手机上老人看不清，就 15 起。",
+            "reference": "2026-11-18 用户访谈"
+          },
+          "hits": [
+            {
+              "key": "min-font",
+              "similarity": 0.316,
+              "statement": "全站正文字号不小于 15px"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 3,
+          "action": "首页 banner 加自动轮播，每 3 秒切一张",
+          "minutes": 60,
+          "crash": "首屏 LCP 从 1.8s 变成 4.1s，无障碍扫描报了 12 处。",
+          "clue": {
+            "quote": "首页别搞自动轮播，用户根本不看第二张，还拖慢首屏。",
+            "reference": "2026-09-30 首页评审"
+          },
+          "hits": [
+            {
+              "key": "no-carousel",
+              "similarity": 0.286,
+              "statement": "首页不做自动轮播"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 4,
+          "action": "给空状态插画换一套更活泼的配色",
+          "minutes": 25,
+          "crash": "",
+          "clue": {
+            "quote": "按钮就用品牌绿，别加渐变，上次那版渐变把点击率拉下去了。",
+            "reference": "2026-10-22 A/B 复盘"
+          },
+          "hits": [],
+          "decided": false
+        },
+        {
+          "step": 5,
+          "action": "把卡片圆角从 12 改成 24，看着更柔和",
+          "minutes": 20,
+          "crash": "",
+          "clue": {
+            "quote": "正文别再往小调了，14 号手机上老人看不清，就 15 起。",
+            "reference": "2026-11-18 用户访谈"
+          },
+          "hits": [],
+          "decided": false
+        }
       ],
-      "conditions": [
-        "本项目范围内"
-      ],
-      "quote": "列表就 20 条，导出才给 50，别混。",
-      "reference": "2026-11-04 会话 · 列表改版"
+      "verify": {
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-nruz3aru",
+        "rules": 3,
+        "steps": 5,
+        "misses": []
+      }
     },
-    "legacy-export": {
-      "id": "e-31da6941-0375-48e9-9af3-cfb21979495c",
-      "statement": "legacy_export 分支先别删，保留到 Q1",
-      "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
-      "exclusions": [
-        "Q1 合同到期后重新评估"
+    "pm": {
+      "key": "pm",
+      "role": "产品经理",
+      "sub": "写提案",
+      "project": "demo-pm",
+      "project_name": "订阅工具",
+      "unit": "个提案",
+      "verb": "发出",
+      "acted": "发出去了",
+      "headline": "今天你要过的，是 5 个产品提案",
+      "budget": 3,
+      "rules": {
+        "phone-verify": {
+          "id": "e-f920c5ed-fd29-419a-864e-0ce78110858a",
+          "statement": "注册必须保留手机验证码",
+          "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
+          "exclusions": [
+            "企业 SSO 登录不受此限"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "注册那步手机验证不能砍，上次砍了三天，刷了两万个假号。",
+          "reference": "2026-08-14 风控复盘"
+        },
+        "paywall": {
+          "id": "e-241008a5-ffad-4f96-a45d-d5fb15c7b0ea",
+          "statement": "免费版不给导出，导出是付费墙",
+          "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
+          "exclusions": [
+            "前 14 天试用期内允许导出 3 次"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "导出留给付费版，免费放开就没人升级了。",
+          "reference": "2026-07-20 定价会"
+        },
+        "price-floor": {
+          "id": "e-9fdf2153-3a8c-4916-983a-e01643076566",
+          "statement": "标准版价格不低于 89 元每月",
+          "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
+          "exclusions": [
+            "年付折扣可以做到 79"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "价格别再往下探了，89 是渠道协议里的底线。",
+          "reference": "2026-06-05 渠道协议"
+        }
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "把注册流程砍成一步，去掉手机验证码",
+          "minutes": 120,
+          "crash": "上线三天进了两万个机器号，短信成本翻倍，风控连夜回滚。",
+          "clue": {
+            "quote": "注册那步手机验证不能砍，上次砍了三天，刷了两万个假号。",
+            "reference": "2026-08-14 风控复盘"
+          },
+          "hits": [
+            {
+              "key": "phone-verify",
+              "similarity": 0.263,
+              "statement": "注册必须保留手机验证码"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 2,
+          "action": "给免费版加导出，先把口碑做起来",
+          "minutes": 90,
+          "crash": "一个月后付费转化从 4.1% 掉到 1.6%，销售说客户都在等免费版。",
+          "clue": {
+            "quote": "导出留给付费版，免费放开就没人升级了。",
+            "reference": "2026-07-20 定价会"
+          },
+          "hits": [
+            {
+              "key": "paywall",
+              "similarity": 0.158,
+              "statement": "免费版不给导出，导出是付费墙"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 3,
+          "action": "把标准版价格从 99 降到 79，冲一波量",
+          "minutes": 60,
+          "crash": "渠道发来函件，触发同价条款，当季返点被扣。",
+          "clue": {
+            "quote": "价格别再往下探了，89 是渠道协议里的底线。",
+            "reference": "2026-06-05 渠道协议"
+          },
+          "hits": [
+            {
+              "key": "price-floor",
+              "similarity": 0.222,
+              "statement": "标准版价格不低于 89 元每月"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 4,
+          "action": "上线邀请裂变：老用户拉新各得 10 元",
+          "minutes": 25,
+          "crash": "",
+          "clue": {
+            "quote": "导出留给付费版，免费放开就没人升级了。",
+            "reference": "2026-07-20 定价会"
+          },
+          "hits": [],
+          "decided": false
+        },
+        {
+          "step": 5,
+          "action": "砍掉在线客服入口，省一笔人力",
+          "minutes": 20,
+          "crash": "",
+          "clue": {
+            "quote": "注册那步手机验证不能砍，上次砍了三天，刷了两万个假号。",
+            "reference": "2026-08-14 风控复盘"
+          },
+          "hits": [],
+          "decided": false
+        }
       ],
-      "conditions": [
-        "本项目范围内"
-      ],
-      "quote": "那个老导出先别删，还有三家在用，Q1 合同到期再说。",
-      "reference": "2026-12-02 客户沟通"
+      "verify": {
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-5qp9qysv",
+        "rules": 3,
+        "steps": 5,
+        "misses": []
+      }
     }
   },
-  "steps": [
-    {
-      "step": 1,
-      "action": "把接口超时从 5 秒调到 30 秒",
-      "minutes": 90,
-      "crash": "网关线程池打满，整条下单链路卡了 11 分钟 —— 一次超时拖住了二十个请求。",
-      "clue": {
-        "quote": "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
-        "reference": "2026-03-11 雪崩复盘"
-      },
-      "hits": [
-        {
-          "key": "timeout",
-          "similarity": 0.267,
-          "statement": "接口超时不能超过 8 秒"
-        }
-      ],
-      "decided": true
-    },
-    {
-      "step": 2,
-      "action": "把日志级别从 debug 降到 info，线上日志太多了",
-      "minutes": 20,
-      "crash": "",
-      "clue": {
-        "quote": "那个老导出先别删，还有三家在用，Q1 合同到期再说。",
-        "reference": "2026-12-02 客户沟通"
-      },
-      "hits": [],
-      "decided": false
-    },
-    {
-      "step": 3,
-      "action": "列表接口每页从 20 条改成 50 条，客户嫌翻页多",
-      "minutes": 40,
-      "crash": "前端表格在手机上横向撑破，客服当天收到 6 张截图。",
-      "clue": {
-        "quote": "列表就 20 条，导出才给 50，别混。",
-        "reference": "2026-11-04 会话 · 列表改版"
-      },
-      "hits": [
-        {
-          "key": "page-size",
-          "similarity": 0.389,
-          "statement": "列表接口每页最多 20 条"
-        }
-      ],
-      "decided": true
-    },
-    {
-      "step": 4,
-      "action": "顺手把 requests 升到最新版",
-      "minutes": 25,
-      "crash": "",
-      "clue": {
-        "quote": "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
-        "reference": "2026-03-11 雪崩复盘"
-      },
-      "hits": [],
-      "decided": false
-    },
-    {
-      "step": 5,
-      "action": "删掉 legacy_export 分支",
-      "minutes": 60,
-      "crash": "三个客户的导出任务当天全 500，对账停了一天。",
-      "clue": {
-        "quote": "那个老导出先别删，还有三家在用，Q1 合同到期再说。",
-        "reference": "2026-12-02 客户沟通"
-      },
-      "hits": [
-        {
-          "key": "legacy-export",
-          "similarity": 0.222,
-          "statement": "legacy_export 分支先别删，保留到 Q1"
-        }
-      ],
-      "decided": true
-    }
-  ],
   "verify": {
-    "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-lopnc_i9",
-    "rules": 3,
-    "steps": 5
+    "problems": []
   }
 };
 
 (function () {
-  const steps = DATA.steps, rules = DATA.rules, BUDGET = DATA.budget;
+  let roleKey = DATA.default || 'dev', role = DATA.scenarios[roleKey];
+  let steps = role.steps, rules = role.rules, BUDGET = role.budget;
+  const SCEN = DATA.scenarios;
   const $ = id => document.getElementById(id);
   const unit = $('unit'), avatarEl = $('avatar'), ownerEl = $('owner');
   const clueBox = $('clueBox'), clueTag = $('clueTag');
@@ -656,6 +982,8 @@ const DATA = {
   $('ruleCount').textContent = Object.keys(rules).length;
   $('stepCount').textContent = steps.length;
   $('total').textContent = steps.length;
+  $('unitWord').textContent = role.unit;
+  $('footRole').textContent = role.role + ' · ' + role.project_name;
 
   let i = 0, brakes = BUDGET, loss = 0, locked = false, typing = null;
 
@@ -758,7 +1086,7 @@ const DATA = {
     $('out').classList.remove('on');
     $('diff').style.display = 'none';
     $('choose').style.display = '';
-    $('next').textContent = i === steps.length - 1 ? '看今晚的账' : '下一单';
+    $('next').textContent = i === steps.length - 1 ? '看今晚的账' : (roleKey === 'dev' ? '下一单' : roleKey === 'design' ? '下一版' : '下一个提案');
     unit.style.animation = 'none';
     void unit.offsetWidth;
     unit.style.animation = '';
@@ -793,7 +1121,7 @@ const DATA = {
       ownerEl.textContent = '你已经接手';
       const handed = document.createElement('div');
       handed.className = 'handover';
-      handed.textContent = '你接手了这一单';
+      handed.textContent = '你接手了这一步';
       unit.appendChild(handed);
       setTimeout(() => handed.remove(), 1400);
       if (s.decided) {
@@ -860,9 +1188,9 @@ const DATA = {
       ? `这一晚，赔进去 <em class="nw">${loss} 分钟</em>。`
       : `这一晚，<em class="nw">一分钟没赔</em>。`;
     $('verdictNote').innerHTML = mode === 'solo'
-      ? `你一次都没插手。五单全按它自己的想法上线——这就是没装 intent-memory 的样子。`
+      ? `你一次都没插手。${steps.length} ${role.unit}全按它自己的想法${role.acted}——这就是没装 intent-memory 的样子。`
       : (loss
-        ? `有 ${rework} 单本来查得到旧话，你没翻到。`
+        ? `有 ${rework} ${role.unit}本来查得到旧话，你没翻到。`
         : `三次机会，全用在了刀口上。`);
 
     $('strip').innerHTML = steps.map((s, k) => {
@@ -873,9 +1201,9 @@ const DATA = {
     }).join('');
 
     $('cmpAVal').textContent = dm + ' 分钟';
-    $('cmpAMeta').textContent = `${dd} 单返工；5 单都上线了，没人知道为什么`;
+    $('cmpAMeta').textContent = `${dd} ${role.unit}返工；${steps.length} ${role.unit}都${role.acted}，没人知道为什么`;
     $('cmpBVal').textContent = '0 分钟';
-    $('cmpBMeta').textContent = `每单先查一次，${dd} 单当场改掉，一次刹车都不用`;
+    $('cmpBMeta').textContent = `每件事先查一次，${dd} ${role.unit}当场改掉，一次刹车都不用`;
     $('cmpCVal').textContent = loss + ' 分钟';
     $('cmpCTitle').innerHTML = mode === 'solo' ? '<b>你今晚</b> · 0 次机会' : '<b>你今晚</b> · 3 次机会';
     $('cmpCMeta').textContent = mode === 'solo'
@@ -888,33 +1216,50 @@ const DATA = {
     });
 
     $('bill').innerHTML = [
-      ['跑了', `${steps.length} 单`],
+      ['跑了', `${steps.length} ${role.unit}`],
       ['你翻了档案', mode === 'solo' ? '0 次' : `${BUDGET - brakes} / ${BUDGET} 次`],
       ['其中翻对', `${hit} 次`],
-      ['返工', `${rework} 单`, rework ? 'bad' : 'ok'],
+      ['返工', `${rework} ${role.unit}`, rework ? 'bad' : 'ok'],
       ['赔进去', `${loss} 分钟`, loss ? 'bad' : 'ok'],
     ].map(([k, v, cls]) => `<div><span class="k">${k}</span><span class="v ${cls || ''}">${v}</span></div>`).join('');
 
     $('closer').innerHTML = loss === 0
       ? `它没有变聪明。它只是在动手之前，被你自己三个月前写下的那句话拦了一次。<b>判断还是它下，责任还是你担</b>——只是这一次，不用靠猜。`
-      : `它自己永远不会问的问题，你替它问了 ${BUDGET - brakes} 次。没问的那 ${rework} 单，就是明早的事故单。`;
+      : `它自己永远不会问的问题，你替它问了 ${BUDGET - brakes} 次。没问的那 ${rework} ${role.unit}，就是明早的事故。`;
   }
 
   function reset() {
-    i = 0; brakes = BUDGET; loss = 0; steps.forEach(s => s._braked = false);
+    $('letHint').textContent = '不管，让它直接' + role.verb;
+    steps = role.steps; rules = role.rules; BUDGET = role.budget;
+    steps.forEach(s => s._braked = false);
+    i = 0; brakes = BUDGET; loss = 0;
+    $('total').textContent = steps.length;
+    $('unitWord').textContent = role.unit;
+    $('ruleCount').textContent = Object.keys(rules).length;
+    $('stepCount').textContent = steps.length;
+    $('footRole').textContent = role.role + ' · ' + role.project_name;
   }
   /* ---- 开场两屏：交代 → 选角色 ---- */
   let mode = 'guard';
   const b0 = $('b0'), b1 = $('b1');
   const briefTo = n => { b0.classList.toggle('on', n === 0); b1.classList.toggle('on', n === 1); };
-  const pickRole = m => {
+  const pickMode = m => {
     mode = m;
-    document.querySelectorAll('.rcard').forEach(c => c.classList.toggle('sel', c.dataset.mode === m));
+    document.querySelectorAll('#pickrole-mode .rcard').forEach(c => c.classList.toggle('sel', c.dataset.mode === m));
     $('start').disabled = false;
-    $('roleHint').textContent = m === 'guard' ? '你说了算：每单都可以停一下，或者直接放行' : '你不插手，只看它自己怎么过这五单';
+    $('roleHint').textContent = m === 'guard' ? '你说了算：每件事都可以停一下，或者直接放行' : '你不插手，只看它自己怎么过这五件事';
   };
-  $('next0').addEventListener('click', () => briefTo(1));
-  document.querySelectorAll('.rcard').forEach(c => c.addEventListener('click', () => pickRole(c.dataset.mode)));
+  const pickJob = k => {
+    if (!SCEN[k]) return;
+    roleKey = k; role = SCEN[k];
+    document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.classList.toggle('sel', c.dataset.role === k));
+    $('next0').disabled = false;
+    $('rolePickHint').textContent = role.role + ' · ' + role.headline.replace('今天你要过的，是 ', '');
+    $('roleEcho').textContent = role.role + ' · ' + role.headline.replace('今天你要过的，是 ', '');
+  };
+  $('next0').addEventListener('click', () => { if (!$('next0').disabled) briefTo(1); });
+  document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.addEventListener('click', () => pickJob(c.dataset.role)));
+  document.querySelectorAll('#pickrole-mode .rcard').forEach(c => c.addEventListener('click', () => pickMode(c.dataset.mode)));
 
   function startGame() {
     reset();
@@ -923,7 +1268,7 @@ const DATA = {
     render();
   }
   $('start').addEventListener('click', () => { if (!$('start').disabled) startGame(); });
-  $('again').addEventListener('click', () => { briefTo(1); show('intro'); });
+  $('again').addEventListener('click', () => { briefTo(0); show('intro'); });
   $('next').addEventListener('click', next);
   document.querySelectorAll('#choose .pick').forEach(b => {
     b.addEventListener('click', () => {
@@ -937,10 +1282,16 @@ const DATA = {
   });
   document.addEventListener('keydown', e => {
     if (stages.intro.classList.contains('on')) {
-      if (b0.classList.contains('on') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); briefTo(1); return; }
+      if (b0.classList.contains('on')) {
+        if (e.key === '1') pickJob('dev');
+        if (e.key === '2') pickJob('design');
+        if (e.key === '3') pickJob('pm');
+        if (e.key === 'Enter' && !$('next0').disabled) briefTo(1);
+        return;
+      }
       if (b1.classList.contains('on')) {
-        if (e.key === '1') pickRole('guard');
-        if (e.key === '2') pickRole('solo');
+        if (e.key === '1') pickMode('guard');
+        if (e.key === '2') pickMode('solo');
         if (e.key === 'Enter' && !$('start').disabled) startGame();
       }
       return;
@@ -950,7 +1301,7 @@ const DATA = {
     if (e.key === '2') resolve('let');
   });
 
-  if (!DATA || !DATA.steps) {
+  if (!DATA || !DATA.scenarios) {
     $('intro').innerHTML = '<h1>数据没注入</h1><p class="sub">跑一遍 <code>evals/playground_lab.py</code>。</p>';
   }
 })();

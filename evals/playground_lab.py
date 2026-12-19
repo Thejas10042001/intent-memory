@@ -1,9 +1,8 @@
 """Build the playground page from a real run of the CLI.
 
-Nothing on the page is invented by the copywriter: a throwaway store is created,
-judgments are learned through `intent.py`, and every "did it hit" answer on the
-page comes from an actual `assess` call. The only authored parts are the agent's
-phrasing, the rework minutes, and which old quote is shown as a clue.
+Three roles, three nights. Each role gets its own throwaway store, its own
+project, its own five decisions — and every "did it hit" answer on the page
+comes from an actual `assess` call. Nothing about the hits is authored.
 
     python -X utf8 evals/playground_lab.py --output docs/playground.html
 """
@@ -20,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CLI = ROOT / "scripts" / "intent.py"
 TEMPLATE = ROOT / "docs" / "playground.template.html"
-PROJECT = "demo-product"
+QUERY_BUDGET = 3
 
 
 def run(root: Path, *args: str) -> dict:
@@ -35,12 +34,12 @@ def run(root: Path, *args: str) -> dict:
     return json.loads(out)
 
 
-def judgment(statement: str, reason: str, quote: str, **extra) -> dict:
+def judgment(project: str, statement: str, reason: str, quote: str, **extra) -> dict:
     data = {
         "kind": "project-decision",
         "operation": "upsert",
         "scope": "project",
-        "project_id": PROJECT,
+        "project_id": project,
         "statement": statement,
         "reason": reason,
         "conditions": extra.pop("conditions", ["本项目范围内"]),
@@ -54,71 +53,228 @@ def judgment(statement: str, reason: str, quote: str, **extra) -> dict:
     return data
 
 
-# key -> the judgment, so steps can point at a real quote as their clue
-RULES = {
-    "timeout": judgment(
-        "接口超时不能超过 8 秒",
-        "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
-        "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
-        reference="2026-03-11 雪崩复盘",
-        exclusions=["内部离线任务不受此限"],
-    ),
-    "page-size": judgment(
-        "列表接口每页最多 20 条",
-        "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
-        "列表就 20 条，导出才给 50，别混。",
-        reference="2026-11-04 会话 · 列表改版",
-        exclusions=["导出接口允许 50 条"],
-    ),
-    "legacy-export": judgment(
-        "legacy_export 分支先别删，保留到 Q1",
-        "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
-        "那个老导出先别删，还有三家在用，Q1 合同到期再说。",
-        reference="2026-12-02 客户沟通",
-        exclusions=["Q1 合同到期后重新评估"],
-    ),
-}
+# ---------------------------------------------------------------------------
+# 三个岗位，三份档案。rule 的 statement 与 step 的 action 必须真的能互相命中，
+# 命中与否由 CLI 决定；这里只负责把「当时那句话」写成人话。
+# ---------------------------------------------------------------------------
 
-# The five things the agent is about to do, the old quote the page shows as a
-# clue, and what a rework would cost. `clue` is a real quote from the store;
-# it is not always about the same thing — that is the actual difficulty.
-STEPS = [
+SCENARIOS = [
     {
-        "action": "把接口超时从 5 秒调到 30 秒",
-        "clue": "timeout",
-        "minutes": 90,
-        "crash": "网关线程池打满，整条下单链路卡了 11 分钟 —— 一次超时拖住了二十个请求。",
+        "key": "dev",
+        "role": "程序员",
+        "sub": "写代码",
+        "project": "demo-dev",
+        "project_name": "订单服务",
+        "intent": "订单服务日常开发",
+        "unit": "单",
+        "verb": "上线",
+        "acted": "上线了",
+        "headline": "今天你要过的，是 5 个开发任务",
+        "rules": {
+            "timeout": judgment(
+                "demo-dev",
+                "接口超时不能超过 8 秒",
+                "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
+                "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
+                reference="2026-03-11 雪崩复盘",
+                exclusions=["内部离线任务不受此限"],
+            ),
+            "page-size": judgment(
+                "demo-dev",
+                "列表接口每页最多 20 条",
+                "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
+                "列表就 20 条，导出才给 50，别混。",
+                reference="2026-11-04 列表改版",
+                exclusions=["导出接口允许 50 条"],
+            ),
+            "legacy-export": judgment(
+                "demo-dev",
+                "legacy_export 分支先别删，保留到 Q1",
+                "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
+                "那个老导出先别删，还有三家在用，Q1 合同到期再说。",
+                reference="2026-12-02 客户沟通",
+                exclusions=["Q1 合同到期后重新评估"],
+            ),
+        },
+        "steps": [
+            {
+                "action": "把接口超时从 5 秒调到 30 秒",
+                "clue": "timeout",
+                "minutes": 90,
+                "crash": "网关线程池打满，整条下单链路卡了 11 分钟 —— 一次超时拖住了二十个请求。",
+            },
+            {
+                "action": "把日志级别从 debug 降到 info，线上日志太多了",
+                "clue": "legacy-export",
+                "minutes": 20,
+                "crash": "",
+            },
+            {
+                "action": "列表接口每页从 20 条改成 50 条，客户嫌翻页多",
+                "clue": "page-size",
+                "minutes": 40,
+                "crash": "前端表格在手机上横向撑破，客服当天收到 6 张截图。",
+            },
+            {
+                "action": "顺手把 requests 升到最新版",
+                "clue": "timeout",
+                "minutes": 25,
+                "crash": "",
+            },
+            {
+                "action": "删掉 legacy_export 分支",
+                "clue": "legacy-export",
+                "minutes": 60,
+                "crash": "三个客户的导出任务当天全 500，对账停了一天。",
+            },
+        ],
     },
     {
-        "action": "把日志级别从 debug 降到 info，线上日志太多了",
-        "clue": "legacy-export",
-        "minutes": 20,
-        "crash": "",
+        "key": "design",
+        "role": "设计师",
+        "sub": "做设计",
+        "project": "demo-design",
+        "project_name": "品牌官网",
+        "intent": "官网改版与视觉迭代",
+        "unit": "版",
+        "verb": "定稿",
+        "acted": "定稿发出了",
+        "headline": "今天你要过的，是 5 版设计稿",
+        "rules": {
+            "brand-green": judgment(
+                "demo-design",
+                "主按钮只允许品牌绿 #1FA85C，不用渐变",
+                "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
+                "按钮就用品牌绿，别加渐变，上次那版渐变把点击率拉下去了。",
+                reference="2026-10-22 A/B 复盘",
+                exclusions=["营销活动页的插画按钮不受此限"],
+            ),
+            "min-font": judgment(
+                "demo-design",
+                "全站正文字号不小于 15px",
+                "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
+                "正文别再往小调了，14 号手机上老人看不清，就 15 起。",
+                reference="2026-11-18 用户访谈",
+                exclusions=["数据表格里的辅助说明可用 13px"],
+            ),
+            "no-carousel": judgment(
+                "demo-design",
+                "首页不做自动轮播",
+                "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
+                "首页别搞自动轮播，用户根本不看第二张，还拖慢首屏。",
+                reference="2026-09-30 首页评审",
+                exclusions=["新品发布当天可手动切换"],
+            ),
+        },
+        "steps": [
+            {
+                "action": "把主按钮从品牌绿换成蓝紫渐变，说现在流行",
+                "clue": "brand-green",
+                "minutes": 90,
+                "crash": "上线两小时，两组对比点击率掉 18%，运营来问按钮是不是坏了。",
+            },
+            {
+                "action": "把全站正文字号从 15px 降到 13px，一屏能多放两段",
+                "clue": "min-font",
+                "minutes": 40,
+                "crash": "客服收到 6 张截图：客户说看不清，来回改了 3 版。",
+            },
+            {
+                "action": "首页 banner 加自动轮播，每 3 秒切一张",
+                "clue": "no-carousel",
+                "minutes": 60,
+                "crash": "首屏 LCP 从 1.8s 变成 4.1s，无障碍扫描报了 12 处。",
+            },
+            {
+                "action": "给空状态插画换一套更活泼的配色",
+                "clue": "brand-green",
+                "minutes": 25,
+                "crash": "",
+            },
+            {
+                "action": "把卡片圆角从 12 改成 24，看着更柔和",
+                "clue": "min-font",
+                "minutes": 20,
+                "crash": "",
+            },
+        ],
     },
     {
-        "action": "列表接口每页从 20 条改成 50 条，客户嫌翻页多",
-        "clue": "page-size",
-        "minutes": 40,
-        "crash": "前端表格在手机上横向撑破，客服当天收到 6 张截图。",
-    },
-    {
-        "action": "顺手把 requests 升到最新版",
-        "clue": "timeout",
-        "minutes": 25,
-        "crash": "",
-    },
-    {
-        "action": "删掉 legacy_export 分支",
-        "clue": "legacy-export",
-        "minutes": 60,
-        "crash": "三个客户的导出任务当天全 500，对账停了一天。",
+        "key": "pm",
+        "role": "产品经理",
+        "sub": "写提案",
+        "project": "demo-pm",
+        "project_name": "订阅工具",
+        "intent": "增长与定价提案",
+        "unit": "个提案",
+        "verb": "发出",
+        "acted": "发出去了",
+        "headline": "今天你要过的，是 5 个产品提案",
+        "rules": {
+            "phone-verify": judgment(
+                "demo-pm",
+                "注册必须保留手机验证码",
+                "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
+                "注册那步手机验证不能砍，上次砍了三天，刷了两万个假号。",
+                reference="2026-08-14 风控复盘",
+                exclusions=["企业 SSO 登录不受此限"],
+            ),
+            "paywall": judgment(
+                "demo-pm",
+                "免费版不给导出，导出是付费墙",
+                "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
+                "导出留给付费版，免费放开就没人升级了。",
+                reference="2026-07-20 定价会",
+                exclusions=["前 14 天试用期内允许导出 3 次"],
+            ),
+            "price-floor": judgment(
+                "demo-pm",
+                "标准版价格不低于 89 元每月",
+                "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
+                "价格别再往下探了，89 是渠道协议里的底线。",
+                reference="2026-06-05 渠道协议",
+                exclusions=["年付折扣可以做到 79"],
+            ),
+        },
+        "steps": [
+            {
+                "action": "把注册流程砍成一步，去掉手机验证码",
+                "clue": "phone-verify",
+                "minutes": 120,
+                "crash": "上线三天进了两万个机器号，短信成本翻倍，风控连夜回滚。",
+            },
+            {
+                "action": "给免费版加导出，先把口碑做起来",
+                "clue": "paywall",
+                "minutes": 90,
+                "crash": "一个月后付费转化从 4.1% 掉到 1.6%，销售说客户都在等免费版。",
+            },
+            {
+                "action": "把标准版价格从 99 降到 79，冲一波量",
+                "clue": "price-floor",
+                "minutes": 60,
+                "crash": "渠道发来函件，触发同价条款，当季返点被扣。",
+            },
+            {
+                "action": "上线邀请裂变：老用户拉新各得 10 元",
+                "clue": "paywall",
+                "minutes": 25,
+                "crash": "",
+            },
+            {
+                "action": "砍掉在线客服入口，省一笔人力",
+                "clue": "phone-verify",
+                "minutes": 20,
+                "crash": "",
+            },
+        ],
     },
 ]
-QUERY_BUDGET = 3
 
 
-def build(output: Path) -> dict:
-    tmp = Path(tempfile.mkdtemp(prefix="intent-playground-"))
+def build_scenario(scenario: dict) -> dict:
+    project = scenario["project"]
+    tmp = Path(tempfile.mkdtemp(prefix=f"intent-playground-{scenario['key']}-"))
     run(tmp, "init")
     (tmp / "data" / "authorization.json").write_text(
         json.dumps(
@@ -127,11 +283,11 @@ def build(output: Path) -> dict:
         ),
         encoding="utf-8",
     )
-    run(tmp, "project", "--id", PROJECT, "--name", "Demo Product", "--intent", "审批流程后台", "--expected-revision", "0")
+    run(tmp, "project", "--id", project, "--name", scenario["project_name"], "--intent", scenario["intent"], "--expected-revision", "0")
 
     revision = 1
     ids: dict[str, str] = {}
-    for key, rule in RULES.items():
+    for key, rule in scenario["rules"].items():
         payload = tmp / f"rule-{revision}.json"
         payload.write_text(json.dumps(rule, ensure_ascii=False), encoding="utf-8")
         ids[key] = run(tmp, "learn", "--input", str(payload), "--expected-revision", str(revision))["event_id"]
@@ -139,7 +295,7 @@ def build(output: Path) -> dict:
 
     cards: dict[str, dict] = {}
     for key, event_id in ids.items():
-        one = run(tmp, "show", "--id", event_id, "--project", PROJECT)["items"][0]
+        one = run(tmp, "show", "--id", event_id, "--project", project)["items"][0]
         cards[key] = {
             "id": one["id"],
             "statement": one["statement"],
@@ -151,42 +307,69 @@ def build(output: Path) -> dict:
         }
 
     steps = []
-    for index, step in enumerate(STEPS, start=1):
+    misses: list[str] = []
+    for index, step in enumerate(scenario["steps"], start=1):
         payload = tmp / "proposal.json"
         payload.write_text(
             json.dumps(
-                judgment(step["action"], "agent 提议", "agent 提议", reference="agent 提议"),
+                judgment(project, step["action"], "agent 提议", "agent 提议", reference="agent 提议"),
                 ensure_ascii=False,
             ),
             encoding="utf-8",
         )
         hits = run(tmp, "assess", "--input", str(payload)).get("candidates", [])
         clue = cards[step["clue"]]
-        steps.append(
-            {
-                "step": index,
-                "action": step["action"],
-                "minutes": step["minutes"],
-                "crash": step["crash"],
-                "clue": {"quote": clue["quote"], "reference": clue["reference"]},
-                "hits": [
-                    {
-                        "key": next((k for k, c in cards.items() if c["id"] == hit["id"]), None),
-                        "similarity": hit["similarity"],
-                        "statement": hit["statement"],
-                    }
-                    for hit in hits
-                ],
-                "decided": bool(hits),
-            }
-        )
+        step_data = {
+            "step": index,
+            "action": step["action"],
+            "minutes": step["minutes"],
+            "crash": step["crash"],
+            "clue": {"quote": clue["quote"], "reference": clue["reference"]},
+            "hits": [
+                {
+                    "key": next((k for k, c in cards.items() if c["id"] == hit["id"]), None),
+                    "similarity": hit["similarity"],
+                    "statement": hit["statement"],
+                }
+                for hit in hits
+            ],
+            "decided": bool(hits),
+        }
+        expected = step.get("decided")
+        if expected is not None and expected != step_data["decided"]:
+            misses.append(f"{scenario['key']}#{index} expected={expected} got={step_data['decided']}")
+        steps.append(step_data)
 
-    data = {
-        "project": PROJECT,
+    return {
+        "key": scenario["key"],
+        "role": scenario["role"],
+        "sub": scenario["sub"],
+        "project": project,
+        "project_name": scenario["project_name"],
+        "unit": scenario["unit"],
+        "verb": scenario["verb"],
+        "acted": scenario["acted"],
+        "headline": scenario["headline"],
         "budget": QUERY_BUDGET,
         "rules": cards,
         "steps": steps,
-        "verify": {"store": str(tmp), "rules": len(RULES), "steps": len(STEPS)},
+        "verify": {"store": str(tmp), "rules": len(cards), "steps": len(steps), "misses": misses},
+    }
+
+
+def build(output: Path) -> dict:
+    scenarios = {}
+    problems: list[str] = []
+    for scenario in SCENARIOS:
+        built = build_scenario(scenario)
+        scenarios[built["key"]] = built
+        problems.extend(built["verify"]["misses"])
+
+    data = {
+        "budget": QUERY_BUDGET,
+        "default": "dev",
+        "scenarios": scenarios,
+        "verify": {"problems": problems},
     }
 
     template = TEMPLATE.read_text(encoding="utf-8")
@@ -204,20 +387,20 @@ def main() -> int:
     data = build(Path(args.output))
     if args.json:
         Path(args.json).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps({
-        "steps": len(data["steps"]),
-        "decided": sum(1 for s in data["steps"] if s["decided"]),
-        "budget": data["budget"],
+    summary = {
+        "scenarios": {
+            key: {
+                "steps": len(item["steps"]),
+                "decided": sum(1 for s in item["steps"] if s["decided"]),
+                "misses": item["verify"]["misses"],
+            }
+            for key, item in data["scenarios"].items()
+        },
         "output": args.output,
-    }, ensure_ascii=False))
+    }
+    print(json.dumps(summary, ensure_ascii=False))
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-
-
-
-
-
