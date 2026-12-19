@@ -73,6 +73,8 @@ python -X utf8 scripts/intent.py brief --project demo-product --query "审批 �
 
 `brief` returns the statements, conditions and exceptions in scope under a character budget — not a wall of text. `show --id <event>` is what expands the reason and the original quote, so reasons stay one step away rather than bloating every prompt.
 
+When something is left out, `brief` says why and never silently shortens: `truncated_by` is `"budget"` (the budget stopped it), `"limit"` (the `--limit` ceiling did), or `null` (nothing omitted). `deferred_count` counts the omitted rules, and `budget_exceeded` is reserved for the narrower case where even the global rules alone do not fit — read it together with `truncated_by`, never alone.
+
 ## Use it from your agent (MCP, read-only)
 
 The retrieval half is exposed over MCP so any client can ask before it acts:
@@ -133,7 +135,7 @@ Run them yourself:
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-53 tests, no network, no model calls.
+60 tests, no network, no model calls.
 
 ## Design commitments
 

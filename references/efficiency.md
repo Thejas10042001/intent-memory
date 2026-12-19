@@ -6,7 +6,7 @@
 
 实质任务开始时执行一次聚焦检索：判断用 `brief --project PROJECT --query "当前页面、操作与目标"`，能力资产用 `assets --project PROJECT --query "当前模块、工具、坑与验收"`；默认共用 6000 字符软预算。已确认工作区映射可用 `--workspace ABSOLUTE_PATH`；未映射时只返回 global，不能按相似仓库名猜项目。显式项目与映射冲突、映射歧义时失败。已知 worktree 可显式指定经核验的项目，不自动改映射。纯机械编辑和单纯事实查询可跳过检索。
 
-摘要独立带入有效 global 判断，再选择匹配的项目判断；完整保留每条的 statement、conditions、exclusions。它不加载原话、长原因或项目简介，也不把历史候选变成要求。`needs_expansion`/`deferred_count` 表示仍有匹配项未装入；影响当前选择时缩小查询范围或提高预算/limit，再用 `show --project PROJECT --id EVENT_ID` 展开原因及来源。global 自身超过预算时保留并标记 `budget_exceeded`，不能静默截断。无匹配不等于没有历史，可换用业务词或既有 ID；这仍是透明词匹配，不是语义检索。
+摘要独立带入有效 global 判断，再选择匹配的项目判断；完整保留每条的 statement、conditions、exclusions。它不加载原话、长原因或项目简介，也不把历史候选变成要求。`needs_expansion`/`deferred_count` 表示仍有匹配项未装入；影响当前选择时缩小查询范围或提高预算/limit，再用 `show --project PROJECT --id EVENT_ID` 展开原因及来源。global 自身超过预算时保留并标记 `budget_exceeded`，不能静默截断。`truncated_by` 说明这次遗漏的成因（`budget` / `limit` / `null`），和 `deferred_count` 一起读，不要只读 `budget_exceeded`。无匹配不等于没有历史，可换用业务词或既有 ID；这仍是透明词匹配，不是语义检索。
 
 CLI 的 brief/search/assess `--limit` 只接受 1 到 20，`--budget` 为正整数字符预算。长历史优先收窄到改变当前选择的业务词，不用超范围 limit 换取全库。展开使用完整命令 `show --project PROJECT --id EVENT_ID`，多个事件重复 `--id`；不能把 ID 作为位置参数。需要查参数时用对应子命令的 `--help`，例如 `brief --help`；隔离评测 runner 只允许指定只读子命令，不支持顶层 `cli --help`。
 

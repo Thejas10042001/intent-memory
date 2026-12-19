@@ -73,6 +73,8 @@ python -X utf8 scripts/intent.py brief --project demo-product --query "审批 �
 
 `brief` 在字符预算内返回结论、条件和例外；理由和原始原话用 `show --id` 展开——放在一步之外，而不是每次塞进 prompt。
 
+少给了东西必须说明原因，不许静默变短：`truncated_by` 取 `"budget"`（预算不够）、`"limit"`（`--limit` 上限）或 `null`（没有省略）；`deferred_count` 是被推迟的条数；`budget_exceeded` 只表示更窄的一种情况——连 global 判断自身都装不下。这两个字段要一起读，单独读任何一个都会把「被截断」误判成「没有」。
+
 ## 接到智能体里（MCP，只读）
 
 检索那一半已按 MCP 暴露，任何客户端都能在做之前先问一句：
@@ -133,7 +135,7 @@ claude mcp add intent-memory -- python -X utf8 /绝对路径/intent-memory/scrip
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-53 个测试，不联网，不调模型。
+60 个测试，不联网，不调模型。
 
 ## 设计约束
 

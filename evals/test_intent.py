@@ -214,6 +214,131 @@ class IntentTests(unittest.TestCase):
         self.assertTrue(tiny["budget_exceeded"])
         self.assertEqual(len(tiny["rules"]), 1)
 
+    def test_brief_reports_why_rules_were_omitted(self) -> None:
+        """只读 budget_exceeded 会把「被预算截断」误判成「没有」；两者必须一起读。"""
+        self.project("alpha", 0)
+        intent.learn(self.root, feedback(), 1)
+        intent.learn(
+            self.root,
+            feedback(scope="project", project_id="alpha", statement="角度值左对齐"),
+            2,
+        )
+        intent.learn(
+            self.root,
+            feedback(scope="project", project_id="alpha", statement="边距统一八像素"),
+            3,
+        )
+        state = intent.load_state(self.root)
+        tight = intent.build_brief(state, [], "", "alpha", budget=1)
+        self.assertTrue(tight["budget_exceeded"])
+        self.assertEqual(tight["truncated_by"], "budget")
+        capped = intent.build_brief(state, [], "", "alpha", limit=1)
+        self.assertEqual(capped["truncated_by"], "limit")
+        self.assertEqual(capped["deferred_count"], 1)
+        full = intent.build_brief(state, [], "", "alpha")
+        self.assertIsNone(full["truncated_by"])
+        self.assertEqual(full["deferred_count"], 0)
+
+    def test_full_cycle_makes_no_network_calls(self) -> None:
+        """README 声称不联网；这条检查守着它，而不是靠自觉。"""
+        import socket
+
+        def refuse(*_args, **_kwargs):
+            raise AssertionError("network access attempted")
+
+        with (
+            patch.object(socket, "socket", refuse),
+            patch.object(socket, "create_connection", refuse),
+            patch.object(socket, "getaddrinfo", refuse),
+        ):
+            self.project("alpha", 0)
+            intent.learn(self.root, feedback(), 1)
+            intent.learn(
+                self.root,
+                feedback(scope="project", project_id="alpha", statement="角度值左对齐"),
+                2,
+            )
+            state = intent.load_state(self.root)
+            events = intent.read_events(self.root, state)
+            intent.build_brief(state, events, "角度", "alpha")
+            intent.show_items(state, events, [state["rules"][0]["id"]], "alpha")
+            intent.check(self.root)
+
+    def test_blank_fields_are_rejected(self) -> None:
+        cases = (
+            {"statement": "   "},
+            {"reason": ""},
+            {"conditions": [" "]},
+            {"exclusions": [""]},
+            {"source": {"type": "explicit_user", "reference": "x", "quote": "  "}},
+        )
+        for override in cases:
+            with self.assertRaises(ValueError):
+                intent.learn(self.root, feedback(**override), 0)
+        self.assertEqual(intent.load_state(self.root)["revision"], 0)
+
+    def test_retired_rule_cannot_be_superseded_again(self) -> None:
+        rule_id = intent.learn(self.root, feedback(), 0)["event_id"]
+        withdraw = feedback(
+            operation="withdraw",
+            target=rule_id,
+            supersedes=None,
+        )
+        intent.learn(self.root, withdraw, 1)
+        state = intent.load_state(self.root)
+        self.assertEqual(state["rules"][0]["status"], "withdrawn")
+        with self.assertRaises(ValueError):
+            intent.learn(self.root, feedback(supersedes=rule_id), state["revision"])
+        self.assertEqual(intent.load_state(self.root)["revision"], state["revision"])
+
+    def test_exact_id_lookup_returns_only_that_rule(self) -> None:
+        first = intent.learn(self.root, feedback(statement="角度值左对齐"), 0)["event_id"]
+        second = intent.learn(
+            self.root, feedback(statement="角度值右对齐"), 1
+        )["event_id"]
+        state = intent.load_state(self.root)
+        events = intent.read_events(self.root, state)
+        shown = json.dumps(
+            intent.show_items(state, events, [first], None), ensure_ascii=False
+        )
+        self.assertIn(first, shown)
+        self.assertNotIn(second, shown)
+
+    def test_initialize_is_idempotent(self) -> None:
+        state_path = self.root / "data/state.json"
+        before = state_path.read_bytes()
+        intent.initialize(self.root)
+        intent.initialize(self.root)
+        self.assertEqual(before, state_path.read_bytes())
+        self.assertEqual(intent.load_state(self.root)["revision"], 0)
+
+    def test_superseded_rule_is_filtered_before_budget(self) -> None:
+        """过期记录不许吃掉预算，否则有效判断会被静默挤掉。"""
+        self.project("alpha", 0)
+        state = intent.load_state(self.root)
+        old = intent.learn(
+            self.root,
+            feedback(
+                scope="project",
+                project_id="alpha",
+                statement="旧规则" * 60,
+            ),
+            state["revision"],
+        )["event_id"]
+        state = intent.load_state(self.root)
+        new = intent.learn(
+            self.root,
+            feedback(scope="project", project_id="alpha", statement="新规则", supersedes=old),
+            state["revision"],
+        )["event_id"]
+        state = intent.load_state(self.root)
+        brief = intent.build_brief(state, [], "规则", "alpha", budget=1200)
+        ids = [rule["id"] for rule in brief["rules"]]
+        self.assertIn(new, ids)
+        self.assertNotIn(old, ids)
+        self.assertEqual(brief["deferred_count"], 0)
+        self.assertIsNone(brief["truncated_by"])
+
     def test_workspace_identity_uses_mapping_and_rejects_ambiguity(self) -> None:
         self.project("alpha", 0)
         self.project("beta", 1)

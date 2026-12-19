@@ -538,8 +538,10 @@ def build_brief(
         return len(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
 
     selected = 0
+    stop_reason = None
     for match in matches:
         if selected >= limit:
+            stop_reason = "limit" if selected < len(matches) else None
             break
         candidate = deepcopy(result)
         candidate["rules"].append(rule_card(match["rule"]))
@@ -547,10 +549,15 @@ def build_brief(
         candidate["needs_expansion"] = candidate["deferred_count"] > 0
         if encoded_size(candidate) > budget:
             # 保持相关性顺序；不能用更短但不相关的条目挤掉高优先级要求。
+            stop_reason = "budget"
             break
         result = candidate
         selected += 1
+    # 两个字段分工不同，必须一起读：
+    # budget_exceeded 表示「连基础负载都装不下」，truncated_by 表示「本次到底因为
+    # 预算还是因为 limit 少给了条目」。只读其中一个都会把「被截断」误判成「没有」。
     result["budget_exceeded"] = encoded_size(result) > budget
+    result["truncated_by"] = "budget" if result["budget_exceeded"] else stop_reason
     return result
 
 
