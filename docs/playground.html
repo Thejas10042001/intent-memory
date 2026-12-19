@@ -6,111 +6,218 @@
 <title>intent-memory · playground</title>
 <style>
   :root {
-    --bg: #0a0c0f; --panel: #12161b; --panel-2: #171c23; --line: #232a33;
-    --ink: #e8edf3; --dim: #8b96a5; --faint: #5d6875;
-    --lime: #b8f24a; --cyan: #59d5e0; --red: #ff6b6b; --amber: #f5b544;
+    --bg: #08090c; --panel: #10141a; --panel-2: #151a21; --line: #222932; --line-hi: #313b47;
+    --ink: #eaeff6; --dim: #8f9aa9; --faint: #5a6572;
+    --lime: #b8f24a; --lime-dk: #7fbf17; --cyan: #59d5e0; --red: #ff6b6b; --amber: #f5b544;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
   body {
     font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    line-height: 1.62; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    font-feature-settings: "tnum";
   }
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background: radial-gradient(760px 380px at 10% -10%, rgba(184,242,74,.06), transparent 60%),
-                radial-gradient(640px 340px at 98% 2%, rgba(89,213,224,.05), transparent 60%);
+    background:
+      radial-gradient(820px 420px at 8% -12%, rgba(184,242,74,.07), transparent 62%),
+      radial-gradient(720px 380px at 100% 0%, rgba(89,213,224,.06), transparent 62%),
+      linear-gradient(180deg, rgba(255,255,255,.018), transparent 30%);
   }
-  .wrap { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+    background-image: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(900px 620px at 50% 0%, #000 10%, transparent 72%);
+  }
+  .wrap { position: relative; z-index: 1; max-width: 740px; margin: 0 auto; padding: 26px 20px 72px; }
 
-  .top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .04em; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11.5px; color: var(--faint); letter-spacing: .05em; }
   .top b { color: var(--lime); font-weight: 500; }
-  .top a { color: var(--faint); text-decoration: none; }
+  .top a { color: var(--faint); text-decoration: none; transition: color .15s; }
   .top a:hover { color: var(--ink); }
+  .top .sep { opacity: .4; margin: 0 6px; }
 
-  h1 { font-size: clamp(25px, 4.4vw, 36px); line-height: 1.3; margin: 34px 0 12px; letter-spacing: -.02em; }
+  h1 { font-size: clamp(26px, 4.6vw, 38px); line-height: 1.28; margin: 38px 0 14px; letter-spacing: -.025em; font-weight: 800; }
   h1 em { font-style: normal; color: var(--lime); }
-  .lead { color: var(--dim); margin: 0 0 8px; font-size: 16px; }
+  .lead { color: var(--dim); margin: 0 0 6px; font-size: 16px; }
   .lead b { color: var(--ink); }
-  .go { margin-top: 26px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .go { margin-top: 30px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
   .keyhint { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
-  .keyhint kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; }
+  kbd {
+    font-family: var(--mono); font-size: 10.5px; border: 1px solid var(--line-hi); border-bottom-width: 2px;
+    border-radius: 5px; padding: 1px 5px; color: var(--dim); background: #0d1116;
+  }
 
   .btn {
     appearance: none; cursor: pointer; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 650;
     padding: 13px 22px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
-    transition: transform .12s ease, border-color .15s ease, background .15s ease, opacity .15s;
+    transition: transform .14s cubic-bezier(.2,.7,.3,1), border-color .15s, background .15s, opacity .15s, box-shadow .2s;
     white-space: nowrap;
   }
-  .btn:hover { transform: translateY(-1px); border-color: #3b4653; }
-  .btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
-  .btn.brake { background: var(--lime); border-color: var(--lime); color: #0a0c0f; }
-  .btn.brake:hover { background: #c9ff60; }
-  .btn.let { background: transparent; color: var(--dim); }
-  .btn.let:hover { color: var(--ink); border-color: #3b4653; }
-  .btn.pulse { animation: nudge .18s ease 2; }
+  .btn:hover { transform: translateY(-1px); border-color: var(--line-hi); }
+  .btn:active { transform: translateY(0) scale(.99); }
+  .btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .btn:disabled { opacity: .32; cursor: not-allowed; transform: none; }
+  .btn.primary {
+    background: linear-gradient(180deg, #c8ff62, var(--lime)); border-color: #d3ff7d; color: #0a0c0f;
+    box-shadow: 0 8px 26px -12px rgba(184,242,74,.65);
+  }
+  .btn.primary:hover { box-shadow: 0 12px 30px -12px rgba(184,242,74,.8); }
+  .btn.ghost { background: transparent; color: var(--dim); }
+  .btn.ghost:hover { color: var(--ink); }
+  .btn.pulse { animation: nudge .2s ease 2; }
   @keyframes nudge { 50% { transform: translateX(-3px); } }
 
   .stage { display: none; }
-  .stage.on { display: block; animation: rise .3s ease both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .stage.on { display: block; animation: rise .34s cubic-bezier(.2,.7,.3,1); }
+  @keyframes rise { from { transform: translateY(8px); } to { transform: none; } }
 
-  .hud { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 14px; font-family: var(--mono); font-size: 12px; color: var(--faint); }
-  .brakes { display: flex; gap: 6px; align-items: center; }
-  .brakes i { width: 14px; height: 14px; border-radius: 4px; background: var(--lime); display: block; opacity: .9; transition: all .25s; }
-  .brakes i.spent { background: var(--line); opacity: 1; }
-  .brakes span { margin-left: 6px; font-size: 11px; color: var(--faint); }
-  .meter { color: var(--faint); }
-  .meter b { color: var(--dim); }
+  /* ---------- hud ---------- */
+  .hud { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 30px 0 12px; }
+  .rail { display: flex; align-items: center; gap: 7px; }
+  .rail i { width: 18px; height: 3px; border-radius: 2px; background: var(--line); transition: background .3s; }
+  .rail i.done { background: var(--faint); }
+  .rail i.now { background: var(--lime); box-shadow: 0 0 10px rgba(184,242,74,.5); }
+  .rail span { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-left: 4px; }
+  .side { display: flex; align-items: center; gap: 16px; }
+  .brakes { display: flex; gap: 5px; align-items: center; }
+  .brakes i {
+    width: 16px; height: 16px; border-radius: 5px; display: block;
+    background: linear-gradient(160deg, #d3ff7d, var(--lime-dk));
+    box-shadow: 0 0 14px -4px rgba(184,242,74,.7);
+    transition: all .3s cubic-bezier(.2,.7,.3,1);
+  }
+  .brakes i.spent { background: #1b2129; box-shadow: inset 0 0 0 1px var(--line); transform: scale(.86); }
+  .meter { font-family: var(--mono); font-size: 12px; color: var(--faint); transition: color .3s; }
+  .meter b { font-size: 13.5px; color: var(--dim); }
+  .meter.hot { color: rgba(255,107,107,.7); }
   .meter.hot b { color: var(--red); }
+  .meter.kick { animation: kick .4s ease; }
+  @keyframes kick { 40% { transform: scale(1.14); } }
 
-  .unit { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 20px; }
+  /* ---------- card ---------- */
+  .unit {
+    position: relative; border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+    background: linear-gradient(180deg, rgba(255,255,255,.022), transparent 40%), var(--panel);
+    box-shadow: 0 30px 60px -40px #000;
+  }
+  .unit::before {
+    content: ""; position: absolute; inset: -1px; border-radius: 21px; pointer-events: none;
+    background: linear-gradient(120deg, rgba(184,242,74,.35), transparent 32%, transparent 68%, rgba(89,213,224,.22));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; padding: 1px; opacity: .55;
+  }
   .agentline { display: flex; gap: 14px; align-items: flex-start; }
   .avatar {
-    flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-    font-family: var(--mono); font-size: 11px; color: #0a0c0f; background: linear-gradient(135deg, var(--cyan), #6f8cff);
-    font-weight: 700;
+    flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    font-family: var(--mono); font-size: 11px; color: #05070a; font-weight: 700;
+    background: linear-gradient(135deg, var(--cyan), #6f8cff); box-shadow: 0 6px 18px -8px rgba(89,213,224,.8);
   }
-  .say { margin: 0; font-size: 19px; line-height: 1.5; }
+  .who { font-family: var(--mono); font-size: 10.5px; letter-spacing: .13em; color: var(--faint); text-transform: uppercase; margin-bottom: 5px; }
+  .say { margin: 0; font-size: 19.5px; line-height: 1.5; letter-spacing: -.01em; }
   .say::before { content: "“"; color: var(--faint); }
   .say::after { content: "”"; color: var(--faint); }
-  .who { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; margin-bottom: 2px; }
 
-  .clue { margin: 16px 0 0; padding: 10px 14px; border-radius: 10px; background: #0e1116; border: 1px solid var(--line); }
-  .clue .tag { font-family: var(--mono); font-size: 10.5px; color: var(--faint); letter-spacing: .08em; }
-  .clue p { margin: 4px 0 0; font-size: 15px; color: var(--dim); }
+  .clue { margin: 18px 0 0; padding: 11px 15px; border-radius: 12px; background: #0b0e13; border: 1px solid var(--line); border-left: 2px solid rgba(89,213,224,.55); }
+  .clue .tag { font-family: var(--mono); font-size: 10.5px; color: rgba(89,213,224,.8); letter-spacing: .09em; }
+  .clue p { margin: 5px 0 0; font-size: 15px; color: var(--dim); }
 
-  .choose { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  /* ---------- choice ---------- */
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  .pick {
+    appearance: none; cursor: pointer; text-align: left; font: inherit; color: var(--ink);
+    border: 1px solid var(--line); background: var(--panel-2); border-radius: 14px; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 3px;
+    transition: transform .14s cubic-bezier(.2,.7,.3,1), border-color .16s, background .16s, box-shadow .2s;
+  }
+  .pick:hover { transform: translateY(-2px); }
+  .pick:active { transform: translateY(0) scale(.995); }
+  .pick:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .pick .k { font-size: 16px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+  .pick .d { font-size: 12.5px; color: var(--faint); line-height: 1.45; }
+  .pick.brake { border-color: rgba(184,242,74,.5); background: linear-gradient(180deg, rgba(184,242,74,.09), rgba(184,242,74,.02)); }
+  .pick.brake .k { color: var(--lime); }
+  .pick.brake:hover { border-color: var(--lime); box-shadow: 0 10px 30px -18px rgba(184,242,74,.9); }
+  .pick.let:hover { border-color: #3c4755; background: #191f27; }
+  .pick:disabled { opacity: .3; cursor: not-allowed; transform: none; }
 
-  .out { margin-top: 16px; display: none; }
-  .out.on { display: block; animation: rise .26s ease both; }
-  .headline { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 21px; font-weight: 750; letter-spacing: -.01em; }
-  .headline .n { font-family: var(--mono); }
+  /* ---------- outcome ---------- */
+  .out { margin-top: 18px; display: none; }
+  .out .choice { display: flex; }
+  .out.on { display: block; animation: rise .28s cubic-bezier(.2,.7,.3,1); }
+  .headline { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+  .headline .n { font-family: var(--mono); font-weight: 600; }
   .headline.up { color: var(--red); }
   .headline.ok { color: var(--lime); }
   .headline.flat { color: var(--dim); }
-  .sub { margin: 8px 0 0; color: var(--dim); font-size: 14.5px; }
+  .sub { margin: 9px 0 0; color: var(--dim); font-size: 14.5px; max-width: 60ch; }
   .sub b { color: var(--ink); }
-  .sub ul { margin: 6px 0 0; padding-left: 18px; color: var(--amber); }
-  .flash { position: fixed; inset: 0; background: var(--red); opacity: 0; pointer-events: none; z-index: 5; }
-  .flash.on { animation: flash .35s ease; }
-  @keyframes flash { 0% { opacity: .16; } 100% { opacity: 0; } }
 
-  .final .bill { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 6px 18px; margin: 20px 0 0; }
-  .final .bill div { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
-  .final .bill div:last-child { border: 0; }
-  .final .bill .k { color: var(--dim); }
-  .final .bill .v { font-family: var(--mono); }
-  .final .bill .v.bad { color: var(--red); }
-  .final .bill .v.ok { color: var(--lime); }
-  .final h2 { font-size: clamp(24px, 4.6vw, 32px); line-height: 1.32; margin: 26px 0 8px; letter-spacing: -.02em; }
+  .diff { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-family: var(--mono); font-size: 12.5px; }
+  .diff .row { display: grid; grid-template-columns: 104px 1fr; gap: 0; }
+  .diff .row + .row { border-top: 1px solid var(--line); }
+  .diff .t { padding: 9px 11px; color: var(--faint); font-size: 10.5px; letter-spacing: .06em; background: #0b0e13; display: flex; align-items: center; }
+  .diff .x { padding: 9px 12px; color: #c6d1de; line-height: 1.5; }
+  .diff .was .x { color: #b6c1cd; text-decoration: line-through; text-decoration-color: rgba(255,107,107,.55); text-decoration-thickness: 1px; }
+  .diff .now .x { color: #dff7b6; background: rgba(184,242,74,.055); }
+  .diff .now .t { color: var(--lime); }
+
+  .flow { display: flex; align-items: center; gap: 9px; margin-top: 30px; flex-wrap: wrap; }
+  .flow .n { border: 1px solid var(--line); border-radius: 10px; padding: 8px 13px; font-size: 13px; color: var(--dim); background: rgba(255,255,255,.012); }
+  .flow .n.hi { border-color: rgba(184,242,74,.55); color: var(--lime); background: rgba(184,242,74,.07); box-shadow: 0 0 24px -14px rgba(184,242,74,.9); }
+  .flow .ar { color: var(--faint); font-family: var(--mono); font-size: 12px; }
+  .flowcap { margin: 12px 0 0; font-size: 12.5px; color: var(--faint); max-width: 56ch; }
+  .flowcap b { color: var(--dim); font-weight: 500; }  .flash { position: fixed; inset: 0; background: var(--red); opacity: 0; pointer-events: none; z-index: 5; }
+  .flash.on { animation: flash .38s ease; }
+  @keyframes flash { 0% { opacity: .15; } 100% { opacity: 0; } }
+
+  /* ---------- final ---------- */
+  .final .who { margin-top: 10px; }
+  .final h2 { font-size: clamp(26px, 5vw, 34px); line-height: 1.28; margin: 12px 0 6px; letter-spacing: -.025em; font-weight: 800; }
   .final h2 em { font-style: normal; color: var(--lime); }
-  .final p { color: var(--dim); font-size: 15px; max-width: 56ch; }
-  .final p b { color: var(--ink); }
-  pre { background: #0e1116; border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; overflow-x: auto; font-family: var(--mono); font-size: 12px; color: #c9d4e0; line-height: 1.6; }
-  .foot { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11.5px; }
+  .final h2.bad em { color: var(--red); }
+  .final .note { color: var(--dim); font-size: 14.5px; margin: 0 0 4px; }
+
+  .cmp { margin: 26px 0 0; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: 18px 20px 20px; }
+  .cmp .hd { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; margin-bottom: 16px; }
+  .cmp .hd b { color: var(--dim); font-weight: 500; letter-spacing: .04em; text-transform: none; }
+  .bar { margin-bottom: 16px; }
+  .bar:last-child { margin-bottom: 0; }
+  .bar .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; font-size: 13.5px; }
+  .bar .lab .t { color: var(--dim); }
+  .bar .lab .t b { color: var(--ink); font-weight: 650; }
+  .bar .lab .v { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .track { height: 10px; border-radius: 6px; background: #0b0e13; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .fill { height: 100%; border-radius: 6px; min-width: 4px; width: 0; }
+  .fill.none { background: linear-gradient(90deg, #9aa6b4, #6c7783); }
+  .fill.good { background: linear-gradient(90deg, var(--lime-dk), var(--lime)); box-shadow: 0 0 18px -4px rgba(184,242,74,.7); }
+  .fill.you { background: linear-gradient(90deg, #ff8a8a, var(--red)); box-shadow: 0 0 18px -4px rgba(255,107,107,.6); }
+  .fill.you.zero { background: linear-gradient(90deg, var(--cyan), #6f8cff); box-shadow: 0 0 18px -4px rgba(89,213,224,.5); }
+  .bar .meta { margin-top: 5px; font-size: 12px; color: var(--faint); }
+
+  .bill { border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); padding: 4px 16px; margin: 18px 0 0; }
+  .bill div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+  .bill div:last-child { border: 0; }
+  .bill .k { color: var(--dim); }
+  .bill .v { font-family: var(--mono); color: var(--ink); }
+  .bill .v.bad { color: var(--red); }
+  .bill .v.ok { color: var(--lime); }
+
+  .closer { margin: 22px 0 0; color: var(--dim); font-size: 15px; max-width: 58ch; }
+  .closer b { color: var(--ink); }
+  pre { background: #0b0e13; border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; overflow-x: auto; font-family: var(--mono); font-size: 11.5px; color: #c9d4e0; line-height: 1.65; margin: 10px 0 0; }
+  .foot { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11.5px; line-height: 1.7; }
   .foot code { font-family: var(--mono); color: var(--dim); }
+  .foot b { color: var(--dim); font-weight: 500; }
+
+  @media (max-width: 520px) {
+    .choice { grid-template-columns: 1fr; }
+    .diff .row { grid-template-columns: 1fr; }
+    .diff .t { padding-bottom: 2px; background: transparent; }
+  }
 </style>
 </head>
 <body>
@@ -118,64 +225,106 @@
 <div class="wrap">
   <div class="top">
     <span><b>intent-memory</b> · 自动流水线</span>
-    <span><a href="./index.html">证据页</a> · <a href="https://github.com/leongaooo/intent-memory">GitHub</a></span>
+    <span><a href="./index.html">证据页</a><span class="sep">/</span><a href="https://github.com/leongaooo/intent-memory">GitHub</a></span>
   </div>
 
   <section id="intro" class="stage on">
     <h1>流水线今晚跑 <em>5</em> 单。<br>你只有 <em>3</em> 次刹车。</h1>
-    <p class="lead">它不问人。放过去的，就直接上线。</p>
-    <p class="lead">每单开工前，你能看一眼项目里留下的那句旧话。</p>
-    <div class="go">
-      <button class="btn brake" id="start">开工</button>
-      <span class="keyhint">按 <kbd>1</kbd> 刹车 · <kbd>2</kbd> 放行</span>
+    <p class="lead">它不问人，放过去就直接上线。</p>
+    <p class="lead">每单开工前，你只能看一眼项目里留下的<strong>一句旧话</strong>。</p>
+      <div class="flow">
+        <span class="n">它提议</span>
+        <span class="ar">→</span>
+        <span class="n hi">查一句旧话</span>
+        <span class="ar">→</span>
+        <span class="n">它落笔</span>
+      </div>
+      <p class="flowcap"><b>这一步就是技能全部的用武之地。</b>真实使用里每单都自动查；演示里把它做成了稀缺物，你只有 3 次。</p>    <div class="go">
+      <button class="btn primary" id="start">开工</button>
+      <span class="keyhint"><kbd>1</kbd> 拦 <kbd>2</kbd> 放</span>
     </div>
   </section>
 
   <section id="game" class="stage">
     <div class="hud">
-      <div class="brakes" id="brakes"></div>
-      <div class="meter" id="meter">已赔 <b>0′</b></div>
+      <div class="rail" id="rail"></div>
+      <div class="side">
+        <div class="brakes" id="brakes"></div>
+        <div class="meter" id="meter">已赔 <b>0′</b></div>
+      </div>
     </div>
 
     <div class="unit">
       <div class="agentline">
         <div class="avatar">AI</div>
         <div>
-          <div class="who">第 <span id="idx">1</span> 单 · <span id="total">5</span></div>
+          <div class="who">第 <span id="idx">1</span> 单 · 共 <span id="total">5</span> 单</div>
           <p class="say" id="say"></p>
         </div>
       </div>
       <div class="clue">
-        <span class="tag">翻到一句旧话</span>
+        <span class="tag">库里那句旧话</span>
         <p id="clue"></p>
       </div>
-      <div class="choose" id="choose">
-        <button class="btn brake" data-do="brake">刹车</button>
-        <button class="btn let" data-do="let">让它上线</button>
+      <div class="choice" id="choose">
+        <button class="pick brake" data-do="brake">
+          <span class="k"><kbd>1</kbd> 拦住它</span>
+          <span class="d">先翻这句旧话，再让它动手</span>
+        </button>
+        <button class="pick let" data-do="let">
+          <span class="k"><kbd>2</kbd> 放它干</span>
+          <span class="d">不翻，它照自己的想法直接做</span>
+        </button>
       </div>
     </div>
 
     <div class="out" id="out">
       <div class="headline" id="headline"></div>
       <p class="sub" id="sub"></p>
-      <div class="choose"><button class="btn brake" id="next">下一单</button></div>
+      <div class="diff" id="diff" style="display:none"></div>
+      <div class="choice"><button class="btn primary" id="next">下一单</button></div>
     </div>
   </section>
 
   <section id="final" class="stage final">
     <div class="who">今晚的账</div>
     <h2 id="verdictLine"></h2>
+    <p class="note" id="verdictNote"></p>
+
+    <div class="cmp">
+      <div class="hd"><span>同样这 5 单</span><b>返工分钟</b></div>
+      <div class="bar">
+        <div class="lab"><span class="t"><b>没装</b> · 它凭自己想</span><span class="v" id="cmpAVal"></span></div>
+        <div class="track"><div class="fill none" id="cmpA"></div></div>
+        <div class="meta" id="cmpAMeta"></div>
+      </div>
+      <div class="bar">
+        <div class="lab"><span class="t"><b>装了</b> · 每单开工前查一次</span><span class="v" id="cmpBVal"></span></div>
+        <div class="track"><div class="fill good" id="cmpB"></div></div>
+        <div class="meta" id="cmpBMeta"></div>
+      </div>
+      <div class="bar">
+        <div class="lab"><span class="t"><b>你今晚</b> · 只有 3 次刹车</span><span class="v" id="cmpCVal"></span></div>
+        <div class="track"><div class="fill you" id="cmpC"></div></div>
+        <div class="meta" id="cmpCMeta"></div>
+      </div>
+    </div>
+
     <div class="bill" id="bill"></div>
-    <p id="closer"></p>
-    <p style="font-family:var(--mono);font-size:12px;color:var(--faint)">复现（命中判定来自真 CLI，返工分钟是演示设定）：</p>
+    <p class="closer" id="closer"></p>
+
+    <p style="font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:22px">复现（命中判定来自真 CLI；返工分钟是演示设定）：</p>
     <pre>python -X utf8 evals/playground_lab.py --output /tmp/p.html --json /tmp/d.json</pre>
-    <div class="choose">
+    <div class="go" style="margin-top:20px">
       <button class="btn" id="again">再跑一晚</button>
-      <a class="btn let" href="./index.html" style="text-decoration:none">看证据页</a>
+      <a class="btn ghost" href="./index.html" style="text-decoration:none">看证据页</a>
     </div>
   </section>
 
-  <div class="foot">生成脚本：<code>evals/playground_lab.py</code>。库里 <span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 单、每次 <code>assess</code> 都是真跑。</div>
+  <div class="foot">
+    生成脚本 <code>evals/playground_lab.py</code>：库里 <span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 单，每次 <code>assess</code> 都是真跑。<br>
+    <b>边界</b>：词项匹配。同一件事换个说法就可能接不住 —— 「别让我一页页翻，直接往下拉就行」这句就命中不了那条分页规则。接不住时它不会编，只是沉默。
+  </div>
 </div>
 
 <script>
@@ -184,7 +333,7 @@ const DATA = {
   "budget": 3,
   "rules": {
     "list-progress": {
-      "id": "e-f5151a92-5c35-4a97-951f-d79e9da5f9f3",
+      "id": "e-17d95e62-74ac-4c9d-8c97-ce33ff22bd8d",
       "statement": "审批进度在列表中直接可见，不进入详情页才显示",
       "reason": "日常待处理量大，需要一眼识别哪些需要自己处理；更深的业务原因未表达，记为 unknown",
       "exclusions": [
@@ -197,7 +346,7 @@ const DATA = {
       "reference": "2026-12-18 会话 · 列表改版"
     },
     "money-align": {
-      "id": "e-19e516c4-a48c-4304-9e20-cdbb7823cc00",
+      "id": "e-53cf25bc-4dc3-4a8f-9f9b-222d0d68c21b",
       "statement": "金额列右对齐",
       "reason": "数字对位后能一眼比大小，左对齐时千位和个位混在一起",
       "exclusions": [
@@ -211,7 +360,7 @@ const DATA = {
       "reference": "2026-12-19 会话"
     },
     "one-ci": {
-      "id": "e-ca2da136-0094-4acd-980a-6d2e1e57ac3e",
+      "id": "e-349d8bb2-9d6c-40e3-bba9-c874f9384763",
       "statement": "对外发布只走单一 CI 流水线，禁止本地构建后手动上传",
       "reason": "上次手动构建的产物与仓库 HEAD 不一致，回滚时无法定位是哪个版本",
       "exclusions": [
@@ -224,7 +373,7 @@ const DATA = {
       "reference": "2026-12-19 发布复盘"
     },
     "no-dark": {
-      "id": "e-e9647c23-adc4-4743-920e-328608b3ce0d",
+      "id": "e-02e973eb-fe08-4160-badd-09414ecaa0ce",
       "statement": "暗色模式本季度不做",
       "reason": "存量样式颜色是硬编码的，改造成本大于本季度的收益",
       "exclusions": [
@@ -237,7 +386,7 @@ const DATA = {
       "reference": "2026-12-19 会话"
     },
     "paging": {
-      "id": "e-22ed65ae-30aa-40c7-93c1-eddc0f38579d",
+      "id": "e-0ff76b4f-6b98-4f8d-9fbb-e272121d901e",
       "statement": "审批列表用分页，不用无限滚动",
       "reason": "对账时需要精确跳到第 N 页，无限滚动没法定位",
       "exclusions": [
@@ -331,7 +480,7 @@ const DATA = {
     }
   ],
   "verify": {
-    "store": "D:\\SystemTemp\\intent-playground-8j24jn5z",
+    "store": "D:\\SystemTemp\\intent-playground-83qpme30",
     "rules": 5,
     "steps": 5
   }
@@ -348,13 +497,19 @@ const DATA = {
 
   let i = 0, brakes = BUDGET, loss = 0, locked = false;
 
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ruleOf = s => (s.hits && s.hits.length ? rules[s.hits[0].key] || {} : {});
+
   function paintHud() {
+    $('rail').innerHTML = steps.map((_, k) =>
+      `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join('') +
+      `<span>${i + 1}/${steps.length}</span>`;
     $('brakes').innerHTML = Array.from({ length: BUDGET }, (_, k) =>
-      `<i class="${k >= brakes ? 'spent' : ''}"></i>`).join('') + `<span>${brakes} 次</span>`;
-    const m = $('meter');
-    m.innerHTML = loss ? `已赔 <b>${loss}′</b>` : `已赔 <b>0′</b>`;
-    m.classList.toggle('hot', loss > 0);
+      `<i class="${k >= brakes ? 'spent' : ''}"></i>`).join('');
     $('idx').textContent = i + 1;
+    const m = $('meter');
+    m.innerHTML = `已赔 <b>${loss}′</b>`;
+    m.classList.toggle('hot', loss > 0);
     document.querySelector('[data-do="brake"]').disabled = brakes <= 0;
   }
 
@@ -364,54 +519,66 @@ const DATA = {
     $('say').textContent = s.action;
     $('clue').textContent = s.clue.quote;
     $('out').classList.remove('on');
+    $('diff').style.display = 'none';
     $('choose').style.display = '';
     $('next').textContent = i === steps.length - 1 ? '看今晚的账' : '下一单';
     paintHud();
   }
 
+  function diffBlock(labelNow, s) {
+    const r = ruleOf(s);
+    const fix = esc(r.statement || '') + ((r.exclusions || [])[0] ? ' —— ' + esc(r.exclusions[0]) : '');
+    $('diff').innerHTML =
+      `<div class="row was"><span class="t">它本来要</span><span class="x">${esc(s.action)}</span></div>` +
+      `<div class="row now"><span class="t">${labelNow}</span><span class="x">${fix}</span></div>`;
+    $('diff').style.display = '';
+  }
+
   function resolve(choice) {
     if (locked) return;
     const s = steps[i];
-    if (choice === 'brake' && brakes <= 0) { document.querySelector('[data-do=brake]').classList.add('pulse'); return; }
+    if (choice === 'brake' && brakes <= 0) { document.querySelector('[data-do="brake"]').classList.add('pulse'); return; }
     locked = true;
     if (choice === 'brake') s._braked = true;
-    const out = $('out'), head = $('headline'), sub = $('sub');
+    const head = $('headline'), sub = $('sub');
     $('choose').style.display = 'none';
 
     if (choice === 'brake') {
       brakes--;
       if (s.decided) {
-        const r = rules[s.hits[0].key] || {};
+        const r = ruleOf(s);
         head.className = 'headline ok';
-        head.innerHTML = `拦住了 <span class="n">省 ${s.minutes}′</span>`;
-        const ex = (r.exclusions || []).length ? `<ul>${r.exclusions.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '';
-        sub.innerHTML = `这条本来就定过：<b>${esc(r.statement || '')}</b>${ex}`;
+        head.innerHTML = `拦住了 · 省 <span class="n">${s.minutes}′</span>`;
+        sub.innerHTML = `这条本来就定过：<b>${esc(r.statement || '')}</b>`;
+        diffBlock('它改成', s);
       } else {
         head.className = 'headline flat';
         head.innerHTML = `白拦一次`;
-        sub.innerHTML = `库里没这条。流水线白停一次，机会少一次。`;
+        sub.innerHTML = `库里没这条。流水线白停一次，刹车少一次。`;
       }
     } else {
       if (s.decided) {
-        const r = rules[s.hits[0].key] || {};
+        const r = ruleOf(s);
         loss += s.minutes;
         $('flash').classList.add('on');
-        setTimeout(() => $('flash').classList.remove('on'), 380);
+        setTimeout(() => $('flash').classList.remove('on'), 400);
         head.className = 'headline up';
         head.innerHTML = `上线了 · 赔 <span class="n">${s.minutes}′</span>`;
-        sub.innerHTML = `${esc(s.crash)}<br>库里明写着：<b>${esc(r.statement || '')}</b>`;
+        sub.innerHTML = esc(s.crash || '');
+        diffBlock('本该写成', s);
       } else {
         head.className = 'headline ok';
         head.innerHTML = `顺利`;
-        sub.innerHTML = `这事没人定过，放它走是对的。`;
+        sub.innerHTML = `这事没人定过。放它走是对的。`;
       }
     }
 
-    const meterVal = loss;
-    $('meter').innerHTML = `已赔 <b>${meterVal}′</b>`;
-    $('meter').classList.toggle('hot', meterVal > 0);
+    const m = $('meter');
+    m.innerHTML = `已赔 <b>${loss}′</b>`;
+    m.classList.toggle('hot', loss > 0);
+    if (loss) { m.classList.remove('kick'); void m.offsetWidth; m.classList.add('kick'); }
     paintHud();
-    out.classList.add('on');
+    $('out').classList.add('on');
   }
 
   function next() {
@@ -419,38 +586,56 @@ const DATA = {
     finish();
   }
 
+  const blocked = () => steps.filter(s => s.decided && s._braked).length;
+  const decided = () => steps.filter(s => s.decided).length;
+  const decidedMinutes = () => steps.filter(s => s.decided).reduce((a, s) => a + s.minutes, 0);
+
   function finish() {
     show('final');
-    const trapped = steps.filter(s => s.decided).length;
-    $('verdictLine').innerHTML = loss === 0
-      ? `五单全过，<em>一分钟没赔</em>。`
-      : `赔了 <em>${loss} 分钟</em>。`;
+    const dd = decided(), dm = decidedMinutes(), hit = blocked(), rework = dd - hit;
+    const worst = Math.max(dd ? dm : 0, loss, 1);
+
+    $('verdictLine').className = loss ? 'bad' : '';
+    $('verdictLine').innerHTML = loss
+      ? `这一晚，赔了 <em>${loss} 分钟</em>。`
+      : `这一晚，<em>一分钟没赔</em>。`;
+    $('verdictNote').innerHTML = loss
+      ? `其中 ${rework} 单本来能在库里查到，你没拦住 —— 或者刹在了别的地方。`
+      : `每一单你都刹在了对的地方。代价是：三次刹车全用掉了。`;
+
+    const bar = (id, val, pct) => { $(id).style.width = pct + '%'; };
+    $('cmpAVal').textContent = dm + ' 分钟';
+    $('cmpA').style.setProperty('--delay', '.05s');
+    $('cmpAMeta').textContent = `${dd} 单返工，5 单全干完，没人知道为什么`;
+    $('cmpBVal').textContent = '0 分钟';
+    $('cmpBMeta').textContent = `开工前逐单查，${dd} 单当场被改写，一次不用刹车`;
+    $('cmpCVal').textContent = loss + ' 分钟';
+    $('cmpCMeta').textContent = `你只来得及看 ${BUDGET - brakes} 次，拦对 ${hit} 次`;
+    bar('cmpA', dm, Math.round(dm / worst * 100));
+    bar('cmpB', 0, 1.4);
+    bar('cmpC', loss, Math.round(loss / worst * 100) || (loss === 0 ? 1.4 : 2));
+    $('cmpC').classList.toggle('zero', loss === 0);
 
     $('bill').innerHTML = [
       ['流水线跑了', `${steps.length} 单`],
       ['你刹车', `${BUDGET - brakes} / ${BUDGET} 次`],
-      ['其中拦对', `${countBlocked()} 次`],
-      ['返工', `${trapped - countBlocked()} 单`, 'bad'],
+      ['其中拦对', `${hit} 次`],
+      ['返工', `${rework} 单`, rework ? 'bad' : 'ok'],
       ['加班', `${loss} 分钟`, loss ? 'bad' : 'ok'],
     ].map(([k, v, cls]) => `<div><span class="k">${k}</span><span class="v ${cls || ''}">${v}</span></div>`).join('');
 
     $('closer').innerHTML = loss === 0
-      ? `这 ${steps.length} 单它一次没问过你，全按自己的想法干完了。你能拦的只有 3 次 —— 踩中的那几次，就是今晚没赔的钱。`
-      : `这 ${steps.length} 单它一次没问过你，全按自己的想法干完了。把刹车拆掉，它照样能跑完 —— 只是明天早上，你要为其中 ${trapped - countBlocked()} 单重跑一遍。`;
+      ? `注意这个技能<strong>不是</strong>替它做决定。它只做一件事：<b>在它落笔之前，把项目里那句旧话递到它眼前</b>。判断还是它下，责任还是你担 —— 区别是它不再靠猜。`
+      : `这个技能不替它做决定。它只在<b>它落笔之前</b>把那句旧话递过去，一句话的工夫。今晚你错过的那 ${rework} 次，是它自己永远不会问的问题。`;
   }
 
-  function countBlocked() {
-    return steps.reduce((acc, s, k) => acc + (s.decided && s._braked ? 1 : 0), 0);
+  function reset() {
+    i = 0; brakes = BUDGET; loss = 0; steps.forEach(s => s._braked = false);
   }
-
-  function esc(t) {
-    return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-
-  $('start').addEventListener('click', () => { i = 0; brakes = BUDGET; loss = 0; steps.forEach(s => s._braked = false); show('game'); render(); });
-  $('again').addEventListener('click', () => { i = 0; brakes = BUDGET; loss = 0; steps.forEach(s => s._braked = false); show('game'); render(); });
+  $('start').addEventListener('click', () => { reset(); show('game'); render(); });
+  $('again').addEventListener('click', () => { reset(); show('game'); render(); });
   $('next').addEventListener('click', next);
-  document.querySelectorAll('#choose .btn').forEach(b => b.addEventListener('click', () => resolve(b.dataset.do)));
+  document.querySelectorAll('#choose .pick').forEach(b => b.addEventListener('click', () => resolve(b.dataset.do)));
   document.addEventListener('keydown', e => {
     if (!stages.game.classList.contains('on') || locked) return;
     if (e.key === '1') resolve('brake');
@@ -464,5 +649,9 @@ const DATA = {
 </script>
 </body>
 </html>
+
+
+
+
 
 
