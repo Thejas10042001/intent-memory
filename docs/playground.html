@@ -362,6 +362,42 @@
   .bill .v.ok { color: var(--lime); }
   .closer { margin: 26px 0 0; font-size: 19px; color: var(--dim); max-width: 880px; }
   .closer b { color: var(--ink); }
+  #game.on ~ .foot { display: none; }
+  /* 双轨对照 */
+  .sw { position:relative; display:flex; align-items:center; gap:12px; padding:8px 16px 8px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.03); cursor:pointer; user-select:none; transition:border-color .2s, background .2s; }
+  .sw:hover { border-color:var(--line-hi); }
+  .sw.on { border-color:rgba(201,255,61,.6); background:rgba(201,255,61,.09); box-shadow:0 0 40px -24px rgba(201,255,61,1); }
+  .sw input { position:absolute; opacity:0; pointer-events:none; }
+  .sw-b { position:relative; flex:none; width:46px; height:26px; border-radius:99px; background:rgba(255,255,255,.14); transition:background .24s; }
+  .sw-b::after { content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .24s cubic-bezier(.16,1,.3,1); }
+  .sw.on .sw-b { background:var(--lime); box-shadow:0 0 26px rgba(201,255,61,.7); }
+  .sw.on .sw-b::after { transform:translateX(20px); }
+  .sw-t { font-size:15px; font-weight:750; }
+  .sw-s { font-size:12.5px; color:var(--faint); font-weight:600; }
+  .meter.good b { color:var(--lime); text-shadow:0 0 24px rgba(201,255,61,.7); }
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0 0; }
+  .tr { position:relative; border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.025); padding:20px 22px; min-height:168px; display:flex; flex-direction:column; }
+  .tr.bad { border-color:rgba(255,59,107,.38); background:linear-gradient(160deg, rgba(255,59,107,.09), rgba(255,59,107,.02)); }
+  .tr.good { border-color:rgba(201,255,61,.42); background:linear-gradient(160deg, rgba(201,255,61,.1), rgba(201,255,61,.02)); }
+  .trh { display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:13px; letter-spacing:.08em; color:var(--faint); }
+  .trh .dotr { width:8px; height:8px; border-radius:2px; background:rgba(255,255,255,.25); }
+  .tr.bad .trh .dotr { background:var(--red); box-shadow:0 0 14px rgba(255,59,107,.9); }
+  .tr.good .trh .dotr { background:var(--lime); box-shadow:0 0 14px rgba(201,255,61,.9); }
+  .tr .trb { margin-top:14px; flex:1; }
+  .tr .trb > b { display:block; font-size:24px; font-weight:900; letter-spacing:-.02em; }
+  .tr .trb > b em { font-style:normal; font-family:var(--mono); }
+  .tr .trb { display:flex; flex-direction:column; justify-content:center; }
+  .tr.bad .trb > b { color:var(--red); }
+  .tr.good .trb > b { color:var(--lime); }
+  .tr .trb p { margin:10px 0 0; font-size:15.5px; line-height:1.55; color:var(--dim); }
+  .tr .trb p b { color:var(--ink); }
+  .tr.locked .trb, .tr.locked .trh { visibility:hidden; }
+  .lockmask { position:absolute; inset:0; border-radius:18px; display:grid; place-items:center; text-align:center; padding:24px; font-size:15px; line-height:1.6; color:var(--faint); background:rgba(9,11,22,.9); }
+  .tr:not(.locked) .lockmask { display:none; }
+  .lockmask b { display:block; color:var(--lime); font-size:16px; }
+  .unit.pop { animation:cardIn .34s cubic-bezier(.16,1,.3,1) both; }
+  .tr .diff { margin-top:12px; }
+  .tr .diff .row { grid-template-columns:78px 1fr; padding:9px 12px; }
   h2 .nw, h2 em, .verdict .nw { white-space: nowrap; }
   pre { background: rgba(6,8,18,.8); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; overflow-x: auto; font-family: var(--mono); font-size: 15px; color: #b9c4e6; }
 
@@ -424,6 +460,22 @@
     .closer { font-size: 17px; }
     .cmp .lab { font-size: 16px; }
     .cmp .lab .v { font-size: 20px; }
+    .duo { grid-template-columns:1fr; gap:12px; margin-top:18px; }
+    .tr { min-height:0; padding:16px 16px 18px; }
+    .tr .trb > b { font-size:21px; }
+    .tr .trb p { font-size:15px; }
+    .unit { padding:20px 16px 22px; }
+    .say { font-size:21px; min-height:0; }
+    .sw { padding:7px 12px; gap:9px; }
+    .sw-t { font-size:13.5px; }
+    .sw-s { display:none; }
+    .sw-b { width:40px; height:23px; }
+    .sw-b::after { width:17px; height:17px; }
+    .sw.on .sw-b::after { transform:translateX(17px); }
+    .meter { font-size:13px; }
+    .meter b { font-size:16px; }
+    #nextHint { display:none; }
+    .orow { margin-top:16px; }
   }
   /* ?calm=1 或系统减少动态：全部静态呈现，便于截图与不喜欢动效的人 */
   html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; }
@@ -476,21 +528,6 @@
       <div class="go"><button class="btn primary" id="next0" disabled>立即体验</button><span class="keyhint" id="rolePickHint">先选一个岗位</span></div>
     </div>
 
-    <div class="brief" id="b1">
-      <div class="meta"><span>第 2 步 · 选一种跑法</span><i>·</i><span id="roleEcho">程序员 · 5 个开发任务</span></div>
-      <h1>这一遍，<em>装不装</em>？</h1>
-      <div class="pickrole" id="pickrole-mode">
-        <button class="rcard" data-mode="guard">
-          <span class="rk">1</span><b>装上 · 我来把关</b>
-          <span class="d">每个任务动手前，先查一句当初怎么定的。你有 3 次机会。</span>
-        </button>
-        <button class="rcard" data-mode="solo">
-          <span class="rk">2</span><b>不装 · 它自己拍板</b>
-          <span class="d">5 个任务它自己判断、自己动手，你不插手。</span>
-        </button>
-      </div>
-      <div class="go"><button class="btn primary" id="start" disabled>开始体验</button><span class="keyhint" id="roleHint">选一种跑法</span></div>
-    </div>
   </section>
 
   <section id="game" class="stage">
@@ -499,62 +536,48 @@
         <div class="hud">
           <div class="rail" id="rail"></div>
           <div class="side">
-            <div class="brakes" id="brakes"></div>
-            <div class="meter" id="meter">多花 <b>0′</b></div>
+            <label class="sw" id="sw">
+              <input type="checkbox" id="swIn">
+              <i class="sw-b"></i>
+              <span><span class="sw-t">装上 intent-memory</span><br><span class="sw-s">动手前先查一句</span></span>
+            </label>
+            <div class="meter" id="meter">省下 <b>0′</b></div>
           </div>
         </div>
 
         <div class="unit" id="unit">
-          <div class="agentline">
-            <div class="avatar" id="avatar">它</div>
-            <div style="flex:1;min-width:0">
-              <div class="who"><span id="owner">它准备动手</span> · 第 <span id="idx">1</span> / <span id="total">5</span> <span id="unitWord">单</span></div>
-              <p class="say" id="say"></p>
+          <div class="who"><span id="owner">它准备动手</span> · 第 <span id="idx">1</span> / <span id="total">5</span> <span id="unitWord">单</span></div>
+          <p class="say" id="say"></p>
+
+          <div class="duo">
+            <div class="tr bad" id="trA">
+              <div class="trh"><span class="dotr"></span>不装 · 它自己拍板</div>
+              <div class="trb"><b id="aRes"></b><p id="aSub"></p></div>
             </div>
-          </div>
-          <div class="clue sealed" id="clueBox">
-            <span class="tag" id="clueTag">档案里有一条旧判断 · 没展开</span>
-            <p id="clue"></p>
+            <div class="tr good locked" id="trB">
+              <div class="trh"><span class="dotr"></span>装了 · 动手前先查一句</div>
+              <div class="trb"><b id="bRes"></b><p id="bSub"></p><div class="diff" id="bDiff" style="display:none"></div></div>
+              <div class="lockmask" id="lockMask"><span>同一件事，装上之后会怎样？<b>拨开开关看看</b></span></div>
+            </div>
           </div>
 
-          <div class="action">
-            <div class="choose" id="choose">
-              <button class="pick brake" data-do="brake">
-                <span class="k">1</span>
-                <span class="big">我决策</span>
-                <span class="sm">先查当初怎么定的</span>
-              </button>
-              <button class="pick let" data-do="let">
-                <span class="k">2</span>
-                <span class="big">它决策</span>
-                <span class="sm" id="letHint">不查，直接做</span>
-              </button>
-            </div>
-            <div class="out" id="out">
-              <div class="orow">
-                <div class="headline" id="headline"></div>
-                <button class="btn primary" id="next">下一步</button>
-              </div>
-              <p class="sub" id="sub"></p>
-              <div class="diff" id="diff" style="display:none"></div>
-            </div>
-          </div>
+          <div class="orow"><button class="btn primary" id="next">下一件</button><span class="keyhint" id="nextHint">按空格继续</span></div>
         </div>
       </div>
     </div>
   </section>
 
   <section id="final" class="stage final">
-    <div class="kicker">跑完这一遍</div>
+    <div class="kicker">五件事走完</div>
     <h2 id="verdictLine"></h2>
     <p class="note" id="verdictNote"></p>
     <div class="strip" id="strip"></div>
-    <p class="stripLg">五格是这五件事的结局：<b>绿</b>＝你拦下并翻到判断，<b>红</b>＝它自己做了主，<b>灰</b>＝本来就没定过。</p>
+    <p class="stripLg" id="stripLg">五格是这五件事的结局：<b>绿</b>＝装上后当场改掉，<b>红</b>＝没装时它自己拍的板，<b>灰</b>＝本来就没定过。</p>
 
     <div class="cmp">
-      <div class="hd"><span>同样五件事，三种跑法</span><b>多花的时间</b></div>
+      <div class="hd"><span>同样五件事，装上和不装</span><b>多花的时间</b></div>
       <div class="bar">
-        <div class="lab"><span class="t"><b>没装</b> · 它自己拿主意</span><span class="v" id="cmpAVal"></span></div>
+        <div class="lab"><span class="t"><b>没装</b> · 它自己拍板</span><span class="v" id="cmpAVal"></span></div>
         <div class="track"><div class="fill none" id="cmpA"></div></div>
         <div class="meta" id="cmpAMeta"></div>
       </div>
@@ -563,24 +586,19 @@
         <div class="track"><div class="fill good" id="cmpB"></div></div>
         <div class="meta" id="cmpBMeta"></div>
       </div>
-      <div class="bar">
-        <div class="lab"><span class="t" id="cmpCTitle"><b>你这一遍</b> · 3 次机会</span><span class="v" id="cmpCVal"></span></div>
-        <div class="track"><div class="fill you" id="cmpC"></div></div>
-        <div class="meta" id="cmpCMeta"></div>
-      </div>
     </div>
 
     <div class="bill" id="bill"></div>
     <p class="closer" id="closer"></p>
 
     <div class="go split" style="margin-top:24px">
-      <button class="btn" id="again">再试一次</button>
-      <a class="btn ghost" href="./index.html" style="text-decoration:none">它怎么工作</a>
+      <button class="btn" id="again">再走一遍</button>
+      <a class="btn ghost" href="https://github.com/leongaooo/intent-memory#readme" style="text-decoration:none">把它装进我的工作流</a>
     </div>
   </section>
 
   <div class="foot">
-    这一局是真实调用：<b id="footRole">程序员 · 订单服务</b>，<span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 件事；多花的时间按任务规模估算。<br>
+    这一局是真实调用：<b id="footRole">程序员 · 订单服务</b>，<span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 件事；省下的时间按任务规模估算。<br>
     <b>它也会漏</b>：换个说法就可能查不到；查不到它不编，只是沉默。
   </div>
 </div>
@@ -674,7 +692,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-da0ebf86-a763-464d-af1e-91ec19eb0f48",
+          "id": "e-23c95320-420a-4a68-bbea-8fd8721ff3f4",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -687,7 +705,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-39e17a18-5bc0-4b52-8bf0-d0f8fea9ce32",
+          "id": "e-22e225e4-fb33-4eab-88c3-ac4c085c0f22",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -700,7 +718,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-b712eb39-08cc-4a09-bfba-4ec46329cdbf",
+          "id": "e-4d32ee81-111f-4f07-902d-6fd8c58f404f",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -794,7 +812,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-0vunlkqf",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-9i7h_2ym",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -813,7 +831,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-f243cc2a-b238-4b49-bb54-2c8bb1ed543a",
+          "id": "e-6a94267e-b5d3-4e79-bb55-d53b7b6aecc9",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -826,7 +844,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-664161c6-1c5d-4545-aca5-49a01fbbdc66",
+          "id": "e-7e41ada5-c260-464d-8ea8-c43c8043caee",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -839,7 +857,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-6eac2813-cf12-4150-b0c9-05409ed06abc",
+          "id": "e-e9ba0ce6-4abd-4fa8-a2aa-11acff9b2f14",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -933,7 +951,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-6d0si961",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-pw78iqcf",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -952,7 +970,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-dd84b69c-eab8-43c2-ad0b-5e4af9b136da",
+          "id": "e-e3b0e11a-b528-4fb5-a943-1275eb7af9a0",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -965,7 +983,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-fd850b37-6f65-4208-97a4-85b1fe40110e",
+          "id": "e-7b1e4954-1005-4ef2-845f-464672a5ab39",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -978,7 +996,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-cabae928-d073-4917-a219-4e3565828428",
+          "id": "e-e5378b53-36f5-461b-9d1d-be63da56f127",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -1072,7 +1090,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-nts0fz6t",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-y_agbu7k",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1091,7 +1109,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-2e990d9a-ef45-4c5a-8b40-d2f5ce230116",
+          "id": "e-ffd08358-9cd3-4950-961c-5d6d34a747f4",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -1104,7 +1122,7 @@ const DATA = {
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-58fd24aa-18b2-4254-8892-e95cafa112f9",
+          "id": "e-058829f4-01ef-43cd-9d2a-3c1bf283def5",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -1117,7 +1135,7 @@ const DATA = {
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-f476c4fd-d657-4bd3-bd0b-85859819d8fd",
+          "id": "e-c644cc8f-376e-4fc9-9b5a-c7500da966d4",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -1211,7 +1229,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-_5_7k9al",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-m08_xwxc",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1228,8 +1246,7 @@ const DATA = {
   let steps = role.steps, rules = role.rules, BUDGET = role.budget;
   const SCEN = DATA.scenarios;
   const $ = id => document.getElementById(id);
-  const unit = $('unit'), avatarEl = $('avatar'), ownerEl = $('owner');
-  const clueBox = $('clueBox'), clueTag = $('clueTag');
+  const unit = $('unit'), ownerEl = $('owner');
   const stages = { intro: $('intro'), game: $('game'), final: $('final') };
   const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const show = n => Object.entries(stages).forEach(([k, el]) => el.classList.toggle('on', k === n));
@@ -1239,7 +1256,11 @@ const DATA = {
   $('unitWord').textContent = role.unit;
   $('footRole').textContent = role.role + ' · ' + role.project_name;
 
-  let i = 0, brakes = BUDGET, loss = 0, locked = false, typing = null;
+  let i = 0, swOn = false, typing = null;
+  const seen = () => steps.slice(0, i + 1);
+  const savedMin = () => seen().filter(s => s.decided && s._open).reduce((a, s) => a + s.minutes, 0);
+  const lostMin = () => seen().filter(s => s.decided && !s._open).reduce((a, s) => a + s.minutes, 0);
+  const allDecidedMin = () => steps.filter(s => s.decided).reduce((a, s) => a + s.minutes, 0);
 
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ruleOf = s => (s.hits && s.hits.length ? rules[s.hits[0].key] || {} : {});
@@ -1317,109 +1338,55 @@ const DATA = {
     $('rail').innerHTML = steps.map((_, k) =>
       `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join('') +
       `<span>${String(i + 1).padStart(2, '0')} / ${String(steps.length).padStart(2, '0')}</span>`;
-    $('brakes').innerHTML = Array.from({ length: BUDGET }, (_, k) =>
-      `<i class="${k >= brakes ? 'spent' : ''}"></i>`).join('');
     $('idx').textContent = i + 1;
+    const sv = savedMin(), ls = lostMin();
     const m = $('meter');
-    m.innerHTML = `多花 <b>${loss}′</b>`;
-    m.classList.toggle('hot', loss > 0);
-    document.querySelector('[data-do="brake"]').disabled = brakes <= 0;
+    m.className = 'meter' + (ls ? ' hot' : ' good');
+    m.innerHTML = ls ? `多花 <b>${ls}′</b>` : `省下 <b>${sv}′</b>`;
   }
 
   function render() {
-    locked = false;
     const s = steps[i];
     typeSay(s.action);
-    $('clue').textContent = s.clue.quote;
-    unit.classList.remove('mine', 'shake');
-    avatarEl.classList.remove('mine');
-    avatarEl.textContent = '它';
-    ownerEl.textContent = '它准备动手';
-    clueBox.className = 'clue sealed';
-    clueTag.textContent = '档案里有一条旧判断 · 没展开';
-    $('out').classList.remove('on');
-    $('diff').style.display = 'none';
-    $('choose').style.display = '';
-    $('next').textContent = i === steps.length - 1 ? '看结果' : (roleKey === 'dev' ? '下一单' : roleKey === 'design' ? '下一版' : roleKey === 'pm' ? '下一个提案' : '下一件');
-    unit.style.animation = 'none';
-    void unit.offsetWidth;
-    unit.style.animation = '';
-    paintHud();
-  }
+    $('owner').textContent = '它准备动手';
+    $('next').textContent = i === steps.length - 1 ? '看结论'
+      : (roleKey === 'dev' ? '下一单' : roleKey === 'design' ? '下一版' : roleKey === 'pm' ? '下一个提案' : '下一件');
 
-  function diffBlock(labelNow, s) {
-    const r = ruleOf(s);
-    const fix = esc(r.statement || '') + ((r.exclusions || [])[0] ? ' —— ' + esc(r.exclusions[0]) : '');
-    $('diff').innerHTML =
-      `<div class="row was"><span class="t">原计划</span><span class="x">${esc(s.action)}</span></div>` +
-      `<div class="row now"><span class="t">${labelNow}</span><span class="x">${fix}</span></div>`;
-    $('diff').style.display = '';
-  }
-
-  function resolve(choice) {
-    if (locked) return;
-    const s = steps[i];
-    if (choice === 'brake' && brakes <= 0) { document.querySelector('[data-do="brake"]').classList.add('pulse'); return; }
-    locked = true;
-    if (choice === 'brake') s._braked = true;
-    const head = $('headline'), sub = $('sub');
-    $('choose').style.display = 'none';
-    const r = unit.getBoundingClientRect();
-    if (!RM) burst(innerWidth * .5, r.top + 60, choice === 'brake' ? '201,255,61' : '255,59,107');
-
-    if (choice === 'brake') {
-      brakes--;
-      unit.classList.add('mine');
-      avatarEl.classList.add('mine');
-      avatarEl.textContent = '你';
-      ownerEl.textContent = '你已经接手';
-      const handed = document.createElement('div');
-      handed.className = 'handover';
-      handed.textContent = '你来接这一步';
-      unit.appendChild(handed);
-      setTimeout(() => handed.remove(), 1400);
-      if (s.decided) {
-        const rl = ruleOf(s);
-        head.className = 'headline ok';
-        head.innerHTML = `拦住了 · 省 <span class="n">${s.minutes}′</span>`;
-        sub.innerHTML = `当初定过：<b>${esc(rl.statement || '')}</b>`;
-        clueBox.className = 'clue pulled reveal';
-        clueTag.textContent = '翻到了';
-        diffBlock('改成', s);
-      } else {
-        head.className = 'headline flat';
-        head.innerHTML = `没翻到`;
-        sub.innerHTML = `这件事当初没定过。这次机会用掉了。`;
-        clueBox.className = 'clue miss reveal';
-        clueTag.textContent = '档案里没有这件事';
-      }
+    if (s.decided) {
+      $('aRes').innerHTML = `${role.acted} · 多花 <em>${s.minutes}′</em>`;
+      $('aSub').textContent = s.crash || '';
     } else {
-      clueBox.className = 'clue reveal';
-      clueTag.textContent = '它没查，也没想起';
-      if (s.decided) {
-        const rl = ruleOf(s);
-        loss += s.minutes;
-        unit.classList.add('shake');
-        setTimeout(() => unit.classList.remove('shake'), 520);
-        $('flash').classList.add('on');
-        setTimeout(() => $('flash').classList.remove('on'), 380);
-        head.className = 'headline up';
-        head.innerHTML = `${role.acted} · 多花 <span class="n">${s.minutes}′</span>`;
-        sub.innerHTML = esc(s.crash || '');
-        diffBlock('该写成', s);
-      } else {
-        head.className = 'headline ok';
-        head.innerHTML = `本来就没定过`;
-        sub.innerHTML = `这件事当初没人定过，放它做是对的。`;
-      }
+      $('aRes').innerHTML = '本来就没定过';
+      $('aSub').textContent = '放它自己做，是对的。';
     }
 
-    const m = $('meter');
-    m.innerHTML = `多花 <b>${loss}′</b>`;
-    m.classList.toggle('hot', loss > 0);
-    if (loss) { m.classList.remove('kick'); void m.offsetWidth; m.classList.add('kick'); }
+    if (swOn) s._open = true;
+    const open = !!s._open;
+    $('trB').classList.toggle('locked', !open);
+    if (open) {
+      const r = ruleOf(s);
+      if (s.decided) {
+        $('bRes').innerHTML = `拦住了 · 省 <em>${s.minutes}′</em>`;
+        $('bSub').innerHTML = `当初定过：<b>${esc(r.statement || '')}</b>`;
+        $('bDiff').innerHTML =
+          `<div class="row was"><span class="t">原计划</span><span class="x">${esc(s.action)}</span></div>` +
+          `<div class="row now"><span class="t">改成</span><span class="x">${esc((r.statement || '') + ((r.exclusions || [])[0] ? ' —— ' + r.exclusions[0] : ''))}</span></div>`;
+        $('bDiff').style.display = '';
+      } else {
+        $('bRes').innerHTML = '查了，没有这条';
+        $('bSub').textContent = '当初没定过。查这一句没多花时间，它照常自己判断。';
+        $('bDiff').style.display = 'none';
+      }
+    } else {
+      $('bRes').textContent = '还没翻开';
+      $('bSub').textContent = '';
+      $('bDiff').style.display = 'none';
+    }
+
+    unit.classList.remove('pop');
+    void unit.offsetWidth;
+    unit.classList.add('pop');
     paintHud();
-    $('out').classList.add('on');
   }
 
   function next() {
@@ -1427,82 +1394,81 @@ const DATA = {
     finish();
   }
 
-  const blocked = () => steps.filter(s => s.decided && s._braked).length;
-  const decided = () => steps.filter(s => s.decided).length;
-  const decidedMinutes = () => steps.filter(s => s.decided).reduce((a, s) => a + s.minutes, 0);
+  function flip(on) {
+    swOn = on;
+    $('sw').classList.toggle('on', on);
+    $('swIn').checked = on;
+    render();
+    if (on) {
+      if (!RM) burst(innerWidth * .74, 210, '201,255,61');
+      const m = $('meter');
+      m.classList.remove('kick'); void m.offsetWidth; m.classList.add('kick');
+    }
+  }
 
   function finish() {
     if (typing) { clearInterval(typing.t); typing = null; }
     show('final');
-    const dd = decided(), dm = decidedMinutes(), hit = blocked(), rework = dd - hit;
-    const worst = Math.max(dd ? dm : 0, loss, 1);
+    const dd = steps.filter(s => s.decided);
+    const dm = dd.reduce((a, s) => a + s.minutes, 0);
+    const sv = savedMin(), ls = lostMin(), hit = dd.filter(s => s._open).length;
+    const worst = Math.max(dm, ls, sv, 1);
 
-    $('verdictLine').className = loss ? 'bad' : '';
-    $('verdictLine').innerHTML = loss
-      ? `你这一遍，多花 <em class="nw">${loss} 分钟</em>。`
-      : `你这一遍，<em class="nw">一分钟没多花</em>。`;
-    $('verdictNote').innerHTML = mode === 'solo'
-      ? `你一次都没插手。${steps.length} ${role.unit}全按它自己的想法做完了——这就是没装的样子。`
-      : (loss
-        ? `有 ${rework} ${role.unit}本来查得到当初的判断，你没翻到。`
-        : `三次机会，全用在了刀口上。`);
+    $('verdictLine').className = 'good';
+    $('verdictLine').innerHTML = sv
+      ? `装上它，这五件事省了 <em class="nw">${sv} 分钟</em>。`
+      : `五件事走完，你一次也没让它查。`;
+    $('verdictNote').innerHTML = sv
+      ? `不装，其中 ${dd.length} ${role.unit}会返工，多花 ${dm} 分钟；装上，动手前各查一句，${hit} ${role.unit}当场改掉。`
+      : `其中 ${dd.length} ${role.unit}本来会返工，多花 ${dm} 分钟。拨开上面的开关，同一批任务再看一遍。`;
 
     $('strip').innerHTML = steps.map((s, k) => {
-      const kind = !s.decided ? 'free' : (s._braked ? 'you' : 'it');
-      const label = kind === 'free' ? '顺利' : (kind === 'you' ? '你拦' : '它上');
+      const kind = !s.decided ? 'free' : (s._open ? 'you' : 'it');
+      const label = kind === 'free' ? '没定过' : (kind === 'you' ? '装了' : '没装');
       const val = kind === 'free' ? '—' : s.minutes + '′';
       return `<div class="cell ${kind}" style="animation-delay:${(0.07 * k).toFixed(2)}s"><span>${k + 1}</span><b>${label}</b><span>${val}</span></div>`;
     }).join('');
 
+    $('stripLg').innerHTML = ls
+      ? `五格是这五件事的结局：<b>绿</b>＝装上后当场改掉，<b>红</b>＝没装时它自己拍的板，<b>灰</b>＝本来就没定过。`
+      : `五格是这五件事的结局：<b>绿</b>＝装上后当场改掉，<b>灰</b>＝本来就没定过，放它做是对的。`;
     $('cmpAVal').textContent = dm + ' 分钟';
-    $('cmpAMeta').textContent = `${dd} ${role.unit}返工；${steps.length} ${role.unit}全凭它自己判断，没问过一句为什么`;
+    $('cmpAMeta').textContent = `${dd.length} ${role.unit}返工；它自己拍板，没问过一句为什么`;
     $('cmpBVal').textContent = '0 分钟';
-    $('cmpBMeta').textContent = `每件事先查一次，${dd} ${role.unit}当场改掉，没白查`;
-    $('cmpCVal').textContent = loss + ' 分钟';
-    $('cmpCTitle').innerHTML = mode === 'solo' ? '<b>你这一遍</b> · 0 次机会' : '<b>你这一遍</b> · 3 次机会';
-    $('cmpCMeta').textContent = mode === 'solo'
-      ? '这一局你选了「让它自己来」：0 次机会，档案一次没翻'
-      : `${BUDGET - brakes} 次机会，翻对 ${hit} 次`;
+    $('cmpBMeta').textContent = `每件事先查一句，${hit} ${role.unit}当场改掉`;
     requestAnimationFrame(() => {
       $('cmpA').style.width = Math.round(dm / worst * 100) + '%';
       $('cmpB').style.width = '1.4%';
-      $('cmpC').style.width = (Math.round(loss / worst * 100) || (loss === 0 ? 1.4 : 2)) + '%';
     });
 
     $('bill').innerHTML = [
-      ['做了', `${steps.length} ${role.unit}`],
-      ['你查了几次', mode === 'solo' ? '0 次' : `${BUDGET - brakes} / ${BUDGET} 次`],
-      ['查对', `${hit} 次`],
-      ['返工', `${rework} ${role.unit}`, rework ? 'bad' : 'ok'],
-      ['多花', `${loss} 分钟`, loss ? 'bad' : 'ok'],
+      ['走了', `${steps.length} ${role.unit}`],
+      ['先查几句', `${hit} ${role.unit}`],
+      ['当场改掉', `${hit} ${role.unit}`, hit ? 'ok' : ''],
+      ['省下', `${sv} 分钟`, sv ? 'ok' : 'bad'],
     ].map(([k, v, cls]) => `<div><span class="k">${k}</span><span class="v ${cls || ''}">${v}</span></div>`).join('');
 
-    $('closer').innerHTML = loss === 0
-      ? `它没有变聪明，只是动手前有人把当初那句话摆到了它眼前。<b>判断它下，责任你担</b>——这一次不用靠猜。`
-      : `它想不起当初怎么定的事，你替它查了 ${BUDGET - brakes} 次；剩下 ${rework} ${role.unit} 没查，后来返工了。`;
+    $('closer').innerHTML = sv === dm && dm > 0
+      ? `它没有变聪明，只是每次动手前，档案里那句话被摆到了眼前。<b>判断它下，责任你担</b>——以后每一件都这样。`
+      : `开关关着的时候，它只能靠猜：猜错的那几件，就是你多花的 ${ls} 分钟。`;
   }
 
   function reset() {
-    $('letHint').textContent = '不查，直接' + role.verb;
-    steps = role.steps; rules = role.rules; BUDGET = role.budget;
-    steps.forEach(s => s._braked = false);
-    i = 0; brakes = BUDGET; loss = 0;
+    steps = role.steps; rules = role.rules;
+    steps.forEach(s => { s._open = false; });
+    i = 0; swOn = false;
+    $('sw').classList.remove('on');
+    $('swIn').checked = false;
+    $('trB').classList.add('locked');
     $('total').textContent = steps.length;
     $('unitWord').textContent = role.unit;
     $('ruleCount').textContent = Object.keys(rules).length;
     $('stepCount').textContent = steps.length;
     $('footRole').textContent = role.role + ' · ' + role.project_name;
   }
-  /* ---- 开场两屏：交代 → 选角色 ---- */
-  let mode = 'guard';
-  const b0 = $('b0'), b1 = $('b1');
-  const briefTo = n => { b0.classList.toggle('on', n === 0); b1.classList.toggle('on', n === 1); };
-  const pickMode = m => {
-    mode = m;
-    document.querySelectorAll('#pickrole-mode .rcard').forEach(c => c.classList.toggle('sel', c.dataset.mode === m));
-    $('start').disabled = false;
-    $('roleHint').textContent = m === 'guard' ? '每件事先查一句，再决定动手' : '你不管，看它自己怎么做完';
-  };
+
+  /* ---- 开场：选岗位 → 直接进对局 ---- */
+  const b0 = $('b0');
   const pickJob = k => {
     if (!SCEN[k]) return;
     roleKey = k; role = SCEN[k];
@@ -1511,11 +1477,6 @@ const DATA = {
     if (!$('jobq').value.trim()) $('rolePickHint').textContent = '按「' + role.role + '」开始';
     $('roleEcho').textContent = role.role + ' · ' + role.headline.replace('今天你要过的，是 ', '');
   };
-  $('next0').addEventListener('click', () => {
-    if ($('next0').disabled) return;
-    if ($('jobq').value.trim()) { jobGo(); return; }
-    briefTo(1);
-  });
   const matchJob = raw => {
     const q = String(raw || '').trim().toLowerCase();
     if (!q) return null;
@@ -1527,68 +1488,52 @@ const DATA = {
     }
     return best;
   };
+  const startGame = () => { reset(); show('game'); render(); };
   const jobGo = () => {
     const raw = $('jobq').value.trim();
-    if (!raw) { $('jobnote').innerHTML = '先写一个职业，比如「运营」。'; return; }
+    if (!raw) return;
     const hit = matchJob(raw);
-    const key = hit || 'general';
-    pickJob(key);
-    const short = role.headline.replace('今天你要过的，是 ', '');
-    $('jobnote').innerHTML = hit
-      ? `<b>「${esc(raw)}」</b> → 按「${role.role} · ${short}」这一班走。`
-      : `没匹配到更细的，<b>「${esc(raw)}」</b> 先按「${role.role}」这一班走 — 五件事都是团队日常，看一眼就知道像不像你的活。`;
-    $('roleEcho').textContent = `「${raw}」→ ${role.role} · ${short}`;
-    briefTo(1);
+    pickJob(hit || 'general');
+    startGame();
   };
+  $('next0').addEventListener('click', () => {
+    if ($('next0').disabled) return;
+    if ($('jobq').value.trim()) { jobGo(); return; }
+    startGame();
+  });
   $('jobq').addEventListener('input', () => {
     const has = $('jobq').value.trim().length > 0;
     $('next0').disabled = false;
-    $('rolePickHint').textContent = has ? '按你写的职业开始' : (document.querySelector('#pickrole-role .rcard.sel') ? '按选中的岗位开始' : '先选一个岗位');
+    $('rolePickHint').textContent = has ? '按你写的职业开始'
+      : (document.querySelector('#pickrole-role .rcard.sel') ? '按选中的岗位开始' : '先选一个岗位');
   });
   $('jobq').addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if ($('jobq').value.trim()) jobGo(); }
   });
   document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.addEventListener('click', () => pickJob(c.dataset.role)));
-  document.querySelectorAll('#pickrole-mode .rcard').forEach(c => c.addEventListener('click', () => pickMode(c.dataset.mode)));
-
-  function startGame() {
-    reset();
-    if (mode === 'solo') brakes = 0;
-    show('game');
-    render();
-  }
-  $('start').addEventListener('click', () => { if (!$('start').disabled) startGame(); });
-  $('again').addEventListener('click', () => { briefTo(0); show('intro'); });
+  $('sw').addEventListener('click', e => { e.preventDefault(); flip(!swOn); });
+  $('again').addEventListener('click', () => { $('jobq').value = ''; show('intro'); });
   $('next').addEventListener('click', next);
-  document.querySelectorAll('#choose .pick').forEach(b => {
-    b.addEventListener('click', () => {
-      b.classList.add('press');
-      setTimeout(() => { b.classList.remove('press'); resolve(b.dataset.do); }, 140);
-    });
-    b.addEventListener('pointermove', e => {
-      const r = b.getBoundingClientRect();
-      b.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    });
-  });
+  nextHintInit();
+  function nextHintInit() {
+    const h = $('nextHint');
+    if (h) h.textContent = '拨开开关；空格继续';
+  }
+
   document.addEventListener('keydown', e => {
     if (stages.intro.classList.contains('on')) {
-      if (b0.classList.contains('on')) {
-        if (e.key === '1') pickJob('dev');
-        if (e.key === '2') pickJob('design');
-        if (e.key === '3') pickJob('pm');
-        if (e.key === 'Enter' && !$('next0').disabled) briefTo(1);
-        return;
-      }
-      if (b1.classList.contains('on')) {
-        if (e.key === '1') pickMode('guard');
-        if (e.key === '2') pickMode('solo');
-        if (e.key === 'Enter' && !$('start').disabled) startGame();
+      if (e.key === '1') pickJob('dev');
+      if (e.key === '2') pickJob('design');
+      if (e.key === '3') pickJob('pm');
+      if (e.key === 'Enter' && !$('next0').disabled) {
+        if ($('jobq').value.trim()) jobGo(); else startGame();
       }
       return;
     }
-    if (!stages.game.classList.contains('on') || locked) return;
-    if (e.key === '1') resolve('brake');
-    if (e.key === '2') resolve('let');
+    if (!stages.game.classList.contains('on')) return;
+    if (e.key === ' ') { e.preventDefault(); next(); }
+    if (e.key === 'Enter') next();
+    if (e.key === 's' || e.key === 'S') flip(!swOn);
   });
 
   if (!DATA || !DATA.scenarios) {
