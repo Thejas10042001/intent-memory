@@ -165,6 +165,14 @@
   .diff .now .x { color: #dff7b6; background: rgba(184,242,74,.055); }
   .diff .now .t { color: var(--lime); }
 
+  .roles { display: flex; align-items: center; gap: 10px; margin: 20px 0 0; flex-wrap: wrap; }
+  .role { font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--dim); }
+  .role b { font-weight: 600; }
+  .role.you { border-color: rgba(184,242,74,.55); color: var(--lime); background: rgba(184,242,74,.07); }
+  .role.them { color: #9aa6b4; }
+  .vs { font-family: var(--mono); font-size: 10.5px; color: var(--faint); letter-spacing: .1em; }
+  .rolecap { margin: 12px 0 0; font-size: 13px; color: var(--faint); max-width: 56ch; }
+  .rolecap b { color: var(--dim); font-weight: 500; }
   .flow { display: flex; align-items: center; gap: 9px; margin-top: 30px; flex-wrap: wrap; }
   .flow .n { border: 1px solid var(--line); border-radius: 10px; padding: 8px 13px; font-size: 13px; color: var(--dim); background: rgba(255,255,255,.012); }
   .flow .n.hi { border-color: rgba(184,242,74,.55); color: var(--lime); background: rgba(184,242,74,.07); box-shadow: 0 0 24px -14px rgba(184,242,74,.9); }
@@ -248,7 +256,12 @@
     <div class="stagebox">
       <h1>流水线今晚跑 <em>5</em> 单。<br>你只有 <em>3</em> 次刹车。</h1>
       <p class="lead">它不问人，放过去就直接上线。</p>
-      <p class="lead">每单开工前，你只能看一眼项目里留下的<strong>一句旧话</strong>。</p>
+      <div class="roles">
+        <span class="role you"><b>你</b> · intent-memory</span>
+        <span class="vs">vs</span>
+        <span class="role them"><b>它</b> · 一个没有记忆的模型</span>
+      </div>
+      <p class="rolecap">它每单只看得见眼前这句需求。你手里是项目里攒下来的判断 —— 你递过去一句，它就不用猜。</p>
       <div class="flow">
         <span class="n">它提议</span>
         <span class="ar">→</span>
@@ -256,7 +269,7 @@
         <span class="ar">→</span>
         <span class="n">它落笔</span>
       </div>
-      <p class="flowcap"><b>这一步就是技能全部的用武之地。</b>真实使用里每单都自动查；演示里把它做成了稀缺物，你只有 3 次。</p>
+      <p class="flowcap">你刹车的每一次，就是 intent-memory 在它落笔前做的<strong>唯一一件事</strong>。真实使用里每单都自动查；演示把这件事做成稀缺物，你只有 3 次。</p>
       <div class="go">
         <button class="btn primary" id="start">开工</button>
         <span class="keyhint"><kbd>1</kbd> 我决策 · <kbd>2</kbd> 它决策</span>
@@ -278,7 +291,7 @@
         <div class="agentline">
           <div class="avatar">AI</div>
           <div>
-            <div class="who">第 <span id="idx">1</span> 单 · 共 <span id="total">5</span> 单</div>
+            <div class="who">第 <span id="idx">1</span> 单 · 共 <span id="total">5</span> 单 · 无记忆模型</div>
             <p class="say" id="say"></p>
           </div>
         </div>
@@ -511,6 +524,8 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 </script>
 </body>
 </html>
+
+
 
 
 
