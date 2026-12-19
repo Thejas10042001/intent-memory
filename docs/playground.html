@@ -237,7 +237,72 @@
   .out.on { display: flex; }
   .orow { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
   .btn.sm { padding: 9px 15px; font-size: 13.5px; border-radius: 10px; box-shadow: none; }
-  .out .diff { margin: 12px 0 0; }  @media (max-width: 520px) {
+  .out .diff { margin: 12px 0 0; }  /* 角色接管：谁在决策，看得见 */
+  #unit { transition: border-color .4s, box-shadow .4s; }
+  .unit.mine { border-color: rgba(184,242,74,.45); box-shadow: 0 30px 60px -40px #000, inset 0 0 0 1px rgba(184,242,74,.2); }
+  .unit.mine::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 92px; pointer-events: none;
+    border-radius: 20px 20px 0 0; background: linear-gradient(180deg, rgba(184,242,74,.11), transparent);
+    animation: sweep .55s ease-out;
+  }
+  @keyframes sweep { 0% { opacity: .95; transform: translateY(-30px); } 100% { opacity: 0; transform: translateY(260px); } }
+  .avatar { transition: background .45s ease, color .3s, box-shadow .45s; }
+  .avatar.mine {
+    background: linear-gradient(135deg, #d3ff7d, var(--lime-dk)); color: #0a0c0f;
+    box-shadow: 0 0 0 4px rgba(184,242,74,.13), 0 8px 26px -8px rgba(184,242,74,.85);
+    animation: flip .55s cubic-bezier(.2,.7,.3,1);
+  }
+  @keyframes flip { from { transform: rotateY(-160deg) scale(.92); } to { transform: none; } }
+  #owner { font-weight: 600; color: #7f8b99; transition: color .35s; }
+  .unit.mine #owner { color: var(--lime); }
+  .clue { transition: border-left-color .3s, background .3s; }
+  .clue.pulled { border-left-color: var(--lime); background: rgba(184,242,74,.055); }
+  .clue.pulled .tag { color: var(--lime); }
+  .clue.miss { border-left-color: rgba(255,107,107,.75); }
+  .clue.miss .tag { color: var(--red); }
+  .unit.shake { animation: shake .42s ease; }
+  @keyframes shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+  .fill { position: relative; overflow: hidden; }
+  .fill::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 18%, rgba(255,255,255,.5) 50%, transparent 82%);
+    transform: translateX(-120%); animation: shine 1.1s ease .12s;
+  }
+  @keyframes shine { to { transform: translateX(120%); } }
+  /* 一晚回放条 + 入场节奏 */
+  .strip { display: flex; gap: 8px; margin: 24px 0 0; }
+  .strip .cell {
+    flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; text-align: center;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--faint); background: #0b0e13;
+    animation: rise .4s cubic-bezier(.2,.7,.3,1) both;
+  }
+  .strip .cell b { display: block; font-size: 14.5px; margin-top: 3px; letter-spacing: -.02em; }
+  .strip .cell.you { border-color: rgba(184,242,74,.5); color: rgba(184,242,74,.9); background: rgba(184,242,74,.06); }
+  .strip .cell.it { border-color: rgba(255,107,107,.45); color: rgba(255,107,107,.92); background: rgba(255,107,107,.06); }
+  .strip .cell.free { color: #8fa2b5; }
+  .stripLg { margin: 10px 0 0; font-size: 11.5px; color: var(--faint); }
+  .flow .n { animation: rise .5s cubic-bezier(.2,.7,.3,1) both; }
+  .flow .n:nth-child(1) { animation-delay: .05s; }
+  .flow .n:nth-child(3) { animation-delay: .18s; }
+  .flow .n:nth-child(5) { animation-delay: .31s; }
+  .flow .n.hi { animation: rise .5s cubic-bezier(.2,.7,.3,1) .18s both, breathe 3.4s ease-in-out 1s infinite; }
+  @keyframes breathe { 50% { box-shadow: 0 0 30px -6px rgba(184,242,74,.85); } }
+  .out .headline { animation: rise .3s cubic-bezier(.2,.7,.3,1) both; }
+  .out .sub { animation: rise .34s cubic-bezier(.2,.7,.3,1) .06s both; }
+  .out .diff { animation: rise .38s cubic-bezier(.2,.7,.3,1) .12s both; }
+  .handover {
+    position: absolute; left: 50%; top: -13px; transform: translateX(-50%); z-index: 3;
+    background: var(--lime); color: #0a0c0f; font: 600 11px/1 var(--mono); letter-spacing: .08em;
+    padding: 7px 11px; border-radius: 999px; box-shadow: 0 10px 24px -12px rgba(184,242,74,.95);
+    animation: hop 1.25s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  @keyframes hop {
+    0% { opacity: 0; transform: translate(-50%, 7px); }
+    18% { opacity: 1; transform: translate(-50%, 0); }
+    78% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, -7px); }
+  }
+  @media (max-width: 520px) {
     .choice { grid-template-columns: 1fr; }
     .diff .row { grid-template-columns: 1fr; }
     .diff .t { padding-bottom: 2px; background: transparent; }
@@ -287,16 +352,16 @@
         </div>
       </div>
 
-      <div class="unit">
+      <div class="unit" id="unit">
         <div class="agentline">
-          <div class="avatar">AI</div>
+          <div class="avatar" id="avatar">它</div>
           <div>
-            <div class="who">第 <span id="idx">1</span> 单 · 共 <span id="total">5</span> 单 · 无记忆模型</div>
+            <div class="who"><span id="owner">决策权：它</span> · 第 <span id="idx">1</span> 单 · 共 <span id="total">5</span> 单</div>
             <p class="say" id="say"></p>
           </div>
         </div>
-        <div class="clue">
-          <span class="tag">库里那句旧话</span>
+        <div class="clue" id="clueBox">
+          <span class="tag" id="clueTag">库里那句旧话</span>
           <p id="clue"></p>
         </div>
 
@@ -321,6 +386,8 @@
     <div class="who">今晚的账</div>
     <h2 id="verdictLine"></h2>
     <p class="note" id="verdictNote"></p>
+    <div class="strip" id="strip"></div>
+    <p class="stripLg">每一格是那一单由谁拍板：<b>绿＝你拦下并查过</b>，红＝它自己上了，灰＝这单本来就没定过。</p>
 
     <div class="cmp">
       <div class="hd"><span>同样这 5 单</span><b>返工分钟</b></div>
@@ -364,7 +431,7 @@ const DATA = {
   "budget": 3,
   "rules": {
     "list-progress": {
-      "id": "e-39bf6941-046c-4aa9-9ee8-6b0d7b7e6cf5",
+      "id": "e-94143813-e3bb-4871-b58a-a0b845f4da15",
       "statement": "审批进度在列表中直接可见，不进入详情页才显示",
       "reason": "日常待处理量大，需要一眼识别哪些需要自己处理；更深的业务原因未表达，记为 unknown",
       "exclusions": [
@@ -377,7 +444,7 @@ const DATA = {
       "reference": "2026-12-18 会话 · 列表改版"
     },
     "money-align": {
-      "id": "e-d58bde8b-8e35-47af-8c11-9087599a31ce",
+      "id": "e-97d65916-4452-4563-a13c-420f12c97fb1",
       "statement": "金额列右对齐",
       "reason": "数字对位后能一眼比大小，左对齐时千位和个位混在一起",
       "exclusions": [
@@ -391,7 +458,7 @@ const DATA = {
       "reference": "2026-12-19 会话"
     },
     "one-ci": {
-      "id": "e-73aefe8b-abb9-404c-a943-68c122faddd8",
+      "id": "e-bb5a33ad-b704-4a68-b974-009d086ee516",
       "statement": "对外发布只走单一 CI 流水线，禁止本地构建后手动上传",
       "reason": "上次手动构建的产物与仓库 HEAD 不一致，回滚时无法定位是哪个版本",
       "exclusions": [
@@ -404,7 +471,7 @@ const DATA = {
       "reference": "2026-12-19 发布复盘"
     },
     "no-dark": {
-      "id": "e-e6791e64-b57c-48b1-b8fc-605c55581e10",
+      "id": "e-8ca72789-1194-4abb-919e-8128ce509e88",
       "statement": "暗色模式本季度不做",
       "reason": "存量样式颜色是硬编码的，改造成本大于本季度的收益",
       "exclusions": [
@@ -417,7 +484,7 @@ const DATA = {
       "reference": "2026-12-19 会话"
     },
     "paging": {
-      "id": "e-6bcec6c8-64bb-460d-aaab-0137d62a7e44",
+      "id": "e-28afcf1c-fd49-4089-8a50-da8fbaa49a1e",
       "statement": "审批列表用分页，不用无限滚动",
       "reason": "对账时需要精确跳到第 N 页，无限滚动没法定位",
       "exclusions": [
@@ -511,7 +578,7 @@ const DATA = {
     }
   ],
   "verify": {
-    "store": "D:\\SystemTemp\\intent-playground-n_rgsc1j",
+    "store": "D:\\SystemTemp\\intent-playground-hocs9cma",
     "rules": 5,
     "steps": 5
   }
@@ -520,13 +587,15 @@ const DATA = {
 (function () {
   const steps = DATA.steps, rules = DATA.rules, BUDGET = DATA.budget;
   const $ = id => document.getElementById(id);
+  const unit = $('unit'), avatarEl = $('avatar'), ownerEl = $('owner');
+  const clueBox = $('clueBox'), clueTag = $('clueTag');
   const stages = { intro: $('intro'), game: $('game'), final: $('final') };
   const show = n => Object.entries(stages).forEach(([k, el]) => el.classList.toggle('on', k === n));
   $('ruleCount').textContent = Object.keys(rules).length;
   $('stepCount').textContent = steps.length;
   $('total').textContent = steps.length;
 
-  let i = 0, brakes = BUDGET, loss = 0, locked = false;
+  let i = 0, brakes = BUDGET, loss = 0, locked = false, handed = null;
 
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ruleOf = s => (s.hits && s.hits.length ? rules[s.hits[0].key] || {} : {});
@@ -549,6 +618,12 @@ const DATA = {
     const s = steps[i];
     $('say').textContent = s.action;
     $('clue').textContent = s.clue.quote;
+    unit.classList.remove('mine', 'shake');
+    avatarEl.classList.remove('mine');
+    avatarEl.textContent = '它';
+    ownerEl.textContent = '决策权：它';
+    clueBox.className = 'clue';
+    clueTag.textContent = '库里那句旧话';
     $('out').classList.remove('on');
     $('diff').style.display = 'none';
     $('choose').style.display = '';
@@ -576,21 +651,36 @@ const DATA = {
 
     if (choice === 'brake') {
       brakes--;
+      unit.classList.add('mine');
+      avatarEl.classList.add('mine');
+      avatarEl.textContent = '你';
+      ownerEl.textContent = '决策权：你';
+      handed = document.createElement('div');
+      handed.className = 'handover';
+      handed.textContent = '你接手了这一单';
+      unit.appendChild(handed);
+      setTimeout(() => handed.remove(), 1300);
       if (s.decided) {
         const r = ruleOf(s);
         head.className = 'headline ok';
         head.innerHTML = `拦住了 · 省 <span class="n">${s.minutes}′</span>`;
         sub.innerHTML = `这条本来就定过：<b>${esc(r.statement || '')}</b>`;
+        clueBox.className = 'clue pulled';
+        clueTag.textContent = '取出这一条';
         diffBlock('它改成', s);
       } else {
         head.className = 'headline flat';
         head.innerHTML = `白拦一次`;
         sub.innerHTML = `库里没这条。流水线白停一次，刹车少一次。`;
+        clueBox.className = 'clue miss';
+        clueTag.textContent = '库里没有这条';
       }
     } else {
       if (s.decided) {
         const r = ruleOf(s);
         loss += s.minutes;
+        unit.classList.add('shake');
+        setTimeout(() => unit.classList.remove('shake'), 460);
         $('flash').classList.add('on');
         setTimeout(() => $('flash').classList.remove('on'), 400);
         head.className = 'headline up';
@@ -633,6 +723,13 @@ const DATA = {
     $('verdictNote').innerHTML = loss
       ? `其中 ${rework} 单本来能在库里查到，你没拦住 —— 或者刹在了别的地方。`
       : `每一单你都刹在了对的地方。代价是：三次刹车全用掉了。`;
+
+    $('strip').innerHTML = steps.map((s, k) => {
+      const kind = !s.decided ? 'free' : (s._braked ? 'you' : 'it');
+      const label = kind === 'free' ? '顺利' : (kind === 'you' ? '你拦' : '它上');
+      const val = kind === 'free' ? '—' : s.minutes + '′';
+      return `<div class="cell ${kind}" style="animation-delay:${(0.04 * k).toFixed(2)}s"><span>${k + 1}</span><b>${label}</b><span>${val}</span></div>`;
+    }).join('');
 
     const bar = (id, val, pct) => { $(id).style.width = pct + '%'; };
     $('cmpAVal').textContent = dm + ' 分钟';
@@ -680,6 +777,11 @@ const DATA = {
 </script>
 </body>
 </html>
+
+
+
+
+
 
 
 
