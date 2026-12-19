@@ -6,6 +6,7 @@
 <title>intent-memory · 给 Agent 一份判断记忆</title>
 <script>if(location.search.indexOf("calm=1")>-1)document.documentElement.className="calm";</script>
 <style>
+
   :root {
     --bg: #04050c; --bg2: #0a0c1c;
     --panel: rgba(15,18,36,.78); --panel-solid: #0d1024;
@@ -513,10 +514,174 @@
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
     #fx { display: none; }
   }
+
+  /* ================= v2：字体、层次、卡片与开关 ================= */
+  body{
+    font-family:"Inter","SF Pro Text",-apple-system,"PingFang SC","Hiragino Sans GB","HarmonyOS Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    font-optical-sizing:auto; letter-spacing:-.006em;
+  }
+  .grid-l{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(150,170,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(150,170,255,.05) 1px, transparent 1px);
+    background-size:104px 104px;
+    -webkit-mask-image:radial-gradient(80% 62% at 50% 0%, #000 8%, rgba(0,0,0,.35) 52%, transparent 80%);
+    mask-image:radial-gradient(80% 62% at 50% 0%, #000 8%, rgba(0,0,0,.35) 52%, transparent 80%);
+  }
+  h1,h2,h3{ font-weight:880; letter-spacing:-.042em; }
+  .brief h1{ font-size:clamp(38px,4.9vw,70px); line-height:1.04; }
+  .brief h1 em{
+    background:linear-gradient(96deg,var(--lime) 0%,#e8ff9b 48%,#a7e51a 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:none; filter:drop-shadow(0 0 34px rgba(201,255,61,.30));
+  }
+  .brief .sayline{ color:#b8c0e4; }
+  .brief .sayline .hook{ color:#f4f6ff; font-weight:640; letter-spacing:-.014em; }
+
+  /* 卡片：渐变描边 + 内高光 */
+  .rcard,.stagebox,.tr,.final .box{
+    border:1px solid transparent;
+    background:
+      linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.012)) padding-box,
+      linear-gradient(155deg, rgba(180,196,255,.42), rgba(122,92,255,.08) 46%, rgba(45,226,255,.22)) border-box;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 26px 60px -46px rgba(0,0,0,.9);
+  }
+  .rcard:hover{
+    background:
+      linear-gradient(165deg, rgba(255,255,255,.085), rgba(255,255,255,.02)) padding-box,
+      linear-gradient(155deg, rgba(206,220,255,.72), rgba(122,92,255,.24) 46%, rgba(45,226,255,.5)) border-box;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 30px 70px -44px rgba(122,92,255,.7);
+  }
+  .rcard.sel{
+    background:
+      linear-gradient(165deg, rgba(201,255,61,.10), rgba(255,255,255,.02)) padding-box,
+      linear-gradient(155deg, rgba(201,255,61,.85), rgba(142,209,0,.35)) border-box;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 26px 64px -40px rgba(201,255,61,.45);
+  }
+  .rcard b{ letter-spacing:-.03em; }
+  .rcard .d{ color:#aeb6da; }
+  .rcard .eg{ color:#8b95bb; letter-spacing:.04em; }
+  .rcard .rk{ font-weight:700; color:#5d668a; }
+
+  /* 开关：物理质感 */
+  .sw{ padding:10px 16px 10px 10px; border-radius:999px; border:1px solid rgba(180,196,255,.16); background:rgba(10,12,26,.6); }
+  .sw.on{ border-color:rgba(201,255,61,.42); background:rgba(24,30,10,.55); box-shadow:0 0 32px -10px rgba(201,255,61,.5); }
+  .sw-b{
+    background:linear-gradient(180deg,#191d33,#0a0c18);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.85), inset 0 -1px 0 rgba(255,255,255,.06);
+  }
+  .sw-b::after{
+    background:linear-gradient(180deg,#ffffff,#cfd6ef);
+    box-shadow: 0 1px 2px rgba(0,0,0,.55), 0 0 0 .5px rgba(0,0,0,.15);
+  }
+  .sw.on .sw-b{ background:linear-gradient(180deg,#1d2a08,#0e1504); }
+  .sw.on .sw-b::after{ background:linear-gradient(180deg,#f4ffd4,#c9ff3d); box-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(201,255,61,.75); }
+  .sw-t{ font-weight:750; letter-spacing:-.012em; }
+  .meter b{ font-weight:800; letter-spacing:-.02em; }
+
+  /* 进度轨：胶囊刻度 */
+  .rail{ gap:7px; }
+  .rail span, .rail i, .rail .rg{
+    height:7px; border-radius:99px;
+    background:rgba(150,170,255,.14);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .rail .done{ background:linear-gradient(90deg,var(--violet),var(--cyan)); box-shadow:0 0 14px rgba(45,226,255,.55); }
+
+  /* 双轨卡：左侧色条 + 更沉底 */
+  .tr.bad{ background:linear-gradient(170deg, rgba(255,59,107,.10), rgba(20,8,16,.72)) padding-box,
+    linear-gradient(170deg, rgba(255,59,107,.5), rgba(255,59,107,.06)) border-box; }
+  .tr.good{ background:linear-gradient(170deg, rgba(201,255,61,.09), rgba(12,20,6,.7)) padding-box,
+    linear-gradient(170deg, rgba(201,255,61,.5), rgba(201,255,61,.06)) border-box; }
+  .trh{ font-weight:700; letter-spacing:.01em; }
+  .trb > b{ letter-spacing:-.028em; }
+  .trb > p{ color:#b6bfe0; }
+
+  /* 首屏浮动档案卡（仅宽屏） */
+  .brief{ position:relative; }
+  .filecard{
+    display:none; position:absolute; right:0; top:78px; width:264px; padding:18px 18px 16px;
+    border-radius:18px; transform:rotate(-2.2deg);
+    border:1px solid transparent;
+    background:
+      linear-gradient(170deg, rgba(18,20,38,.94), rgba(9,10,22,.96)) padding-box,
+      linear-gradient(165deg, rgba(255,199,93,.55), rgba(255,59,107,.18) 40%, rgba(122,92,255,.35)) border-box;
+    box-shadow: 0 34px 80px -40px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.08);
+    font-size:12.5px; line-height:1.6; color:#9aa3c6; z-index:3;
+  }
+  .filecard .fc-h{ display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:#6f789c; padding-bottom:10px; border-bottom:1px dashed rgba(150,170,255,.18); }
+  .filecard .fc-b{ color:var(--lime); border:1px solid rgba(201,255,61,.4); border-radius:99px; padding:1px 7px; letter-spacing:.06em; }
+  .filecard .fc-r{ display:grid; grid-template-columns:34px 1fr; gap:8px; padding:9px 0; border-bottom:1px dashed rgba(150,170,255,.10); }
+  .filecard .fc-r:last-child{ border-bottom:0; }
+  .filecard .fc-r span{ font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:#5f688b; padding-top:2px; }
+  .filecard .fc-q{ margin:9px 0; padding:9px 11px; border-radius:10px; background:rgba(255,199,93,.07); border-left:2px solid rgba(255,199,93,.7); color:#f0d9a8; font-size:12px; line-height:1.65; }
+
+  @media (min-width:1120px){
+    .brief h1,.brief .sayline{ max-width:620px; }
+    .brief .sayline{ font-size:clamp(17px,1.28vw,19px); }
+  }
+  @media (min-width:1120px){ .filecard{ display:block; animation: fcIn .8s cubic-bezier(.16,1,.3,1) .15s both; } }
+  @keyframes fcIn{ from{ opacity:0; transform:rotate(-2.2deg) translateY(14px);} to{ opacity:1; transform:rotate(-2.2deg);} }
+  html.calm .filecard{ animation:none; }
+
+
+  /* 修正：stagebox 只做容器，卡片交给 .unit */
+  .stagebox{ border:0!important; background:transparent!important; box-shadow:none!important; }
+  .hud{ background:transparent; }
+  .unit{
+    background:linear-gradient(180deg, rgba(17,20,40,.94), rgba(8,9,20,.97));
+    box-shadow: 0 60px 120px -70px #000, inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  .tr{ display:flex; flex-direction:column; }
+  .tr .trb{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+  #nextHint{ display:none; }
+  /* 岗位卡：右下箭头 */
+  .pickrole.roles .rcard::after{
+    content:"→"; position:absolute; right:18px; top:50%; margin-top:-17px;
+    width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+    border:1px solid rgba(180,196,255,.22); color:#aab4da; font-size:15px;
+    transition:transform .2s, background .2s, border-color .2s, color .2s;
+  }
+  .pickrole.roles .rcard:hover::after, .pickrole.roles .rcard.sel::after{
+    transform:translateX(3px); background:rgba(201,255,61,.14);
+    border-color:rgba(201,255,61,.5); color:var(--lime);
+  }
+  @media (max-width:640px){ .pickrole.roles .rcard::after{ display:none; } }
+
+  /* 结算卡：回到玻璃质感 */
+  .final .box{
+    background:
+      linear-gradient(180deg, rgba(24,28,52,.66), rgba(10,12,24,.68)) padding-box,
+      linear-gradient(160deg, rgba(176,192,255,.30), rgba(122,92,255,.07) 48%, rgba(45,226,255,.16)) border-box;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 40px 90px -70px #000;
+  }
+  .final h2 em{ margin-right:-3px; }
+  .strip .cell{ background:rgba(255,255,255,.035); }
+  .strip .cell.you{ background:linear-gradient(180deg, rgba(201,255,61,.16), rgba(201,255,61,.06)); }
+  .strip .cell.it{ background:linear-gradient(180deg, rgba(255,59,107,.14), rgba(255,59,107,.05)); }
+
+  /* 细节收尾 */
+  .pickrole.roles .rcard .eg{ padding-right:48px; }
+  .btn.primary:disabled{
+    background:linear-gradient(180deg, rgba(201,255,61,.16), rgba(201,255,61,.07));
+    border-color:rgba(201,255,61,.42); color:rgba(226,255,160,.85);
+    box-shadow:none; opacity:1;
+  }
+  .btn.primary:disabled::after{ content:""; }
+  /* 主按钮：金属质感 */
+  .btn.primary{
+    background:linear-gradient(180deg,#e6ff8f 0%,var(--lime) 46%,#a9e519 100%);
+    border-color:rgba(255,255,255,.72);
+    box-shadow: 0 24px 54px -22px rgba(201,255,61,.75), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 6px rgba(80,120,0,.28);
+  }
+  .btn.primary:hover{ filter:brightness(1.05); }
+  .btn{ border-radius:15px; }
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
+<div class="grid-l" aria-hidden="true"></div>
 <div class="flash" id="flash"></div>
 <div class="wrap">
   <div class="top">
@@ -528,6 +693,13 @@
     <div class="brief on" id="b0">
       <div class="meta"><span>intent-memory</span><i>·</i><span>给 Agent 的判断记忆 · 5 个真实任务</span></div>
       <h1>它不缺聪明，<br><em>缺的是记性。</em></h1>
+      <aside class="filecard" aria-hidden="true">
+        <div class="fc-h"><span>J · 03-11 · timeout</span><span class="fc-b">active</span></div>
+        <div class="fc-r"><span>判断</span><div>接口超时上限 8 秒，不是建议值</div></div>
+        <div class="fc-r"><span>理由</span><div>三月雪崩：调到 30 秒，网关线程池被打满</div></div>
+        <div class="fc-q">“超时别往大调，上次调到 30 秒直接把网关拖死了。”</div>
+        <div class="fc-r"><span>例外</span><div>内部离线任务不受此限</div></div>
+      </aside>
       <p class="sayline"><b class="hook">你只说了句「表单排一下」，它没多问：对齐、边距、按钮，都照你上次定的来。</b>
         一次纠正，往后都算数。五个真实任务，看它从第几件起不用你多说。
         <span class="fine">用得越久，你说得越少，结果越准。</span></p>
@@ -535,23 +707,23 @@
       <div class="pickrole roles" id="pickrole-role">
         <button class="rcard role" data-role="dev">
           <span class="rk">1</span><b>程序员</b>
-          <span class="d">5 个开发任务 · 订单服务<span class="ok">已校对</span></span>
-          <span class="eg">改超时 / 调分页 / 升依赖 / 删旧分支</span>
+          <span class="d">5 个开发任务 · 订单服务</span>
+          <span class="eg">改超时 · 调分页 · 删旧分支</span>
         </button>
         <button class="rcard role" data-role="design">
           <span class="rk">2</span><b>设计师</b>
           <span class="d">5 版设计稿 · 品牌官网</span>
-          <span class="eg">换主色 / 调字号 / 加轮播 / 改插画</span>
+          <span class="eg">换主色 · 调字号 · 加轮播</span>
         </button>
         <button class="rcard role" data-role="pm">
           <span class="rk">3</span><b>产品经理</b>
           <span class="d">5 个提案 · 订阅工具</span>
-          <span class="eg">砍注册步骤 / 开导出 / 降价 / 做裂变</span>
+          <span class="eg">砍步骤 · 开导出 · 降价</span>
         </button>
       </div>
       <div class="jobinput">
         <div class="ji-row">
-          <input id="jobq" type="text" placeholder="不在上面？输入你的职业：运营 / 财务 / 客服…" autocomplete="off" spellcheck="false">
+          <input id="jobq" type="text" placeholder="不在上面？输入你的职业，如 运营 / 财务" autocomplete="off" spellcheck="false">
         </div>
       </div>
       <div class="go"><button class="btn primary" id="next0" disabled>立即体验</button><span class="keyhint" id="rolePickHint">先选一个岗位</span></div>
@@ -570,7 +742,7 @@
               <i class="sw-b"></i>
               <span><span class="sw-t">装上 intent-memory</span><br><span class="sw-s">动手前先查一句</span></span>
             </label>
-            <div class="meter" id="meter">省下 <b>0′</b></div>
+            <div class="meter" id="meter">省下 <b>0 分钟</b></div>
           </div>
         </div>
 
