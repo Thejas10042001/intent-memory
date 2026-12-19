@@ -100,7 +100,7 @@ SCENARIOS = [
             {
                 "action": "把接口超时从 5 秒调到 30 秒",
                 "clue": "timeout",
-                "minutes": 90,
+                "minutes": 40,
                 "crash": "网关线程池打满，整条下单链路卡了 11 分钟 —— 一次超时拖住了二十个请求。",
             },
             {
@@ -112,7 +112,7 @@ SCENARIOS = [
             {
                 "action": "列表接口每页从 20 条改成 50 条，客户嫌翻页多",
                 "clue": "page-size",
-                "minutes": 40,
+                "minutes": 25,
                 "crash": "前端表格在手机上横向撑破，客服当天收到 6 张截图。",
             },
             {
@@ -124,7 +124,7 @@ SCENARIOS = [
             {
                 "action": "删掉 legacy_export 分支",
                 "clue": "legacy-export",
-                "minutes": 60,
+                "minutes": 45,
                 "crash": "三个客户的导出任务当天全 500，对账停了一天。",
             },
         ],
@@ -170,19 +170,19 @@ SCENARIOS = [
             {
                 "action": "把主按钮从品牌绿换成蓝紫渐变，说现在流行",
                 "clue": "brand-green",
-                "minutes": 90,
+                "minutes": 45,
                 "crash": "上线两小时，两组对比点击率掉 18%，运营来问按钮是不是坏了。",
             },
             {
                 "action": "把全站正文字号从 15px 降到 13px，一屏能多放两段",
                 "clue": "min-font",
-                "minutes": 40,
+                "minutes": 25,
                 "crash": "客服收到 6 张截图：客户说看不清，来回改了 3 版。",
             },
             {
                 "action": "首页 banner 加自动轮播，每 3 秒切一张",
                 "clue": "no-carousel",
-                "minutes": 60,
+                "minutes": 35,
                 "crash": "首屏 LCP 从 1.8s 变成 4.1s，无障碍扫描报了 12 处。",
             },
             {
@@ -240,19 +240,19 @@ SCENARIOS = [
             {
                 "action": "把注册流程砍成一步，去掉手机验证码",
                 "clue": "phone-verify",
-                "minutes": 120,
+                "minutes": 45,
                 "crash": "上线三天进了两万个机器号，短信成本翻倍，风控连夜回滚。",
             },
             {
                 "action": "给免费版加导出，先把口碑做起来",
                 "clue": "paywall",
-                "minutes": 90,
+                "minutes": 40,
                 "crash": "一个月后付费转化从 4.1% 掉到 1.6%，销售说客户都在等免费版。",
             },
             {
                 "action": "把标准版价格从 99 降到 79，冲一波量",
                 "clue": "price-floor",
-                "minutes": 60,
+                "minutes": 30,
                 "crash": "渠道发来函件，触发同价条款，当季返点被扣。",
             },
             {
@@ -310,7 +310,7 @@ SCENARIOS = [
             {
                 "action": "把周报从摘要改成全量明细，全员群发",
                 "clue": "digest",
-                "minutes": 45,
+                "minutes": 30,
                 "crash": "客户名和报价单跟着进了大群，公关压了两天。",
             },
             {
@@ -322,7 +322,7 @@ SCENARIOS = [
             {
                 "action": "对外群发产品更新通知，我直接发",
                 "clue": "brand",
-                "minutes": 40,
+                "minutes": 25,
                 "crash": "口径写错一版，客户群里挨个道歉，改了三轮。",
             },
             {
@@ -334,7 +334,7 @@ SCENARIOS = [
             {
                 "action": "把共享盘 2023 年前的文件夹清掉，腾点空间",
                 "clue": "archive",
-                "minutes": 60,
+                "minutes": 40,
                 "crash": "Q4 的报价表和合同扫描件一起没了，追溯花了半天。",
             },
         ],

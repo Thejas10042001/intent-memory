@@ -362,6 +362,12 @@
   .bill .v.ok { color: var(--lime); }
   .closer { margin: 26px 0 0; font-size: 19px; color: var(--dim); max-width: 880px; }
   .closer b { color: var(--ink); }
+  .replay { margin: 20px 0 0; }
+  .star { color: var(--lime); }
+  .install { margin: 34px 0 0; padding: 26px 28px; border-radius: 24px; border: 1px solid rgba(201,255,61,.3); background: linear-gradient(160deg, rgba(201,255,61,.09), rgba(255,255,255,.02)); }
+  .install .inT { margin: 0 0 18px; font-size: 22px; font-weight: 800; letter-spacing: -.015em; color: var(--ink); }
+  .install .inRow { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .install .inN { margin: 16px 0 0; font-size: 14px; color: var(--faint); line-height: 1.6; }
   #game.on ~ .foot { display: none; }
   /* 双轨对照 */
   .sw { position:relative; display:flex; align-items:center; gap:12px; padding:8px 16px 8px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.03); cursor:pointer; user-select:none; transition:border-color .2s, background .2s; }
@@ -477,6 +483,10 @@
     .orow .btn { padding: 12px 26px; font-size: 17px; }
     .bill > div { font-size: 16px; padding: 13px 16px; }
     .closer { font-size: 17px; }
+    .install { padding: 20px 18px; }
+    .install .inT { font-size: 18px; margin-bottom: 14px; }
+    .install .inRow { gap: 10px; }
+    .install .inRow .btn { width: 100%; }
     .cmp .lab { font-size: 16px; }
     .cmp .lab .v { font-size: 20px; }
     .duo { grid-template-columns:1fr; gap:12px; margin-top:18px; }
@@ -519,7 +529,7 @@
       <div class="meta"><span>intent-memory</span><i>·</i><span>给 Agent 的判断记忆 · 5 个真实任务</span></div>
       <h1>它不缺聪明，<br><em>缺的是记性。</em></h1>
       <p class="sayline"><b class="hook">你只说了句「表单排一下」，它没多问：对齐、边距、按钮，都照你上次定的来。</b>
-        一次纠正，往后都算数。五个真实任务，看它从第几单起不用你多说。
+        一次纠正，往后都算数。五个真实任务，看它从第几件起不用你多说。
         <span class="fine">用得越久，你说得越少，结果越准。</span></p>
       <p class="pickLbl">先选你的岗位</p>
       <div class="pickrole roles" id="pickrole-role">
@@ -607,7 +617,7 @@
         <div class="meta" id="cmpAMeta"></div>
       </div>
       <div class="bar">
-        <div class="lab"><span class="t"><b>装了</b> · 每件事先查一句</span><span class="v" id="cmpBVal"></span></div>
+        <div class="lab"><span class="t" id="cmpBTitle"><b>装了</b> · 每件事先查一句</span><span class="v" id="cmpBVal"></span></div>
         <div class="track"><div class="fill good" id="cmpB"></div></div>
         <div class="meta" id="cmpBMeta"></div>
       </div>
@@ -615,15 +625,21 @@
 
     <div class="bill" id="bill"></div>
     <p class="closer" id="closer"></p>
+    <p class="replay" id="replay" hidden><button class="btn" id="replayBtn">装上，再看这五件事</button></p>
 
-    <div class="go split" style="margin-top:24px">
-      <button class="btn" id="again">再走一遍</button>
-      <a class="btn ghost" href="https://github.com/leongaooo/intent-memory#readme" style="text-decoration:none">把它装进我的工作流</a>
+    <div class="install">
+      <p class="inT">装进你的工作流，下一件事就不用再交代一遍。</p>
+      <div class="inRow">
+        <button class="btn primary" id="copyCmd">复制安装命令</button>
+        <a class="btn ghost" id="starBtn" href="https://github.com/leongaooo/intent-memory" target="_blank" rel="noreferrer" style="text-decoration:none"><span class="star">★</span> 去 GitHub 点个 Star</a>
+        <button class="btn ghost" id="again">再走一遍</button>
+      </div>
+      <p class="inN">MIT 开源 · 纯 Python 标准库 · 无服务、无数据库、无向量库 · 装进 Claude Code / Cursor 等 Agent 即可</p>
     </div>
   </section>
 
   <div class="foot">
-    这一局是真实调用：<b id="footRole">程序员 · 订单服务</b>，<span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 件事；省下的时间按任务规模估算。<br>
+    这一页是真实调用：<b id="footRole">程序员 · 订单服务</b>，<span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 件事；省下的时间按任务规模估算。<br>
     <b>它也会漏</b>：换个说法就可能查不到；查不到它不编，只是沉默。
   </div>
 </div>
@@ -825,8 +841,9 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
       : `五格是这五件事的结局：<b>绿</b>＝装上后当场改掉，<b>灰</b>＝本来就没定过，放它做是对的。`;
     $('cmpAVal').textContent = dm + ' 分钟';
     $('cmpAMeta').textContent = `${dd.length} ${role.unit}返工；它自己拍板，没问过一句为什么`;
+    $('cmpBTitle').innerHTML = sv ? '<b>装了</b> · 每件事先查一句' : '<b>装上之后</b> · 每件事先查一句';
     $('cmpBVal').textContent = '0 分钟';
-    $('cmpBMeta').textContent = `每件事先查一句，${hit} ${role.unit}当场改掉`;
+    $('cmpBMeta').textContent = sv ? `每件事先查一句，${hit} ${role.unit}当场改掉` : `${dd.length} ${role.unit}当场改掉，不用返工`;
     requestAnimationFrame(() => {
       $('cmpA').style.width = Math.round(dm / worst * 100) + '%';
       $('cmpB').style.width = '1.4%';
@@ -839,8 +856,9 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
       ['省下', `${sv} 分钟`, sv ? 'ok' : 'bad'],
     ].map(([k, v, cls]) => `<div><span class="k">${k}</span><span class="v ${cls || ''}">${v}</span></div>`).join('');
 
+    $('replay').hidden = sv > 0;
     $('closer').innerHTML = sv === dm && dm > 0
-      ? `它没有变聪明，只是每次动手前，档案里那句话被摆到了眼前。<b>判断它下，责任你担</b>——以后每一件都这样。`
+      ? `它没有变聪明，只是每次动手前，档案里那句话被摆到了眼前。<b>判断还是你下</b>，只是不用每次重讲一遍。`
       : `开关关着的时候，它只能靠猜：猜错的那几件，就是你多花的 ${ls} 分钟。`;
   }
 
@@ -904,7 +922,22 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.addEventListener('click', () => pickJob(c.dataset.role)));
   $('sw').addEventListener('click', e => { e.preventDefault(); flip(!swOn); });
   $('lockBtn').addEventListener('click', () => flip(true));
+  const INSTALL_CMD = 'git clone https://github.com/leongaooo/intent-memory && cd intent-memory && python -X utf8 scripts/intent.py init';
+  $('copyCmd').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(INSTALL_CMD); }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = INSTALL_CMD; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e2) {}
+      ta.remove();
+    }
+    const b = $('copyCmd');
+    b.textContent = '已复制，去终端粘贴';
+    setTimeout(() => { b.textContent = '复制安装命令'; }, 2600);
+  });
   $('again').addEventListener('click', () => { $('jobq').value = ''; show('intro'); });
+  $('replayBtn').addEventListener('click', () => { reset(); flip(true); show('game'); });
   $('next').addEventListener('click', next);
   nextHintInit();
   function nextHintInit() {
