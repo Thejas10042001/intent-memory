@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>intent-memory · 它正要动手，你翻出了一句话，它早就忘了</title>
+<title>intent-memory · 给 Agent 一份判断记忆</title>
 <script>if(location.search.indexOf("calm=1")>-1)document.documentElement.className="calm";</script>
 <style>
   :root {
@@ -87,7 +87,8 @@
   .brief { display: none; max-width: 920px; padding: 24px 0; }
   .brief.on { display: block; animation: briefIn .5s cubic-bezier(.16,1,.3,1) both; }
   @keyframes briefIn { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-family: var(--mono); font-size: 14px; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-family: var(--mono); font-size: 14px; letter-spacing: .06em; color: var(--faint); }
+  .meta span:first-child { text-transform: uppercase; letter-spacing: .12em; }
   .meta span:first-child { color: var(--cyan); }
   .meta i { font-style: normal; color: rgba(255,255,255,.2); }
   .brief h1 { margin: 22px 0 0; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -.04em; }
@@ -442,9 +443,9 @@
 
   <section id="intro" class="stage on">
     <div class="brief on" id="b0">
-      <div class="meta"><span>intent-memory</span><i>·</i><span>没有记忆的模型 · 5 个真实任务</span></div>
-      <h1>它正要动手，<br>你翻出了一句话。<br><em>它早就忘了。</em></h1>
-      <p class="sayline">五个真实任务，它每次落笔前，你都能翻一句当初的话。翻对了，它当场改主意——你少一次返工。
+      <div class="meta"><span>intent-memory</span><i>·</i><span>给 Agent 的判断记忆 · 5 个真实任务</span></div>
+      <h1>它不缺聪明，<br><em>缺的是记性。</em></h1>
+      <p class="sayline">给它一份判断记忆——你定过的规矩、理由和例外，它落笔前先翻一遍。五个真实任务，翻对了它当场改主意，你少一次返工。
         <span class="fine">判断会攒下来：用得越久，它越知道该在哪停，你省下的时间越多。</span></p>
       <p class="pickLbl">先选你的岗位</p>
       <div class="pickrole roles" id="pickrole-role">
