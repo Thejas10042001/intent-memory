@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>intent-memory · playground · 替程序员、设计师、产品经理值一晚</title>
+<title>intent-memory · 它自己决策，你少返工</title>
 <script>if(location.search.indexOf("calm=1")>-1)document.documentElement.className="calm";</script>
 <style>
   :root {
@@ -76,6 +76,7 @@
     box-shadow: 0 22px 50px -20px rgba(201,255,61,.85), inset 0 1px 0 rgba(255,255,255,.75);
   }
   .btn.primary:hover { box-shadow: 0 26px 60px -18px rgba(201,255,61,1), inset 0 1px 0 rgba(255,255,255,.8); }
+  .btn.primary:disabled { background: rgba(255,255,255,.07); border-color: var(--line); color: rgba(255,255,255,.34); box-shadow: none; opacity: 1; }
   .btn.ghost { background: rgba(255,255,255,.03); color: var(--dim); }
   .btn.ghost:hover { color: var(--ink); }
   .btn.pulse { animation: nudge .22s ease 2; }
@@ -114,7 +115,7 @@
   .ji-row input:focus { border-color: rgba(45,226,255,.55); box-shadow: 0 0 0 3px rgba(45,226,255,.12); }
   .ji-note { margin: 10px 0 0; font-size: 14px; color: var(--faint); line-height: 1.6; }
   .ji-note b { color: var(--lime); }
-  @media (max-width: 640px) { .ji-row { flex-direction: column; } .ji-row input { height: 52px; font-size: 15.5px; } }
+  @media (max-width: 640px) { .ji-row { flex-direction: column; } .ji-row input { flex: none; height: 54px; font-size: 16px; } }
   @media (max-width: 980px) { .pickrole.roles { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 640px) {
     .brief { padding: 12px 0; }
@@ -122,12 +123,19 @@
     .brief .sayline { font-size: 16.5px; line-height: 1.58; margin-top: 12px; }
     .meta { font-size: 12.5px; }
     .pickLbl { margin-top: 20px; font-size: 13px; }
-    .pickrole.roles { gap: 10px; margin-top: 16px; }
-    .pickrole.roles .rcard { padding: 14px 16px; }
-    .pickrole.roles .rcard b { font-size: 23px; }
-    .pickrole.roles .rcard .d { font-size: 14.5px; margin-top: 5px; }
+    .pickrole.roles { gap: 8px; margin-top: 14px; }
+    .pickrole.roles .rcard { padding: 12px 14px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .pickrole.roles .rcard b { font-size: 21px; }
+    .pickrole.roles .rcard .d { font-size: 14px; margin-top: 0; }
+    .pickrole.roles .rcard .rk { top: 12px; right: 14px; font-size: 12px; }
     .pickrole.roles .rcard .eg { display: none; }
-    .jobinput { margin-top: 16px; }
+    .jobinput { margin-top: 18px; }
+    .ji-row input { flex: none; height: 54px; font-size: 16px; padding: 0 16px; }
+    .go { margin-top: 18px; flex-direction: column; align-items: stretch; gap: 10px; }
+    .go .btn { width: 100%; }
+    .go.split { flex-direction: row; }
+    .go.split .btn { width: auto; flex: 1; font-size: 17px; padding: 14px 16px; }
+    .go .keyhint { text-align: center; font-size: 13px; }
     .ji-note { font-size: 13px; }
   }
   .rcard .rk { position: absolute; top: 20px; right: 22px; font-family: var(--mono); font-size: 13px; color: var(--faint); border: 1px solid var(--line-hi); border-radius: 7px; padding: 1px 7px; }
@@ -367,17 +375,23 @@
     .brief .sayline { font-size: 18px; }
     .pickrole { grid-template-columns: 1fr; }
     .rcard { min-height: 0; padding: 22px 20px; }
-    .hud { flex-wrap: wrap; gap: 12px; }
-    .rail i { width: 30px; height: 6px; }
-    .rail span { font-size: 14px; margin-left: 4px; }
-    .side { gap: 16px; }
-    .brakes i { width: 18px; height: 18px; }
-    .meter { font-size: 15px; }
-    .meter b { font-size: 19px; }
+    .hud { flex-wrap: wrap; gap: 10px 14px; }
+    .rail { gap: 6px; }
+    .rail i { width: 22px; height: 5px; }
+    .rail span { font-size: 13.5px; margin-left: 2px; }
+    .side { gap: 10px; }
+    .brakes { gap: 5px; }
+    .brakes i { width: 16px; height: 16px; }
+    .meter { font-size: 13.5px; }
+    .meter b { font-size: 17px; }
     .choose { grid-template-columns: 1fr; gap: 14px; align-content: center; }
     .action { height: 292px; }
     .pick { height: 132px; }
-    .strip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .strip { grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 26px; }
+    .strip .cell { padding: 12px 4px; border-radius: 12px; }
+    .strip .cell span:first-child { font-size: 11px; }
+    .strip .cell b { font-size: 15px; margin: 4px 0 1px; letter-spacing: -.04em; }
+    .strip .cell span:last-child { font-size: 11.5px; }
     .unit { padding: 22px 18px 24px; border-radius: 22px; }
     .avatar { width: 52px; height: 52px; border-radius: 16px; font-size: 20px; }
     .say { min-height: 2.7em; font-size: 23px; }
@@ -394,8 +408,12 @@
     .choose, .out { position: static; inset: auto; }
     .out { display: none; }
     .out.on { display: flex; }
-    .orow { flex-direction: column; align-items: stretch; gap: 14px; }
-    .headline { font-size: 30px; }
+    .orow { display: contents; }
+    #headline { order: 1; }
+    .out .sub { order: 2; }
+    .out .diff { order: 3; }
+    .out #next { order: 4; align-self: flex-start; margin-top: 4px; }
+    .headline { font-size: 27px; }
     .out .sub { font-size: 16px; }
     .handover { display: none; }
     .orow .btn { align-self: flex-start; padding: 12px 24px; font-size: 17px; }
@@ -418,17 +436,17 @@
 <div class="flash" id="flash"></div>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><span class="dot"></span>intent-memory<span style="color:var(--faint);font-weight:600;font-size:15px;margin-left:4px">playground</span></div>
+    <div class="brand"><span class="dot"></span>intent-memory<span style="color:var(--faint);font-weight:600;font-size:15px;margin-left:6px">体验</span></div>
     <nav><a href="./index.html">项目主页</a><a href="https://github.com/leongaooo/intent-memory">GitHub</a></nav>
   </div>
 
   <section id="intro" class="stage on">
     <div class="brief on" id="b0">
-      <div class="meta"><span>intent-memory · 体验页</span><i>·</i><span>五个日常任务 · 两遍对照</span></div>
+      <div class="meta"><span>intent-memory</span><i>·</i><span>5 个真实任务 · 装上 / 不装</span></div>
       <h1>它自己决策，<br><em>你少返工。</em></h1>
-      <p class="sayline">五个真实任务，看它哪一步停、哪一步走——你只做一件事：把当初那句话递到它眼前。
-        <span class="fine">判断会攒下来：用得越久，它在该停的地方停得越准。</span></p>
-      <p class="pickLbl">先选：你今天在哪个岗位上试？</p>
+      <p class="sayline">五个真实任务，看它哪一步该停、哪一步直接做——你只做一件事：把当初那句话递到它眼前。
+        <span class="fine">判断会攒下来：用得越久，它越知道该在哪停，你省下的时间越多。</span></p>
+      <p class="pickLbl">先选你的岗位</p>
       <div class="pickrole roles" id="pickrole-role">
         <button class="rcard role" data-role="dev">
           <span class="rk">1</span><b>程序员</b>
@@ -448,28 +466,26 @@
       </div>
       <div class="jobinput">
         <div class="ji-row">
-          <input id="jobq" type="text" placeholder="或者输入你的职业：运营 / 财务 / 客服 / 测试…" autocomplete="off" spellcheck="false">
-          <button class="btn" id="jobgo">按这个开一晚</button>
+          <input id="jobq" type="text" placeholder="不在上面？输入你的职业：运营 / 财务 / 客服…" autocomplete="off" spellcheck="false">
         </div>
-        <p class="ji-note" id="jobnote">输入的职业会落到最接近的一套班次（程序员 / 设计师 / 产品与运营 / 通用职能），不会现场编故事。</p>
       </div>
-      <div class="go"><button class="btn primary" id="next0" disabled>下一步</button><span class="keyhint" id="rolePickHint">先选一个岗位</span></div>
+      <div class="go"><button class="btn primary" id="next0" disabled>立即体验</button><span class="keyhint" id="rolePickHint">先选一个岗位</span></div>
     </div>
 
     <div class="brief" id="b1">
-      <div class="meta"><span>第 2 步 · 选对照组</span><i>·</i><span id="roleEcho">程序员 · 5 个开发任务</span></div>
+      <div class="meta"><span>第 2 步 · 选一种跑法</span><i>·</i><span id="roleEcho">程序员 · 5 个开发任务</span></div>
       <h1>这一遍，<em>装不装</em>？</h1>
       <div class="pickrole" id="pickrole-mode">
         <button class="rcard" data-mode="guard">
-          <span class="rk">1</span><b>装上 · 我盯着</b>
-          <span class="d">每件事动手前，你都能翻一次档案。3 次机会，翻到它改，翻空就白停一次。</span>
+          <span class="rk">1</span><b>装上 · 我来把关</b>
+          <span class="d">每个任务动手前，先查一句当初怎么定的。你有 3 次机会。</span>
         </button>
         <button class="rcard" data-mode="solo">
-          <span class="rk">2</span><b>不装 · 让它自己跑</b>
-          <span class="d">0 次机会。这一遍就是纯模型：没人提醒，也没人拦——这就是没装 intent-memory 的样子。</span>
+          <span class="rk">2</span><b>不装 · 它自己拍板</b>
+          <span class="d">5 个任务它自己判断、自己动手，你不插手。</span>
         </button>
       </div>
-      <div class="go"><button class="btn primary" id="start" disabled>开跑</button><span class="keyhint" id="roleHint">先点一个</span></div>
+      <div class="go"><button class="btn primary" id="start" disabled>开始体验</button><span class="keyhint" id="roleHint">选一种跑法</span></div>
     </div>
   </section>
 
@@ -480,7 +496,7 @@
           <div class="rail" id="rail"></div>
           <div class="side">
             <div class="brakes" id="brakes"></div>
-            <div class="meter" id="meter">已赔 <b>0′</b></div>
+            <div class="meter" id="meter">多花 <b>0′</b></div>
           </div>
         </div>
 
@@ -488,12 +504,12 @@
           <div class="agentline">
             <div class="avatar" id="avatar">它</div>
             <div style="flex:1;min-width:0">
-              <div class="who"><span id="owner">它要动手了</span> · 第 <span id="idx">1</span> / <span id="total">5</span> <span id="unitWord">单</span></div>
+              <div class="who"><span id="owner">它准备动手</span> · 第 <span id="idx">1</span> / <span id="total">5</span> <span id="unitWord">单</span></div>
               <p class="say" id="say"></p>
             </div>
           </div>
           <div class="clue sealed" id="clueBox">
-            <span class="tag" id="clueTag">档案里有一句旧话 · 还没翻开</span>
+            <span class="tag" id="clueTag">档案里有一条旧判断 · 没展开</span>
             <p id="clue"></p>
           </div>
 
@@ -502,18 +518,18 @@
               <button class="pick brake" data-do="brake">
                 <span class="k">1</span>
                 <span class="big">我决策</span>
-                <span class="sm">停一下，先翻档案</span>
+                <span class="sm">先查当初怎么定的</span>
               </button>
               <button class="pick let" data-do="let">
                 <span class="k">2</span>
                 <span class="big">它决策</span>
-                <span class="sm" id="letHint">不管，让它直接上线</span>
+                <span class="sm" id="letHint">不查，直接做</span>
               </button>
             </div>
             <div class="out" id="out">
               <div class="orow">
                 <div class="headline" id="headline"></div>
-                <button class="btn primary" id="next">下一单</button>
+                <button class="btn primary" id="next">下一步</button>
               </div>
               <p class="sub" id="sub"></p>
               <div class="diff" id="diff" style="display:none"></div>
@@ -525,26 +541,26 @@
   </section>
 
   <section id="final" class="stage final">
-    <div class="kicker">天亮之后</div>
+    <div class="kicker">跑完这一遍</div>
     <h2 id="verdictLine"></h2>
     <p class="note" id="verdictNote"></p>
     <div class="strip" id="strip"></div>
-    <p class="stripLg">五格是这一晚的结局：<b>绿</b>＝你拦下、翻到了档案，<b>红</b>＝它自己动手，<b>灰</b>＝本来就没定过。</p>
+    <p class="stripLg">五格是这五件事的结局：<b>绿</b>＝你拦下并翻到判断，<b>红</b>＝它自己做了主，<b>灰</b>＝本来就没定过。</p>
 
     <div class="cmp">
-      <div class="hd"><span>同一晚，三种过法</span><b>返工分钟</b></div>
+      <div class="hd"><span>同样五件事，三种跑法</span><b>多花的时间</b></div>
       <div class="bar">
-        <div class="lab"><span class="t"><b>没装</b> · 全靠它自己想</span><span class="v" id="cmpAVal"></span></div>
+        <div class="lab"><span class="t"><b>没装</b> · 它自己拿主意</span><span class="v" id="cmpAVal"></span></div>
         <div class="track"><div class="fill none" id="cmpA"></div></div>
         <div class="meta" id="cmpAMeta"></div>
       </div>
       <div class="bar">
-        <div class="lab"><span class="t"><b>装了</b> · 每件事动手前先查</span><span class="v" id="cmpBVal"></span></div>
+        <div class="lab"><span class="t"><b>装了</b> · 每件事先查一句</span><span class="v" id="cmpBVal"></span></div>
         <div class="track"><div class="fill good" id="cmpB"></div></div>
         <div class="meta" id="cmpBMeta"></div>
       </div>
       <div class="bar">
-        <div class="lab"><span class="t" id="cmpCTitle"><b>你今晚</b> · 3 次机会</span><span class="v" id="cmpCVal"></span></div>
+        <div class="lab"><span class="t" id="cmpCTitle"><b>你这一遍</b> · 3 次机会</span><span class="v" id="cmpCVal"></span></div>
         <div class="track"><div class="fill you" id="cmpC"></div></div>
         <div class="meta" id="cmpCMeta"></div>
       </div>
@@ -553,17 +569,15 @@
     <div class="bill" id="bill"></div>
     <p class="closer" id="closer"></p>
 
-    <p style="font-size:15px;color:var(--faint);margin-top:26px">想自己跑一遍？命中判定来自真 CLI，返工分钟是演示设定：</p>
-    <pre>python -X utf8 evals/playground_lab.py --output /tmp/p.html --json /tmp/d.json</pre>
-    <div class="go" style="margin-top:24px">
-      <button class="btn" id="again">再跑一晚</button>
-      <a class="btn ghost" href="./index.html" style="text-decoration:none">回项目主页</a>
+    <div class="go split" style="margin-top:24px">
+      <button class="btn" id="again">再试一次</button>
+      <a class="btn ghost" href="./index.html" style="text-decoration:none">它怎么工作</a>
     </div>
   </section>
 
   <div class="foot">
-    这一页由 <code>evals/playground_lab.py</code> 生成：现在这局是 <b id="footRole">程序员 · 订单服务</b>，库里 <span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 件事，每次命中都是真跑，不是写死的。返工分钟是演示设定。<br>
-    <b>它接不住的时候</b>：词项匹配，换个说法就可能漏。「把接口超时从 5 秒调到 30 秒，最近老是超时」只比原句多六个字，就查不到那条了。查不到时它不编，只是沉默。
+    这一局是真实调用：<b id="footRole">程序员 · 订单服务</b>，<span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 件事；多花的时间按任务规模估算。<br>
+    <b>它也会漏</b>：换个说法就可能查不到；查不到它不编，只是沉默。
   </div>
 </div>
 
@@ -656,7 +670,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-748398b6-98e0-452d-aefd-46eba88fbf7f",
+          "id": "e-5bb1bb5e-2efb-42b9-a80c-0b213febb032",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -669,7 +683,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-3ed4bd6e-abd9-49de-adcb-d3a5c3714fc3",
+          "id": "e-f4ff08ca-3710-4a76-a590-d923c65c078f",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -682,7 +696,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-03e8067f-3c72-446c-93e7-e23223f32a26",
+          "id": "e-39a95e76-78a5-4d3e-8dcb-ac2e5a60df04",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -776,7 +790,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-kavlor8c",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-ixzt6cza",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -795,7 +809,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-d8469473-20ee-45ce-a9b3-c99e11900cc9",
+          "id": "e-14a8541d-64b0-487a-acc4-ef266ef03b0b",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -808,7 +822,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-3059610f-3a20-4af6-b884-964b0423875b",
+          "id": "e-761c97f9-742e-4205-b287-9564871401bd",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -821,7 +835,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-e99acc0f-f327-43e6-b8ad-bdf2505f2c9a",
+          "id": "e-95cd5e12-aa25-45b8-a189-0b62888426b2",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -915,7 +929,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-nzwvn7ee",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-fj7wg9by",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -934,7 +948,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-2c07206b-c06b-450d-ad16-4e3349964acf",
+          "id": "e-76da03cb-03b7-494e-9312-39834fff7a3a",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -947,7 +961,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-67d83c1f-aa40-4ee1-94b0-85de6db6fea0",
+          "id": "e-7eaba2c9-a42b-4c22-8c69-af61441b6b6d",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -960,7 +974,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-e6598567-fef0-4b9d-b1c3-ba8f2b7bbd9a",
+          "id": "e-75e607b5-52b2-485e-aee0-f455b879d12e",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -1054,7 +1068,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-ah6p95rs",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-q9wbjvq6",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1073,7 +1087,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-08719853-f496-4f65-9e52-2f2ecc22b781",
+          "id": "e-12b1b9f6-daf9-4eff-bd59-b78bdd73b746",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -1086,7 +1100,7 @@ const DATA = {
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-97fd9059-0d2c-4a6f-b557-0faefe8384ab",
+          "id": "e-3c0077f9-e5d0-4481-880d-f8c1406d748a",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -1099,7 +1113,7 @@ const DATA = {
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-ae943411-8d27-4a45-b586-ec9604aed6f5",
+          "id": "e-0a8eeef1-4c06-4685-aaba-d5bee8633fe1",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -1193,7 +1207,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-5_o2kxza",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-kftasagz",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1303,7 +1317,7 @@ const DATA = {
       `<i class="${k >= brakes ? 'spent' : ''}"></i>`).join('');
     $('idx').textContent = i + 1;
     const m = $('meter');
-    m.innerHTML = `已赔 <b>${loss}′</b>`;
+    m.innerHTML = `多花 <b>${loss}′</b>`;
     m.classList.toggle('hot', loss > 0);
     document.querySelector('[data-do="brake"]').disabled = brakes <= 0;
   }
@@ -1316,13 +1330,13 @@ const DATA = {
     unit.classList.remove('mine', 'shake');
     avatarEl.classList.remove('mine');
     avatarEl.textContent = '它';
-    ownerEl.textContent = '它要动手了';
+    ownerEl.textContent = '它准备动手';
     clueBox.className = 'clue sealed';
-    clueTag.textContent = '档案里有一句旧话 · 还没翻开';
+    clueTag.textContent = '档案里有一条旧判断 · 没展开';
     $('out').classList.remove('on');
     $('diff').style.display = 'none';
     $('choose').style.display = '';
-    $('next').textContent = i === steps.length - 1 ? '看今晚的账' : (roleKey === 'dev' ? '下一单' : roleKey === 'design' ? '下一版' : roleKey === 'pm' ? '下一个提案' : '下一件');
+    $('next').textContent = i === steps.length - 1 ? '看结果' : (roleKey === 'dev' ? '下一单' : roleKey === 'design' ? '下一版' : roleKey === 'pm' ? '下一个提案' : '下一件');
     unit.style.animation = 'none';
     void unit.offsetWidth;
     unit.style.animation = '';
@@ -1333,7 +1347,7 @@ const DATA = {
     const r = ruleOf(s);
     const fix = esc(r.statement || '') + ((r.exclusions || [])[0] ? ' —— ' + esc(r.exclusions[0]) : '');
     $('diff').innerHTML =
-      `<div class="row was"><span class="t">它本来要</span><span class="x">${esc(s.action)}</span></div>` +
+      `<div class="row was"><span class="t">原计划</span><span class="x">${esc(s.action)}</span></div>` +
       `<div class="row now"><span class="t">${labelNow}</span><span class="x">${fix}</span></div>`;
     $('diff').style.display = '';
   }
@@ -1357,27 +1371,27 @@ const DATA = {
       ownerEl.textContent = '你已经接手';
       const handed = document.createElement('div');
       handed.className = 'handover';
-      handed.textContent = '你接手了这一步';
+      handed.textContent = '你来接这一步';
       unit.appendChild(handed);
       setTimeout(() => handed.remove(), 1400);
       if (s.decided) {
         const rl = ruleOf(s);
         head.className = 'headline ok';
         head.innerHTML = `拦住了 · 省 <span class="n">${s.minutes}′</span>`;
-        sub.innerHTML = `档案里写着：<b>${esc(rl.statement || '')}</b>。它看完，自己改了动作。`;
+        sub.innerHTML = `当初定过：<b>${esc(rl.statement || '')}</b>`;
         clueBox.className = 'clue pulled reveal';
-        clueTag.textContent = '翻到了 · 就是这句';
-        diffBlock('它改成', s);
+        clueTag.textContent = '翻到了';
+        diffBlock('改成', s);
       } else {
         head.className = 'headline flat';
-        head.innerHTML = `翻空了`;
-        sub.innerHTML = `这一单从来没被定过。这次机会用掉了。`;
+        head.innerHTML = `没翻到`;
+        sub.innerHTML = `这件事当初没定过。这次机会用掉了。`;
         clueBox.className = 'clue miss reveal';
         clueTag.textContent = '档案里没有这件事';
       }
     } else {
       clueBox.className = 'clue reveal';
-      clueTag.textContent = '它没查，也没想起来';
+      clueTag.textContent = '它没查，也没想起';
       if (s.decided) {
         const rl = ruleOf(s);
         loss += s.minutes;
@@ -1386,18 +1400,18 @@ const DATA = {
         $('flash').classList.add('on');
         setTimeout(() => $('flash').classList.remove('on'), 380);
         head.className = 'headline up';
-        head.innerHTML = `上线了 · 赔 <span class="n">${s.minutes}′</span>`;
+        head.innerHTML = `${role.acted} · 多花 <span class="n">${s.minutes}′</span>`;
         sub.innerHTML = esc(s.crash || '');
-        diffBlock('本该写成', s);
+        diffBlock('该写成', s);
       } else {
         head.className = 'headline ok';
-        head.innerHTML = `顺利放行`;
-        sub.innerHTML = `这件事确实没人定过。放它走是对的。`;
+        head.innerHTML = `本来就没定过`;
+        sub.innerHTML = `这件事当初没人定过，放它做是对的。`;
       }
     }
 
     const m = $('meter');
-    m.innerHTML = `已赔 <b>${loss}′</b>`;
+    m.innerHTML = `多花 <b>${loss}′</b>`;
     m.classList.toggle('hot', loss > 0);
     if (loss) { m.classList.remove('kick'); void m.offsetWidth; m.classList.add('kick'); }
     paintHud();
@@ -1421,12 +1435,12 @@ const DATA = {
 
     $('verdictLine').className = loss ? 'bad' : '';
     $('verdictLine').innerHTML = loss
-      ? `这一晚，赔进去 <em class="nw">${loss} 分钟</em>。`
-      : `这一晚，<em class="nw">一分钟没赔</em>。`;
+      ? `你这一遍，多花 <em class="nw">${loss} 分钟</em>。`
+      : `你这一遍，<em class="nw">一分钟没多花</em>。`;
     $('verdictNote').innerHTML = mode === 'solo'
-      ? `你一次都没插手。${steps.length} ${role.unit}全按它自己的想法${role.acted}——这就是没装 intent-memory 的样子。`
+      ? `你一次都没插手。${steps.length} ${role.unit}全按它自己的想法做完了——这就是没装的样子。`
       : (loss
-        ? `有 ${rework} ${role.unit}本来查得到旧话，你没翻到。`
+        ? `有 ${rework} ${role.unit}本来查得到当初的判断，你没翻到。`
         : `三次机会，全用在了刀口上。`);
 
     $('strip').innerHTML = steps.map((s, k) => {
@@ -1437,11 +1451,11 @@ const DATA = {
     }).join('');
 
     $('cmpAVal').textContent = dm + ' 分钟';
-    $('cmpAMeta').textContent = `${dd} ${role.unit}返工；${steps.length} ${role.unit}都${role.acted}，没人知道为什么`;
+    $('cmpAMeta').textContent = `${dd} ${role.unit}返工；${steps.length} ${role.unit}全凭它自己判断，没问过一句为什么`;
     $('cmpBVal').textContent = '0 分钟';
-    $('cmpBMeta').textContent = `每件事先查一次，${dd} ${role.unit}当场改掉，一次刹车都不用`;
+    $('cmpBMeta').textContent = `每件事先查一次，${dd} ${role.unit}当场改掉，没白查`;
     $('cmpCVal').textContent = loss + ' 分钟';
-    $('cmpCTitle').innerHTML = mode === 'solo' ? '<b>你今晚</b> · 0 次机会' : '<b>你今晚</b> · 3 次机会';
+    $('cmpCTitle').innerHTML = mode === 'solo' ? '<b>你这一遍</b> · 0 次机会' : '<b>你这一遍</b> · 3 次机会';
     $('cmpCMeta').textContent = mode === 'solo'
       ? '这一局你选了「让它自己来」：0 次机会，档案一次没翻'
       : `${BUDGET - brakes} 次机会，翻对 ${hit} 次`;
@@ -1452,20 +1466,20 @@ const DATA = {
     });
 
     $('bill').innerHTML = [
-      ['跑了', `${steps.length} ${role.unit}`],
-      ['你翻了档案', mode === 'solo' ? '0 次' : `${BUDGET - brakes} / ${BUDGET} 次`],
-      ['其中翻对', `${hit} 次`],
+      ['做了', `${steps.length} ${role.unit}`],
+      ['你查了几次', mode === 'solo' ? '0 次' : `${BUDGET - brakes} / ${BUDGET} 次`],
+      ['查对', `${hit} 次`],
       ['返工', `${rework} ${role.unit}`, rework ? 'bad' : 'ok'],
-      ['赔进去', `${loss} 分钟`, loss ? 'bad' : 'ok'],
+      ['多花', `${loss} 分钟`, loss ? 'bad' : 'ok'],
     ].map(([k, v, cls]) => `<div><span class="k">${k}</span><span class="v ${cls || ''}">${v}</span></div>`).join('');
 
     $('closer').innerHTML = loss === 0
-      ? `它没有变聪明。它只是在动手之前，被你自己三个月前写下的那句话拦了一次。<b>判断还是它下，责任还是你担</b>——只是这一次，不用靠猜。`
-      : `它自己永远不会问的问题，你替它问了 ${BUDGET - brakes} 次。没问的那 ${rework} ${role.unit}，就是明早的事故。`;
+      ? `它没有变聪明，只是动手前有人把当初那句话摆到了它眼前。<b>判断它下，责任你担</b>——这一次不用靠猜。`
+      : `它想不起当初怎么定的事，你替它查了 ${BUDGET - brakes} 次；剩下 ${rework} ${role.unit} 没查，后来返工了。`;
   }
 
   function reset() {
-    $('letHint').textContent = '不管，让它直接' + role.verb;
+    $('letHint').textContent = '不查，直接' + role.verb;
     steps = role.steps; rules = role.rules; BUDGET = role.budget;
     steps.forEach(s => s._braked = false);
     i = 0; brakes = BUDGET; loss = 0;
@@ -1483,17 +1497,21 @@ const DATA = {
     mode = m;
     document.querySelectorAll('#pickrole-mode .rcard').forEach(c => c.classList.toggle('sel', c.dataset.mode === m));
     $('start').disabled = false;
-    $('roleHint').textContent = m === 'guard' ? '装上：每件事都能停一下，或者直接放行' : '不装：你不插手，只看纯模型怎么走这五件事';
+    $('roleHint').textContent = m === 'guard' ? '每件事先查一句，再决定动手' : '你不管，看它自己怎么做完';
   };
   const pickJob = k => {
     if (!SCEN[k]) return;
     roleKey = k; role = SCEN[k];
     document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.classList.toggle('sel', c.dataset.role === k));
     $('next0').disabled = false;
-    $('rolePickHint').textContent = role.role + ' · ' + role.headline.replace('今天你要过的，是 ', '');
+    if (!$('jobq').value.trim()) $('rolePickHint').textContent = '按「' + role.role + '」开始';
     $('roleEcho').textContent = role.role + ' · ' + role.headline.replace('今天你要过的，是 ', '');
   };
-  $('next0').addEventListener('click', () => { if (!$('next0').disabled) briefTo(1); });
+  $('next0').addEventListener('click', () => {
+    if ($('next0').disabled) return;
+    if ($('jobq').value.trim()) { jobGo(); return; }
+    briefTo(1);
+  });
   const matchJob = raw => {
     const q = String(raw || '').trim().toLowerCase();
     if (!q) return null;
@@ -1518,9 +1536,13 @@ const DATA = {
     $('roleEcho').textContent = `「${raw}」→ ${role.role} · ${short}`;
     briefTo(1);
   };
-  $('jobgo').addEventListener('click', jobGo);
+  $('jobq').addEventListener('input', () => {
+    const has = $('jobq').value.trim().length > 0;
+    $('next0').disabled = false;
+    $('rolePickHint').textContent = has ? '按你写的职业开始' : (document.querySelector('#pickrole-role .rcard.sel') ? '按选中的岗位开始' : '先选一个岗位');
+  });
   $('jobq').addEventListener('keydown', e => {
-    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); jobGo(); }
+    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if ($('jobq').value.trim()) jobGo(); }
   });
   document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.addEventListener('click', () => pickJob(c.dataset.role)));
   document.querySelectorAll('#pickrole-mode .rcard').forEach(c => c.addEventListener('click', () => pickMode(c.dataset.mode)));
