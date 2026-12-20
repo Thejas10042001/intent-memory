@@ -1300,6 +1300,16 @@
     .pickLbl { margin-top: 18px !important; }
     .brief .meta { margin-bottom: 0 !important; }
   }
+
+  /* v15：一句话说清它存什么 */
+  .brief .sayline .what em{ font-style:normal; color:var(--lime); }
+  .brief .sayline .what{
+    display:block; margin-top:16px; color:#efeee9; font-weight:600;
+    font-size:clamp(15.5px,1.1vw,17px); line-height:1.72; letter-spacing:-.004em;
+  }
+  @media (max-width:640px){
+    .brief .sayline .what{ font-size:16px; line-height:1.7; margin-top:14px; }
+  }
 </style>
 </head>
 <body>
@@ -1317,8 +1327,7 @@
       <div class="meta"><span>intent-memory</span><i>·</i><span>装进 Claude Code / Cursor 的判断记忆</span><i>·</i><span>5 个真实任务</span></div>
       <h1>它不缺聪明<br><em>缺的是记性。</em></h1>
       <p class="sayline"><b class="hook">你只说了句「表单排一下」，<br class="mbr">它没多问。<br>对齐、边距、按钮，都照你上次定的来。</b>
-        一次纠正，长久记忆，<span class="only-m"><br></span>从五件事体验它的能力。
-        <span class="fine">用得越久，你说得越少，结果越准。</span></p>
+        <span class="what">它存的是<em>判断</em>：<br class="mbr">定了什么、为什么定、哪种情况不算。</span></p>
       <p class="hook2">五件事，有三件它本来会做错。</p>
       <p class="pickLbl">先选你的岗位</p>
       <div class="pickrole roles" id="pickrole-role">
