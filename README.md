@@ -196,7 +196,7 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 
 ## Add six tasks from your job
 
-The seven presets all come from one person, which covers very few trades. Adding one for your job is a single file and two commands — format and the one sharp edge are in [CONTRIBUTING.md](CONTRIBUTING.md). [#2](https://github.com/leongaooo/intent-memory/issues/2) has a skeleton you can copy; the first outside contribution (legal) arrived as PR #5 and is now the seventh card, so #4 is where that thread was tracked.
+Most of the eight presets come from one person, which covers very few trades. Adding one for your job is a single file and two commands — format and the one sharp edge are in [CONTRIBUTING.md](CONTRIBUTING.md). [#2](https://github.com/leongaooo/intent-memory/issues/2) has a skeleton you can copy; two of them came in from outside: legal as PR #5, QA as PR #8, both now cards on the picker, so #4 is where that thread was tracked.
 
 Arguments about the shape belong in [Discussions](https://github.com/leongaooo/intent-memory/discussions) — the first thread is [the third state](https://github.com/leongaooo/intent-memory/discussions/6): a rule stored correctly, looked up correctly, and still wrong.
 

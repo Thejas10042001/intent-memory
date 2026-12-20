@@ -188,7 +188,7 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 
 ## 想加一套你职业的六件事
 
-体验页七套预设只有我一个人写，覆盖不了多少行业。给你的职业加一套，改一个文件、跑两条命令，不用碰前端——格式和踩坑说明在 [CONTRIBUTING.md](CONTRIBUTING.md)。不想从零想：[#2](https://github.com/leongaooo/intent-memory/issues/2) 里有一个能直接抄的骨架；第一份外部贡献（法务套）就是从这里来的，PR #5 合进来成了第七张卡。
+体验页八套预设大部分是我一个人写的，覆盖不了多少行业。给你的职业加一套，改一个文件、跑两条命令，不用碰前端——格式和踩坑说明在 [CONTRIBUTING.md](CONTRIBUTING.md)。不想从零想：[#2](https://github.com/leongaooo/intent-memory/issues/2) 里有一个能直接抄的骨架；目前有两套是外面的人提的：法务套（PR #5）和测试套（PR #8），都成了岗位卡。
 
 ## 设计约束
 

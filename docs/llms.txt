@@ -20,7 +20,7 @@ Three states, not two. An agent with no memory decides alone and gets the timeou
 ## Pages
 
 - [Project page](https://leongaooo.github.io/intent-memory/): what one stored judgment looks like, the moment it pays off, and the third state
-- [Playground, Chinese](https://leongaooo.github.io/intent-memory/playground.html): five everyday tasks per role, seven roles, with and without the lookup, side by side; each hit shows the exception it came with
+- [Playground, Chinese](https://leongaooo.github.io/intent-memory/playground.html): six everyday tasks per role, eight roles, with and without the lookup, side by side; each hit shows the exception it came with
 - [Demo, English](https://leongaooo.github.io/intent-memory/en.html): six coding tasks, three states — without it, with it, and with the rule but not the exception (`?state=rule` opens on the third)
 - [Long form, Chinese](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html): why a conclusion alone is not enough, and three things the author got wrong
 - [Long form, English](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.en.html): the same story, written separately rather than translated
