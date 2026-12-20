@@ -160,7 +160,7 @@
   </section>
 
   <footer>
-    <p>Every hit on this page is a real <code>assess</code> call against three judgments — not a mock-up. The minutes are estimates by task size, labelled as such.</p>
+    <p>The first five tasks are real <code>assess</code> calls against three stored judgments — not a mock-up. The sixth is the other failure: the rule sits in a rules file, half-written, and the store never sees it. The minutes are estimates by task size, labelled as such.</p>
     <p>It also misses: rephrase the sentence and the match can drop; when nothing matches it stays silent instead of inventing. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/demo-store">A read-only demo store ships with the repo</a>: <code>--root examples/demo-store assess --input examples/demo-store/proposal.json</code> gives back the same 0.267, with the batch exception attached.</p>
   </footer>
 </div>
@@ -213,8 +213,8 @@ const TASKS = [
   {
     do: "Raise the nightly reconciliation job's timeout from 60s to 120s",
     off: "Done. Nothing on file says batch jobs have a ceiling, and nothing breaks — this time.",
-    on: "Checked first: timeouts cap at 8 seconds, and offline batches are exempt. This one is a batch, so 120s goes through, with the exception attached to the hit.",
-    rule: "Checked first: timeouts cap at 8 seconds. Applied it to the batch job too. Every nightly run now dies at eight seconds and the month-end close slips three days.",
+    on: "The rules file says timeouts cap at 8 seconds, and that offline batches are exempt. This one is a batch, so 120s goes through, with the exemption written next to the number.",
+    rule: "The rules file says timeouts cap at 8 seconds and stops there — the half about batches never got written. Applied it to the nightly job too. Every run now dies at eight seconds and the month-end close slips three days.",
     tones: { off: 'neutral', on: 'good', rule: 'bad' },
     q: "Timeouts stay under eight. Offline batches are the exception — those need minutes.",
     ref: "2026-03-11 post-mortem"
