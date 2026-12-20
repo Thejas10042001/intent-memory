@@ -475,6 +475,33 @@
 <meta property="og:url" content="https://leongaooo.github.io/intent-memory/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://leongaooo.github.io/intent-memory/og.png">
+
+<style>
+  /* ============ v3：小标签换毛笔、手机元信息改两列、滚动提示贴底 ============ */
+  .nw{ white-space:nowrap; }
+  .meta{ gap:12px 30px; padding-top:18px; }
+  .meta span{ padding:0 !important; border-left:0 !important; }
+  .meta i{ font-family:var(--brush); font-style:normal; font-size:17px; letter-spacing:.1em;
+           color:var(--lime); margin-right:9px; vertical-align:-1px; }
+  @media (min-width:1024px){
+    .hero{ position:relative; }
+    .scrollcue{ position:absolute; left:0; bottom:44px; margin-top:0; }
+  }
+  @media (max-width:720px){
+    .meta{ display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; margin-top:26px;
+           padding-top:14px; border-top:1px solid var(--line); }
+    .meta span{ display:block; padding:0 !important; border-left:0 !important;
+                font:11px/1.5 var(--mono); letter-spacing:.02em; color:var(--mute); }
+    .meta span+span::before{ content:none !important; margin:0 !important; }
+    .meta i{ display:block; margin:0 0 3px; font-size:17px; letter-spacing:.07em; }
+    .lede{ text-wrap:balance; font-size:15.5px; }
+    .lede br.mb{ display:inline !important; }
+    .cta{ gap:10px; }
+    .cta .btn.ghost{ display:inline-flex; align-self:flex-start; background:#12141b;
+      border:1px solid #33384a; border-radius:8px; color:var(--ink);
+      font-size:14px; padding:11px 16px; }
+  }
+</style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -487,7 +514,7 @@
   <div class="tag"><span class="dot"></span> intent-memory · MIT · v0.6.3</div>
   <h1>它记得的不是结论<br><span class="glow">是当初为什么。</span></h1>
   <p class="lede">
-    丢给任何记忆库一句话，它都会还你「超时 8 秒」。<br>
+    丢给任何记忆库一句话，它都会还你「<span class="nw">超时 8 秒</span>」。<br class="mb">
     真正救命的是后半句：<b>谁在三月那次雪崩后写的，什么情况下不适用。</b>
   </p>
   <div class="cta">
