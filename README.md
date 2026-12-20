@@ -23,7 +23,7 @@ intent-memory stores the decision **with** its reason, scope, exceptions and the
 No service, no database, no embeddings, no API calls, no model calls. Python standard library, no dependencies.
 
 ```bash
-pipx install https://github.com/leongaooo/intent-memory/releases/download/v0.6.10/intent_memory-0.6.10-py3-none-any.whl
+pipx install https://github.com/leongaooo/intent-memory/releases/download/v0.6.11/intent_memory-0.6.11-py3-none-any.whl
 intent demo   # three shipped judgments, one hit, and the exception it keeps
 intent init   # your own store, empty on purpose
 ```
