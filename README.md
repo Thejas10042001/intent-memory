@@ -28,6 +28,8 @@ python -X utf8 scripts/intent.py brief --project demo-product   # what already a
 
 Want the agent to ask on its own? One config file adds a read-only MCP server: [`examples/claude-code/`](examples/claude-code/). Writes still go through the CLI, and only with an authorization file — that is the point, not an inconvenience.
 
+**The demo has three states.** Without it, with it, and [with the rule but not the exception](https://leongaooo.github.io/intent-memory/en.html) — in the third, a nightly batch job gets capped at eight seconds, because "timeouts stay under eight" was stored without the half of the sentence that let batches off.
+
 **Every number here is reproducible.** [The project page](https://leongaooo.github.io/intent-memory/) shows what one stored judgment actually looks like and the moment it pays off; the [evidence page](https://leongaooo.github.io/intent-memory/evidence.html) has the 20 contract checks × 5 seeds, 60 unit tests, and a `claims` block in the report that states what this project does *not* support.
 
 **Want the why first?** [The essay](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.en.html): the day a page size got reverted to 20, and three things I wrote wrong before this page made sense. [中文版](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html).
