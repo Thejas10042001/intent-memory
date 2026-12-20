@@ -3,7 +3,7 @@
 [![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml)
 
 
-[![Same task, with and without it: it looks up one line before it touches the code](./docs/demo.png)](https://leongaooo.github.io/intent-memory/playground.html)
+[![Same task, with and without it: it looks up one line before it touches the code](./docs/demo.en.png)](https://leongaooo.github.io/intent-memory/en.html)
 
 **Agent memory that keeps the judgment, not just the conclusion.**
 
@@ -18,7 +18,7 @@ A facts-and-preferences store answers none of them. It remembers *"we use Postgr
 
 intent-memory stores the decision **with** its reason, scope, exceptions and the quote it came from — plus an explicit `supersedes` history, so "we changed our mind, and here is what replaced it" stays readable a year later. Your agent asks `brief` before it starts work and gets back only what applies.
 
-No service, no database, no embeddings, no API calls, no model calls. Python standard library, 314 KB.
+No service, no database, no embeddings, no API calls, no model calls. Python standard library, no dependencies.
 
 ```bash
 git clone https://github.com/leongaooo/intent-memory && cd intent-memory

@@ -27,3 +27,5 @@
     python3 -X utf8 ~/.claude/skills/intent-memory/scripts/intent.py check --root ~/.claude/skills/intent-memory
 
 Writes are off until `data/authorization.json` has `enabled`, `source` and `quote`. `init` prints a reminder on stderr when it is still off.
+
+- https://leongaooo.github.io/intent-memory/en.html (English short demo: five coding tasks, toggle with/without)

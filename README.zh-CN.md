@@ -18,7 +18,7 @@
 
 intent-memory 把决定连同理由、范围、例外和原话一起存下来，再记一条 `supersedes` 替代链——一年后还读得懂“我们改主意了，换成了什么”。智能体开工前问一句 `brief`，拿回来的只有当前适用的那几条。
 
-无服务、无数据库、无向量、无 API 调用、不调模型。纯 Python 标准库，314 KB。
+无服务、无数据库、无向量、无 API 调用、不调模型。纯 Python 标准库，无依赖。
 
 ```bash
 git clone https://github.com/leongaooo/intent-memory && cd intent-memory
