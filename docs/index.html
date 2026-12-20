@@ -685,6 +685,7 @@ python -X utf8 scripts/intent.py init</pre>
 <pre>claude mcp add intent-memory -- \
   python -X utf8 "$PWD/scripts/mcp_server.py"</pre>
       <p class="note">顺序不能反：init → 授权 → 建项目 → learn。写入闸会拒绝跳步，这是接入时真实撞到过的。</p>
+      <p class="note">Cursor 没有 skills 目录，要两件：同一个只读服务 + 一条项目规则（<code>.cursor/rules/*.mdc</code>）告诉模型什么时候调它。规则和 <code>mcp.json</code> 都在 <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">examples/cursor</a>，工具挂着没人调，等于没装。</p>
     </div>
   </div>
   <div class="cta" style="margin-top:22px">
