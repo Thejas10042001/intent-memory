@@ -1445,7 +1445,12 @@
     <div class="bill" id="bill"></div>
     <p class="closer" id="closer"></p>
 
-    <p class="thirdFail">还有一种失败这五件事没演：规则存对了，也查了，只是当初那半句「离线批处理不算」没进库——它守着 8 秒把夜间任务跑死。<a href="en.html?state=rule">英文页的第三个开关</a>演的就是这一下。</p>
+    <div class="third" id="third">
+      <p class="thirdK">第三种结局 · 这五件事没演</p>
+      <p class="thirdT">规则写了一半，它守着 8 秒把夜间任务跑死。</p>
+      <p class="thirdB">当初那半句「离线批处理不算」只写进了 rules file，库里没有。它照规则执行，也没得可查——<code>assess</code> 返回空候选 <code>candidates: []</code>。规则和判断是两样东西，混在一起就是这个下场。</p>
+      <p class="thirdL"><a href="en.html?state=rule">英文页的第三个开关，演的就是这一下 →</a></p>
+    </div>
     <p class="replay" id="replay" hidden><button class="btn" id="replayBtn">装上，再看这五件事</button></p>
 
     <div class="install">
@@ -1917,6 +1922,23 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 /* v22: 七张岗位卡在 390 下最后一张占半格，右边空着像缺了一块 —— 让它独占一行 */
 @media (max-width:640px){
   .pickrole.roles .rcard[data-role="legal"]{ grid-column:1 / -1; }
+}
+</style>
+<style>
+/* v23: 第三种结局原来是一行脚注，读者当注释跳过；改成一块，能看见它是真的 */
+.third{ margin:30px 0 0; padding:18px 20px 16px; background:rgba(226,192,122,.05); border-left:2px solid rgba(226,192,122,.55); border-radius:2px; }
+.thirdK{ margin:0; font-size:12px; letter-spacing:.14em; color:#e2c07a; opacity:.9; }
+.thirdT{ margin:10px 0 0; max-width:760px; font-size:16.5px; line-height:1.6; color:var(--ink); }
+.thirdB{ margin:8px 0 0; max-width:780px; font-size:14.5px; line-height:1.85; color:var(--dim); }
+.thirdB code{ font-size:13px; color:var(--ink); background:rgba(255,255,255,.05); padding:1px 5px; border-radius:2px; }
+.thirdL{ margin:12px 0 0; font-size:14px; }
+.thirdL a{ color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(226,192,122,.5); }
+.thirdL a:hover{ color:#e2c07a; }
+@media (max-width:640px){
+  .third{ margin-top:22px; padding:14px 15px 13px; }
+  .thirdT{ font-size:15px; }
+  .thirdB{ font-size:13.5px; line-height:1.8; }
+  .thirdL{ font-size:13px; }
 }
 </style>
 </body>
