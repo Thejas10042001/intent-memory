@@ -13,9 +13,7 @@ python -X utf8 scripts/intent.py init
 ## 2. Unlock writes once, with a real quote
 
 ```bash
-cat > data/authorization.json <<'JSON'
-{"enabled": true, "source": "your-name@local", "quote": "我授权这个仓库记录并整理我的判断。"}
-JSON
+intent authorize --source "your-name@local" --quote "我授权这个仓库记录并整理我的判断。"
 ```
 
 Writes stay off until this file exists. A fresh clone is read-only on purpose.

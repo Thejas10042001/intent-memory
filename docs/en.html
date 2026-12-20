@@ -148,7 +148,7 @@
       <code>git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/skills/intent-memory</code>
       <button id="copy">Copy</button>
     </div>
-    <p class="fine">It lands in <code>~/.claude/skills/intent-memory</code>; restart the editor and the agent checks what you already decided before it acts. Writes are off by default — flip <code>data/authorization.json</code> when you want it to store something (<code>init</code> reminds you). Other tools: clone anywhere and run <code>python3 -X utf8 scripts/intent.py init</code>.</p>
+    <p class="fine">It lands in <code>~/.claude/skills/intent-memory</code>; restart the editor and the agent checks what you already decided before it acts. Writes are off by default — run <code>intent authorize --source ... --quote "..."</code> when you want it to store something (<code>init</code> reminds you). Other tools: clone anywhere and run <code>python3 -X utf8 scripts/intent.py init</code>.</p>
     <p class="fine">On Cursor it takes two pieces: the same MCP server plus one project rule at <code>.cursor/rules/</code> that tells the model when to call it — <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">examples/cursor</a>. Tools that sit in the list unused are the failure this page is about.</p>
     <p class="fine">Want the data side only, no editor wiring? <code>pipx install intent-memory</code> from <a href="https://pypi.org/project/intent-memory/">PyPI</a>, then <code>intent demo</code> — three shipped judgments, one hit, the exception attached.</p>
     <p class="fine">MIT · Python standard library only · no service, no database, no vector store. Three read tools and one gated write tool for the agent.</p>

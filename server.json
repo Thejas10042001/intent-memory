@@ -3,7 +3,7 @@
   "name": "io.github.leongaooo/intent-memory",
   "title": "Intent Memory",
   "description": "Agent memory: decisions with reason, scope and exceptions. Three read tools, one gated write tool.",
-  "version": "0.6.16",
+  "version": "0.6.17",
   "websiteUrl": "https://leongaooo.github.io/intent-memory/",
   "repository": {
     "url": "https://github.com/leongaooo/intent-memory",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "intent-memory",
-      "version": "0.6.16",
+      "version": "0.6.17",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

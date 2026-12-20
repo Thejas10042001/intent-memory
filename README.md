@@ -109,11 +109,10 @@ cd intent-memory
 python -X utf8 scripts/intent.py init
 ```
 
-Writes are off by default. Turn them on with your own authorization record:
+Writes are off by default. Turn them on with your own authorization record — the command refuses to run without both the source and the words the user actually said:
 
 ```bash
-cp templates/authorization.json data/authorization.json
-# set enabled=true, source=<session or task id>, quote=<what the user actually said>
+intent authorize --source chat-2026-12-20 --quote "以后这类判断记下来，不用再问。"
 ```
 
 Then:
@@ -166,7 +165,7 @@ It is listed in the official registry as `io.github.leongaooo/intent-memory`, so
 
 Three read tools — `memory_brief`, `memory_show`, `memory_check` — and one write tool, `memory_learn`, which records a judgment with the user's own words, its reason, and the exceptions that keep it from overreaching.
 
-`memory_learn` is the same guarded write path as the CLI: it is refused until `data/authorization.json` says `enabled: true` with a `source` and a `quote`. Mounting the server on a store you have not authorized cannot mutate it.
+`memory_learn` is the same guarded write path as the CLI: it is refused until the store is authorized with `intent authorize --source ... --quote ...` (or the same three fields in `data/authorization.json`). Mounting the server on a store you have not authorized cannot mutate it.
 
 Step-by-step walkthrough with a real seed judgment and what to expect in a session: [`examples/claude-code/`](examples/claude-code/).
 
@@ -224,7 +223,7 @@ Run them yourself:
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-72 tests, no network, no model calls.
+73 tests, no network, no model calls.
 
 ## Add six tasks from your job
 

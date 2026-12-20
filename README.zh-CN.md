@@ -36,7 +36,7 @@ intent init   # 自己的库，空着是有意的
 
 收录在 [Glama](https://glama.ai/mcp/servers/leongaooo/intent-memory)：三个工具、声明式 schema、质量评分，装之前就能看。
 
-**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、72 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
+**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、73 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
 
 **想知道为什么，读长文。** [它不缺聪明，缺的是记性](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html)：分页被改回 20 的那次，和我自己写错的三条后果句。
 
@@ -155,7 +155,7 @@ claude mcp add intent-memory -- python -X utf8 /绝对路径/intent-memory/scrip
 
 三个读取工具：`memory_brief`、`memory_show`、`memory_check`；一个写入工具：`memory_learn`，记的是用户原话、原因，以及让它不外溢的例外。
 
-`memory_learn` 走的是和 CLI 同一条受控写入路径：`data/authorization.json` 里 `enabled` 为 true 且有 `source`、`quote` 之前，一律拒绝。挂到没授权过的库上，改不动任何东西。
+`memory_learn` 走的是和 CLI 同一条受控写入路径：没有 `intent authorize --source ... --quote ...`（或 data/authorization.json 里那三个字段）之前，一律拒绝。挂到没授权过的库上，改不动任何东西。
 
 Claude Code 的完整走法（含一条真实判断的种子和会话里会发生什么）在 [`examples/claude-code/`](examples/claude-code/)。Cursor 没有 skills 目录，要两件东西：同一个服务，加一条项目规则告诉模型什么时候该调它——[`examples/cursor/`](examples/cursor/)。工具挂在那儿没人调，正是这个项目要说的那种失败。
 
@@ -211,7 +211,7 @@ Claude Code 的完整走法（含一条真实判断的种子和会话里会发�
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-72 个测试，不联网，不调模型。
+73 个测试，不联网，不调模型。
 
 ## 想加一套你职业的六件事
 

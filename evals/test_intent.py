@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 from copy import deepcopy
+import io
 import hashlib
 import importlib.util
 import json
@@ -538,6 +540,40 @@ class IntentTests(unittest.TestCase):
         self.assertEqual(result["candidates"][0]["id"], rule_id)
         self.assertTrue(result["must_preserve_feedback"])
         self.assertEqual(intent.load_state(self.root)["revision"], 2)
+
+    def test_authorize_command_opens_and_closes_writes(self) -> None:
+        self.authorize(False)
+        on = [
+            "intent",
+            "--root",
+            str(self.root),
+            "authorize",
+            "--source",
+            "chat 2026-12-20",
+            "--quote",
+            "这类判断以后记下来。",
+        ]
+        with patch("sys.argv", on), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(intent.main(), 0)
+        record = intent.read_json(self.root / "data/authorization.json")
+        self.assertTrue(record["enabled"])
+        self.assertEqual(record["source"], "chat 2026-12-20")
+        self.assertTrue(self.save(feedback()))
+
+        missing = ["intent", "--root", str(self.root), "authorize", "--source", "x"]
+        with patch("sys.argv", missing), contextlib.redirect_stdout(
+            io.StringIO()
+        ), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(intent.main(), 1)
+
+        off = ["intent", "--root", str(self.root), "authorize", "--off"]
+        with patch("sys.argv", off), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(intent.main(), 0)
+        record = intent.read_json(self.root / "data/authorization.json")
+        self.assertFalse(record["enabled"])
+        self.assertEqual(record["source"], "chat 2026-12-20")
+        with self.assertRaisesRegex(ValueError, "authorize"):
+            self.save(feedback())
 
     def test_init_preserves_data_and_new_install_is_disabled(self) -> None:
         self.authorize(False)

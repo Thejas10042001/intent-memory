@@ -15,9 +15,7 @@ A fresh clone refuses to learn. Every write — including registering a project 
 ## 2. Unlock writes, once, with a real quote
 
 ```bash
-cat > data/authorization.json <<'JSON'
-{"enabled": true, "source": "your-name@local", "quote": "我授权这个仓库记录并整理我的判断。"}
-JSON
+intent authorize --source "your-name@local" --quote "我授权这个仓库记录并整理我的判断。"
 ```
 
 The quote is not decoration: `authorize()` requires a non-empty `source` and `quote`, so "silence is not consent" is enforced by the code, not by a policy paragraph.

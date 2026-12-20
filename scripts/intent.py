@@ -697,11 +697,43 @@ def authorize(root: Path) -> None:
     authorization = read_json(safe_path(root, root / "data/authorization.json"))
     if authorization.get("enabled") is not True:
         raise ValueError(
-            "Learning disabled; ask the user, then set enabled/source/quote in "
-            "data/authorization.json"
+            "Learning disabled; ask the user, then run: intent authorize "
+            "--source <file-or-chat> --quote \"their words\""
         )
     require_text(authorization.get("source"), "authorization.source")
     require_text(authorization.get("quote"), "authorization.quote")
+
+
+def set_authorization(root: Path, source: str | None, quote: str | None) -> dict:
+    """打开写入授权：来源和原话缺一不可，其余字段原样保留。"""
+    require_text(source, "authorization.source")
+    require_text(quote, "authorization.quote")
+    data = safe_path(root, root / "data")
+    data.mkdir(parents=True, exist_ok=True)
+    path = safe_path(root, data / "authorization.json")
+    with write_lock(root):
+        try:
+            current = read_json(path)
+        except (OSError, ValueError):
+            current = {}
+        record = {**current, "enabled": True, "source": source, "quote": quote}
+        atomic_write(path, json_bytes(record))
+    return record
+
+
+def clear_authorization(root: Path) -> dict:
+    """关掉写入授权，source 和 quote 留着，说明它曾经被谁授权过。"""
+    data = safe_path(root, root / "data")
+    data.mkdir(parents=True, exist_ok=True)
+    path = safe_path(root, data / "authorization.json")
+    with write_lock(root):
+        try:
+            current = read_json(path)
+        except (OSError, ValueError):
+            current = {}
+        record = {**current, "enabled": False}
+        atomic_write(path, json_bytes(record))
+    return record
 
 
 def render_index(state: dict) -> str:
@@ -1011,6 +1043,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=default_root())
     commands = parser.add_subparsers(dest="command", required=True)
+    authorizer = commands.add_parser("authorize")
+    authorizer.add_argument("--source", default=None)
+    authorizer.add_argument("--quote", default=None)
+    authorizer.add_argument("--off", action="store_true")
     assets = commands.add_parser("assets")
     assets.add_argument("--query", default="")
     assets.add_argument("--project")
@@ -1080,7 +1116,14 @@ def main() -> int:
         args.root.mkdir(parents=True, exist_ok=True)
         root = args.root.resolve(strict=True)
     try:
-        if args.command == "init":
+        if args.command == "authorize":
+            if args.off:
+                if args.source or args.quote:
+                    raise ValueError("--off takes no --source or --quote")
+                result = clear_authorization(root)
+            else:
+                result = set_authorization(root, args.source, args.quote)
+        elif args.command == "init":
             revision = initialize(root)["revision"]
             try:
                 authorization = read_json(
@@ -1090,8 +1133,8 @@ def main() -> int:
                 authorization = {}
             if authorization.get("enabled") is not True:
                 print(
-                    "Writes are still off: set enabled, source and quote in "
-                    "data/authorization.json before the first learn.",
+                    "Writes are still off: run intent authorize --source "
+                    "<file-or-chat> --quote \"their words\" once the user agrees.",
                     file=sys.stderr,
                 )
             result = {"revision": revision}
