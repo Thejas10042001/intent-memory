@@ -1166,6 +1166,14 @@
     .brief .sayline{ margin-top:14px !important; }
     .hook2{ margin:18px 0 0 !important; }
   }
+
+  /* 手机：色条不拉长、按钮占满一行 */
+  .duo > .tr{ align-self:start; }
+  @media (min-width:721px){ .orow{ align-items:flex-end !important; } }
+  @media (max-width:720px){
+    .orow{ align-items:stretch !important; }
+    .orow .btn{ width:100%; justify-content:center; }
+  }
 </style>
 </head>
 <body>
