@@ -20,6 +20,8 @@ intent-memory 把决定连同理由、范围、例外和原话一起存下来，
 
 无服务、无数据库、无向量、无 API 调用、不调模型。纯 Python 标准库，无依赖。
 
+**只存规则不存例外，会比不存更危险。** 页面首页有一段的例子：夜间对账任务要 120 秒，库里的规则写的是「超时不能超过 8 秒」，而当初那半句「离线批处理不受此限」没进库——它守规矩地卡在 8 秒，每晚跑死，月结拖三天。英文演示页把这件事做成了第三个开关（`Rule only`），拨过去前五件照样改对，第六件变红。
+
 ```bash
 git clone https://github.com/leongaooo/intent-memory && cd intent-memory
 python -X utf8 scripts/intent.py init
