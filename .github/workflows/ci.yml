@@ -27,11 +27,4 @@ jobs:
         run: python -X utf8 evals/playground_lab.py --output /tmp/playground.html --json /tmp/playground.json
 
       - name: Every scenario must hit three of five
-        run: |
-          python -X utf8 - <<'PY'
-          import json
-          data = json.load(open("/tmp/playground.json", encoding="utf-8"))
-          bad = {k: v["misses"] for k, v in data["scenarios"].items() if v["misses"]}
-          assert not bad, bad
-          print("scenarios ok:", ", ".join(sorted(data["scenarios"])))
-          PY
+        run: python -X utf8 evals/verify_scenarios.py /tmp/playground.json
