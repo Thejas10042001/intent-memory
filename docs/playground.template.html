@@ -1175,6 +1175,33 @@
     .orow .btn{ width:100%; justify-content:center; }
   }
 </style>
+
+<style>
+/* v8：六套岗位。桌面三列两行，手机两列三行，仍是行式，不加卡片装饰 */
+.pickrole.roles .rcard .rar{ display:none !important; }
+@media (min-width: 641px){
+  .pickrole.roles{
+    grid-template-columns: repeat(3, minmax(0,1fr)) !important;
+    gap: 0 34px !important; max-width:1080px !important;
+  }
+  .pickrole.roles .rcard{ grid-template-columns:26px 1fr !important; gap:12px !important; padding:12px 4px 12px 12px !important; }
+  .pickrole.roles .rcard .rtxt .eg{ display:none !important; }
+  .pickrole.roles .rcard .rtxt b{ font-size:22px !important; }
+  .pickrole.roles .rcard .rtxt .d{ font-size:13px !important; margin-top:2px !important; }
+  .pickrole.roles .rcard:nth-last-child(-n+3){ border-bottom:1px solid var(--line) !important; }
+}
+@media (max-width: 640px){
+  .pickrole.roles{
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0 14px !important; max-width:100% !important;
+  }
+  .pickrole.roles .rcard{ grid-template-columns:18px 1fr !important; gap:7px !important; padding:11px 6px 11px 12px !important; }
+  .pickrole.roles .rcard .rtxt .d{ display:none !important; }
+  .pickrole.roles .rcard .rtxt .eg{ display:none !important; }
+  .pickrole.roles .rcard .rtxt b{ font-size:16px !important; }
+  .pickrole.roles .rcard:nth-last-child(-n+2){ border-bottom:1px solid var(--line) !important; }
+}
+</style>
 </head>
 <body>
 <canvas id="fx"></canvas>
@@ -1211,10 +1238,25 @@
           <span class="rtxt"><b>产品经理</b><span class="d">5 个提案 · 订阅工具</span><span class="eg">砍步骤 · 开导出 · 降价</span></span>
           <span class="rar">→</span>
         </button>
+        <button class="rcard role" data-role="ops">
+          <span class="rk">04</span>
+          <span class="rtxt"><b>运营</b><span class="d">5 件运营日常 · 品牌社区</span><span class="eg">标题数字 · 群发频次 · 转载署名</span></span>
+          <span class="rar">→</span>
+        </button>
+        <button class="rcard role" data-role="sales">
+          <span class="rk">05</span>
+          <span class="rtxt"><b>销售</b><span class="d">5 个客户动作 · 企业客户</span><span class="eg">让折扣 · 报工期 · 发对比表</span></span>
+          <span class="rar">→</span>
+        </button>
+        <button class="rcard role" data-role="finance">
+          <span class="rk">06</span>
+          <span class="rtxt"><b>财务</b><span class="d">5 笔财务处理 · 月度关账</span><span class="eg">缺合同 · 改账号 · 跨年票</span></span>
+          <span class="rar">→</span>
+        </button>
       </div>
       <div class="jobinput">
         <div class="ji-row">
-          <input id="jobq" type="text" placeholder="不在上面？输入你的职业，如 运营 / 财务" autocomplete="off" spellcheck="false">
+          <input id="jobq" type="text" placeholder="不在上面？输入你的职业，如 教师 / 律师 / 医生" autocomplete="off" spellcheck="false">
         </div>
       </div>
       <div class="go"><button class="btn primary" id="next0" disabled>立即体验</button><span class="keyhint" id="rolePickHint">先选一个岗位</span></div>
