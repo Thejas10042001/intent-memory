@@ -1,0 +1,18 @@
+# Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
+# intent-memory ships a read-only MCP server (3 tools). No API keys are needed;
+# the only config is where your store lives, and even that defaults to ~/.intent-memory.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      intentHome:
+        type: string
+        description: "Store directory. Defaults to ~/.intent-memory. Point it at a repo checkout to read that project's judgments."
+  commandFunction: |
+    (config) => ({
+      command: "python3",
+      args: ["scripts/mcp_server.py"],
+      env: config.intentHome ? { INTENT_HOME: config.intentHome } : {},
+    })
