@@ -1,0 +1,28 @@
+# intent-memory
+
+> Agent memory that keeps the judgment, not just the conclusion. A decision is stored with its reason, scope, exceptions and the quote it came from, plus an explicit supersedes chain. Before starting work the agent asks `brief` and gets back only the judgments that still apply. Python standard library only: no service, no database, no embeddings, no model calls. 314 KB.
+
+- Repo: https://github.com/leongaooo/intent-memory
+- License: MIT
+- Version: 0.6.4
+- Language: Python 3.9+ (no third-party dependencies)
+
+## What it is not
+
+- Not a semantic recall store. Retrieval over millions of facts and preferences is a different problem (Mem0, Zep).
+- Not an auto-extractor. It refuses to store a guess as authority; a human writes the line and quotes the source.
+- Not multi-tenant. One person's archive, on disk.
+
+## Pages
+
+- [Project page](https://leongaooo.github.io/intent-memory/): what one stored judgment looks like and the moment it pays off
+- [Playground](https://leongaooo.github.io/intent-memory/playground.html): the same five everyday tasks, with and without the lookup, side by side
+- [Evidence](https://leongaooo.github.io/intent-memory/evidence.html): 20 contract checks x 5 seeds, 60 unit tests, and a claims block stating what the project does not support
+
+## How to run
+
+    git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/skills/intent-memory
+    python3 -X utf8 ~/.claude/skills/intent-memory/scripts/intent.py init
+    python3 -X utf8 ~/.claude/skills/intent-memory/scripts/intent.py check --root ~/.claude/skills/intent-memory
+
+Writes are off until `data/authorization.json` has `enabled`, `source` and `quote`. `init` prints a reminder on stderr when it is still off.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leongaooo.github.io/intent-memory/sitemap.xml
