@@ -1690,10 +1690,10 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 
   document.addEventListener('keydown', e => {
     if (stages.intro.classList.contains('on')) {
-      if (e.key === '1') pickJob('dev');
-      if (e.key === '2') pickJob('design');
-      if (e.key === '3') pickJob('pm');
+      const byDigit = { '1': 'dev', '2': 'design', '3': 'pm', '4': 'ops', '5': 'sales', '6': 'finance' };
+      if (byDigit[e.key]) { e.preventDefault(); pickJob(byDigit[e.key]); return; }
       if (e.key === 'Enter' && !$('next0').disabled) {
+        e.preventDefault();
         if ($('jobq').value.trim()) jobGo(); else startGame();
       }
       return;
