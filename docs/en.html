@@ -150,7 +150,7 @@
     </div>
     <p class="fine">It lands in <code>~/.claude/skills/intent-memory</code>; restart the editor and the agent checks what you already decided before it acts. Writes are off by default — flip <code>data/authorization.json</code> when you want it to store something (<code>init</code> reminds you). Other tools: clone anywhere and run <code>python3 -X utf8 scripts/intent.py init</code>.</p>
     <p class="fine">MIT · Python standard library only · no service, no database, no vector store. Read-only MCP for the agent.</p>
-    <div class="cta">
+        <div class="cta">
       <a href="playground.html">Full demo, six roles (in Chinese)</a>
       <a href="note-memory-of-judgement.en.html">Why I built it</a>
       <a href="evidence.html">Evidence page</a>
@@ -160,7 +160,7 @@
 
   <footer>
     <p>Every hit on this page is a real <code>assess</code> call against three judgments — not a mock-up. The minutes are estimates by task size, labelled as such.</p>
-    <p>It also misses: rephrase the sentence and the match can drop; when nothing matches it stays silent instead of inventing. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/demo-store">A read-only demo store ships with the repo</a> — two commands reproduce the 0.267 above.</p>
+    <p>It also misses: rephrase the sentence and the match can drop; when nothing matches it stays silent instead of inventing. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/demo-store">A read-only demo store ships with the repo</a>: <code>--root examples/demo-store assess --input examples/demo-store/proposal.json</code> gives back the same 0.267, with the batch exception attached.</p>
   </footer>
 </div>
 
