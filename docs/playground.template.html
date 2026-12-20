@@ -469,6 +469,10 @@
     .top .brand { font-size: 15px; white-space: nowrap; }
     .top .brand span:last-child { display: none; }
     .top nav { font-size: 13px; gap: 12px; white-space: nowrap; }
+    @media (max-width: 380px){
+      .top nav { gap: 9px; font-size: 12px; }
+      .top nav a[href="./index.html"] { display: none; }
+    }
     .action { height: auto; }
     .choose, .out { position: static; inset: auto; }
     .out { display: none; }
