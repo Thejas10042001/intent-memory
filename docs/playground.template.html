@@ -285,7 +285,7 @@
 
   .out { opacity: 0; pointer-events: none; transition: opacity .3s; display: flex; flex-direction: column; }
   .out.on { opacity: 1; pointer-events: auto; }
-  .orow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin-top: 24px; }
+  .orow { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 12px; margin-top: 24px; }
   .headline { font-size: clamp(30px, 3vw, 44px); font-weight: 900; letter-spacing: -.03em; line-height: 1.15; }
   .headline .n { font-family: var(--mono); }
   .headline.ok { color: var(--lime); text-shadow: 0 0 50px rgba(201,255,61,.5); }
@@ -747,10 +747,10 @@
   /* 开关：方形 */
   .sw{ border:0; background:transparent; padding:0; gap:10px; }
   .sw.on{ background:transparent; box-shadow:none; }
-  .sw-b{ width:38px; height:20px; border-radius:3px; background:#262a33; box-shadow:none; }
-  .sw-b::after{ width:14px; height:14px; border-radius:2px; background:#9aa1ad; box-shadow:none; top:3px; left:3px; }
+  .sw-b{ width:46px; height:24px; border-radius:3px; background:#262a33; box-shadow:none; }
+  .sw-b::after{ width:18px; height:18px; border-radius:2px; background:#9aa1ad; box-shadow:none; top:3px; left:3px; }
   .sw.on .sw-b{ background:var(--lime); box-shadow:none; }
-  .sw.on .sw-b::after{ transform:translateX(18px); background:#0a0c06; box-shadow:none; }
+  .sw.on .sw-b::after{ transform:translateX(22px); background:#0a0c06; box-shadow:none; }
   .sw-t{ font-weight:700; }
 
   /* 进度：方块刻度 */
@@ -1024,6 +1024,7 @@
     background:transparent !important; border-radius:0 !important;
     padding:12px 2px 0 !important;
   }
+  .strip .cell{ box-shadow:none !important; }
   .strip .cell.it{ border-top-color:var(--red) !important; background:transparent !important; }
   .strip .cell.you{ border-top-color:var(--lime) !important; background:transparent !important; }
   .strip .cell b, .strip .cell span{ font-family:var(--mono); }
@@ -1131,6 +1132,40 @@
     .brief .sayline{ margin-top:20px !important; }
     .rcard .rtxt b{ font-size:19px !important; }
   }
+
+  .hook2{
+    margin:30px 0 -6px; font-family:var(--serif); font-weight:600;
+    font-size:clamp(17px,1.9vw,21px); letter-spacing:.01em; color:var(--ink);
+  }
+  @media (max-width:640px){ .hook2{ margin:24px 0 -2px; font-size:17px; } }
+
+  /* v7 选中态更明确：左 3px lime + 渐隐底 + 文字提亮 */
+  .pickrole.roles .rcard.sel{
+    box-shadow:inset 3px 0 0 var(--lime) !important;
+    background:linear-gradient(90deg, rgba(200,242,78,.075), rgba(200,242,78,0) 62%) !important;
+  }
+  .pickrole.roles .rcard.sel .rtxt b{ color:#fff !important; }
+  .pickrole.roles .rcard.sel .rtxt .d{ color:#c9cfdb !important; }
+  .pickrole.roles .rcard.sel .rtxt .eg{ color:rgba(200,242,78,.72) !important; }
+  .pickrole.roles .rcard > *{ position:relative; z-index:1; }
+
+  /* v7 对局页撑满视口、内容居中 */
+  .gamewrap{
+    min-height:calc(100svh - 132px) !important;
+    display:flex !important; flex-direction:column; justify-content:center;
+  }
+  @media (max-width:720px){ .gamewrap{ min-height:auto !important; } }
+
+  .inN a{ color:var(--lime) !important; text-decoration:none !important;
+    border-bottom:1px solid rgba(200,242,78,.35); }
+  .inN a:hover{ border-bottom-color:var(--lime); }
+
+  @media (max-width:640px){
+    .brief .meta span:nth-child(5){ display:none !important; }
+    .brief .sayline .fine{ display:none !important; }
+    .brief .sayline{ margin-top:14px !important; }
+    .hook2{ margin:18px 0 0 !important; }
+  }
 </style>
 </head>
 <body>
@@ -1145,11 +1180,12 @@
 
   <section id="intro" class="stage on">
     <div class="brief on" id="b0">
-      <div class="meta"><span>intent-memory</span><i>·</i><span>给 Agent 的判断记忆 · 5 个真实任务</span></div>
+      <div class="meta"><span>intent-memory</span><i>·</i><span>装进 Claude Code / Cursor 的判断记忆</span><i>·</i><span>5 个真实任务</span></div>
       <h1>它不缺聪明<br><em>缺的是记性。</em></h1>
       <p class="sayline"><b class="hook">你只说了句「表单排一下」，它没多问。<br>对齐、边距、按钮，都照你上次定的来。</b>
         一次纠正，长久记忆，<span class="only-m"><br></span>从五件事体验它的能力。
         <span class="fine">用得越久，你说得越少，结果越准。</span></p>
+      <p class="hook2">五件事，有三件它本来会做错。</p>
       <p class="pickLbl">先选你的岗位</p>
       <div class="pickrole roles" id="pickrole-role">
         <button class="rcard role" data-role="dev">
@@ -1254,6 +1290,7 @@
         <button class="btn ghost" id="again">再走一遍</button>
       </div>
       <p class="inN">MIT 开源 · 纯 Python 标准库 · 无服务、无数据库、无向量库 · 装进 Claude Code / Cursor 等 Agent 即可</p>
+      <p class="inN">装完重启编辑器；要让 agent 自己查，加一个 MCP 配置，见 <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">examples/claude-code</a>。</p>
     </div>
   </section>
 
@@ -1556,7 +1593,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 
   $('sw').addEventListener('click', e => { e.preventDefault(); flip(!swOn); });
   $('lockBtn').addEventListener('click', () => flip(true));
-  const INSTALL_CMD = 'git clone https://github.com/leongaooo/intent-memory && cd intent-memory && python -X utf8 scripts/intent.py init';
+  const INSTALL_CMD = 'git clone https://github.com/leongaooo/intent-memory && cd intent-memory\npython -X utf8 scripts/intent.py init';
   $('copyCmd').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(INSTALL_CMD); }
     catch (e) {
@@ -1567,7 +1604,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
       ta.remove();
     }
     const b = $('copyCmd');
-    b.textContent = '已复制，去终端粘贴';
+    b.textContent = '已复制，粘到终端';
     setTimeout(() => { b.textContent = '复制安装命令'; }, 2600);
   });
   $('again').addEventListener('click', () => { $('jobq').value = ''; pickJob('dev'); show('intro'); });
@@ -1576,7 +1613,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   nextHintInit();
   function nextHintInit() {
     const h = $('nextHint');
-    if (h) h.textContent = '拨开开关；空格继续';
+    if (h) { h.textContent = ''; h.style.display = 'none'; }
   }
 
   document.addEventListener('keydown', e => {
