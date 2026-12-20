@@ -3,7 +3,7 @@
 [![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml)
 
 
-[![Same task, with and without it: it looks up one line before it touches the code](./docs/demo.en.png)](https://leongaooo.github.io/intent-memory/en.html)
+[![Same task three ways: without it, with it, and with the rule but not the exception](./docs/demo.en.png)](https://leongaooo.github.io/intent-memory/en.html)
 
 **Agent memory that keeps the judgment, not just the conclusion.**
 
