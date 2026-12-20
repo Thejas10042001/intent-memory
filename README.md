@@ -175,7 +175,7 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 
 ## Add five tasks from your job
 
-The six presets all come from one person, which covers very few trades. Adding one for your job is a single file and two commands — format and the one sharp edge are in [CONTRIBUTING.md](CONTRIBUTING.md).
+The six presets all come from one person, which covers very few trades. Adding one for your job is a single file and two commands — format and the one sharp edge are in [CONTRIBUTING.md](CONTRIBUTING.md). If you would rather start from a working skeleton, [#2](https://github.com/leongaooo/intent-memory/issues/2) has one you can copy, and [#4](https://github.com/leongaooo/intent-memory/issues/4) is the labelled good-first-issue version.
 
 ## Design commitments
 

@@ -167,7 +167,7 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 
 ## 想加一套你职业的五件事
 
-体验页六套预设只有我一个人写，覆盖不了多少行业。给你的职业加一套，改一个文件、跑两条命令，不用碰前端——格式和踩坑说明在 [CONTRIBUTING.md](CONTRIBUTING.md)。
+体验页六套预设只有我一个人写，覆盖不了多少行业。给你的职业加一套，改一个文件、跑两条命令，不用碰前端——格式和踩坑说明在 [CONTRIBUTING.md](CONTRIBUTING.md)。不想从零想：[#2](https://github.com/leongaooo/intent-memory/issues/2) 里有一个能直接抄的骨架，[#4](https://github.com/leongaooo/intent-memory/issues/4) 是标好的新手任务。
 
 ## 设计约束
 
