@@ -39,6 +39,8 @@ p+p{margin-top:0}
 ul{margin:0 0 18px;padding-left:22px}
 li{margin-bottom:8px;color:#dcded4}
 code{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#14161c;padding:1px 6px;color:#dfe3d6}
+  pre{background:#14161c;border:1px solid #20222a;padding:12px 14px;margin:14px 0;overflow-x:auto;border-radius:2px}
+  pre code{background:none;padding:0;font-size:13px;line-height:1.55;white-space:pre}
 blockquote{border-left:3px solid var(--lime);padding:10px 0 10px 18px;margin:0 0 18px;color:#dcded4;font-size:15.5px}
 blockquote span{display:block;margin-top:6px;color:var(--mute);font:12.5px/1.7 ui-monospace,monospace}
 .hr{border-top:1px solid var(--line);margin:40px 0}
@@ -86,7 +88,11 @@ a:hover{border-bottom-color:var(--lime)}
   <h2>想自己试</h2>
   <p>体验页在这里，不用装：<a href="./playground.html">playground.html</a>。想直接落到某一套，可以带岗位进去，<a href="./playground.html?job=finance">财务</a>、<a href="./playground.html?job=ops">运营</a>、<a href="./playground.html?job=sales">销售</a>都行。</p>
   <p>选岗位，或者直接输入你的职业。五件事，左边它自己拍板，右边装上后动手前先查一句，开关一拨，差别当场出来。命中与否是真的调 <code>assess</code>，省下的分钟数按任务规模估的，页面写明了。</p>
-  <p>不想装也能验。仓库里带了一个只读的演示库，两条命令就能看见一次真命中：先 <code>git clone</code>，再跑 <code>python3 -X utf8 scripts/intent.py --root examples/demo-store assess --input examples/demo-store/proposal.json</code>，返回里那一条是「接口超时不能超过 8 秒」，<code>similarity</code> 0.267。</p>
+  <p>不想装也能验。仓库里带了一个只读的演示库，两条命令就能看见一次真命中。</p>
+  <pre><code>git clone https://github.com/leongaooo/intent-memory
+cd intent-memory
+python3 -X utf8 scripts/intent.py --root examples/demo-store assess --input examples/demo-store/proposal.json</code></pre>
+  <p>返回里那一条是「接口超时不能超过 8 秒」，<code>similarity</code> 0.267，还带一条例外「离线批处理不受此限制」。三条判断全是我项目里真发生过的，库里写入是关的，跑完不会改任何东西。</p>
   <p>装上之后：<code>git clone</code>，跑一行 <code>init</code>，重启编辑器。要让 agent 自己查，加一个 MCP 配置，<code>examples/claude-code</code> 里有现成的。</p>
   <p>要是你手上有一条「当初为什么这么定」说不清的事，欢迎提 issue 描述它。我最缺的是别人真实场景里的判断，不是 star。</p>
 
