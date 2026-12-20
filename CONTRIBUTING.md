@@ -6,14 +6,16 @@ Last updated: 2026-12-20
 
 ---
 
-## 一、最想收的东西：给你的职业写一套五件事
+## 一、最想收的东西：给你的职业写一套场景
 
-体验页现在六套：程序员、设计师、产品经理、运营、销售、财务。其余职业落到一套通用五件事——能用，但那是别人的活儿。
+体验页现在八套：程序员、测试、设计师、产品经理、运营、销售、财务、法务。其余职业落到一套通用场景——能用，但那是别人的活儿。
+
+其中测试套（PR #8）和法务套（PR #5）是外面的人写的，格式就是在这么磨出来的。
 
 一套场景长这样（写在 `evals/playground_lab.py` 的 `SCENARIOS` 里，照抄任意一套的格式）：
 
 - **3 条判断**：一句话结论、为什么、当时的原话、例外。
-- **5 件事**：3 件会因为没查判断出事，2 件本来就该放它做。
+- **5 件事**：3 件会因为没查判断出事，2 件本来就该放它做。第六件由生成器自动补（`sixth: True`），写一个「只有把例外也记下来才挡得住」的任务，别自己加第六步。
 - 每件事的后果写**过程不写结果**。
 
 最后一条最容易被写错。对比一下：
@@ -24,7 +26,22 @@ Last updated: 2026-12-20
 
 第一句让你知道出过事，第二句让你知道**它漏了哪一步**。第二句才是别人愿意读的。
 
-### 写完之后跑两条命令
+### 还要给第三结局和三张卡
+
+`THIRD[<你的 key>]` 是这套的「照规矩执行反而错」结局，五个字段缺一不可，`action` 和 `short` 漏了生成器会直接抛 `KeyError`，整页退回五步：
+
+```python
+THIRD["qa"] = {
+    "rule_key": "skipped",
+    "action": "按首轮汇总把跳过的用例也算通过",
+    "short": "重跑一遍",
+    "title": "...", "body": "...", "cost": "...",
+}
+```
+
+岗位卡是手写的，数据文件加不出一张卡。要在 `docs/playground.template.html` 的 `#pickrole-role` 里复制一张 `rcard`、改序号和副标题，再把 key 加进两处 `ROLES` 数组（模板里一处、深链脚本里一处）。这一步建议在 PR 里说明，或者直接开 issue 让我来加。
+
+### 写完之后跑三条命令
 
 ```bash
 python -X utf8 evals/playground_lab.py --output docs/playground.html --json docs/playground.data.json
@@ -32,7 +49,7 @@ python -X utf8 evals/verify_scenarios.py docs/playground.data.json
 python -X utf8 -m unittest discover -s evals -p "test_*.py"
 ```
 
-第二条会逐套打印 `decided/misses`，任何一套的命中数不是 3 就直接失败；第三条 61 条测试要全过。两个都过就可以提 PR，不用碰任何 JS 或 CSS——数据进去，页面自己就有了。
+第二条会逐套打印 `decided/misses`，任何一套的命中数不是 3 就直接失败；第三条 61 条测试要全过。三条都过就可以提 PR。
 
 ### 一个必须先说的坑
 
@@ -54,7 +71,7 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py"
 
 | 想做的 | 看哪里 |
 |---|---|
-| 补一套职业场景 | `evals/playground_lab.py` 的 `SCENARIOS`，加完在 `JOB_KEYWORDS` 挂关键词 |
+| 补一套职业场景 | `evals/playground_lab.py` 的 `SCENARIOS` + `THIRD`，加完在 `JOB_KEYWORDS` 挂关键词，再去模板加卡 |
 | 改体验页的文案或排版 | `docs/playground.template.html`，改完必须重跑生成器，别直接改 `docs/playground.html` |
 | 找命中漏报 | 给 `assess` 补用例，放 `evals/test_intent.py` |
 | 拿别的记忆层跑同一个 case | 见 issue #3 的单轴对比，把原始输出贴上来就行 |
@@ -72,6 +89,6 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py"
 
 ## 四、合并之后
 
-第一套被合并进来的职业场景，我会在 README 的贡献者一节署名，并在体验页脚注里标「这套由 XX 提供」。
+被合并进来的职业场景会在 README 里点名，提交里带 `Co-authored-by`，发版说明里也写是谁提的。已经进来的两套：法务（#5）、测试（#8）。
 
 提交前请确认你没有把公司内部资料、客户名单、报价、账号信息带进来——脱敏后再写，或者换个等价的说法。
