@@ -1439,6 +1439,8 @@
 
     <div class="bill" id="bill"></div>
     <p class="closer" id="closer"></p>
+
+    <p class="thirdFail">还有一种失败这五件事没演：规则存对了，也查了，只是当初那半句「离线批处理不算」没进库——它守着 8 秒把夜间任务跑死。<a href="en.html?state=rule">英文页的第三个开关</a>演的就是这一下。</p>
     <p class="replay" id="replay" hidden><button class="btn" id="replayBtn">装上，再看这五件事</button></p>
 
     <div class="install">
@@ -1880,6 +1882,19 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 <style>
 /* v18: 结算页大标题在手机上被 balance 切成「这五件 / 事省了」，让它自然折行 */
 @media (max-width:640px){ #final h2, #verdictLine{ text-wrap:wrap !important; } }
+</style>
+<style>
+/* v19: 五件事演不出第三种失败，给它一行，接英文页第三态 */
+.thirdFail{ margin:26px 0 0; padding-left:14px; border-left:2px solid rgba(200,242,78,.28); font-size:15px; line-height:1.85; color:var(--dim); }
+.thirdFail a{ color:var(--ink); border-bottom:1px solid rgba(200,242,78,.45); text-decoration:none; }
+.thirdFail a:hover{ color:var(--lime); border-bottom-color:var(--lime); }
+@media (max-width:640px){ .thirdFail{ font-size:13.5px; line-height:1.8; margin-top:20px; } }
+</style>
+<style>
+/* v20: 手机上一行命令被截断，宁可折行也别让人以为复制坏了 */
+@media (max-width:640px){
+  .cmdBox code{ white-space:normal !important; overflow-wrap:anywhere; line-height:1.65; }
+}
 </style>
 </body>
 </html>
