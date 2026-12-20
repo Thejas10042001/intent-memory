@@ -634,7 +634,9 @@ def safe_path(root: Path, path: Path) -> Path:
                 & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
             ):
                 raise ValueError(f"Linked path is not allowed: {current}")
-    path.resolve().relative_to(root)
+    # macOS 的 /var 是指向 /private/var 的符号链接：根与目标都解析后再比，
+    # 否则临时目录里建的库一律被判成「越界」。
+    path.resolve().relative_to(root.resolve())
     return path
 
 
