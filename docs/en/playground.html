@@ -21,8 +21,13 @@
     font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
   a{color:inherit}
   .wrap{max-width:940px;margin:0 auto;padding:22px 20px 80px}
-  header.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  header.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
     padding-bottom:16px;border-bottom:1px solid var(--line)}
+  header.bar nav{display:flex;gap:18px;font-size:14px}
+  @media(max-width:520px){
+    header.bar{gap:10px;padding-bottom:14px}
+    header.bar nav{gap:14px;font-size:13px}
+  }
   .mark{display:flex;align-items:center;gap:9px;font-weight:600;letter-spacing:-.01em}
   .mark i{width:12px;height:12px;background:var(--lime);display:inline-block;border-radius:2px}
   .mark span.tag{font:400 13px/1 var(--mono);color:var(--dim);letter-spacing:.04em}
@@ -34,6 +39,13 @@
   .sub{color:var(--dim);margin:0 0 26px;max-width:62ch}
   .kicker{font:400 12px/1 var(--mono);color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
 
+  .try{margin:26px 0 0;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel)}
+  .try p{margin:0 0 10px;color:var(--dim);font-size:14px}
+  .try .cmd{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;
+    font:500 15px/1.4 var(--mono);color:var(--lime)}
+  .try .cmd:hover{color:#dcff8e}
+  .try .cmd.done{color:var(--dim)}
+  .try .cmd.done::after{content:" · copied";font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
   .meter{display:flex;align-items:center;gap:12px;margin:18px 0 6px;flex-wrap:wrap}
   .pips{display:flex;gap:5px}
   .pips b{width:26px;height:4px;background:var(--line);display:block;border-radius:2px}
@@ -93,7 +105,7 @@
   .inst p{margin:0;color:var(--dim);font-size:14px}
   .inst p code{display:inline;margin:0;font-family:var(--mono);font-size:13px;color:#c3c6bf}
   .inst .cmd{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;
-    font:500 15px/1.4 var(--mono);color:var(--lime);margin:0 0 8px;word-break:break-all}
+    font:500 15px/1.4 var(--mono);color:var(--lime);margin:0 0 8px}
   .inst .cmd:hover{color:#dcff8e}
   .inst .cmd.done{color:var(--dim)}
   .inst .cmd.done::after{content:" · copied";font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
@@ -120,6 +132,11 @@
   <p class="kicker" style="margin-top:30px">One release-QA afternoon, six tasks</p>
   <h1>Same six tasks. Two endings.</h1>
   <p class="sub">This is the job of verifying a regression report before a release. Left column: an agent with no memory of what your team already decided. Right column: the same agent, with the store in front of it. Click through and watch the clock.</p>
+
+  <div class="try">
+    <p>You can run the same check while you read. One line, Python 3.10+, nothing stays installed:</p>
+    <button class="cmd" data-cmd="pipx run --spec intent-memory intent demo">pipx run --spec intent-memory intent demo</button>
+  </div>
 
   <div class="meter">
     <div class="pips" id="pips"></div>

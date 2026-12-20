@@ -25,6 +25,7 @@ intent-memory stores the decision **with** its reason, scope, exceptions and the
 No service, no database, no embeddings, no API calls, no model calls. Python standard library, no dependencies.
 
 ```bash
+pipx run --spec intent-memory intent demo   # nothing installed, leaves nothing behind
 pipx install intent-memory
 intent demo   # three shipped judgments, one hit, and the exception it keeps
 intent init   # your own store, empty on purpose
