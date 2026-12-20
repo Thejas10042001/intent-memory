@@ -269,6 +269,34 @@
 </section>
 
 <section>
+  <h2 lang="zh">改主意之后，那条判断去哪了</h2>
+  <p class="sub">
+    撤回不是删除。它离开检索，留下痕迹：谁在什么时候记下、为什么记下、谁把它关掉、用户当时的原话。
+    下面三段是一次真跑，仓库里的存储、同一条写入路径，输出只删了没变的字段。
+  </p>
+<pre><span class="c"># 记下的时候（memory_learn）</span>
+intent brief --query "接口 超时"
+{"rules":[{"kind":"preference","statement":"接口超时不能超过 8 秒",
+  "conditions":["对外接口"],"exclusions":["导出和批量任务"]}]}
+
+<span class="c"># 用户改主意（memory_withdraw，target 是上面那条的 id）</span>
+{"operation":"withdraw","target":"e-c6ac1b1e-...","reason":"改成异步重试，超时不再在这条链路上判断",
+ "source":{"quote":"超时那套规则废了，改成异步重试。"}}
+
+<span class="c"># 同一条查询，同一个存储</span>
+intent brief --query "接口 超时"
+{"rules":[]}
+
+intent show --id e-c6ac1b1e-...
+{"statement":"接口超时不能超过 8 秒","status":"withdrawn","closed_by_event":"e-ab41f7b0-...",
+ "source":{"quote":"这个接口不许超过八秒。"}}</pre>
+  <p class="note">
+    没有删除命令，是故意的：删掉的判断没法解释自己为什么消失，模型下次只会看到空白。
+    撤回留下的是「用户改主意了，原话是这句」，下一次任务读到的东西比空白有用。
+  </p>
+</section>
+
+<section>
   <h2>What was actually run</h2>
   <p class="sub">
     The simulation lab builds synthetic projects in a temp directory, exercises the real CLI and
