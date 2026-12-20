@@ -1,12 +1,12 @@
 {
   "mode": "public",
   "version": {
-    "skill_version": "0.6.8",
+    "skill_version": "0.6.9",
     "data_schema_version": 1
   },
   "data_revision": null,
   "files": {
-    "intent-memory/README.md": "802e05e3095dd06e66fe4f578e10fecd0c0cdc8a67febc8ca927ed75e6c1c421",
+    "intent-memory/README.md": "4e1056aebeeb3eb9219e8740297cae955649e67c5ae53dc15d7598f4903f7947",
     "intent-memory/SKILL.md": "8c40901919fe8554a4a5456b59af4f806bf4bf223f5825b03614097258d529be",
     "intent-memory/evals/evals.json": "7c3fa6430ad879a510a20ec0faa36ca6948d060328a4192c5ce428ce563f975b",
     "intent-memory/evals/independent_lab.py": "5714736c496a0eb9744ea18f18ed603c00c5ac6f8d9bf34f337b2aaec018b8db",
@@ -14,7 +14,7 @@
     "intent-memory/evals/simulation_lab.py": "a848310b9fa1469508f409e6e93a8239f0f8ba38d16c3915706826a0846174d2",
     "intent-memory/evals/test_capabilities.py": "2303b25402f57d43dc60238538cd77f076d4cd6eb90db2fa6a580b6163679d78",
     "intent-memory/evals/test_intent.py": "9170c8a3c488a74e585d412208ea58232ed21cb9037f0d7f37719b15833d8842",
-    "intent-memory/version.json": "407dcaf62d5c78e02e0240021c03cd0a0de1d6f3408a2fc7267019438754b012",
+    "intent-memory/version.json": "0702db07fbf5831eb935ad5802af2a49826fa72f7ddf49c954ccc347d14b49a1",
     "intent-memory/references/capabilities.md": "757ea2413ea2fe25459d729cd331adee915c7937d9c561b087d48da9d7a6de50",
     "intent-memory/references/collaboration.md": "3cc36837d5ea01475bcbe8c3115295cda6ab0e78920d3a5c0797b6f778798786",
     "intent-memory/references/decision-policy.md": "f7ac730e6e038d4cf3f99e81ce2b4cbcbdd37044502636788021cc21de92ea07",
@@ -36,6 +36,6 @@
     "intent-memory/templates/outcome.json": "f9b10bd7121a02af48d1240d0473407adbeeae1ec34b7b85c45ff249b2a625d4",
     "intent-memory/scripts/capabilities.py": "6ba326d76e3cb2513dab82fb1934b5fa216f8f248aea46a69a4f53fc2daeb987",
     "intent-memory/scripts/intent.py": "bbec017b995b78de6dcf0c072a7e4ba7f547dde15b7178a985b8c4c1d2de45c7",
-    "intent-memory/scripts/mcp_server.py": "af94399697d000df05017a6e867490fbec0bab42dc19a9c52402bf6a982bc1fb"
+    "intent-memory/scripts/mcp_server.py": "f59fac27c69836be09772b7cf70d95281c51961e3ced44194a3d98314f48be2c"
   }
 }

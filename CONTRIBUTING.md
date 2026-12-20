@@ -12,6 +12,18 @@ Last updated: 2026-12-20
 
 其中测试套（PR #8）和法务套（PR #5）是外面的人写的，格式就是在这么磨出来的。
 
+先起个骨架，省得对着格式猜：
+
+```bash
+python -X utf8 evals/new_preset.py --key nurse --role 护士 --sub 排班
+```
+
+它打印三段能直接粘进 `evals/playground_lab.py` 的代码（场景、第三结局、关键词），带 TODO 占位。写完填好，跑一条自检，它会跑真实 `assess` 逐件告诉你哪一件没命中：
+
+```bash
+python -X utf8 evals/new_preset.py --check nurse
+```
+
 一套场景长这样（写在 `evals/playground_lab.py` 的 `SCENARIOS` 里，照抄任意一套的格式）：
 
 - **3 条判断**：一句话结论、为什么、当时的原话、例外。
@@ -49,7 +61,7 @@ python -X utf8 evals/verify_scenarios.py docs/playground.data.json
 python -X utf8 -m unittest discover -s evals -p "test_*.py"
 ```
 
-第二条会逐套打印 `decided/misses`，任何一套的命中数不是 3 就直接失败；第三条 61 条测试要全过。三条都过就可以提 PR。
+第二条会逐套打印 `decided/misses`，任何一套的命中数不是 3 就直接失败；第三条 64 条测试要全过。三条都过就可以提 PR。
 
 ### 一个必须先说的坑
 

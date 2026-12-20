@@ -34,7 +34,7 @@ Want the agent to ask on its own? One config file adds a read-only MCP server: [
 
 ![Flipping the demo through without / with / rule only](./docs/three-states.gif)
 
-**Every number here is reproducible.** [The project page](https://leongaooo.github.io/intent-memory/) shows what one stored judgment actually looks like and the moment it pays off; the [evidence page](https://leongaooo.github.io/intent-memory/evidence.html) has the 20 contract checks × 5 seeds, 61 unit tests, and a `claims` block in the report that states what this project does *not* support.
+**Every number here is reproducible.** [The project page](https://leongaooo.github.io/intent-memory/) shows what one stored judgment actually looks like and the moment it pays off; the [evidence page](https://leongaooo.github.io/intent-memory/evidence.html) has the 20 contract checks × 5 seeds, 64 unit tests, and a `claims` block in the report that states what this project does *not* support.
 
 **Want the why first?** [The essay](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.en.html): the day a page size got reverted to 20, and three things I wrote wrong before this page made sense. [中文版](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html). [Also on dev.to](https://dev.to/leongaooo/it-isnt-short-on-brains-its-short-on-memory-4a20) if you'd rather read it there with the canonical back to the page. The third state has its own short piece: [when following the rule is the mistake](https://dev.to/leongaooo/the-third-ending-when-following-the-rule-is-the-mistake-3d26).
 
@@ -47,7 +47,20 @@ python3 -X utf8 scripts/intent.py --root examples/demo-store assess --input exam
 
 The reply names one stored line — `接口超时不能超过 8 秒` — at `similarity: 0.267`, with the offline-batch exclusion attached. That is the same `assess` call the playground makes; the store in `examples/demo-store/` is three synthetic judgments and ships read-only.
 
-**Or just play it.** [The English demo](https://leongaooo.github.io/intent-memory/en.html) runs six coding tasks with three toggles — without, with, and with the rule but not the exception — 60 seconds, nothing to install. [The full playground](https://leongaooo.github.io/intent-memory/playground.html) (Chinese) runs the same six everyday tasks and puts both outcomes side by side. Pick a job first — developer, designer, product manager, operations, sales, finance, or legal — then flip the switch: left is the model deciding alone, right is the same task after looking up what was decided. The difference appears on the spot, no second run needed. The tasks are ordinary work for that job (bump a timeout, quiet the logs, change a page size, upgrade a dependency, delete a branch; a brand-colour swap, a type-size cut, an autoplay carousel; a signup cut, an export giveaway, a price cut; a headline number with no source, four pushes in one group in a day, a repost with no credit; knock 15% off, promise a ship date off the cuff, drop a competitor deck in the customer group; an invoice with no contract, a changed bank account, a cross-year invoice; a liability cap, a seal before the legal sign-off, the governing law in a contract). Type your own job title: if a preset matches, you get it; otherwise you get the generic six with your title kept on screen, and the summary says so instead of pretending it was written for you. At the end you see how many minutes the switch saved and which lookups actually stopped rework; below that sits the third ending for your own job — the rule that got written into a rules file without its exception, the `candidates: []` it comes back with, and what that particular miss cost that team. Hit/miss comes from a real `assess` call on a store the lab builds; the saved minutes are an estimate by task size, and the page says so.
+**Or just play it.** [The English demo](https://leongaooo.github.io/intent-memory/en.html) runs six coding tasks with three toggles — without, with, and with the rule but not the exception — 60 seconds, nothing to install.
+
+[The full playground](https://leongaooo.github.io/intent-memory/playground.html) (Chinese) does the same for eight jobs: developer, testing, designer, product manager, operations, sales, finance, legal. Pick one, then flip the switch — left is the model deciding alone, right is the same task after looking up what was decided. The gap shows on the spot, no second run.
+
+The tasks are ordinary work for that job: bump a timeout, quiet the logs, change a page size, upgrade a dependency, delete a branch; count a skipped test as a pass, treat a Windows VM as the real machine; swap a brand colour, cut a type size; cap liability, seal before the legal sign-off. Type your own job title: if a preset matches you get it, otherwise the generic six with your title kept on screen, and the summary says so instead of pretending.
+
+At the end you see the minutes the switch saved, which lookups stopped rework, and the third ending for your job — the rule written into a rules file without its exception, the `candidates: []` it comes back with, and what that miss cost. Hit or miss is a real `assess` call on a store the lab builds; the saved minutes are an estimate by task size, and the page says so.
+
+**Adding your own job takes one file.** Two of the eight presets came from other people (testing and legal, both merged with their names on the commit). Start from the skeleton, fill it in, run the check — it runs a real `assess` per task and names the ones that miss:
+
+```bash
+python -X utf8 evals/new_preset.py --key nurse --role 护士 --sub 排班
+python -X utf8 evals/new_preset.py --check nurse
+```
 
 **Against Mem0, Zep and Cognee, on one axis only.** Those projects answer "which memory is relevant?" — retrieval over facts and preferences, at scale, often with a graph or a service behind it. This one answers a narrower question: "does the thing we decided still apply here, and what did we replace it with?" It does not compete on recall. If you want a benchmark number, run ours and theirs on the same corpus; we will lose most of them, because we store a few hundred judgments, not millions of facts.
 
@@ -192,7 +205,7 @@ Run them yourself:
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-61 tests, no network, no model calls.
+64 tests, no network, no model calls.
 
 ## Add six tasks from your job
 
