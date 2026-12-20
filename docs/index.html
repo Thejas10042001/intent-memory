@@ -512,6 +512,9 @@
       border:1px solid #33384a; border-radius:8px; color:var(--ink);
       font-size:14px; padding:11px 16px; }
   }
+.install{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:12px/1.6 var(--mono);color:var(--mute)}
+.install code{background:rgba(255,255,255,.04);border:1px solid var(--line);padding:7px 10px;border-radius:8px;color:#cfd6e2;overflow-wrap:anywhere;font-size:11.5px}
+.install span{font-size:12px}
 </style>
 </head>
 <body>
@@ -531,6 +534,11 @@
   <div class="cta">
     <a class="btn primary" href="./playground.html">走六个真实任务，看三种结局 →</a>
     <a class="btn ghost" href="#run">或者，60 秒把数字跑一遍</a>
+  </div>
+  <div class="install">
+    <code>pipx install …/v0.6.10/intent_memory-0.6.10-py3-none-any.whl</code>
+    <span>装完 <b>intent demo</b>，三条自带判断跑一次真命中，连例外一起给。</span>
+    <a href="https://github.com/leongaooo/intent-memory/releases/tag/v0.6.10">完整一行 →</a>
   </div>
   <div class="meta">
     <span><i>零依赖</i> Python stdlib</span>
