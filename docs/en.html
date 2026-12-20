@@ -150,6 +150,7 @@
     </div>
     <p class="fine">It lands in <code>~/.claude/skills/intent-memory</code>; restart the editor and the agent checks what you already decided before it acts. Writes are off by default — flip <code>data/authorization.json</code> when you want it to store something (<code>init</code> reminds you). Other tools: clone anywhere and run <code>python3 -X utf8 scripts/intent.py init</code>.</p>
     <p class="fine">On Cursor it takes two pieces: the same read-only server plus one project rule at <code>.cursor/rules/</code> that tells the model when to call it — <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">examples/cursor</a>. Tools that sit in the list unused are the failure this page is about.</p>
+    <p class="fine">Want the data side only, no editor wiring? Grab the <a href="https://github.com/leongaooo/intent-memory/releases/tag/v0.6.10">v0.6.10 wheel</a>, <code>pipx install</code> it, then <code>intent demo</code> — three shipped judgments, one hit, the exception attached.</p>
     <p class="fine">MIT · Python standard library only · no service, no database, no vector store. Read-only MCP for the agent.</p>
         <div class="cta">
       <a href="playground.html">Full demo, eight roles (in Chinese)</a>
