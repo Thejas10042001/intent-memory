@@ -105,7 +105,7 @@ When something is left out, `brief` says why and never silently shortens: `trunc
 git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/skills/intent-memory
 ```
 
-Restart the editor, correct it once on a real task, and it starts asking before it acts. The skill runs `~/.claude/skills/intent-memory/scripts/intent.py`; nothing is installed globally and nothing leaves the machine.
+Restart the editor, correct it once on a real task, and it starts asking before it acts. The skill runs `~/.claude/skills/intent-memory/scripts/intent.py`; nothing is installed globally and nothing leaves the machine. If https to GitHub gets reset on your network, the same line works over SSH: `git clone --depth 1 git@github.com:leongaooo/intent-memory.git ~/.claude/skills/intent-memory`.
 
 ## Use it from your agent (MCP, read-only)
 

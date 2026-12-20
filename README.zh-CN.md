@@ -99,7 +99,7 @@ python -X utf8 scripts/intent.py brief --project demo-product --query "审批 �
 git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/skills/intent-memory
 ```
 
-重启编辑器，在真实任务上纠一次，往后它动手前会先问。skill 跑的是 `~/.claude/skills/intent-memory/scripts/intent.py`，不往全局装东西，数据不出本机。
+重启编辑器，在真实任务上纠一次，往后它动手前会先问。skill 跑的是 `~/.claude/skills/intent-memory/scripts/intent.py`，不往全局装东西，数据不出本机。如果网络把 https 掐了，同一条命令换 SSH 也能装：`git clone --depth 1 git@github.com:leongaooo/intent-memory.git ~/.claude/skills/intent-memory`。
 
 ## 接到智能体里（MCP，只读）
 
