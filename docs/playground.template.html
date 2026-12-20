@@ -1424,7 +1424,7 @@
             </div>
           </div>
 
-          <div class="orow"><button class="btn primary" id="next">下一个任务</button><span class="keyhint" id="nextHint">按空格继续</span></div>
+          <div class="orow"><button class="btn primary" id="next">下一个任务</button><span class="keyhint" id="nextHint">按空格继续</span><button class="linkbtn skip" id="skipTo">直接看结论 →</button></div>
         </div>
       </div>
     </div>
@@ -1700,6 +1700,16 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     finish();
   }
 
+  // 六件走完才给的账单，也可以跳过过程直接拿：把每一步都按「装了」算，再走同一条 finish()。
+  function skipToEnd() {
+    swOn = true;
+    $('sw').classList.add('on');
+    if ($('swIn')) $('swIn').checked = true;
+    steps.forEach(function (s) { s._open = true; });
+    i = steps.length - 1;
+    finish();
+  }
+
   function flip(on) {
     swOn = on;
     if (!on) ruleOn = false;
@@ -1922,6 +1932,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     setTimeout(() => { startGame(); setRule(true); render(); }, 220);
   })();
   $('next').addEventListener('click', next);
+  if ($('skipTo')) $('skipTo').addEventListener('click', skipToEnd);
   nextHintInit();
   function nextHintInit() {
     const h = $('nextHint');
@@ -2105,6 +2116,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   .strip .cell span:last-child{ font-size:9.5px; }
   .thirdL .linkbtn{ font-size:13px; display:inline-block; margin-top:6px; }
 }
+.linkbtn.skip{ margin:0 0 0 16px; }
 </style>
 </body>
 </html>
