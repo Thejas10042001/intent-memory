@@ -1,0 +1,10 @@
+.git
+.github
+dist
+build
+*.egg-info
+docs
+evals
+examples
+shots
+node_modules
