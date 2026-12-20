@@ -28,7 +28,7 @@ python -X utf8 scripts/intent.py brief --project demo-product   # what already a
 
 Want the agent to ask on its own? One config file adds a read-only MCP server: [`examples/claude-code/`](examples/claude-code/). Writes still go through the CLI, and only with an authorization file — that is the point, not an inconvenience.
 
-**The demo has three states.** Without it, with it, and [with the rule but not the exception](https://leongaooo.github.io/intent-memory/en.html) — in the third, a nightly batch job gets capped at eight seconds, because "timeouts stay under eight" was stored without the half of the sentence that let batches off.
+**The demo has three states.** Without it, with it, and [with the rule but not the exception](https://leongaooo.github.io/intent-memory/en.html?state=rule) — in the third, a nightly batch job gets capped at eight seconds, because "timeouts stay under eight" was stored without the half of the sentence that let batches off.
 
 ![Flipping the demo through without / with / rule only](./docs/three-states.gif)
 

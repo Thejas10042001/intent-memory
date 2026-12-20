@@ -265,15 +265,22 @@ function render() {
 }
 
 for (const k of Object.keys(BTN)) {
-  document.getElementById(BTN[k]).addEventListener('click', () => { state.mode = k; render(); });
+  document.getElementById(BTN[k]).addEventListener('click', () => {
+    state.mode = k;
+    render();
+    history.replaceState(null, '', k === 'off' ? location.pathname : '?state=' + k);
+  });
 }
+
+const wanted = new URLSearchParams(location.search).get('state');
+if (wanted && wanted in BTN) { state.mode = wanted; }
+render();
 document.getElementById('copy').addEventListener('click', async (e) => {
   const cmd = 'git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/skills/intent-memory';
   try { await navigator.clipboard.writeText(cmd); e.target.textContent = 'Copied'; }
   catch { e.target.textContent = 'Select it'; }
   setTimeout(() => { e.target.textContent = 'Copy'; }, 1800);
 });
-render();
 </script>
 </body>
 </html>
