@@ -340,7 +340,9 @@ function paint(){
   $("ask").disabled = false;
   $("ask").textContent = "Ask the store first";
   $("ask").style.display = "";
+  $("ask").disabled = false;
   $("next").disabled = true;
+  $("next").classList.remove("primary");
   $("next").textContent = i === steps.length - 1 ? "See the bill" : "Next task";
   revealed = false;
   [...$("rail").children].forEach((el, k) => {
@@ -363,9 +365,9 @@ function reveal(){
     total = steps.slice(0, i + 1).filter(x => x.verdict === "caught").reduce((a, b) => a + b.min, 0);
     $("clock").textContent = total + " min of re-work saved so far";
   }
-  $("ask").disabled = true;
-  $("ask").textContent = s.verdict === "clear" ? "Nothing on file" : "Answered";
+  $("ask").style.display = "none";
   $("next").disabled = false;
+  $("next").classList.add("primary");
 }
 
 function next(){
