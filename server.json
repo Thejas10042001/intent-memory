@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.leongaooo/intent-memory",
   "title": "Intent Memory",
-  "description": "Agent memory that keeps the judgment: the reason, the scope, the exception that stops it applying.",
-  "version": "0.6.15",
+  "description": "Agent memory: decisions with reason, scope and exceptions. Three read tools, one gated write tool.",
+  "version": "0.6.16",
   "websiteUrl": "https://leongaooo.github.io/intent-memory/",
   "repository": {
     "url": "https://github.com/leongaooo/intent-memory",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "intent-memory",
-      "version": "0.6.15",
+      "version": "0.6.16",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

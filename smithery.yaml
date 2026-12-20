@@ -1,5 +1,5 @@
 # Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
-# intent-memory ships a read-only MCP server (3 tools). No API keys are needed;
+# intent-memory ships an MCP server: three read tools and one gated write tool. No API keys are needed;
 # the only config is where your store lives, and even that defaults to ~/.intent-memory.
 startCommand:
   type: stdio

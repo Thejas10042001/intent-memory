@@ -696,7 +696,10 @@ def load_state(root: Path) -> dict:
 def authorize(root: Path) -> None:
     authorization = read_json(safe_path(root, root / "data/authorization.json"))
     if authorization.get("enabled") is not True:
-        raise ValueError("Learning disabled; obtain this user's explicit authorization")
+        raise ValueError(
+            "Learning disabled; ask the user, then set enabled/source/quote in "
+            "data/authorization.json"
+        )
     require_text(authorization.get("source"), "authorization.source")
     require_text(authorization.get("quote"), "authorization.quote")
 

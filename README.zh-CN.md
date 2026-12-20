@@ -32,11 +32,11 @@ intent init   # 自己的库，空着是有意的
 
 数据默认落在 `~/.intent-memory`，换地方就设 `INTENT_HOME`。不想装也行，clone 下来跑同样两句：`git clone … && python -X utf8 scripts/intent.py init`。
 
-想让智能体自己来问？一个配置文件就能挂上只读的 MCP 服务：[`examples/claude-code/`](examples/claude-code/)。写入仍然只走 CLI，而且必须先有授权文件——这是设计，不是不便。
+想让智能体自己来问？一个配置文件就能挂上 MCP 服务：三个读取工具，外加一个写入工具，写入在授权文件打开之前一律拒绝。接入步骤：[`examples/claude-code/`](examples/claude-code/)。写入必须先有授权文件——这是设计，不是不便。
 
 收录在 [Glama](https://glama.ai/mcp/servers/leongaooo/intent-memory)：三个工具、声明式 schema、质量评分，装之前就能看。
 
-**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、67 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
+**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、72 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
 
 **想知道为什么，读长文。** [它不缺聪明，缺的是记性](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html)：分页被改回 20 的那次，和我自己写错的三条后果句。
 
@@ -135,9 +135,9 @@ git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/ski
 
 重启编辑器，在真实任务上纠一次，往后它动手前会先问。skill 跑的是 `~/.claude/skills/intent-memory/scripts/intent.py`，不往全局装东西，数据不出本机。如果网络把 https 掐了，同一条命令换 SSH 也能装：`git clone --depth 1 git@github.com:leongaooo/intent-memory.git ~/.claude/skills/intent-memory`。
 
-## 接到智能体里（MCP，只读）
+## 接到智能体里（MCP）
 
-检索那一半已按 MCP 暴露，任何客户端都能在做之前先问一句：
+库已按 MCP 暴露，任何客户端都能在做之前先问一句，纠正完当场把这条记进去：
 
 装好的包，不用 clone：
 
@@ -153,7 +153,9 @@ claude mcp add intent-memory -- python -X utf8 /绝对路径/intent-memory/scrip
 
 官方注册表里叫 `io.github.leongaooo/intent-memory`，读 `registry.modelcontextprotocol.io` 的客户端不用再贴路径。
 
-三个工具：`memory_brief`、`memory_show`、`memory_check`。服务**只读**——写入仍走 CLI，且必须显式授权；挂载它不会偷偷改你的库。
+三个读取工具：`memory_brief`、`memory_show`、`memory_check`；一个写入工具：`memory_learn`，记的是用户原话、原因，以及让它不外溢的例外。
+
+`memory_learn` 走的是和 CLI 同一条受控写入路径：`data/authorization.json` 里 `enabled` 为 true 且有 `source`、`quote` 之前，一律拒绝。挂到没授权过的库上，改不动任何东西。
 
 Claude Code 的完整走法（含一条真实判断的种子和会话里会发生什么）在 [`examples/claude-code/`](examples/claude-code/)。Cursor 没有 skills 目录，要两件东西：同一个服务，加一条项目规则告诉模型什么时候该调它——[`examples/cursor/`](examples/cursor/)。工具挂在那儿没人调，正是这个项目要说的那种失败。
 
@@ -209,7 +211,7 @@ Claude Code 的完整走法（含一条真实判断的种子和会话里会发�
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-67 个测试，不联网，不调模型。
+72 个测试，不联网，不调模型。
 
 ## 想加一套你职业的六件事
 

@@ -1,6 +1,6 @@
-# Wire intent-memory into Claude Code (read-only)
+# Wire intent-memory into Claude Code
 
-The MCP server exposes three read tools — `memory_brief`, `memory_show`, `memory_check`. It cannot write. That is deliberate: an agent that can silently rewrite *"what counts as done"* is not auditable.
+The MCP server exposes three read tools — `memory_brief`, `memory_show`, `memory_check` — and one write tool, `memory_learn`. The write tool goes through the same gate as the CLI, so an agent cannot silently rewrite *"what counts as done"*: it records, with the user's quoted words, and only where writes were authorized.
 
 ## 1. Put a store next to your repo
 
@@ -37,7 +37,7 @@ Either copy `.mcp.json` from this folder to your project root and fix the absolu
 claude mcp add intent-memory -- python -X utf8 /absolute/path/to/intent-memory/scripts/mcp_server.py
 ```
 
-Check it: `claude` → `/mcp` should list `intent-memory` with three tools.
+Check it: `claude` → `/mcp` should list `intent-memory` with four tools.
 
 ## 5. Seed one real judgment
 
@@ -72,10 +72,11 @@ python -X utf8 scripts/intent.py brief --project your-project --query "发布 �
 |---|---|
 | "开始做发布流程" | the agent may call `memory_brief` and get the statement, conditions and exceptions — not the reason |
 | "为什么不能手动传包" | it calls `memory_show` and gets the reason plus the original quote |
+| "就这样，别再问第二次" | it may call `memory_learn` with the sentence you just said, and the next task sees it |
 | The store is empty | `brief` returns `deferred_count: 0`, and that is *not* the same as "nothing was ever decided" |
 
 ## What not to expect
 
 - No semantic search. Query with the words that actually appear in the judgment; paraphrase recall is weak by design (see the README's honest-limits section).
 - No automatic capture from your chat. You write the judgment, deliberately. If that feels heavy, that is real signal — the README asks about exactly that trade-off in "Two questions I have not settled".
-- No write tool over MCP. If you want the agent to record judgments, run `learn` in a shell step you can see.
+- No unattended capture. `memory_learn` still needs the user's own sentence as `quote`, and it stays refused until step 2 is done. What it removes is the shell step, not the decision.

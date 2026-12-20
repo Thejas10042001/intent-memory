@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Read-only MCP server for intent-memory.
+"""MCP server for intent-memory.
 
-Exposes the retrieval half of the skill over the Model Context Protocol so any
+Exposes the skill over the Model Context Protocol: three read tools so any
 MCP-capable client can ask "what have we already decided about this?" before it
-starts work. Writes stay on the CLI, behind explicit authorization.
+starts work, and one write tool so the correction the user just made can be
+recorded where the next task will find it. The write path is the same guarded
+CLI path: it stays refused until data/authorization.json enables it.
 
 Usage:
     claude mcp add intent-memory -- python -X utf8 <path>/scripts/mcp_server.py
@@ -16,10 +18,11 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 SERVER_NAME = "intent-memory"
-SERVER_VERSION = "0.6.15"
+SERVER_VERSION = "0.6.16"
 PROTOCOL_VERSION = "2025-06-18"
 
 TOOLS = [
@@ -77,6 +80,64 @@ TOOLS = [
         "description": "Verify store consistency: schema, inbox, index freshness.",
         "inputSchema": {"type": "object", "properties": {}},
     },
+    {
+        "name": "memory_learn",
+        "description": (
+            "Record one judgment and apply it, so a later task sees it. Use this "
+            "right after the user corrects you or states a rule, not for facts "
+            "you inferred. quote must be the user's own words, unchanged. "
+            "Refused until the store's authorization file enables writes."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "statement": {
+                    "type": "string",
+                    "description": "The rule in one sentence, e.g. '接口超时不能超过 8 秒'.",
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "Why it holds, in the user's terms. Not a restatement.",
+                },
+                "quote": {
+                    "type": "string",
+                    "description": "The user's sentence that produced this judgment.",
+                },
+                "conditions": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Where it applies. At least one entry.",
+                },
+                "exclusions": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Where it does not apply. At least one entry; the half that keeps it from overreaching.",
+                },
+                "project": {
+                    "type": "string",
+                    "description": "Registered project id. Omit for a global preference.",
+                },
+                "kind": {
+                    "type": "string",
+                    "enum": ["preference", "project-decision", "goal-change"],
+                    "description": "Defaults to project-decision with a project, preference without.",
+                },
+                "reference": {
+                    "type": "string",
+                    "description": "Where the quote came from, e.g. 'Claude Code session 2026-12-20'.",
+                },
+                "supersedes": {
+                    "type": "string",
+                    "description": "Event id of the rule this replaces.",
+                },
+                "expected_revision": {
+                    "type": "integer",
+                    "description": "Omit to use the current revision; pass it when you read the store earlier.",
+                },
+            },
+            "required": ["statement", "reason", "quote"],
+        },
+    },
 ]
 
 
@@ -93,11 +154,15 @@ def _default_root() -> Path:
 
 def run_cli(root: Path, argv: list[str]) -> dict:
     """Call the skill CLI and return its parsed JSON result."""
+    beside = Path(__file__).resolve().with_name("intent.py")
     script = root / "scripts" / "intent.py"
     if script.exists():
         cmd = [sys.executable, "-X", "utf8", str(script), "--root", str(root)]
+    elif beside.exists():
+        # pip 安装且数据目录在别处：脚本就在包内，root 指到用户目录
+        cmd = [sys.executable, "-X", "utf8", str(beside), "--root", str(root)]
     else:
-        # pip 安装：没有仓库目录，用模块入口，root 由环境变量指过去
+        # 只剩模块导入这一条路
         cmd = [sys.executable, "-X", "utf8", "-m", "intent_memory.intent", "--root", str(root)]
     cmd.extend(argv)
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
@@ -133,7 +198,65 @@ def handle_call(root: Path, name: str, args: dict) -> str:
     if name == "memory_check":
         return json.dumps(run_cli(root, ["check"]), ensure_ascii=False)
 
+    if name == "memory_learn":
+        return json.dumps(learn_call(root, args), ensure_ascii=False)
+
     raise KeyError(name)
+
+
+def current_revision(root: Path) -> int:
+    path = root / "data" / "state.json"
+    if not path.exists():
+        raise ValueError("Store is not initialized; run `intent init` first")
+    return json.loads(path.read_text(encoding="utf-8-sig"))["revision"]
+
+
+def learn_call(root: Path, args: dict) -> dict:
+    """把一次 learn 的参数写成临时事件文件，再交给 CLI 的同一条写入路径。"""
+    statement = str(args.get("statement") or "").strip()
+    reason = str(args.get("reason") or "").strip()
+    quote = str(args.get("quote") or "").strip()
+    if not (statement and reason and quote):
+        raise ValueError("memory_learn needs statement, reason and quote")
+    project = args.get("project")
+    event = {
+        "kind": args.get("kind") or ("project-decision" if project else "preference"),
+        "operation": "upsert",
+        "scope": "project" if project else "global",
+        "statement": statement,
+        "reason": reason,
+        "conditions": [str(x) for x in (args.get("conditions") or ["用户明说过的场景"])],
+        "exclusions": [str(x) for x in (args.get("exclusions") or ["用户没有说明的例外"])],
+        "source": {
+            "type": "explicit_user",
+            "reference": str(args.get("reference") or "MCP client"),
+            "quote": quote,
+        },
+        "status": "active",
+        "supersedes": args.get("supersedes"),
+        "target": None,
+    }
+    if project:
+        event["project_id"] = str(project)
+    revision = args.get("expected_revision")
+    if revision is None:
+        revision = current_revision(root)
+    handle = tempfile.NamedTemporaryFile(
+        "w", suffix=".json", prefix="intent-learn-", delete=False, encoding="utf-8"
+    )
+    try:
+        json.dump(event, handle, ensure_ascii=False)
+        handle.close()
+        return run_cli(
+            root, ["learn", "--input", handle.name, "--expected-revision", str(int(revision))]
+        )
+    finally:
+        if not handle.closed:
+            handle.close()
+        try:
+            os.unlink(handle.name)
+        except OSError:
+            pass
 
 
 def reply(message_id, result=None, error=None) -> dict:

@@ -1,6 +1,6 @@
-# Wire intent-memory into Cursor (read-only)
+# Wire intent-memory into Cursor
 
-Cursor has no skills directory, so it takes two pieces: the same read-only MCP server, and one project rule that tells the model when to call it. Without the rule, the tools are available and never used.
+Cursor has no skills directory, so it takes two pieces: the same MCP server, and one project rule that tells the model when to call it. Without the rule, the tools are available and never used.
 
 ## 1. Put a store somewhere stable
 

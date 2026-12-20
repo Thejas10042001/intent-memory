@@ -32,7 +32,7 @@ intent init   # your own store, empty on purpose
 
 Data lives in `~/.intent-memory`; set `INTENT_HOME` to put it elsewhere. Prefer not to install anything? Same two commands from a checkout: `git clone … && python -X utf8 scripts/intent.py init`.
 
-Want the agent to ask on its own? One config file adds a read-only MCP server: [`examples/claude-code/`](examples/claude-code/). Registry config for Smithery lives in [`smithery.yaml`](smithery.yaml) (stdio, no keys). Writes still go through the CLI, and only with an authorization file — that is the point, not an inconvenience.
+Want the agent to ask on its own? One config file adds an MCP server: three read tools, and one write tool that stays refused until an authorization file enables it. Setup: [`examples/claude-code/`](examples/claude-code/). Registry config for Smithery lives in [`smithery.yaml`](smithery.yaml) (stdio, no keys). Writes need that authorization file — that is the point, not an inconvenience.
 
 Listed on [Glama](https://glama.ai/mcp/servers/leongaooo/intent-memory): the three tools, the declared schema and the quality score, browsable before you install anything.
 
@@ -40,7 +40,7 @@ Listed on [Glama](https://glama.ai/mcp/servers/leongaooo/intent-memory): the thr
 
 ![Flipping the demo through without / with / rule only](./docs/three-states.gif)
 
-**Every number here is reproducible.** [The project page](https://leongaooo.github.io/intent-memory/) shows what one stored judgment actually looks like and the moment it pays off; the [evidence page](https://leongaooo.github.io/intent-memory/evidence.html) has the 20 contract checks × 5 seeds, 67 unit tests, and a `claims` block in the report that states what this project does *not* support.
+**Every number here is reproducible.** [The project page](https://leongaooo.github.io/intent-memory/) shows what one stored judgment actually looks like and the moment it pays off; the [evidence page](https://leongaooo.github.io/intent-memory/evidence.html) has the 20 contract checks × 5 seeds, 72 unit tests, and a `claims` block in the report that states what this project does *not* support.
 
 **Want the why first?** [The essay](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.en.html): the day a page size got reverted to 20, and three things I wrote wrong before this page made sense. [中文版](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html). [Also on dev.to](https://dev.to/leongaooo/it-isnt-short-on-brains-its-short-on-memory-4a20) if you'd rather read it there with the canonical back to the page. The third state has its own short piece: [when following the rule is the mistake](https://dev.to/leongaooo/the-third-ending-when-following-the-rule-is-the-mistake-3d26).
 
@@ -145,9 +145,9 @@ git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/ski
 
 Restart the editor, correct it once on a real task, and it starts asking before it acts. The skill runs `~/.claude/skills/intent-memory/scripts/intent.py`; nothing is installed globally and nothing leaves the machine. If https to GitHub gets reset on your network, the same line works over SSH: `git clone --depth 1 git@github.com:leongaooo/intent-memory.git ~/.claude/skills/intent-memory`.
 
-## Use it from your agent (MCP, read-only)
+## Use it from your agent (MCP)
 
-The retrieval half is exposed over MCP so any client can ask before it acts:
+The store is exposed over MCP so any client can ask before it acts, and record the correction right after:
 
 From the package, no checkout needed:
 
@@ -163,7 +163,9 @@ claude mcp add intent-memory -- python -X utf8 /absolute/path/to/intent-memory/s
 
 It is listed in the official registry as `io.github.leongaooo/intent-memory`, so clients that read `registry.modelcontextprotocol.io` can find it without a URL.
 
-Three tools: `memory_brief`, `memory_show`, `memory_check`. The server is **read-only** — writing stays on the CLI behind explicit authorization, so mounting it cannot silently mutate your store.
+Three read tools — `memory_brief`, `memory_show`, `memory_check` — and one write tool, `memory_learn`, which records a judgment with the user's own words, its reason, and the exceptions that keep it from overreaching.
+
+`memory_learn` is the same guarded write path as the CLI: it is refused until `data/authorization.json` says `enabled: true` with a `source` and a `quote`. Mounting the server on a store you have not authorized cannot mutate it.
 
 Step-by-step walkthrough with a real seed judgment and what to expect in a session: [`examples/claude-code/`](examples/claude-code/).
 
@@ -221,7 +223,7 @@ Run them yourself:
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-67 tests, no network, no model calls.
+72 tests, no network, no model calls.
 
 ## Add six tasks from your job
 
