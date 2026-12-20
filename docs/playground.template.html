@@ -1793,6 +1793,28 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   }
 })();
 </script>
+
+<script>
+/* v12: 岗位可深链 ?job=finance，分享出去的链接直接落在那一套 */
+(function () {
+  var ROLES = ['dev','design','pm','ops','sales','finance'];
+  var q = new URLSearchParams(location.search);
+  var want = (q.get('job') || '').toLowerCase();
+  var sync = function (k) {
+    if (ROLES.indexOf(k) < 0) return;
+    var u = new URL(location.href);
+    u.searchParams.set('job', k);
+    history.replaceState(null, '', u.toString());
+  };
+  document.querySelectorAll('#pickrole-role .rcard').forEach(function (c) {
+    c.addEventListener('click', function () { sync(c.dataset.role); });
+  });
+  if (ROLES.indexOf(want) >= 0) {
+    var card = document.querySelector('#pickrole-role .rcard[data-role="' + want + '"]');
+    if (card) setTimeout(function () { card.click(); }, 60);
+  }
+})();
+</script>
 </body>
 </html>
 
