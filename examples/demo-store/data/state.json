@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "revision": 4,
+  "projects": {
+    "demo-orders": {
+      "name": "演示订单服务",
+      "intent": "演示用：一个带导出场景的订单服务",
+      "workspaces": [],
+      "updated_at": "2026-12-20T03:47:33.332261+00:00"
+    }
+  },
+  "rules": [
+    {
+      "kind": "project-decision",
+      "operation": "upsert",
+      "scope": "project",
+      "project_id": "demo-orders",
+      "statement": "订单列表默认每页 50 条",
+      "reason": "运营一次导出三千单，20 条一页要翻 150 次。",
+      "conditions": [
+        "后台运营列表与导出场景"
+      ],
+      "exclusions": [
+        "移动端窄屏仍用 20 条"
+      ],
+      "source": {
+        "type": "explicit_user",
+        "reference": "2026-11-02 导出卡单",
+        "quote": "导出三千单要点一百五十次，分页改五十。"
+      },
+      "status": "active",
+      "supersedes": null,
+      "target": null,
+      "event_id": "e-3776c899-b945-4df2-a254-2c25e98941e6",
+      "recorded_at": "2026-12-20T03:47:33.443324+00:00",
+      "id": "e-3776c899-b945-4df2-a254-2c25e98941e6"
+    },
+    {
+      "kind": "project-decision",
+      "operation": "upsert",
+      "scope": "project",
+      "project_id": "demo-orders",
+      "statement": "删除长期未提交的分支前，先查合同里的维护承诺",
+      "reason": "三条客户合同写着 Q1 前不断维护分支，删完当天导出全 500。",
+      "conditions": [
+        "有客户合同约定维护期的仓库"
+      ],
+      "exclusions": [
+        "个人实验仓库不适用"
+      ],
+      "source": {
+        "type": "explicit_user",
+        "reference": "2026-09-18 分支清理事故",
+        "quote": "合同里写着 Q1 前不能断，删之前先翻合同。"
+      },
+      "status": "active",
+      "supersedes": null,
+      "target": null,
+      "event_id": "e-94cb9723-5864-4808-849d-bceed2008cc5",
+      "recorded_at": "2026-12-20T03:47:33.500417+00:00",
+      "id": "e-94cb9723-5864-4808-849d-bceed2008cc5"
+    },
+    {
+      "kind": "project-decision",
+      "operation": "upsert",
+      "scope": "project",
+      "project_id": "demo-orders",
+      "statement": "接口超时不能超过 8 秒",
+      "reason": "网关线程池只有 200，一个慢请求挂 30 秒会把后面二十个请求一起拖住，整条下单链路卡过 11 分钟。",
+      "conditions": [
+        "下单链路的同步 HTTP 接口"
+      ],
+      "exclusions": [
+        "离线批处理任务不受此限制，那类请求要跑几分钟"
+      ],
+      "source": {
+        "type": "explicit_user",
+        "reference": "2026-03-11 雪崩复盘",
+        "quote": "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。"
+      },
+      "status": "active",
+      "supersedes": null,
+      "target": null,
+      "event_id": "e-789649da-bb56-4e8c-aa08-2a4e62f929eb",
+      "recorded_at": "2026-12-20T03:47:36.959358+00:00",
+      "id": "e-789649da-bb56-4e8c-aa08-2a4e62f929eb"
+    }
+  ],
+  "applied_events": [
+    "e-3776c899-b945-4df2-a254-2c25e98941e6",
+    "e-94cb9723-5864-4808-849d-bceed2008cc5",
+    "e-789649da-bb56-4e8c-aa08-2a4e62f929eb"
+  ]
+}

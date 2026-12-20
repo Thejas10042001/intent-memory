@@ -1,0 +1,24 @@
+{
+  "kind": "project-decision",
+  "operation": "upsert",
+  "scope": "project",
+  "project_id": "demo-orders",
+  "statement": "订单列表默认每页 50 条",
+  "reason": "运营一次导出三千单，20 条一页要翻 150 次。",
+  "conditions": [
+    "后台运营列表与导出场景"
+  ],
+  "exclusions": [
+    "移动端窄屏仍用 20 条"
+  ],
+  "source": {
+    "type": "explicit_user",
+    "reference": "2026-11-02 导出卡单",
+    "quote": "导出三千单要点一百五十次，分页改五十。"
+  },
+  "status": "active",
+  "supersedes": null,
+  "target": null,
+  "event_id": "e-3776c899-b945-4df2-a254-2c25e98941e6",
+  "recorded_at": "2026-12-20T03:47:33.443324+00:00"
+}

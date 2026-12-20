@@ -1,6 +1,12 @@
 # personal data — never publish
 data/
 exports/
+# the synthetic demo store ships with the repo on purpose
+!examples/demo-store/data
+!examples/demo-store/data/**
+!scripts/demo-store/data
+!scripts/demo-store/data/**
+
 
 # local run evidence
 evals/runs/

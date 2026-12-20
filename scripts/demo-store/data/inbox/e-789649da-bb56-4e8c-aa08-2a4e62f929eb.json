@@ -1,0 +1,24 @@
+{
+  "kind": "project-decision",
+  "operation": "upsert",
+  "scope": "project",
+  "project_id": "demo-orders",
+  "statement": "接口超时不能超过 8 秒",
+  "reason": "网关线程池只有 200，一个慢请求挂 30 秒会把后面二十个请求一起拖住，整条下单链路卡过 11 分钟。",
+  "conditions": [
+    "下单链路的同步 HTTP 接口"
+  ],
+  "exclusions": [
+    "离线批处理任务不受此限制，那类请求要跑几分钟"
+  ],
+  "source": {
+    "type": "explicit_user",
+    "reference": "2026-03-11 雪崩复盘",
+    "quote": "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。"
+  },
+  "status": "active",
+  "supersedes": null,
+  "target": null,
+  "event_id": "e-789649da-bb56-4e8c-aa08-2a4e62f929eb",
+  "recorded_at": "2026-12-20T03:47:36.959358+00:00"
+}

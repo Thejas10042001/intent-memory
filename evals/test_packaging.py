@@ -24,6 +24,8 @@ class PackagingTest(unittest.TestCase):
         packaged = json_files(ROOT / "scripts" / "demo-store")
         example = json_files(ROOT / "examples" / "demo-store")
         self.assertTrue(packaged, "打包里没带上演示库")
+        self.assertIn("data/state.json", packaged, "演示库的 data/ 没进仓库（data/ 被 .gitignore 挡过）")
+        self.assertGreaterEqual(len(packaged), 6, "演示库文件不齐")
         self.assertEqual(packaged, example, "scripts/demo-store 和 examples/demo-store 不一致")
 
     def test_demo_command_reports_the_hit(self) -> None:

@@ -1,0 +1,24 @@
+{
+  "kind": "project-decision",
+  "operation": "upsert",
+  "scope": "project",
+  "project_id": "demo-orders",
+  "statement": "删除长期未提交的分支前，先查合同里的维护承诺",
+  "reason": "三条客户合同写着 Q1 前不断维护分支，删完当天导出全 500。",
+  "conditions": [
+    "有客户合同约定维护期的仓库"
+  ],
+  "exclusions": [
+    "个人实验仓库不适用"
+  ],
+  "source": {
+    "type": "explicit_user",
+    "reference": "2026-09-18 分支清理事故",
+    "quote": "合同里写着 Q1 前不能断，删之前先翻合同。"
+  },
+  "status": "active",
+  "supersedes": null,
+  "target": null,
+  "event_id": "e-94cb9723-5864-4808-849d-bceed2008cc5",
+  "recorded_at": "2026-12-20T03:47:33.500417+00:00"
+}
