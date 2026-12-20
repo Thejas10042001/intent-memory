@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>它不缺聪明，缺的是记性 — intent-memory 长文</title>
+<meta name="description" content="agent 把分页从 50 改回 20 的那天，我才明白缺的不是聪明。判断记忆要存的是理由、范围和例外，以及条件被忘记的那一次。">
+<link rel="canonical" href="https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="它不缺聪明，缺的是记性">
+<meta property="og:description" content="存「8 秒」是事实记忆。存下「因为线程池」和「离线批处理例外」，才是下次能用的东西。">
+<meta property="og:image" content="https://leongaooo.github.io/intent-memory/og.png">
+<meta property="og:url" content="https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"它不缺聪明，缺的是记性",
+"inLanguage":"zh-CN","datePublished":"2026-12-20","dateModified":"2026-12-20",
+"author":{"@type":"Person","name":"Leon Gao","url":"https://github.com/leongaooo"},
+"mainEntityOfPage":"https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html",
+"about":{"@type":"SoftwareApplication","name":"intent-memory","url":"https://leongaooo.github.io/intent-memory/"}}
+</script>
+<style>
+@font-face{font-family:Brush;src:url('./fonts/brush.woff2') format('woff2');font-display:swap}
+:root{--bg:#09090b;--panel:#0c0d11;--line:#20222a;--ink:#f3f2ee;--dim:#949aa6;--mute:#6a707c;--lime:#c8f24e;--red:#f0555f;
+--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif;--brush:Brush,"STKaiti",var(--serif)}
+*{box-sizing:border-box;margin:0;padding:0;border:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.85 -apple-system,"PingFang SC","Hiragino Sans GB",sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:40px;
+ font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);letter-spacing:.08em}
+.top a{color:var(--mute);text-decoration:none}
+.top a:hover{color:var(--lime)}
+h1{font-family:var(--brush);font-weight:400;font-size:44px;line-height:1.3;letter-spacing:.02em;margin-bottom:14px}
+.lede{color:var(--dim);font-size:15px;margin-bottom:44px}
+h2{font-size:21px;font-weight:600;margin:44px 0 14px;letter-spacing:.01em}
+p{margin:0 0 18px}
+p+p{margin-top:0}
+ul{margin:0 0 18px;padding-left:22px}
+li{margin-bottom:8px;color:#dcded4}
+code{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#14161c;padding:1px 6px;color:#dfe3d6}
+blockquote{border-left:3px solid var(--lime);padding:10px 0 10px 18px;margin:0 0 18px;color:#dcded4;font-size:15.5px}
+blockquote span{display:block;margin-top:6px;color:var(--mute);font:12.5px/1.7 ui-monospace,monospace}
+.hr{border-top:1px solid var(--line);margin:40px 0}
+a{color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(200,242,78,.3)}
+a:hover{border-bottom-color:var(--lime)}
+.next{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.next a{border:1px solid var(--line);padding:11px 18px;color:var(--ink);font-size:14px}
+.next a:hover{border-color:var(--lime);color:var(--lime)}
+@media(max-width:520px){h1{font-size:32px}.wrap{padding:44px 20px 72px}h2{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="./">intent-memory</a><span>2026-12-20 · 长文</span></div>
+
+  <h1>它不缺聪明，缺的是记性</h1>
+  <p class="lede">一个关于判断记忆的项目，以及我把它做错的三件事。</p>
+
+  <p>上周我让 agent 把订单列表分页从 20 调到 50。它改得没问题。</p>
+  <p>三周后开新会话，让它看同一个接口。它把 50 改回了 20，理由写得挺像回事：默认值应该保守，避免一次性拉太多数据。</p>
+  <p>调 50 是我定的，因为运营那边一次导出三千单，20 一页要翻 150 次。这个理由它不知道，也没地方查。项目里没有一条记录写着「分页 50，起因是导出场景，20 会让运营翻 150 页」。</p>
+  <p>它不缺聪明。缺的是能查到「上次是谁、为什么、在什么条件下这么定的」，以及更关键的一层：什么情况下这个决定不成立。</p>
+  <p>这两层东西，我把它叫判断记忆，做成了一个开源项目，叫 intent-memory。当前版本 v0.6.4，MIT。</p>
+
+  <h2>判断长什么样</h2>
+  <p>一条判断是这么存的：</p>
+  <ul>
+    <li>决定：接口超时上限 8 秒。</li>
+    <li>为什么：网关线程池只有 200，一个慢请求挂 30 秒会把后面二十个请求一起拖住，上个月发生过一次，整条下单链路卡了 11 分钟。</li>
+    <li>例外：离线批处理任务不受这条限制，那类请求要跑几分钟。</li>
+  </ul>
+  <p>存「8 秒」是事实记忆，任何记忆层都做得到。存下「因为线程池」和「离线批处理例外」，才是下次能用的东西。第三层是要命的地方：如果只存前两段，下次有人要跑一个月度对账脚本，agent 会照着 8 秒去卡它，然后这个脚本永远跑不完。</p>
+  <p>现在判断库里 9 条，全是我自己项目里真发生过的；<code>intent.py run</code> 跑一遍 20 项检查，测试 60 条。这些都不是亮点，是底线。</p>
+
+  <h2>我做错的三件事</h2>
+  <p>第一件：一开始体验页只做了程序员、设计师、产品经理三套岗位。运营、内容、增长这些词被产品经理的关键词表接走了，运营点进去看到的是「砍注册步骤、开放导出、降价冲量」——这是产品经理的活，不是运营的。运营真正的坑长这样：标题里写「增长 300%」，不标出处，稿子发出去两小时，评论区有人贴出三个月前的小样本原始报表，撤稿重发，渠道排期跟着挪一天。</p>
+  <p>第二件：后果句我第一版写成了「网关线程池打满，整条下单链路卡了 11 分钟」。这是结果，不是过程。读者看完知道你出过事，学不到东西。后来十一条全重写了：它只看见这分支半年没提交，没翻合同里「Q1 前不断」那条承诺；删完三家客户的导出当天全 500，对账停一天，合同组挨个去解释。</p>
+  <p>第三件：自定义职业。用户输「律师」，第一版我把它塞进一套通用五件事，标题却写着「律师」——这是在撒谎，假装这套是给律师写的。改法便宜：标题还写律师，结算处明说「这套是通用五件事，任何职能都成立，不是专门给你编的」。宁可少一分定制感，不骗人。</p>
+
+  <h2>和 Mem0、Zep、Cognee 比什么</h2>
+  <p>只比一个轴：条件被忘记的那一次。</p>
+  <p>拿一句「超时上限 8 秒」去问一个三周后的离线批处理任务。检索型记忆层返回规则本身。这个项目被设计成返回规则加例外，或者干脆沉默——每次查询的报告里有个 <code>claims</code> 块，写清楚它这次到底做了哪一种。</p>
+  <p>比召回我必输。人家存几百万条事实，我这里存的是几百条判断。要比召回不如直接用它们。</p>
+
+  <h2>想自己试</h2>
+  <p>体验页在这里，不用装：<a href="./playground.html">playground.html</a>。</p>
+  <p>选岗位，或者直接输入你的职业。五件事，左边它自己拍板，右边装上后动手前先查一句，开关一拨，差别当场出来。命中与否是真的调 <code>assess</code>，省下的分钟数按任务规模估的，页面写明了。</p>
+  <p>装上之后：<code>git clone</code>，跑一行 <code>init</code>，重启编辑器。要让 agent 自己查，加一个 MCP 配置，<code>examples/claude-code</code> 里有现成的。</p>
+  <p>要是你手上有一条「当初为什么这么定」说不清的事，欢迎提 issue 描述它。我最缺的是别人真实场景里的判断，不是 star。</p>
+
+  <div class="hr"></div>
+  <div class="next">
+    <a href="./playground.html">去体验页看差别</a>
+    <a href="https://github.com/leongaooo/intent-memory">GitHub 仓库</a>
+    <a href="./evidence.html">评测证据</a>
+  </div>
+</div>
+</body>
+</html>
