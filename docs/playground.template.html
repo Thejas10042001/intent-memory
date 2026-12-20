@@ -1491,6 +1491,9 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     $('verdictNote').innerHTML = sv
       ? `不装，其中 ${dd.length} ${role.unit}会返工，多花 ${dm} 分钟；装上，动手前各查一句，${hit} ${role.unit}当场改掉。`
       : `其中 ${dd.length} ${role.unit}本来会返工，多花 ${dm} 分钟。拨开上面的开关，同一批任务再看一遍。`;
+    if (role.custom) {
+      $('verdictNote').innerHTML += `（你写的是「${role.custom}」；这套是通用五件事，任何职能都成立，不是专门为这个职业编的。）`;
+    }
 
     $('strip').innerHTML = steps.map((s, k) => {
       const kind = !s.decided ? 'free' : (s._open ? 'you' : 'it');
@@ -1564,7 +1567,13 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     const raw = $('jobq').value.trim();
     if (!raw) return;
     const hit = matchJob(raw);
-    pickJob(hit || 'general');
+    const k = hit || 'general';
+    pickJob(k);
+    if (k === 'general') {
+      role = Object.assign({}, SCEN.general, {
+        role: raw, project_name: '通用五件事', custom: raw
+      });
+    }
     startGame();
   };
   $('next0').addEventListener('click', () => {
