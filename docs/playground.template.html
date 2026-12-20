@@ -97,6 +97,7 @@
   .brief .sayline { margin: 16px 0 0; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.58; color: var(--dim); max-width: 820px; }
   .brief .sayline b { color: var(--ink); }
   .brief .sayline .hook { display: block; font-size: clamp(20px, 1.62vw, 25px); line-height: 1.5; letter-spacing: -.01em; margin-bottom: 8px; }
+  .brief .sayline .mbr { display: none; }
   .pickrole { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 32px 0 0; max-width: 900px; }
   .rcard {
     appearance: none; cursor: pointer; text-align: left; font: inherit; color: var(--ink); position: relative;
@@ -1293,6 +1294,8 @@
     .brief .sayline, .sayline { line-height: 1.55 !important; }
     .sayline b.hook { line-height: 1.5 !important; }
     .sayline, .sayline b.hook { text-wrap: wrap !important; }
+    .sayline b.hook { font-size: 16px !important; letter-spacing: -.02em !important; }
+    .brief .sayline .mbr { display: block; }
     .hook2 { margin-top: 12px !important; }
     .pickLbl { margin-top: 18px !important; }
     .brief .meta { margin-bottom: 0 !important; }
@@ -1313,7 +1316,7 @@
     <div class="brief on" id="b0">
       <div class="meta"><span>intent-memory</span><i>·</i><span>装进 Claude Code / Cursor 的判断记忆</span><i>·</i><span>5 个真实任务</span></div>
       <h1>它不缺聪明<br><em>缺的是记性。</em></h1>
-      <p class="sayline"><b class="hook">你只说了句「表单排一下」，它没多问。<br>对齐、边距、按钮，都照你上次定的来。</b>
+      <p class="sayline"><b class="hook">你只说了句「表单排一下」，<br class="mbr">它没多问。<br>对齐、边距、按钮，都照你上次定的来。</b>
         一次纠正，长久记忆，<span class="only-m"><br></span>从五件事体验它的能力。
         <span class="fine">用得越久，你说得越少，结果越准。</span></p>
       <p class="hook2">五件事，有三件它本来会做错。</p>
