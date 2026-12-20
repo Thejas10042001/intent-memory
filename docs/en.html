@@ -14,6 +14,7 @@
 <meta property="og:url" content="https://leongaooo.github.io/intent-memory/en.html">
 <meta property="og:image" content="https://leongaooo.github.io/intent-memory/og.en.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090b">
 <style>
   :root{
     --bg:#09090b; --panel:#0c0d11; --line:#20222a; --ink:#f3f2ee;
@@ -30,6 +31,7 @@
   .brand i{width:9px;height:9px;background:var(--lime);display:block}
   nav a{color:var(--mute);text-decoration:none;margin-left:20px;border-bottom:1px solid transparent}
   nav a:hover{color:var(--ink);border-bottom-color:var(--line)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 
   .kick{margin:64px 0 18px;font:12px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
   h1{font:400 clamp(38px,6.4vw,66px)/1.06 var(--serif);letter-spacing:-.015em}
@@ -122,7 +124,7 @@
 
   <div id="tasks"></div>
 
-  <div class="sum">
+  <div class="sum" aria-live="polite">
     <p class="k" id="sumLine">Without it, three of these five come back to you: 60 minutes lost to rework. The agent never asked once.</p>
     <p class="v" id="sumVal">60<span style="font-size:16px;font-family:var(--mono);letter-spacing:.1em"> MIN</span></p>
   </div>
