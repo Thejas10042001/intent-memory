@@ -5,7 +5,7 @@
 
 [![同一句话，装与不装的区别：动手前先查一句](./docs/demo.png)](https://leongaooo.github.io/intent-memory/playground.html)
 
-**[60 秒看明白，什么都不用装 →](https://leongaooo.github.io/intent-memory/en.html)** · **[中文体验页：选你的岗位 →](https://leongaooo.github.io/intent-memory/playground.html)**
+**[60 秒看明白，什么都不用装 →](https://leongaooo.github.io/intent-memory/en.html)** · **[15 秒录屏，三种结局 →](https://leongaooo.github.io/intent-memory/watch.html)** · **[中文体验页：选你的岗位 →](https://leongaooo.github.io/intent-memory/playground.html)**
 
 **智能体记忆要保住的是判断，不只是结论。**
 
