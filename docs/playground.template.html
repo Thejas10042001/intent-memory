@@ -1179,6 +1179,11 @@
 <style>
 /* v8：六套岗位。桌面三列两行，手机两列三行，仍是行式，不加卡片装饰 */
 .pickrole.roles .rcard .rar{ display:none !important; }
+.caught{ margin:22px 0 0; padding-left:14px; border-left:2px solid rgba(200,242,78,.4); font-size:15px; line-height:1.85; color:var(--dim); }
+.caught b{ color:var(--lime); font-weight:600; }
+.caught i{ font-style:normal; color:var(--mute); padding:0 6px; }
+@media (max-width:640px){ .caught{ font-size:13px; line-height:1.8; margin-top:16px; } }
+
 @media (min-width: 641px){
   .pickrole.roles{
     grid-template-columns: repeat(3, minmax(0,1fr)) !important;
@@ -1313,6 +1318,7 @@
     <p class="note" id="verdictNote"></p>
     <div class="strip" id="strip"></div>
     <p class="stripLg" id="stripLg">五格是这五件事的结局：<b>绿</b>＝装上后当场改掉，<b>红</b>＝没装时它自己拍的板，<b>灰</b>＝本来就没定过。</p>
+    <p class="caught" id="caught"></p>
 
     <div class="cmp">
       <div class="hd"><span>同样五件事，装上和不装</span><b>多花的时间</b></div>
@@ -1551,6 +1557,13 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
       const val = kind === 'free' ? '—' : s.minutes + ' 分钟';
       return `<div class="cell ${kind}" style="animation-delay:${(0.07 * k).toFixed(2)}s"><span>${k + 1}</span><b>${label}</b><span>${val}</span></div>`;
     }).join('');
+
+    const mem = steps
+      .filter(s => s._open && s.decided && s.hits && s.hits.length)
+      .map(s => s.hits[0].statement);
+    $('caught').innerHTML = mem.length
+      ? `<b>它这次替你记住的 ${mem.length} 句话</b><br>${mem.map(t => t).join(' <i>·</i> ')}`
+      : '';
 
     $('stripLg').innerHTML = ls
       ? `五格是这五件事的结局：<b>绿</b>＝装上后当场改掉，<b>红</b>＝没装时它自己拍的板，<b>灰</b>＝本来就没定过。`
