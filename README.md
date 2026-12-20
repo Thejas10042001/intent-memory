@@ -99,6 +99,14 @@ The gate covers registering a project too — do the authorization step before s
 
 When something is left out, `brief` says why and never silently shortens: `truncated_by` is `"budget"` (the budget stopped it), `"limit"` (the `--limit` ceiling did), or `null` (nothing omitted). `deferred_count` counts the omitted rules, and `budget_exceeded` is reserved for the narrower case where even the global rules alone do not fit — read it together with `truncated_by`, never alone.
 
+## Install as a Claude Code skill
+
+```bash
+git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/skills/intent-memory
+```
+
+Restart the editor, correct it once on a real task, and it starts asking before it acts. The skill runs `~/.claude/skills/intent-memory/scripts/intent.py`; nothing is installed globally and nothing leaves the machine.
+
 ## Use it from your agent (MCP, read-only)
 
 The retrieval half is exposed over MCP so any client can ask before it acts:

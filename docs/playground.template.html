@@ -1214,6 +1214,29 @@
 <meta property="og:url" content="https://leongaooo.github.io/intent-memory/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://leongaooo.github.io/intent-memory/og.png">
+
+<style>
+/* v9: 安装区给出一条看得见的命令 */
+.install{ padding:22px 24px !important; }
+.install .inT{ margin-bottom:14px !important; }
+.cmdBox{ display:flex; align-items:center; gap:10px; padding:10px 10px 10px 14px;
+  border:1px solid rgba(200,242,78,.22); border-radius:12px; background:rgba(0,0,0,.42);
+  margin-bottom:12px; }
+.cmdBox code{ flex:1; min-width:0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px; line-height:1.55; color:var(--ink); overflow-x:auto; white-space:nowrap;
+  scrollbar-width:none; letter-spacing:0; }
+.cmdBox code::-webkit-scrollbar{ display:none; }
+.cmdBox .btn{ flex:none; padding:8px 16px; height:auto; font-size:13px; }
+.install .inN code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px;
+  color:var(--dim); }
+@media (max-width:560px){
+  .cmdBox{ flex-direction:column; align-items:stretch; gap:10px; padding:12px 12px 12px 13px; }
+  .cmdBox code{ font-size:11.5px; white-space:nowrap; overflow-x:auto;
+    -webkit-mask-image:linear-gradient(to right,#000 88%,transparent);
+    mask-image:linear-gradient(to right,#000 88%,transparent); padding-right:14px; }
+  .cmdBox .btn{ width:auto; align-self:flex-start; padding:7px 18px; font-size:12.5px; }
+}
+</style>
 </head>
 <body>
 <canvas id="fx"></canvas>
@@ -1346,14 +1369,17 @@
     <p class="replay" id="replay" hidden><button class="btn" id="replayBtn">装上，再看这五件事</button></p>
 
     <div class="install">
-      <p class="inT">装进你的工作流，下一件事就不用再交代一遍。</p>
+      <p class="inT">装进 Claude Code，下一件事就不用再交代一遍。</p>
+      <div class="cmdBox">
+        <code id="cmdLine">git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/skills/intent-memory</code>
+        <button class="btn primary" id="copyCmd">复制</button>
+      </div>
       <div class="inRow">
-        <button class="btn primary" id="copyCmd">复制安装命令</button>
         <a class="btn ghost" id="starBtn" href="https://github.com/leongaooo/intent-memory" target="_blank" rel="noreferrer" style="text-decoration:none"><span class="star">★</span> 去 GitHub 点个 Star</a>
         <button class="btn ghost" id="again">再走一遍</button>
       </div>
-      <p class="inN">MIT 开源 · 纯 Python 标准库 · 无服务、无数据库、无向量库 · 装进 Claude Code / Cursor 等 Agent 即可</p>
-      <p class="inN">装完重启编辑器；要让 agent 自己查，加一个 MCP 配置，见 <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">examples/claude-code</a>。</p>
+      <p class="inN">它落在 <code>~/.claude/skills/intent-memory</code>；装完重启编辑器，动手前先查一遍你定过的事。换别的工具：clone 到任意目录，跑 <code>python3 -X utf8 scripts/intent.py init</code>。</p>
+      <p class="inN">MIT 开源 · 纯 Python 标准库 · 无服务、无数据库、无向量库</p>
     </div>
   </section>
 
@@ -1672,7 +1698,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 
   $('sw').addEventListener('click', e => { e.preventDefault(); flip(!swOn); });
   $('lockBtn').addEventListener('click', () => flip(true));
-  const INSTALL_CMD = 'git clone https://github.com/leongaooo/intent-memory && cd intent-memory\npython -X utf8 scripts/intent.py init';
+  const INSTALL_CMD = $('cmdLine').textContent.trim();
   $('copyCmd').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(INSTALL_CMD); }
     catch (e) {
@@ -1684,7 +1710,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     }
     const b = $('copyCmd');
     b.textContent = '已复制，粘到终端';
-    setTimeout(() => { b.textContent = '复制安装命令'; }, 2600);
+    setTimeout(() => { b.textContent = '复制'; }, 2600);
   });
   $('again').addEventListener('click', () => { $('jobq').value = ''; pickJob('dev'); show('intro'); });
   $('replayBtn').addEventListener('click', () => { reset(); flip(true); show('game'); });
