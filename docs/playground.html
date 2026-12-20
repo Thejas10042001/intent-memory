@@ -879,7 +879,7 @@
     margin:20px auto 0; text-wrap:balance; color:#fbfaf7;
   }
   .brief .sayline{
-    max-width:600px !important; margin:20px auto 0; text-align:center;
+    max-width:600px !important; margin:26px auto 0; text-align:center;
     font-size:clamp(15px,1.05vw,16px); line-height:1.8; color:var(--dim);
   }
   .brief .sayline .hook{
@@ -890,7 +890,7 @@
 
   /* 岗位：三条可点的行，不是卡片 */
   .pickLbl{
-    justify-content:center; margin:30px 0 0 !important; color:var(--faint) !important;
+    justify-content:center; margin:24px 0 0 !important; color:var(--faint) !important;
     font-size:12px !important; letter-spacing:.22em !important;
   }
   .pickLbl::after{ display:none !important; }
@@ -901,7 +901,7 @@
   .pickrole.roles .rcard{
     position:relative; display:grid !important;
     grid-template-columns:34px 1fr 20px; align-items:start; gap:16px;
-    padding:14px 20px !important; min-height:0 !important;
+    padding:12px 20px !important; min-height:0 !important;
     border:0 !important; border-top:1px solid var(--line) !important;
     border-radius:0 !important; background:transparent !important;
     overflow:hidden; transition:background .26s ease, box-shadow .26s ease;
@@ -938,12 +938,12 @@
   .rcard.sel .rtxt b{ color:#fff; }
 
   /* 自定义职业输入 */
-  .jobinput{ display:flex; justify-content:center; width:100%; margin-top:14px; }
+  .jobinput{ display:flex; justify-content:center; width:100%; margin-top:12px; }
   .ji-row{ width:100%; max-width:580px; }
   #jobq{ text-align:center; font-size:13.5px; height:44px; border-style:dashed; }
 
   /* 主入口 */
-  .go{ margin:20px auto 0; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .go{ margin:16px auto 0; display:flex; flex-direction:column; align-items:center; gap:12px; }
   #next0{ height:52px; padding:0 44px; font-size:16px; letter-spacing:.01em; }
   .keyhint{ display:none; }
 
@@ -961,7 +961,8 @@
     .rcard .rk{ font-size:10.5px; }
     #next0{ height:50px; padding:0 36px; font-size:15.5px; }
     .go{ margin-top:24px; }
-    .brief .meta{ font-size:10.5px; letter-spacing:.1em; gap:6px; }
+    .brief .meta{ font-size:10.5px; letter-spacing:.14em; gap:8px; white-space:nowrap; }
+    .brief .meta::before, .brief .meta::after{ display:none; }
     .brief .meta span:first-child, .brief .meta i{ display:none; }
   }
 
@@ -1090,6 +1091,46 @@
     pointer-events:none;
   }
   .ji-row:focus-within::before{ opacity:1; color:var(--lime); }
+
+  /* v6 毛笔标题 */
+  @font-face{
+    font-family:'Brush'; src:url('./fonts/brush.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  .brief h1{
+    font-family:'Brush','STKaiti','Kaiti SC','Songti SC',serif;
+    font-weight:400; font-size:clamp(42px,5.1vw,70px); line-height:1.02;
+    letter-spacing:.015em; color:#fbfaf7;
+    text-shadow:0 1px 0 rgba(0,0,0,.5);
+  }
+  .brief h1 em{
+    color:var(--lime); font-style:normal;
+    text-shadow:0 1px 0 rgba(0,0,0,.5);
+  }
+  /* 书眉式 meta */
+  .brief .meta{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    font-size:11.5px; letter-spacing:.26em; color:#6f7683;
+  }
+  .brief .meta::before, .brief .meta::after{
+    content:""; width:34px; height:1px; background:#2b303b;
+  }
+
+  /* v6b 排版气口 */
+  .brief h1{ line-height:1.06; }
+  .brief .sayline{ margin-top:24px !important; }
+  .brief .sayline .hook{ font-size:clamp(17px,1.22vw,19px); line-height:1.62; color:#eef0f4; }
+  .brief .sayline{ font-size:clamp(15px,1.08vw,16.5px); color:#b6bdc9; line-height:1.9; }
+  .brief .sayline .fine{ font-size:12.5px; letter-spacing:.04em; color:#6d7480; margin-top:16px; }
+  .pickLbl{ letter-spacing:.3em !important; font-size:11.5px !important; color:#666d7a !important; margin-top:30px !important; }
+  .rcard .rtxt b{
+    font-family:'Songti SC','STSong','Noto Serif SC',serif;
+    font-weight:600; letter-spacing:.01em;
+  }
+  @media (max-width:640px){
+    .brief .sayline{ margin-top:20px !important; }
+    .rcard .rtxt b{ font-size:19px !important; }
+  }
 </style>
 </head>
 <body>
@@ -1105,7 +1146,7 @@
   <section id="intro" class="stage on">
     <div class="brief on" id="b0">
       <div class="meta"><span>intent-memory</span><i>·</i><span>给 Agent 的判断记忆 · 5 个真实任务</span></div>
-      <h1>它不缺聪明，<br><em>缺的是记性。</em></h1>
+      <h1>它不缺聪明<br><em>缺的是记性。</em></h1>
       <p class="sayline"><b class="hook">你只说了句「表单排一下」，它没多问。<br>对齐、边距、按钮，都照你上次定的来。</b>
         一次纠正，长久记忆，<span class="only-m"><br></span>从五件事体验它的能力。
         <span class="fine">用得越久，你说得越少，结果越准。</span></p>
@@ -1311,7 +1352,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-64e9a6a3-4b86-49ed-989e-0bb3a36523ce",
+          "id": "e-f3536d24-7a90-40b7-8370-a00d6233bad4",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -1324,7 +1365,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-56a6120f-ae50-41be-8c41-11d2d000c7ec",
+          "id": "e-859aca25-a0d9-47f1-8bd3-1309fc9df1ce",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -1337,7 +1378,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-c9d8cfbf-a494-40b8-b9c1-ab0c7340c253",
+          "id": "e-6496a618-829b-4e54-a138-e81a6a2b6900",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -1431,7 +1472,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-vm7ijok6",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-6kaoeu_p",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1450,7 +1491,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-6142577e-bed8-453b-8644-296638bcba6f",
+          "id": "e-5f49550d-89ff-4c1f-afa5-5a3af1afa5d6",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -1463,7 +1504,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-510fd41e-f77e-48d6-a9f4-ab3934cfe21a",
+          "id": "e-1c80d3f8-0756-4532-8bdd-edbd4c609f75",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -1476,7 +1517,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-9d1a1694-c158-4842-9df6-c477d6614d22",
+          "id": "e-4d0acec2-e3ea-4915-b67a-41eb9b5cfb56",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -1570,7 +1611,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-krhjo2yi",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-t6jr4y7b",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1589,7 +1630,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-0a6efc2e-b95c-4351-b15c-820f91e0a3ea",
+          "id": "e-648fddc1-554c-41d1-a71f-4fe75fdefa2c",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -1602,7 +1643,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-5081abe7-31cc-4a4a-8c9a-9784be1217f0",
+          "id": "e-9e7d0c7b-e7a6-4a6f-84a2-b546171952fb",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -1615,7 +1656,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-58279892-a8af-4b79-b8e3-719061fef29c",
+          "id": "e-067d7245-22a6-47ee-8c30-f4e9643b09ec",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -1709,7 +1750,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-atnjjh2c",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-stgierne",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1728,7 +1769,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-869b2567-7c75-4d37-b27c-5ddf143bc3c6",
+          "id": "e-e3c770d6-5531-47b5-9b7f-a27fa7034ad0",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -1741,7 +1782,7 @@ const DATA = {
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-d98d6be7-6a28-4893-a33f-99e76c49107d",
+          "id": "e-4be9e675-c71a-4f5f-af73-18f7bfb7ddfc",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -1754,7 +1795,7 @@ const DATA = {
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-a253e396-549b-45b9-938d-4dfbf80cfa9d",
+          "id": "e-b474117a-1f6d-4759-8aaa-4e6694ac4636",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -1848,7 +1889,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-cggdbi97",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-_m_k5l87",
         "rules": 3,
         "steps": 5,
         "misses": []

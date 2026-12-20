@@ -879,7 +879,7 @@
     margin:20px auto 0; text-wrap:balance; color:#fbfaf7;
   }
   .brief .sayline{
-    max-width:600px !important; margin:20px auto 0; text-align:center;
+    max-width:600px !important; margin:26px auto 0; text-align:center;
     font-size:clamp(15px,1.05vw,16px); line-height:1.8; color:var(--dim);
   }
   .brief .sayline .hook{
@@ -890,7 +890,7 @@
 
   /* 岗位：三条可点的行，不是卡片 */
   .pickLbl{
-    justify-content:center; margin:30px 0 0 !important; color:var(--faint) !important;
+    justify-content:center; margin:24px 0 0 !important; color:var(--faint) !important;
     font-size:12px !important; letter-spacing:.22em !important;
   }
   .pickLbl::after{ display:none !important; }
@@ -901,7 +901,7 @@
   .pickrole.roles .rcard{
     position:relative; display:grid !important;
     grid-template-columns:34px 1fr 20px; align-items:start; gap:16px;
-    padding:14px 20px !important; min-height:0 !important;
+    padding:12px 20px !important; min-height:0 !important;
     border:0 !important; border-top:1px solid var(--line) !important;
     border-radius:0 !important; background:transparent !important;
     overflow:hidden; transition:background .26s ease, box-shadow .26s ease;
@@ -938,12 +938,12 @@
   .rcard.sel .rtxt b{ color:#fff; }
 
   /* 自定义职业输入 */
-  .jobinput{ display:flex; justify-content:center; width:100%; margin-top:14px; }
+  .jobinput{ display:flex; justify-content:center; width:100%; margin-top:12px; }
   .ji-row{ width:100%; max-width:580px; }
   #jobq{ text-align:center; font-size:13.5px; height:44px; border-style:dashed; }
 
   /* 主入口 */
-  .go{ margin:20px auto 0; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .go{ margin:16px auto 0; display:flex; flex-direction:column; align-items:center; gap:12px; }
   #next0{ height:52px; padding:0 44px; font-size:16px; letter-spacing:.01em; }
   .keyhint{ display:none; }
 
@@ -961,7 +961,8 @@
     .rcard .rk{ font-size:10.5px; }
     #next0{ height:50px; padding:0 36px; font-size:15.5px; }
     .go{ margin-top:24px; }
-    .brief .meta{ font-size:10.5px; letter-spacing:.1em; gap:6px; }
+    .brief .meta{ font-size:10.5px; letter-spacing:.14em; gap:8px; white-space:nowrap; }
+    .brief .meta::before, .brief .meta::after{ display:none; }
     .brief .meta span:first-child, .brief .meta i{ display:none; }
   }
 
@@ -1090,6 +1091,46 @@
     pointer-events:none;
   }
   .ji-row:focus-within::before{ opacity:1; color:var(--lime); }
+
+  /* v6 毛笔标题 */
+  @font-face{
+    font-family:'Brush'; src:url('./fonts/brush.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  .brief h1{
+    font-family:'Brush','STKaiti','Kaiti SC','Songti SC',serif;
+    font-weight:400; font-size:clamp(42px,5.1vw,70px); line-height:1.02;
+    letter-spacing:.015em; color:#fbfaf7;
+    text-shadow:0 1px 0 rgba(0,0,0,.5);
+  }
+  .brief h1 em{
+    color:var(--lime); font-style:normal;
+    text-shadow:0 1px 0 rgba(0,0,0,.5);
+  }
+  /* 书眉式 meta */
+  .brief .meta{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    font-size:11.5px; letter-spacing:.26em; color:#6f7683;
+  }
+  .brief .meta::before, .brief .meta::after{
+    content:""; width:34px; height:1px; background:#2b303b;
+  }
+
+  /* v6b 排版气口 */
+  .brief h1{ line-height:1.06; }
+  .brief .sayline{ margin-top:24px !important; }
+  .brief .sayline .hook{ font-size:clamp(17px,1.22vw,19px); line-height:1.62; color:#eef0f4; }
+  .brief .sayline{ font-size:clamp(15px,1.08vw,16.5px); color:#b6bdc9; line-height:1.9; }
+  .brief .sayline .fine{ font-size:12.5px; letter-spacing:.04em; color:#6d7480; margin-top:16px; }
+  .pickLbl{ letter-spacing:.3em !important; font-size:11.5px !important; color:#666d7a !important; margin-top:30px !important; }
+  .rcard .rtxt b{
+    font-family:'Songti SC','STSong','Noto Serif SC',serif;
+    font-weight:600; letter-spacing:.01em;
+  }
+  @media (max-width:640px){
+    .brief .sayline{ margin-top:20px !important; }
+    .rcard .rtxt b{ font-size:19px !important; }
+  }
 </style>
 </head>
 <body>
@@ -1105,7 +1146,7 @@
   <section id="intro" class="stage on">
     <div class="brief on" id="b0">
       <div class="meta"><span>intent-memory</span><i>·</i><span>给 Agent 的判断记忆 · 5 个真实任务</span></div>
-      <h1>它不缺聪明，<br><em>缺的是记性。</em></h1>
+      <h1>它不缺聪明<br><em>缺的是记性。</em></h1>
       <p class="sayline"><b class="hook">你只说了句「表单排一下」，它没多问。<br>对齐、边距、按钮，都照你上次定的来。</b>
         一次纠正，长久记忆，<span class="only-m"><br></span>从五件事体验它的能力。
         <span class="fine">用得越久，你说得越少，结果越准。</span></p>
