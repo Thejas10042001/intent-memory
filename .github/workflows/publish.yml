@@ -1,0 +1,56 @@
+name: publish
+
+# Trusted Publishing: PyPI verifies this workflow via OIDC, so no API token is
+# stored anywhere. Set it up once at https://pypi.org/manage/account/publishing/
+# with: project intent-memory, owner leongaooo, repo intent-memory,
+# workflow publish.yml, environment pypi.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+      - name: Fail if the demo store is incomplete
+        run: |
+          python - <<'PY'
+          import glob, zipfile
+          whl = glob.glob("dist/*.whl")[0]
+          names = zipfile.ZipFile(whl).namelist()
+          need = ["intent_memory/demo-store/data/state.json",
+                  "intent_memory/demo-store/data/inbox"]
+          for n in need:
+              assert any(x.startswith(n) for x in names), f"missing {n}"
+          print(whl, "carries", sum("demo-store" in n for n in names), "demo-store files")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
