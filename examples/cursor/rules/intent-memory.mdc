@@ -1,0 +1,11 @@
+---
+description: Check what was already decided before changing anything
+alwaysApply: true
+---
+
+Before you change code, config or copy in this repo, call `memory_brief` with the project id and a query built from the words of the task itself.
+
+- If a rule comes back, follow its `conditions` and `exclusions`. The exception is part of the rule; do not apply a statement where its exclusion says it does not hold.
+- If `deferred_count > 0` or `truncated_by` is not null, say which rules were left out. Silence is not evidence that nothing applies.
+- When someone asks why a decision was made, call `memory_show` for that id. Answer from the stored reason and quote, not from the current code.
+- Never write to the store from a session. Writes go through the CLI and require `data/authorization.json`.

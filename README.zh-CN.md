@@ -126,6 +126,8 @@ claude mcp add intent-memory -- python -X utf8 /绝对路径/intent-memory/scrip
 
 三个工具：`memory_brief`、`memory_show`、`memory_check`。服务**只读**——写入仍走 CLI，且必须显式授权；挂载它不会偷偷改你的库。
 
+Claude Code 的完整走法（含一条真实判断的种子和会话里会发生什么）在 [`examples/claude-code/`](examples/claude-code/)。Cursor 没有 skills 目录，要两件东西：同一个服务，加一条项目规则告诉模型什么时候该调它——[`examples/cursor/`](examples/cursor/)。工具挂在那儿没人调，正是这个项目要说的那种失败。
+
 ## 命令
 
 | 命令 | 回答什么 |

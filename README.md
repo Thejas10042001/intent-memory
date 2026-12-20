@@ -136,6 +136,8 @@ Three tools: `memory_brief`, `memory_show`, `memory_check`. The server is **read
 
 Step-by-step walkthrough with a real seed judgment and what to expect in a session: [`examples/claude-code/`](examples/claude-code/).
 
+Cursor has no skills directory, so it needs two pieces — the same server plus one project rule that tells the model when to call it: [`examples/cursor/`](examples/cursor/). Tools that sit in the list unused are the failure this project is about.
+
 ## Commands
 
 | Command | What it answers |
