@@ -840,7 +840,7 @@
 
   /* v3 对局页收口 */
   .say{ min-height:0 !important; font-size:clamp(24px,2.3vw,34px); }
-  .hud{ border-bottom:0; padding:0 4px; margin-bottom:14px; }
+  .hud{ border-bottom:1px solid var(--line); padding:0 0 14px; margin-bottom:20px; }
   .unit{ padding:26px 32px 28px !important; }
   .unit .duo{ margin-top:18px; }
   .duo{ align-items:stretch; }
@@ -856,6 +856,210 @@
   .num, .badge, .dotr, .cta, .lockBtn{ box-shadow:none; }
   .final h2 em{ color:var(--lime); }
   .final h2.bad em{ color:var(--red); }
+
+  /* ================= v4：极简居中版心 ================= */
+  :root{
+    --bg:#09090b; --panel:#0c0d11; --line:#20222a; --line-hi:#3a3f4c;
+    --ink:#f3f2ee; --dim:#949aa6; --faint:#6a707c;
+    --lime:#c8f24e; --lime-dk:#9dbf2e; --red:#f0555f; --gold:#dcbe84;
+  }
+  body{ color:var(--ink); }
+  body::before{ background:linear-gradient(180deg,#0c0d11 0%, #09090b 42%, #070709 100%); }
+  body::after{ opacity:.16; }
+
+  /* 首屏：单栏居中 */
+  #intro.stage.on{ min-height:calc(100svh - 112px); }
+  .brief{
+    text-align:center; display:flex; flex-direction:column; align-items:center;
+    max-width:100%; padding-top:12px;
+  }
+  .brief .meta{ justify-content:center; color:var(--faint); }
+  .brief h1{
+    font-size:clamp(36px,4.4vw,60px); line-height:1.06; max-width:780px !important;
+    margin:20px auto 0; text-wrap:balance; color:#fbfaf7;
+  }
+  .brief .sayline{
+    max-width:600px !important; margin:20px auto 0; text-align:center;
+    font-size:clamp(15px,1.05vw,16px); line-height:1.8; color:var(--dim);
+  }
+  .brief .sayline .hook{
+    display:block; margin-bottom:10px; font-size:clamp(16px,1.15vw,17.5px);
+    line-height:1.65; color:var(--ink); font-weight:600; letter-spacing:-.01em;
+  }
+  .brief .sayline .fine{ display:block; margin-top:14px; color:var(--faint); }
+
+  /* 岗位：三条可点的行，不是卡片 */
+  .pickLbl{
+    justify-content:center; margin:30px 0 0 !important; color:var(--faint) !important;
+    font-size:12px !important; letter-spacing:.22em !important;
+  }
+  .pickLbl::after{ display:none !important; }
+  .pickrole.roles{
+    grid-template-columns:minmax(0,1fr) !important; gap:0 !important;
+    max-width:580px !important; margin:8px auto 0 !important; text-align:left;
+  }
+  .pickrole.roles .rcard{
+    position:relative; display:grid !important;
+    grid-template-columns:34px 1fr 20px; align-items:start; gap:16px;
+    padding:14px 20px !important; min-height:0 !important;
+    border:0 !important; border-top:1px solid var(--line) !important;
+    border-radius:0 !important; background:transparent !important;
+    overflow:hidden; transition:background .26s ease, box-shadow .26s ease;
+  }
+  .pickrole.roles .rcard:last-child{ border-bottom:1px solid var(--line) !important; }
+  .pickrole.roles .rcard::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+    transition:opacity .3s ease;
+    background:radial-gradient(190px circle at var(--mx,50%) var(--my,50%), rgba(200,242,78,.10), transparent 72%);
+  }
+  .pickrole.roles .rcard:hover::before, .pickrole.roles .rcard.sel::before{ opacity:1; }
+  .pickrole.roles .rcard::after{ display:none !important; }
+  .pickrole.roles .rcard:hover{ box-shadow:inset 2px 0 0 var(--lime); background:rgba(255,255,255,.018) !important; }
+  .pickrole.roles .rcard.sel{ box-shadow:inset 2px 0 0 var(--lime); background:rgba(200,242,78,.04) !important; }
+  .rcard .rk{
+    position:static !important; padding:0 !important; border:0 !important;
+    border-radius:0 !important; background:none !important;
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; color:var(--faint);
+    transition:color .24s; padding-top:5px !important;
+  }
+  .rcard .rtxt{ display:block; min-width:0; }
+  .rcard .rtxt b{ font-size:19px !important; letter-spacing:-.03em; color:var(--ink); transition:color .24s; }
+  .rcard .rtxt .d{ display:block; margin:2px 0 0 !important; font-size:13px !important; color:var(--dim); }
+  .rcard .rtxt .eg{
+    display:block; margin:3px 0 0 !important; padding:0 !important;
+    font-size:11.5px !important; letter-spacing:.03em; color:var(--faint);
+  }
+  .rcard .rar{
+    color:var(--faint); font-size:15px; font-style:normal; padding-top:2px;
+    transition:transform .26s ease, color .26s ease;
+  }
+  .rcard:hover .rar{ transform:translateX(4px); color:var(--lime); }
+  .rcard.sel .rar, .rcard.sel .rk{ color:var(--lime); }
+  .rcard.sel .rtxt b{ color:#fff; }
+
+  /* 自定义职业输入 */
+  .jobinput{ display:flex; justify-content:center; width:100%; margin-top:14px; }
+  .ji-row{ width:100%; max-width:580px; }
+  #jobq{ text-align:center; font-size:13.5px; height:44px; border-style:dashed; }
+
+  /* 主入口 */
+  .go{ margin:20px auto 0; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  #next0{ height:52px; padding:0 44px; font-size:16px; letter-spacing:.01em; }
+  .keyhint{ display:none; }
+
+  .only-m{ display:none; }
+  @media (max-width:640px){
+    .only-m{ display:inline; }
+    .brief h1{ font-size:clamp(30px,8.4vw,40px); margin-top:18px; }
+    .brief .sayline{ margin-top:18px; font-size:14.5px; line-height:1.8; }
+    .brief .sayline .hook{ font-size:15.5px; margin-bottom:10px; }
+    .pickLbl{ margin-top:28px !important; }
+    .pickrole.roles .rcard{ padding:15px 13px !important; gap:12px; }
+    .rcard .rtxt b{ font-size:18.5px !important; }
+    .rcard .rtxt .d{ font-size:12.5px !important; }
+    .rcard .rtxt .eg{ display:none; }
+    .rcard .rk{ font-size:10.5px; }
+    #next0{ height:50px; padding:0 36px; font-size:15.5px; }
+    .go{ margin-top:24px; }
+    .brief .meta{ font-size:10.5px; letter-spacing:.1em; gap:6px; }
+    .brief .meta span:first-child, .brief .meta i{ display:none; }
+  }
+
+  /* v4 对局：去掉填充块，只留色条 */
+  .tr{
+    background:transparent !important; border:0 !important;
+    border-left:2px solid transparent !important; border-radius:0 !important;
+    padding:16px 0 16px 22px !important;
+  }
+  .tr.bad{ border-left-color:var(--red) !important; }
+  .tr.good{ border-left-color:rgba(200,242,78,.75) !important; background:transparent !important; }
+  .tr .trh{ letter-spacing:.14em; font-size:11.5px; }
+  .tr .trb > b{ font-size:24px !important; }
+  .lockmask{ color:var(--dim); }
+  .lockmask .cta, .lockmask .lockBtn{ background:transparent !important; border:1px solid var(--line-hi) !important; color:var(--ink) !important; }
+  .lockmask .cta:hover, .lockmask .lockBtn:hover{ border-color:var(--lime) !important; color:var(--lime) !important; }
+  .diff .row{
+    background:transparent !important; border:0 !important;
+    border-top:1px dashed var(--line) !important; border-radius:0 !important;
+    padding:12px 0 !important; grid-template-columns:1fr !important; gap:4px !important;
+  }
+  .diff .row span{ font-size:11px !important; letter-spacing:.12em; color:var(--faint); }
+  .diff .row div{ font-size:15px; line-height:1.6; }
+  .diff{ margin-top:14px; }
+  .unit{ border:0 !important; background:transparent !important; padding:0 !important; }
+  .stagebox{ border:0 !important; }
+  .duo{ gap:56px; }
+
+  /* v4b 对局页再收：全透明、只留色条与中缝 */
+  .gamewrap, .stagebox, .unit, .unit.mine{
+    border:0 !important; background:transparent !important; box-shadow:none !important;
+  }
+  .unit{ padding:0 !important; max-width:1080px !important; width:100% !important; margin:0 auto !important; }
+  .gamewrap{ padding:12px 0 !important; }
+  .tr{ background:transparent !important; border:0 !important; border-left:2px solid transparent !important; border-radius:0 !important; padding:14px 0 14px 20px !important; }
+  .tr.bad{ background:transparent !important; border-left-color:var(--red) !important; }
+  .tr.good{ background:transparent !important; border-left:0 !important; padding-left:0 !important; }
+  .duo{ position:relative; gap:0 !important; }
+  .duo > .tr + .tr{ padding-left:44px !important; }
+  .duo::after{
+    content:""; position:absolute; top:0; bottom:0; left:50%; width:1px;
+    background:var(--line); pointer-events:none;
+  }
+  .lockIn{ max-width:320px; }
+  .lockT{ font-size:18px; font-weight:700; }
+  .lockS{ font-size:13.5px; color:var(--faint); }
+
+  /* v4c 结算页：裸条 + 细线，无卡片 */
+  .final{ max-width:1080px; margin:0 auto; }
+  .final h2{
+    font-size:clamp(28px,3.1vw,40px) !important; line-height:1.25 !important;
+    letter-spacing:-.035em !important; margin:12px 0 0 !important; text-wrap:balance;
+  }
+  .final .kicker{ font-size:12px; letter-spacing:.2em; color:var(--faint); }
+  .final .note{ margin-top:14px !important; font-size:15px; color:var(--dim); }
+  .strip{ margin-top:26px !important; gap:14px !important; }
+  .strip .cell{
+    border:0 !important; border-top:2px solid var(--line) !important;
+    background:transparent !important; border-radius:0 !important;
+    padding:12px 2px 0 !important;
+  }
+  .strip .cell.it{ border-top-color:var(--red) !important; background:transparent !important; }
+  .strip .cell.you{ border-top-color:var(--lime) !important; background:transparent !important; }
+  .strip .cell b, .strip .cell span{ font-family:var(--mono); }
+  .strip .cell > *{ letter-spacing:0; }
+  .stripLg{ font-size:12.5px; color:var(--faint); }
+  .cmp{
+    margin-top:44px !important; border:0 !important; background:transparent !important;
+    border-radius:0 !important; padding:0 !important;
+  }
+  .cmp .hd{ font-size:12px; letter-spacing:.16em; color:var(--faint); padding-bottom:14px; border-bottom:1px solid var(--line); }
+  .cmp .bar{ padding:22px 0; border-bottom:1px solid var(--line); }
+  .cmp .lab .t{ font-size:16px; }
+  .cmp .lab .v{ font-family:var(--mono); font-size:22px; }
+  .cmp .track{ height:3px; margin-top:12px; background:#1b1e26; border-radius:0; }
+  .cmp .fill{ border-radius:0; }
+  .cmp .meta{ font-size:12.5px; color:var(--faint); }
+  .bill{
+    border:0 !important; border-radius:0 !important; background:transparent !important;
+    border-top:1px solid var(--line) !important; margin-top:32px !important; padding:0 !important;
+  }
+  .closer{ font-size:clamp(17px,1.5vw,21px); margin-top:26px; color:var(--ink); }
+  .install{
+    margin-top:40px !important; border:0 !important; border-top:1px solid var(--line) !important;
+    background:transparent !important; border-radius:0 !important; padding:32px 0 0 !important;
+  }
+  .install .inT{ font-size:clamp(19px,1.8vw,24px); letter-spacing:-.03em; }
+  .install .inN{ font-size:12px; color:var(--faint); }
+
+  @media (max-width:760px){
+    .duo::after{ display:none; }
+    .duo > .tr{ padding:14px 0 14px 16px !important; border-left:2px solid var(--line) !important; }
+    .duo > .tr.bad{ border-left-color:var(--red) !important; }
+    .duo > .tr.good{ border-left-color:rgba(200,242,78,.72) !important; }
+    .duo > .tr + .tr{ padding-left:16px !important; }
+    .diff .row{ grid-template-columns:1fr !important; gap:5px !important; text-align:left !important; padding:14px !important; }
+    .diff .row span{ font-size:11px !important; letter-spacing:.1em; }
+  }
 </style>
 </head>
 <body>
@@ -872,32 +1076,25 @@
     <div class="brief on" id="b0">
       <div class="meta"><span>intent-memory</span><i>·</i><span>给 Agent 的判断记忆 · 5 个真实任务</span></div>
       <h1>它不缺聪明，<br><em>缺的是记性。</em></h1>
-      <aside class="filecard" aria-hidden="true">
-        <div class="fc-h"><span>J · 03-11 · timeout</span><span class="fc-b">active</span></div>
-        <div class="fc-r"><span>判断</span><div>接口超时上限 8 秒，不是建议值</div></div>
-        <div class="fc-r"><span>理由</span><div>三月雪崩：调到 30 秒，网关线程池被打满</div></div>
-        <div class="fc-q">“超时别往大调，上次调到 30 秒直接把网关拖死了。”</div>
-        <div class="fc-r"><span>例外</span><div>内部离线任务不受此限</div></div>
-      </aside>
-      <p class="sayline"><b class="hook">你只说了句「表单排一下」，它没多问：对齐、边距、按钮，都照你上次定的来。</b>
-        一次纠正，往后都算数。五个真实任务，看它从第几件起不用你多说。
+      <p class="sayline"><b class="hook">你只说了句「表单排一下」，它没多问。<br>对齐、边距、按钮，都照你上次定的来。</b>
+        一次纠正，往后都算数。<span class="only-m"><br></span>五件事，看它从第几件起不用你多说。
         <span class="fine">用得越久，你说得越少，结果越准。</span></p>
       <p class="pickLbl">先选你的岗位</p>
       <div class="pickrole roles" id="pickrole-role">
         <button class="rcard role" data-role="dev">
-          <span class="rk">1</span><b>程序员</b>
-          <span class="d">5 个开发任务 · 订单服务</span>
-          <span class="eg">改超时 · 调分页 · 删旧分支</span>
+          <span class="rk">01</span>
+          <span class="rtxt"><b>程序员</b><span class="d">5 个开发任务 · 订单服务</span><span class="eg">改超时 · 调分页 · 删旧分支</span></span>
+          <span class="rar">→</span>
         </button>
         <button class="rcard role" data-role="design">
-          <span class="rk">2</span><b>设计师</b>
-          <span class="d">5 版设计稿 · 品牌官网</span>
-          <span class="eg">换主色 · 调字号 · 加轮播</span>
+          <span class="rk">02</span>
+          <span class="rtxt"><b>设计师</b><span class="d">5 版设计稿 · 品牌官网</span><span class="eg">换主色 · 调字号 · 加轮播</span></span>
+          <span class="rar">→</span>
         </button>
         <button class="rcard role" data-role="pm">
-          <span class="rk">3</span><b>产品经理</b>
-          <span class="d">5 个提案 · 订阅工具</span>
-          <span class="eg">砍步骤 · 开导出 · 降价</span>
+          <span class="rk">03</span>
+          <span class="rtxt"><b>产品经理</b><span class="d">5 个提案 · 订阅工具</span><span class="eg">砍步骤 · 开导出 · 降价</span></span>
+          <span class="rar">→</span>
         </button>
       </div>
       <div class="jobinput">
@@ -1084,7 +1281,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-b9ab177a-aee3-4700-8346-e3cb565ab3b2",
+          "id": "e-d514c05d-6e6c-407c-8b28-46028182c422",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -1097,7 +1294,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-a70e8d2f-59f9-4451-bda3-5fb852a35f43",
+          "id": "e-1d694616-f566-40f8-a3f8-e8445c4947f0",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -1110,7 +1307,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-37e17714-5441-41aa-96bc-60a9afba3754",
+          "id": "e-32a3907d-9884-40d3-a89c-c310c6cab4d8",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -1204,7 +1401,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-x450uerb",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-w3jyzwba",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1223,7 +1420,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-5d15c740-4720-4957-b400-3d69bb92c2de",
+          "id": "e-9a7658dd-c794-4035-8cbe-29e224399af3",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -1236,7 +1433,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-3d5fb31f-b5db-41f4-b57a-eef3d138b541",
+          "id": "e-a474854f-33f6-4cb4-95c9-40cee20f948f",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -1249,7 +1446,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-97a9e00a-7880-4d34-a264-cb2d21c72ce2",
+          "id": "e-864169ea-9948-4adf-a048-c2479813667d",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -1343,7 +1540,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-b_6l265w",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-77_bqd_v",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1362,7 +1559,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-b2de97ca-73da-4ce3-bc25-53f259c9369d",
+          "id": "e-1bf3b3d2-52c6-44b2-99a7-b1c3ce488f0c",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -1375,7 +1572,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-4bbf1a3b-b586-4984-899f-a2c94e57b6a0",
+          "id": "e-49622155-bd3f-4aa8-962d-12bcfa5e2647",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -1388,7 +1585,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-35fca75b-9916-4fa1-9493-95664b2ee78e",
+          "id": "e-6ad88139-e791-4c99-a6cd-78a71dd57c81",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -1482,7 +1679,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-xb13_567",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-zj7v6ahu",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1501,7 +1698,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-667304ef-5e18-43c1-8bb5-856d0374d338",
+          "id": "e-953fcabb-38ec-480c-a683-e480d7f8711a",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -1514,7 +1711,7 @@ const DATA = {
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-11dbd9c6-06ef-4f06-be44-f3e1591142e7",
+          "id": "e-d464e3bd-0ddd-497f-abf5-1e1b51c1052e",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -1527,7 +1724,7 @@ const DATA = {
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-915c457a-7cb0-4b6a-8ae1-7312af2b28aa",
+          "id": "e-138bfe39-d5dc-4db3-b976-416859d9cf25",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -1621,7 +1818,7 @@ const DATA = {
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-lq9n47fl",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-mw_jxncp",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1906,6 +2103,15 @@ const DATA = {
     if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if ($('jobq').value.trim()) jobGo(); }
   });
   document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.addEventListener('click', () => pickJob(c.dataset.role)));
+
+  document.querySelectorAll('#pickrole-role .rcard').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
   $('sw').addEventListener('click', e => { e.preventDefault(); flip(!swOn); });
   $('lockBtn').addEventListener('click', () => flip(true));
   const INSTALL_CMD = 'git clone https://github.com/leongaooo/intent-memory && cd intent-memory && python -X utf8 scripts/intent.py init';
@@ -1922,7 +2128,7 @@ const DATA = {
     b.textContent = '已复制，去终端粘贴';
     setTimeout(() => { b.textContent = '复制安装命令'; }, 2600);
   });
-  $('again').addEventListener('click', () => { $('jobq').value = ''; show('intro'); });
+  $('again').addEventListener('click', () => { $('jobq').value = ''; pickJob('dev'); show('intro'); });
   $('replayBtn').addEventListener('click', () => { reset(); flip(true); show('game'); });
   $('next').addEventListener('click', next);
   nextHintInit();
@@ -1949,6 +2155,8 @@ const DATA = {
 
   if (!DATA || !DATA.scenarios) {
     $('intro').innerHTML = '<h1>数据没注入</h1><p class="sub">跑一遍 <code>evals/playground_lab.py</code>。</p>';
+  } else {
+    pickJob('dev');
   }
 })();
 </script>
