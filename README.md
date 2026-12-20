@@ -1,6 +1,6 @@
 # intent-memory
 
-[![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml)
+[![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/intent-memory.svg)](https://pypi.org/project/intent-memory/) [![Python](https://img.shields.io/pypi/pyversions/intent-memory.svg)](https://pypi.org/project/intent-memory/)
 
 
 [![Same task three ways: without it, with it, and with the rule but not the exception](./docs/demo.en.png)](https://leongaooo.github.io/intent-memory/en.html)
@@ -23,7 +23,7 @@ intent-memory stores the decision **with** its reason, scope, exceptions and the
 No service, no database, no embeddings, no API calls, no model calls. Python standard library, no dependencies.
 
 ```bash
-pipx install https://github.com/leongaooo/intent-memory/releases/download/v0.6.11/intent_memory-0.6.11-py3-none-any.whl
+pipx install intent-memory
 intent demo   # three shipped judgments, one hit, and the exception it keeps
 intent init   # your own store, empty on purpose
 ```

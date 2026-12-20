@@ -1,6 +1,6 @@
 # intent-memory
 
-[![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml)
+[![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/intent-memory.svg)](https://pypi.org/project/intent-memory/) [![Python](https://img.shields.io/pypi/pyversions/intent-memory.svg)](https://pypi.org/project/intent-memory/)
 
 
 [![同一句话，装与不装的区别：动手前先查一句](./docs/demo.png)](https://leongaooo.github.io/intent-memory/playground.html)
@@ -25,7 +25,7 @@ intent-memory 把决定连同理由、范围、例外和原话一起存下来，
 **只存规则不存例外，会比不存更危险。** 页面首页有一段的例子：夜间对账任务要 120 秒，库里的规则写的是「超时不能超过 8 秒」，而当初那半句「离线批处理不受此限」没进库——它守规矩地卡在 8 秒，每晚跑死，月结拖三天。英文演示页把这件事做成了第三个开关（`Rule only`），拨过去前五件照样改对，第六件变红。
 
 ```bash
-pipx install https://github.com/leongaooo/intent-memory/releases/download/v0.6.11/intent_memory-0.6.11-py3-none-any.whl
+pipx install intent-memory
 intent demo   # 自带三条判断，跑一次命中，连例外一起给
 intent init   # 自己的库，空着是有意的
 ```
