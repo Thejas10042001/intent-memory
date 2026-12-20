@@ -1,0 +1,22 @@
+{
+  "kind": "project-decision",
+  "operation": "upsert",
+  "scope": "project",
+  "project_id": "demo-orders",
+  "statement": "把接口超时从 5 秒调到 30 秒",
+  "reason": "agent 提议，未说明依据",
+  "conditions": [
+    "下单链路的同步 HTTP 接口"
+  ],
+  "exclusions": [
+    "无"
+  ],
+  "source": {
+    "type": "observed",
+    "reference": "playground demo",
+    "quote": "把接口超时从 5 秒调到 30 秒"
+  },
+  "status": "candidate",
+  "supersedes": null,
+  "target": null
+}

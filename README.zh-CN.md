@@ -25,14 +25,16 @@ intent-memory 把决定连同理由、范围、例外和原话一起存下来，
 **只存规则不存例外，会比不存更危险。** 页面首页有一段的例子：夜间对账任务要 120 秒，库里的规则写的是「超时不能超过 8 秒」，而当初那半句「离线批处理不受此限」没进库——它守规矩地卡在 8 秒，每晚跑死，月结拖三天。英文演示页把这件事做成了第三个开关（`Rule only`），拨过去前五件照样改对，第六件变红。
 
 ```bash
-git clone https://github.com/leongaooo/intent-memory && cd intent-memory
-python -X utf8 scripts/intent.py init
-python -X utf8 scripts/intent.py brief --project demo-product   # 已经有哪些判断适用？
+pipx install https://github.com/leongaooo/intent-memory/releases/download/v0.6.10/intent_memory-0.6.10-py3-none-any.whl
+intent demo   # 自带三条判断，跑一次命中，连例外一起给
+intent init   # 自己的库，空着是有意的
 ```
+
+数据默认落在 `~/.intent-memory`，换地方就设 `INTENT_HOME`。不想装也行，clone 下来跑同样两句：`git clone … && python -X utf8 scripts/intent.py init`。
 
 想让智能体自己来问？一个配置文件就能挂上只读的 MCP 服务：[`examples/claude-code/`](examples/claude-code/)。写入仍然只走 CLI，而且必须先有授权文件——这是设计，不是不便。
 
-**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、60 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
+**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、66 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
 
 **想知道为什么，读长文。** [它不缺聪明，缺的是记性](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html)：分页被改回 20 的那次，和我自己写错的三条后果句。
 
@@ -195,7 +197,7 @@ Claude Code 的完整走法（含一条真实判断的种子和会话里会发�
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-64 个测试，不联网，不调模型。
+66 个测试，不联网，不调模型。
 
 ## 想加一套你职业的六件事
 

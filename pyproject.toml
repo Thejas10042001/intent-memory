@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intent-memory"
+version = "0.6.10"
+description = "Agent memory that stores the decision with its reason, scope and exceptions, so a stored rule does not get applied where it does not hold."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Leon Gao" }]
+keywords = ["agent-memory", "claude-code", "mcp", "llm", "judgment"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://leongaooo.github.io/intent-memory/"
+Repository = "https://github.com/leongaooo/intent-memory"
+
+[project.scripts]
+intent = "intent_memory.intent:main"
+intent-mcp = "intent_memory.mcp_server:main"
+
+[tool.setuptools]
+packages = ["intent_memory"]
+
+[tool.setuptools.package-dir]
+intent_memory = "scripts"
+
+[tool.setuptools.package-data]
+intent_memory = [
+  "demo-store/*.json",
+  "demo-store/*.md",
+  "demo-store/data/*.json",
+  "demo-store/data/*.md",
+  "demo-store/data/inbox/*.json",
+]

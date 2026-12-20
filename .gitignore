@@ -20,3 +20,8 @@ Thumbs.db
 
 # node (eval fixtures)
 node_modules/
+
+# packaging artifacts
+build/
+dist/
+*.egg-info/

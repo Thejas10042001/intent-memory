@@ -13,12 +13,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 SERVER_NAME = "intent-memory"
-SERVER_VERSION = "0.6.9"
+SERVER_VERSION = "0.6.10"
 PROTOCOL_VERSION = "2025-06-18"
 
 TOOLS = [
@@ -79,9 +80,25 @@ TOOLS = [
 ]
 
 
+def _default_root() -> Path:
+    """和 intent.py 保持一致：环境变量 > 仓库根 > 用户目录。"""
+    env = os.environ.get("INTENT_HOME")
+    if env:
+        return Path(env).expanduser()
+    repo = Path(__file__).resolve().parents[1]
+    if (repo / "version.json").exists() and (repo / "SKILL.md").exists():
+        return repo
+    return Path.home() / ".intent-memory"
+
+
 def run_cli(root: Path, argv: list[str]) -> dict:
     """Call the skill CLI and return its parsed JSON result."""
-    cmd = [sys.executable, "-X", "utf8", str(root / "scripts" / "intent.py"), "--root", str(root)]
+    script = root / "scripts" / "intent.py"
+    if script.exists():
+        cmd = [sys.executable, "-X", "utf8", str(script), "--root", str(root)]
+    else:
+        # pip 安装：没有仓库目录，用模块入口，root 由环境变量指过去
+        cmd = [sys.executable, "-X", "utf8", "-m", "intent_memory.intent", "--root", str(root)]
     cmd.extend(argv)
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
     out = (proc.stdout or "").strip()
@@ -180,7 +197,7 @@ def serve(root: Path) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--root", type=Path, default=Path(__file__).resolve().parents[1],
+        "--root", type=Path, default=_default_root(),
         help="Skill directory holding data/. Defaults to the parent of scripts/.",
     )
     args = parser.parse_args()

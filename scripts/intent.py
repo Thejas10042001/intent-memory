@@ -993,11 +993,20 @@ def check(root: Path) -> dict:
     }
 
 
+def default_root() -> Path:
+    """资料目录：环境变量优先，其次仓库根，最后 pip 装到用户目录。"""
+    env = os.environ.get("INTENT_HOME")
+    if env:
+        return Path(env).expanduser()
+    repo = Path(__file__).resolve().parents[1]
+    if (repo / "version.json").exists() and (repo / "SKILL.md").exists():
+        return repo
+    return Path.home() / ".intent-memory"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--root", type=Path, default=Path(__file__).resolve().parents[1]
-    )
+    parser.add_argument("--root", type=Path, default=default_root())
     commands = parser.add_subparsers(dest="command", required=True)
     assets = commands.add_parser("assets")
     assets.add_argument("--query", default="")
@@ -1033,6 +1042,9 @@ def main() -> int:
     assessor = commands.add_parser("assess")
     assessor.add_argument("--input", type=Path, required=True)
     assessor.add_argument("--limit", type=int, choices=range(1, 21), default=5)
+    commands.add_parser(
+        "demo", help="用自带的三条合成判断跑一次 assess，不写任何东西"
+    )
     outcome = commands.add_parser("outcome")
     outcome.add_argument("--input", type=Path, required=True)
     outcome.add_argument("--expected-revision", required=True, type=int)
@@ -1057,6 +1069,9 @@ def main() -> int:
     exporter.add_argument("--mode", choices=("public", "private"), default="public")
     exporter.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    # pip 装完第一次跑的时候目录还不存在，建一个空目录再解析，
+    # 免得用户先得 mkdir 才能 init。
+    args.root.mkdir(parents=True, exist_ok=True)
     root = args.root.resolve(strict=True)
     try:
         if args.command == "init":
@@ -1120,6 +1135,16 @@ def main() -> int:
             if event.get("kind") != "application" or "assessment" not in event:
                 raise ValueError("outcome requires application with assessment")
             result = learn(root, event, args.expected_revision)
+        elif args.command == "demo":
+            demo = Path(__file__).with_name("demo-store")
+            if not demo.exists():
+                demo = Path(__file__).resolve().parents[1] / "examples/demo-store"
+            state = load_state(demo)
+            events = read_events(demo, state)
+            result = assess_feedback(
+                state, events, read_json(demo / "proposal.json"), 5
+            )
+            result["store"] = "examples/demo-store (read-only, three synthetic judgments)"
         elif args.command in {"brief", "show", "assess"}:
             state = load_state(root)
             events = read_events(root, state)

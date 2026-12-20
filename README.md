@@ -23,10 +23,12 @@ intent-memory stores the decision **with** its reason, scope, exceptions and the
 No service, no database, no embeddings, no API calls, no model calls. Python standard library, no dependencies.
 
 ```bash
-git clone https://github.com/leongaooo/intent-memory && cd intent-memory
-python -X utf8 scripts/intent.py init
-python -X utf8 scripts/intent.py brief --project demo-product   # what already applies?
+pipx install https://github.com/leongaooo/intent-memory/releases/download/v0.6.10/intent_memory-0.6.10-py3-none-any.whl
+intent demo   # three shipped judgments, one hit, and the exception it keeps
+intent init   # your own store, empty on purpose
 ```
+
+Data lives in `~/.intent-memory`; set `INTENT_HOME` to put it elsewhere. Prefer not to install anything? Same two commands from a checkout: `git clone … && python -X utf8 scripts/intent.py init`.
 
 Want the agent to ask on its own? One config file adds a read-only MCP server: [`examples/claude-code/`](examples/claude-code/). Writes still go through the CLI, and only with an authorization file — that is the point, not an inconvenience.
 
@@ -34,7 +36,7 @@ Want the agent to ask on its own? One config file adds a read-only MCP server: [
 
 ![Flipping the demo through without / with / rule only](./docs/three-states.gif)
 
-**Every number here is reproducible.** [The project page](https://leongaooo.github.io/intent-memory/) shows what one stored judgment actually looks like and the moment it pays off; the [evidence page](https://leongaooo.github.io/intent-memory/evidence.html) has the 20 contract checks × 5 seeds, 64 unit tests, and a `claims` block in the report that states what this project does *not* support.
+**Every number here is reproducible.** [The project page](https://leongaooo.github.io/intent-memory/) shows what one stored judgment actually looks like and the moment it pays off; the [evidence page](https://leongaooo.github.io/intent-memory/evidence.html) has the 20 contract checks × 5 seeds, 66 unit tests, and a `claims` block in the report that states what this project does *not* support.
 
 **Want the why first?** [The essay](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.en.html): the day a page size got reverted to 20, and three things I wrote wrong before this page made sense. [中文版](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html). [Also on dev.to](https://dev.to/leongaooo/it-isnt-short-on-brains-its-short-on-memory-4a20) if you'd rather read it there with the canonical back to the page. The third state has its own short piece: [when following the rule is the mistake](https://dev.to/leongaooo/the-third-ending-when-following-the-rule-is-the-mistake-3d26).
 
@@ -205,7 +207,7 @@ Run them yourself:
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-64 tests, no network, no model calls.
+66 tests, no network, no model calls.
 
 ## Add six tasks from your job
 
