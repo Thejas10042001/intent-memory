@@ -36,7 +36,7 @@ Want the agent to ask on its own? One config file adds a read-only MCP server: [
 
 **Every number here is reproducible.** [The project page](https://leongaooo.github.io/intent-memory/) shows what one stored judgment actually looks like and the moment it pays off; the [evidence page](https://leongaooo.github.io/intent-memory/evidence.html) has the 20 contract checks × 5 seeds, 61 unit tests, and a `claims` block in the report that states what this project does *not* support.
 
-**Want the why first?** [The essay](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.en.html): the day a page size got reverted to 20, and three things I wrote wrong before this page made sense. [中文版](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html).
+**Want the why first?** [The essay](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.en.html): the day a page size got reverted to 20, and three things I wrote wrong before this page made sense. [中文版](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html). [Also on dev.to](https://dev.to/leongaooo/it-isnt-short-on-brains-its-short-on-memory-4a20) if you'd rather read it there with the canonical back to the page.
 
 **Verify a hit without writing anything.** Two commands, no store to build:
 
