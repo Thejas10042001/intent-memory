@@ -33,7 +33,7 @@ intent init   # your own store, empty on purpose
 
 Data lives in `~/.intent-memory`; set `INTENT_HOME` to put it elsewhere. Prefer not to install anything? Same two commands from a checkout: `git clone … && python -X utf8 scripts/intent.py init`.
 
-Want the agent to ask on its own? One config file adds an MCP server: three read tools, and one write tool that stays refused until an authorization file enables it. Setup: [`examples/claude-code/`](examples/claude-code/). Registry config for Smithery lives in [`smithery.yaml`](smithery.yaml) (stdio, no keys). Writes need that authorization file — that is the point, not an inconvenience.
+Want the agent to ask on its own? One config file adds an MCP server: three read tools, and two write tools that stay refused until an authorization file enables them. Setup: [`examples/claude-code/`](examples/claude-code/). Registry config for Smithery lives in [`smithery.yaml`](smithery.yaml) (stdio, no keys). Writes need that authorization file — that is the point, not an inconvenience.
 
 Listed on [Glama](https://glama.ai/mcp/servers/leongaooo/intent-memory): the three tools, the declared schema and the quality score, browsable before you install anything.
 
@@ -163,7 +163,7 @@ claude mcp add intent-memory -- python -X utf8 /absolute/path/to/intent-memory/s
 
 It is listed in the official registry as `io.github.leongaooo/intent-memory`, so clients that read `registry.modelcontextprotocol.io` can find it without a URL.
 
-Three read tools — `memory_brief`, `memory_show`, `memory_check` — and one write tool, `memory_learn`, which records a judgment with the user's own words, its reason, and the exceptions that keep it from overreaching.
+Three read tools — `memory_brief`, `memory_show`, `memory_check` — and two write tools. `memory_learn` records a judgment with the user's own words, its reason, and the exceptions that keep it from overreaching; `memory_withdraw` retires one the user has dropped, and needs their sentence too.
 
 `memory_learn` is the same guarded write path as the CLI: it is refused until the store is authorized with `intent authorize --source ... --quote ...` (or the same three fields in `data/authorization.json`). Mounting the server on a store you have not authorized cannot mutate it.
 
@@ -223,7 +223,7 @@ Run them yourself:
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-73 tests, no network, no model calls.
+75 tests, no network, no model calls.
 
 ## Add six tasks from your job
 

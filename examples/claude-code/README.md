@@ -1,6 +1,6 @@
 # Wire intent-memory into Claude Code
 
-The MCP server exposes three read tools — `memory_brief`, `memory_show`, `memory_check` — and one write tool, `memory_learn`. The write tool goes through the same gate as the CLI, so an agent cannot silently rewrite *"what counts as done"*: it records, with the user's quoted words, and only where writes were authorized.
+The MCP server exposes three read tools — `memory_brief`, `memory_show`, `memory_check` — and two write tools, `memory_learn` and `memory_withdraw`. Both go through the same gate as the CLI, so an agent cannot silently rewrite *"what counts as done"*: it records, with the user's quoted words, and only where writes were authorized.
 
 ## 1. Put a store next to your repo
 
@@ -35,7 +35,7 @@ Either copy `.mcp.json` from this folder to your project root and fix the absolu
 claude mcp add intent-memory -- python -X utf8 /absolute/path/to/intent-memory/scripts/mcp_server.py
 ```
 
-Check it: `claude` → `/mcp` should list `intent-memory` with four tools.
+Check it: `claude` → `/mcp` should list `intent-memory` with five tools.
 
 ## 5. Seed one real judgment
 

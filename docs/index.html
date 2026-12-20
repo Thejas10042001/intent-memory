@@ -8,7 +8,7 @@
    "operatingSystem":"macOS, Linux, Windows",
    "programmingLanguage":"Python",
    "license":"https://opensource.org/licenses/MIT",
-   "softwareVersion":"0.6.17",
+   "softwareVersion":"0.6.18",
    "url":"https://leongaooo.github.io/intent-memory/",
    "installUrl":"https://pypi.org/project/intent-memory/",
    "downloadUrl":"https://pypi.org/project/intent-memory/",
@@ -22,7 +22,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>intent-memory — 记得为什么，而不只是结论</title>
-<meta name="description" content="Agent 的记忆不该只留结论。intent-memory 把判断连同理由、原话、例外与验收绑定一起存下来，写之前递到模型眼前。只存规则不存例外，对的规则会被用在错的地方——演示页第三态就是这件事。零依赖、MCP 3 读 1 写、73 个测试、100/100 checks。">
+<meta name="description" content="Agent 的记忆不该只留结论。intent-memory 把判断连同理由、原话、例外与验收绑定一起存下来，写之前递到模型眼前。只存规则不存例外，对的规则会被用在错的地方——演示页第三态就是这件事。零依赖、MCP 3 读 2 写、75 个测试、100/100 checks。">
 <meta name="theme-color" content="#07060d">
 <link rel="canonical" href="https://leongaooo.github.io/intent-memory/">
 <link rel="alternate" hreflang="en" href="https://leongaooo.github.io/intent-memory/en.html">
@@ -30,7 +30,7 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"intent-memory",
 "alternateName":"意图记忆","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows",
 "url":"https://leongaooo.github.io/intent-memory/","codeRepository":"https://github.com/leongaooo/intent-memory",
-"license":"https://opensource.org/licenses/MIT","programmingLanguage":"Python","softwareVersion":"0.6.17",
+"license":"https://opensource.org/licenses/MIT","programmingLanguage":"Python","softwareVersion":"0.6.18",
 "inLanguage":["zh-CN","en"],"isAccessibleForFree":true,
 "description":"智能体记忆只留结论会重复付学费。intent-memory 把决定连同理由、范围、例外和原话存下来，动手前先查一句，命中就给回适用的那几条。纯 Python 标准库，无服务、无数据库、无向量库。",
 "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
@@ -543,7 +543,7 @@
 
 <!-- ================= HERO ================= -->
 <header class="hero">
-  <div class="tag"><span class="dot"></span> intent-memory · MIT · v0.6.17</div>
+  <div class="tag"><span class="dot"></span> intent-memory · MIT · v0.6.18</div>
   <h1>它记得的不是结论<br><span class="glow">是当初为什么。</span></h1>
   <p class="lede">
     丢给任何记忆库一句话，它都会还你「<span class="nw">超时 8 秒</span>」。<br class="mb">
@@ -560,7 +560,7 @@
   </div>
   <div class="meta">
     <span><i>零依赖</i> Python stdlib</span>
-    <span><i>3 读 1 写</i> MCP</span>
+    <span><i>3 读 2 写</i> MCP</span>
     <span><i>可复跑</i> 100/100 checks</span>
     <span><i>不联网</i> 无 embedding</span>
   </div>
@@ -674,7 +674,7 @@ python -c "import json;d=json.load(open('/tmp/sim.json'));print(d['summary'])"</
   <div class="row reveal"><div class="what">怎么找回</div><div class="them">向量相似度，换一种说法也能命中</div><div class="us">词项与原话对齐，可解释、可复算；<b>换说法会漏，这是已知代价</b></div></div>
   <div class="row reveal"><div class="what">谁做决定</div><div class="them">召回结果直接进上下文，模型自己看着办</div><div class="us">只递到眼前，不替它决定；写入先过授权与项目闸</div></div>
   <div class="row reveal"><div class="what">装不下时</div><div class="them">静默截断，没人知道少了什么</div><div class="us"><code>budget_exceeded</code> / <code>truncated_by</code> 必须一起报</div></div>
-  <div class="row reveal"><div class="what">怎么证明</div><div class="them">平台 dashboard 与商业口径</div><div class="us">73 个测试、100/100 checks，命令在页面上</div></div>
+  <div class="row reveal"><div class="what">怎么证明</div><div class="them">平台 dashboard 与商业口径</div><div class="us">75 个测试、100/100 checks，命令在页面上</div></div>
 
   <p class="note">同行很能打：mem0 70.7k stars、$24M、自称 20 万开发者；cognee 34k、Letta 25.7k。我们 0 star、0 外部用户——差的是分发和实证，不是这一层的设计。差距自己列在<a href="https://github.com/leongaooo/intent-memory">仓库</a>里，不藏着。</p>
 </section>

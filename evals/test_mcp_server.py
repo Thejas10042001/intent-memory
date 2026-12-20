@@ -59,7 +59,10 @@ class McpLearnTest(unittest.TestCase):
 
     def test_tools_list_carries_a_write_tool(self):
         names = [tool["name"] for tool in mcp.TOOLS]
-        self.assertEqual(names, ["memory_brief", "memory_show", "memory_check", "memory_learn"])
+        self.assertEqual(
+            names,
+            ["memory_brief", "memory_show", "memory_check", "memory_learn", "memory_withdraw"],
+        )
 
     def test_learn_is_refused_until_writes_are_enabled(self):
         with self.assertRaises(RuntimeError) as caught:
@@ -84,6 +87,40 @@ class McpLearnTest(unittest.TestCase):
         second = self.learn()
         self.assertTrue(second["already_applied"])
         self.assertEqual(first["event_id"], second["event_id"])
+
+    def withdraw(self, **overrides):
+        args = {
+            "target": "",
+            "reason": "换成异步重试，超时不再在这条链路上判断。",
+            "quote": "超时那套规则废了，改成异步重试。",
+            "reference": "synthetic-fixture",
+        }
+        args.update(overrides)
+        return mcp.withdraw_call(self.root, args)
+
+    def test_withdraw_retires_the_rule_and_keeps_the_history(self):
+        self.authorize()
+        learned = self.learn()
+        target = learned["event_id"]
+        result = self.withdraw(target=target)
+        self.assertFalse(result["already_applied"])
+        brief = mcp.run_cli(self.root, ["brief", "--query", "接口 超时 时间"])
+        self.assertEqual(brief["rules"], [])
+        shown = mcp.run_cli(self.root, ["show", "--id", target])
+        self.assertNotEqual(shown.get("status"), "active")
+
+    def test_withdraw_refuses_unknown_target_and_missing_quote(self):
+        self.authorize()
+        with self.assertRaises(ValueError) as caught:
+            self.withdraw(target="e-does-not-exist")
+        self.assertIn("No judgment with id", str(caught.exception))
+        learned = self.learn()
+        with self.assertRaises(ValueError) as caught:
+            mcp.withdraw_call(
+                self.root,
+                {"target": learned["event_id"], "reason": "改主意了", "quote": "  "},
+            )
+        self.assertIn("target, reason and quote", str(caught.exception))
 
     def test_project_scope_needs_a_registered_project(self):
         self.authorize()

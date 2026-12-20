@@ -32,11 +32,11 @@ intent init   # 自己的库，空着是有意的
 
 数据默认落在 `~/.intent-memory`，换地方就设 `INTENT_HOME`。不想装也行，clone 下来跑同样两句：`git clone … && python -X utf8 scripts/intent.py init`。
 
-想让智能体自己来问？一个配置文件就能挂上 MCP 服务：三个读取工具，外加一个写入工具，写入在授权文件打开之前一律拒绝。接入步骤：[`examples/claude-code/`](examples/claude-code/)。写入必须先有授权文件——这是设计，不是不便。
+想让智能体自己来问？一个配置文件就能挂上 MCP 服务：三个读取工具，外加两个写入工具，写入在授权文件打开之前一律拒绝。接入步骤：[`examples/claude-code/`](examples/claude-code/)。写入必须先有授权文件——这是设计，不是不便。
 
 收录在 [Glama](https://glama.ai/mcp/servers/leongaooo/intent-memory)：三个工具、声明式 schema、质量评分，装之前就能看。
 
-**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、73 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
+**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、75 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
 
 **想知道为什么，读长文。** [它不缺聪明，缺的是记性](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html)：分页被改回 20 的那次，和我自己写错的三条后果句。
 
@@ -153,7 +153,7 @@ claude mcp add intent-memory -- python -X utf8 /绝对路径/intent-memory/scrip
 
 官方注册表里叫 `io.github.leongaooo/intent-memory`，读 `registry.modelcontextprotocol.io` 的客户端不用再贴路径。
 
-三个读取工具：`memory_brief`、`memory_show`、`memory_check`；一个写入工具：`memory_learn`，记的是用户原话、原因，以及让它不外溢的例外。
+三个读取工具：`memory_brief`、`memory_show`、`memory_check`；两个写入工具：`memory_learn` 记的是用户原话、原因，以及让它不外溢的例外，`memory_withdraw` 把用户已经放弃的那条停掉，同样要原话。
 
 `memory_learn` 走的是和 CLI 同一条受控写入路径：没有 `intent authorize --source ... --quote ...`（或 data/authorization.json 里那三个字段）之前，一律拒绝。挂到没授权过的库上，改不动任何东西。
 
@@ -211,7 +211,7 @@ Claude Code 的完整走法（含一条真实判断的种子和会话里会发�
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-73 个测试，不联网，不调模型。
+75 个测试，不联网，不调模型。
 
 ## 想加一套你职业的六件事
 

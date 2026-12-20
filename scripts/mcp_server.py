@@ -3,8 +3,8 @@
 
 Exposes the skill over the Model Context Protocol: three read tools so any
 MCP-capable client can ask "what have we already decided about this?" before it
-starts work, and one write tool so the correction the user just made can be
-recorded where the next task will find it. The write path is the same guarded
+starts work, and two write tools so a correction, or a judgment the user has
+since dropped, lands where the next task will find it. The write path is the same guarded
 CLI path: it stays refused until data/authorization.json enables it.
 
 Usage:
@@ -22,7 +22,7 @@ import tempfile
 from pathlib import Path
 
 SERVER_NAME = "intent-memory"
-SERVER_VERSION = "0.6.17"
+SERVER_VERSION = "0.6.18"
 PROTOCOL_VERSION = "2025-06-18"
 
 TOOLS = [
@@ -138,6 +138,39 @@ TOOLS = [
             "required": ["statement", "reason", "quote"],
         },
     },
+    {
+        "name": "memory_withdraw",
+        "description": (
+            "Retire a judgment the user has changed their mind about. The rule stops "
+            "appearing in brief; its history stays readable. Needs the user's sentence."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "target": {
+                    "type": "string",
+                    "description": "Event id of the judgment being withdrawn, as returned by memory_brief.",
+                },
+                "reason": {
+                    "type": "string",
+                    "description": "Why it stops applying, in the user's terms.",
+                },
+                "quote": {
+                    "type": "string",
+                    "description": "The user's sentence that retracts it. Withdrawal without one is refused.",
+                },
+                "reference": {
+                    "type": "string",
+                    "description": "Where the quote came from.",
+                },
+                "expected_revision": {
+                    "type": "integer",
+                    "description": "Omit to use the current revision.",
+                },
+            },
+            "required": ["target", "reason", "quote"],
+        },
+    },
 ]
 
 
@@ -201,6 +234,9 @@ def handle_call(root: Path, name: str, args: dict) -> str:
     if name == "memory_learn":
         return json.dumps(learn_call(root, args), ensure_ascii=False)
 
+    if name == "memory_withdraw":
+        return json.dumps(withdraw_call(root, args), ensure_ascii=False)
+
     raise KeyError(name)
 
 
@@ -243,6 +279,65 @@ def learn_call(root: Path, args: dict) -> dict:
         revision = current_revision(root)
     handle = tempfile.NamedTemporaryFile(
         "w", suffix=".json", prefix="intent-learn-", delete=False, encoding="utf-8"
+    )
+    try:
+        json.dump(event, handle, ensure_ascii=False)
+        handle.close()
+        return run_cli(
+            root, ["learn", "--input", handle.name, "--expected-revision", str(int(revision))]
+        )
+    finally:
+        if not handle.closed:
+            handle.close()
+        try:
+            os.unlink(handle.name)
+        except OSError:
+            pass
+
+
+def find_rule(root: Path, event_id: str) -> dict:
+    """从 state.json 取一条判断，撤它的时候要把它的范围原样带上。"""
+    path = root / "data" / "state.json"
+    if not path.exists():
+        raise ValueError("Store is not initialized; run `intent init` first")
+    state = json.loads(path.read_text(encoding="utf-8-sig"))
+    for rule in state.get("rules", []):
+        if rule.get("id") == event_id:
+            return rule
+    raise ValueError(f"No judgment with id {event_id}; run memory_brief to list ids")
+
+
+def withdraw_call(root: Path, args: dict) -> dict:
+    target = str(args.get("target") or "").strip()
+    reason = str(args.get("reason") or "").strip()
+    quote = str(args.get("quote") or "").strip()
+    if not (target and reason and quote):
+        raise ValueError("memory_withdraw needs target, reason and quote")
+    rule = find_rule(root, target)
+    event = {
+        "kind": rule["kind"],
+        "operation": "withdraw",
+        "scope": rule["scope"],
+        "statement": rule["statement"],
+        "reason": reason,
+        "conditions": list(rule["conditions"]),
+        "exclusions": list(rule["exclusions"]),
+        "source": {
+            "type": "explicit_user",
+            "reference": str(args.get("reference") or "MCP client"),
+            "quote": quote,
+        },
+        "status": "active",
+        "target": target,
+        "supersedes": None,
+    }
+    if rule.get("project_id"):
+        event["project_id"] = rule["project_id"]
+    revision = args.get("expected_revision")
+    if revision is None:
+        revision = current_revision(root)
+    handle = tempfile.NamedTemporaryFile(
+        "w", suffix=".json", prefix="intent-withdraw-", delete=False, encoding="utf-8"
     )
     try:
         json.dump(event, handle, ensure_ascii=False)
