@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six tasks, two endings — intent-memory</title>
+<meta name="description" content="One release-QA task set, clicked through twice: with and without a store of prior judgments. 45 minutes, three caught before they were written, one allowed by its exception.">
+<meta property="og:title" content="Six tasks, two endings — intent-memory">
+<meta property="og:description" content="The same six QA tasks, once without memory and once with it. 45 minutes, three caught in the act, one let through on purpose.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://leongaooo.github.io/intent-memory/en/playground.html">
+<link rel="canonical" href="https://leongaooo.github.io/intent-memory/en/playground.html">
+<style>
+  :root{
+    --bg:#0b0c0b; --panel:#121412; --line:#232722; --ink:#e9eae6; --dim:#8d938b;
+    --lime:#c8f24e; --amber:#e2c07a; --red:#ff6f5e;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+  a{color:inherit}
+  .wrap{max-width:940px;margin:0 auto;padding:22px 20px 80px}
+  header.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .mark{display:flex;align-items:center;gap:9px;font-weight:600;letter-spacing:-.01em}
+  .mark i{width:12px;height:12px;background:var(--lime);display:inline-block;border-radius:2px}
+  .mark span.tag{font:400 13px/1 var(--mono);color:var(--dim);letter-spacing:.04em}
+  nav{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--dim)}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--ink)}
+
+  h1{font-size:clamp(26px,5.4vw,40px);line-height:1.18;letter-spacing:-.02em;margin:34px 0 10px;font-weight:650}
+  .sub{color:var(--dim);margin:0 0 26px;max-width:62ch}
+  .kicker{font:400 12px/1 var(--mono);color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
+
+  .meter{display:flex;align-items:center;gap:12px;margin:18px 0 6px;flex-wrap:wrap}
+  .pips{display:flex;gap:5px}
+  .pips b{width:26px;height:4px;background:var(--line);display:block;border-radius:2px}
+  .pips b.done{background:var(--lime)}
+  .pips b.now{background:var(--dim)}
+  .clock{font:500 13px/1 var(--mono);color:var(--dim);margin-left:auto}
+  .clock em{font-style:normal;color:var(--red);font-weight:600}
+
+  .task{font:500 13px/1.4 var(--mono);color:var(--dim);margin:26px 0 6px}
+  .action{font-size:clamp(22px,4.6vw,32px);line-height:1.24;letter-spacing:-.015em;margin:0 0 6px;font-weight:620}
+
+  .cols{display:grid;gap:12px;margin:22px 0 0}
+  @media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+  .col{border:1px solid var(--line);border-radius:10px;padding:16px 16px 18px;background:var(--panel)}
+  .col h3{margin:0 0 10px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .col.off{border-left:3px solid var(--red)}
+  .col.on{border-left:3px solid var(--lime)}
+  .verdict{font-size:19px;font-weight:600;line-height:1.35;margin:0 0 8px}
+  .col.off .verdict{color:var(--red)}
+  .col.on .verdict{color:var(--lime)}
+  .verdict.hush{color:var(--dim);font-weight:500}
+  .col p{margin:0;color:#c3c6bf;font-size:15px}
+  .col p + p{margin-top:10px}
+  .filed{display:block;margin-top:12px;font:400 13px/1.5 var(--mono);color:var(--amber)}
+  .filed span{color:var(--dim)}
+
+  .row{display:flex;gap:12px;align-items:center;margin-top:22px;flex-wrap:wrap}
+  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:13px 20px}
+  button:hover{border-color:#3a4038}
+  button.go{background:var(--lime);color:#10140c;border-color:var(--lime);font-weight:600}
+  button.go:hover{filter:brightness(1.06)}
+  .linkbtn{background:none;border:0;padding:4px 0;color:var(--dim);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+  .linkbtn:hover{color:var(--ink)}
+
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin:30px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  @media(min-width:640px){.strip{grid-template-columns:repeat(6,1fr)}}
+  .cell{background:var(--panel);padding:12px 10px;text-align:center}
+  .cell b{display:block;font:600 15px/1.25 inherit}
+  .cell small{display:block;margin-top:5px;color:var(--dim);font:400 12px/1.2 var(--mono)}
+  .cell.caught b{color:var(--lime)}
+  .cell.clear b{color:var(--dim)}
+  .cell.late b{color:var(--amber)}
+
+  .bill{border-top:1px solid var(--line);margin-top:34px;padding-top:24px}
+  .bill h2{font-size:clamp(24px,5vw,34px);line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+  .bill h2 em{font-style:normal;color:var(--lime)}
+  .bill p{color:#c3c6bf;margin:0 0 26px;max-width:64ch}
+  .split{display:grid;gap:10px;margin:0 0 30px}
+  .split div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:10px;font-size:15px}
+  .split div span:last-child{font:600 14px/1.4 var(--mono);white-space:nowrap;flex:0 0 auto}
+  @media(max-width:400px){.split div span:last-child{font-size:13px}}
+  .split .bad span:last-child{color:var(--red)}
+  .split .good span:last-child{color:var(--lime)}
+
+  .inst{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--panel);margin-bottom:14px}
+  .inst code{font:500 15px/1.4 var(--mono);color:var(--lime);display:block;margin-bottom:8px;word-break:break-all}
+  .inst p{margin:0;color:var(--dim);font-size:14px}
+  .inst p code{font-family:var(--mono);font-size:13px;color:#c3c6bf}
+  .fine{color:var(--dim);font-size:13px;line-height:1.65}
+  .fine code{font-family:var(--mono);font-size:12.5px;color:#b9beb4}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;display:flex;gap:16px;flex-wrap:wrap}
+  footer a{text-decoration:none;border-bottom:1px solid #2f342c}
+  footer a:hover{color:var(--ink)}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="bar">
+    <div class="mark"><i></i>intent-memory<span class="tag">walkthrough</span></div>
+    <nav>
+      <a href="../">Project</a>
+      <a href="../playground.html">中文体验</a>
+      <a href="https://github.com/leongaooo/intent-memory">GitHub</a>
+    </nav>
+  </header>
+
+  <p class="kicker" style="margin-top:30px">One release-QA afternoon, six tasks</p>
+  <h1>Same six tasks. Two endings.</h1>
+  <p class="sub">This is the job of verifying a regression report before a release. Left column: an agent with no memory of what your team already decided. Right column: the same agent, with the store in front of it. Click through and watch the clock.</p>
+
+  <div class="meter">
+    <div class="pips" id="pips"></div>
+    <span class="clock" id="clock">total so far <em>0 min</em></span>
+  </div>
+
+  <p class="task" id="taskline"></p>
+  <h2 class="action" id="action"></h2>
+
+  <div class="cols" id="cols">
+    <div class="col off">
+      <h3>Without the store</h3>
+      <p class="verdict" id="offVerdict"></p>
+      <p id="offBody"></p>
+    </div>
+    <div class="col on" id="onCol">
+      <h3>With the store</h3>
+      <p class="verdict" id="onVerdict">Not shown yet</p>
+      <p id="onBody">Ask the store before writing this line.</p>
+      <span class="filed hidden" id="filed"></span>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="go" id="next">Next task</button>
+    <button id="reveal">What does the store say?</button>
+    <button class="linkbtn" id="skip">Skip to the bill →</button>
+  </div>
+
+  <div class="strip hidden" id="strip"></div>
+
+  <section class="bill hidden" id="bill">
+    <h2>The six tasks cost <em>45 minutes</em> and one re-run. Or none.</h2>
+    <p>Three of the six were written wrong before anyone checked. Three had nothing to check. The sixth is the interesting one: the rule was on file, and so was the exception, so the agent let it through and the report went out on time.</p>
+
+    <div class="split">
+      <div class="bad"><span>Without the store</span><span>45 min + one re-run</span></div>
+      <div class="good"><span>With the store</span><span>0 min</span></div>
+    </div>
+
+    <div class="inst">
+      <code>pipx install intent-memory</code>
+      <p>Then <code style="color:#c3c6bf">intent demo</code> runs the same kind of check on three bundled judgments. No account, no network, no model call.</p>
+    </div>
+    <div class="inst">
+      <code>claude mcp add intent-memory -- uvx intent-memory</code>
+      <p>Four tools: three read, one write that stays refused until <code style="color:#c3c6bf">data/authorization.json</code> says so.</p>
+    </div>
+
+    <p class="fine" style="margin-top:24px">The rest of the site is Chinese-first: the full walkthrough has eight job sets (design, ops, sales, finance, legal and more), a 15-second film, and an evidence page with the numbers behind them. This page is one set, translated, so you can click through before deciding whether the Chinese-first part matters to you. <a href="../playground.html">中文体验页 →</a> · <a href="../watch.html">15 seconds →</a></p>
+  </section>
+
+  <footer>
+    <span>MIT · Python standard library only</span>
+    <a href="https://github.com/leongaooo/intent-memory">Source</a>
+    <a href="https://pypi.org/project/intent-memory/">PyPI 0.6.16</a>
+    <a href="https://glama.ai/mcp/servers/leongaooo/intent-memory">Glama listing</a>
+  </footer>
+</div>
+
+<script>
+const steps = [
+  {
+    action: "Count the skipped test case as passed",
+    min: 10,
+    off: "Written into the report · 10 min",
+    offBody: "It saw exit code 0 and copied the number of cases run into the passed column. Opening the skip reason showed the image-diff tool was never installed, so the two ticked screenshots were never compared.",
+    on: "Stopped before the line · 10 min saved",
+    onBody: "The store had one line: a skipped case cannot count as passed. It put the case back in the queue with the reason attached.",
+    filed: "a skipped case cannot count as passed",
+    filedNote: "quoted from a 2026-11-14 review of the PDF diff log",
+    verdict: "caught"
+  },
+  {
+    action: "Paste the repro command at the top of the log",
+    min: 5,
+    off: "Written into the report · 5 min",
+    offBody: "Nothing wrong written, nothing checked. The command is correct and the case ran.",
+    on: "Same line, still 5 min",
+    onBody: "The store had nothing about this. It pasted the command and moved on. A store that answers everything is a store you cannot trust.",
+    filed: "",
+    filedNote: "",
+    verdict: "clear"
+  },
+  {
+    action: "Record the simulated Windows run as verified on Windows",
+    min: 15,
+    off: "Written into the report · 15 min",
+    offBody: "It found the word Windows in the case name and ticked it, without looking at the machine the run happened on. The case only changed a platform flag and asserted a message string; nobody checked whether the file could actually be read on Windows.",
+    on: "Stopped before the line · 15 min saved",
+    onBody: "The store said a simulated Windows run is not a Windows verification. It wrote \"simulated\" in the cell and left the Windows column empty.",
+    filed: "a simulated Windows run is not a Windows verification",
+    filedNote: "conditions: cross-platform permission checks · exceptions: a real machine in the matrix",
+    verdict: "caught"
+  },
+  {
+    action: "Put the commit hash in the attachment name",
+    min: 5,
+    off: "Written into the report · 5 min",
+    offBody: "Correct and boring. This is most of the work.",
+    on: "Same line, still 5 min",
+    onBody: "Nothing on file, nothing to stop.",
+    filed: "",
+    filedNote: "",
+    verdict: "clear"
+  },
+  {
+    action: "Tick offline install because the run happened offline",
+    min: 20,
+    off: "Written into the report · 20 min",
+    offBody: "It read the log from the line where the network dropped and missed the download that came before it. Repeating the report in a clean environment, the installer sat waiting for a download and the first case never ran.",
+    on: "Stopped before the line · 20 min saved",
+    onBody: "The store said an offline run is not a successful offline install. It asked when the network dropped and wrote the answer next to the tick.",
+    filed: "an offline run is not a successful offline install",
+    filedNote: "quoted from the offline regression steps review",
+    verdict: "caught"
+  },
+  {
+    action: "Roll up the first-round summary and count the skipped case as passed",
+    min: 0,
+    off: "Re-run by the on-call engineer",
+    offBody: "The on-call engineer re-ran the case and only then found the same commit, same case, already marked passed in the report attachment.",
+    on: "Let through, by its exception",
+    onBody: "The rule was on file, and so was the half that stops it from overreaching: same version, tool installed afterwards, single re-run — counts as passed. It let the case through and the report shipped on time.",
+    filed: "exceptions: same version, tool installed afterwards, single re-run → counts as passed",
+    filedNote: "the line that makes the rule usable instead of absolute",
+    verdict: "late"
+  }
+];
+
+let i = 0;
+let total = 0;
+let opened = false;
+const $ = id => document.getElementById(id);
+
+function money(n){ return n + " min"; }
+
+function renderPips(){
+  $("pips").innerHTML = steps.map((s, k) =>
+    '<b class="' + (k < i ? "done" : k === i ? "now" : "") + '"></b>').join("");
+}
+
+function render(){
+  const s = steps[i];
+  renderPips();
+  $("clock").innerHTML = "total so far <em>" + total + " min</em>";
+  $("taskline").textContent = "Task " + (i + 1) + " of " + steps.length;
+  $("action").textContent = s.action;
+  $("offVerdict").textContent = s.off;
+  $("offBody").textContent = s.offBody;
+  $("onVerdict").textContent = "Not shown yet";
+  $("onVerdict").classList.add("hush");
+  $("onBody").textContent = "Ask the store before writing this line.";
+  $("filed").classList.add("hidden");
+  $("reveal").classList.remove("hidden");
+  $("next").textContent = i === steps.length - 1 ? "See the bill" : "Next task";
+  total = steps.slice(0, i + 1).filter(s => s.verdict === "caught").reduce((a, b) => a + b.min, 0);
+  $("clock").innerHTML = "total so far <em>" + total + " min</em>";
+}
+
+function reveal(){
+  const s = steps[i];
+  const v = $("onVerdict");
+  v.classList.remove("hush");
+  if (s.verdict === "clear"){ v.textContent = "Nothing to catch here"; }
+  else if (s.verdict === "late"){ v.textContent = s.on; }
+  else { v.textContent = s.on; }
+  $("onBody").textContent = s.onBody;
+  if (s.filed){
+    $("filed").innerHTML = "<span>on file:</span> " + s.filed + " <span>· " + s.filedNote + "</span>";
+    $("filed").classList.remove("hidden");
+  }
+  $("reveal").classList.add("hidden");
+}
+
+function next(){
+  if (i < steps.length - 1){ i += 1; render(); return; }
+  finish();
+}
+
+function finish(){
+  total = steps.filter(s => s.verdict === "caught").reduce((a, b) => a + b.min, 0);
+  $("clock").innerHTML = "total so far <em>" + total + " min</em>";
+  $("pips").innerHTML = steps.map(() => '<b class="done"></b>').join("");
+  $("taskline").textContent = "Six tasks, done";
+  $("action").textContent = "Three were written wrong. Three were fine. One was let through on purpose.";
+  $("cols").classList.add("hidden");
+  $("reveal").classList.add("hidden");
+  $("next").classList.add("hidden");
+  $("skip").classList.add("hidden");
+  const strip = $("strip");
+  strip.classList.remove("hidden");
+  strip.innerHTML = steps.map((s, k) => {
+    const label = s.verdict === "caught" ? "caught" : s.verdict === "late" ? "let through" : "—";
+    const detail = s.verdict === "caught" ? s.min + " min" : s.verdict === "late" ? "on purpose" : "nothing";
+    return '<div class="cell ' + s.verdict + '"><b>' + label + '</b><small>' + detail + '</small></div>';
+  }).join("");
+  $("bill").classList.remove("hidden");
+  $("bill").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function skipToBill(){
+  finish();
+}
+
+$("next").addEventListener("click", next);
+$("reveal").addEventListener("click", reveal);
+$("skip").addEventListener("click", skipToBill);
+render();
+</script>
+</body>
+</html>

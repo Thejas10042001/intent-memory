@@ -7,7 +7,7 @@
 
 [![Same task three ways: without it, with it, and with the rule but not the exception](./docs/demo.en.png)](https://leongaooo.github.io/intent-memory/en.html)
 
-**[60-second demo, nothing to install →](https://leongaooo.github.io/intent-memory/en.html)** · **[中文体验页：选你的岗位 →](https://leongaooo.github.io/intent-memory/playground.html)** · **[15-second clip, three endings →](https://leongaooo.github.io/intent-memory/watch.html)**
+**[60-second demo, nothing to install →](https://leongaooo.github.io/intent-memory/en.html)** · **[Click through the six tasks →](https://leongaooo.github.io/intent-memory/en/playground.html)** · **[中文体验页：选你的岗位 →](https://leongaooo.github.io/intent-memory/playground.html)** · **[15-second clip, three endings →](https://leongaooo.github.io/intent-memory/watch.html)**
 
 **Agent memory that keeps the judgment, not just the conclusion.**
 
