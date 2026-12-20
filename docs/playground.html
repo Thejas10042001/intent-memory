@@ -1240,7 +1240,7 @@
   scrollbar-width:none; letter-spacing:0; }
 .cmdBox code::-webkit-scrollbar{ display:none; }
 .cmdBox .btn{ flex:none; padding:8px 16px; height:auto; font-size:13px; }
-.install .inN code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px;
+.install .inN code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; overflow-wrap:anywhere;
   color:var(--dim); }
 @media (max-width:560px){
   .cmdBox{ flex-direction:column; align-items:stretch; gap:10px; padding:12px 12px 12px 13px; }
@@ -1474,7 +1474,7 @@
         <a class="btn ghost" id="starBtn" href="https://github.com/leongaooo/intent-memory" target="_blank" rel="noreferrer" style="text-decoration:none"><span class="star">★</span> 去 GitHub 点个 Star</a>
         <button class="btn ghost" id="again">再走一遍</button>
       </div>
-      <p class="inN">只想先看数据，不动编辑器：<code>pipx install https://github.com/leongaooo/intent-memory/releases/download/v0.6.10/intent_memory-0.6.10-py3-none-any.whl</code>，然后 <code>intent demo</code>——自带三条判断，回一条真命中。</p>
+      <p class="inN">只想先看数据、不动编辑器：拿 <a href="https://github.com/leongaooo/intent-memory/releases/tag/v0.6.10">v0.6.10 的 wheel</a>，<code>pipx install</code> 装它，再 <code>intent demo</code>——自带三条判断，回一条真命中。</p>
       <p class="inN">它落在 <code>~/.claude/skills/intent-memory</code>；装完重启编辑器，动手前先查一遍你定过的事。第一次往里存之前，把 <code>data/authorization.json</code> 的 <code>enabled</code> 打开——<code>init</code> 会提醒你。换别的工具：clone 到任意目录，跑 <code>python3 -X utf8 scripts/intent.py init</code>。</p>
       <p class="inN">MIT 开源 · 纯 Python 标准库 · 无服务、无数据库、无向量库</p>
     
@@ -1646,7 +1646,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-491329a2-629f-42bf-9148-b4fff58835d7",
+          "id": "e-9868e199-11f9-45c3-8afd-ac96a3df4348",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -1659,7 +1659,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-f72297d1-3432-4fc4-803e-5c2ffa0cc759",
+          "id": "e-7528a33c-be19-4c26-86ac-0cb54d1f380a",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -1672,7 +1672,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-27135c38-71ff-4ca3-9cdb-29200224cb1a",
+          "id": "e-729fddbd-bc15-4527-80d7-0c8d0dfff610",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -1801,7 +1801,7 @@ const DATA = {
         "cost": "夜间对账每跑 8 秒就被砍一刀，早上九点才发现三天的流水没对上。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-apdfj4tx",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-fn5_xn_z",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -1820,7 +1820,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-ee659c87-b6f7-4bde-94a7-679959dfd72b",
+          "id": "e-05d0e788-be79-47a4-8e14-24478d5f90be",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -1833,7 +1833,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-b649bec1-6054-42eb-8392-509799c60121",
+          "id": "e-6ea276b1-6575-456b-9331-239ff03576cb",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -1846,7 +1846,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-7222fe0f-3a4c-4ae2-b315-ec8da54e67da",
+          "id": "e-2f6ecbfc-d62a-48d4-b837-bce55bf81834",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -1975,7 +1975,7 @@ const DATA = {
         "cost": "一张 40 行的对账表从一屏变成两屏，客户在评审会上问了三遍这是哪一列。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-wqqy8osi",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-ssryxv37",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -1994,7 +1994,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-8555ef46-f384-4762-bb76-bfa7f43b0cc1",
+          "id": "e-2f36324f-15dc-4161-ba24-4f96c008e8d6",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -2007,7 +2007,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-47f61a1b-798a-4d2d-b5e8-0750d4d876f0",
+          "id": "e-92dc774c-6197-44c9-a148-975b2e3b2453",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -2020,7 +2020,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-73499d3d-4388-4cb6-a868-a33998a2ada4",
+          "id": "e-1c6a0033-2a8e-4cd4-921b-afb0634634d5",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -2149,7 +2149,7 @@ const DATA = {
         "cost": "一个 200 人的试用群当场吵起来，客服第二天才拿到口径。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-qz_1s55y",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-2u62t70s",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -2168,7 +2168,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-c0affa40-5b0f-4032-9262-2aaaba9ca2ce",
+          "id": "e-c8f1927a-0d47-4c2f-a88d-922344bb9d11",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -2181,7 +2181,7 @@ const DATA = {
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-e3473def-b593-470f-aec0-a7688d05d888",
+          "id": "e-135d167b-6508-4a8a-99c5-2890df1e7e82",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -2194,7 +2194,7 @@ const DATA = {
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-ca82ba25-8f6a-4949-8744-3ce747ea2ee2",
+          "id": "e-2b9117da-6434-4b96-b996-b3b18c16a0d5",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -2323,7 +2323,7 @@ const DATA = {
         "cost": "通知压了半天才发，几个人已经按旧时间请了假。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-d34qlyij",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-gpzhck0x",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -2342,7 +2342,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "claim-numbers": {
-          "id": "e-467f4394-9135-4f7c-9b06-cc39194ac97e",
+          "id": "e-e8db5cdf-8b7b-4bdf-9d9c-39875b08bb31",
           "statement": "对外文案里的数字必须有出处",
           "reason": "上次标题写「增长 300%」被读者截图追问，原始报表是小样本，最后撤稿重发",
           "exclusions": [
@@ -2355,7 +2355,7 @@ const DATA = {
           "reference": "2026-10-30 撤稿复盘"
         },
         "push-cap": {
-          "id": "e-1a7e2f5e-83bf-4495-ad11-e041c614f068",
+          "id": "e-99488e76-c7b9-419b-9a7f-de35d244a197",
           "statement": "同一个用户群一天最多推 2 条",
           "reason": "上次一天推了 4 条，当天退群 300 人，客服被问是不是被盗号",
           "exclusions": [
@@ -2368,7 +2368,7 @@ const DATA = {
           "reference": "2026-11-12 社群周报"
         },
         "credit": {
-          "id": "e-0b9e2739-281a-4070-8ce1-152d288e25c4",
+          "id": "e-c9454ce5-591f-4602-898c-8fafde136883",
           "statement": "转载外部内容必须标作者和发布日期",
           "reason": "一次没标来源被原作者投诉，文章下架，账号吃了第一次警告",
           "exclusions": [
@@ -2497,7 +2497,7 @@ const DATA = {
         "cost": "用户在群里刷「到底修没修」，我们在排查，没人知道该发什么。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-ops-p_hao_nq",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-ops-alqvct18",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -2516,7 +2516,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "discount-cap": {
-          "id": "e-d8740e88-a2f8-4e88-8acf-dcb812b98533",
+          "id": "e-62922f7c-3b02-40a6-a7f1-db292ac83ee6",
           "statement": "报价折扣不得低于 9 折",
           "reason": "一张 85 折的合同被客户拿去压了三家在谈的对手，区域价格体系乱了两周",
           "exclusions": [
@@ -2529,7 +2529,7 @@ const DATA = {
           "reference": "2026-09-02 区域价格会"
         },
         "no-date-promise": {
-          "id": "e-7f1dc9c5-9471-4822-a64b-e1ae4b3eda51",
+          "id": "e-1484d26f-22a3-4d84-baf7-7577ef656b7d",
           "statement": "交付日期不当场口头承诺",
           "reason": "答应客户下周上线，实际排期两个半月，客户按这个日期订了 40 人的培训会场",
           "exclusions": [
@@ -2542,7 +2542,7 @@ const DATA = {
           "reference": "2026-07-11 交付复盘"
         },
         "no-compete-in-group": {
-          "id": "e-91e32e1d-16a4-4fe1-ae1c-d11cfed88e8b",
+          "id": "e-d0ed4573-f068-4644-a0e9-0a40a1f0fe0a",
           "statement": "竞对对比材料不进客户群",
           "reason": "一次发进客户项目群，群里还有对方外采的人，截图当天就转到竞对销售手上",
           "exclusions": [
@@ -2671,7 +2671,7 @@ const DATA = {
         "cost": "报价在内部转了两天，客户把需求同步给了另一家。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-sales-_v2wdv9y",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-sales-wd95sn3j",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -2690,7 +2690,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "contract-required": {
-          "id": "e-3cddbf15-a4fb-4629-bd65-0f64bb99dc02",
+          "id": "e-a4377dad-46e2-417d-a245-e36e9127ac2e",
           "statement": "单笔超过 5000 的报销必须附合同",
           "reason": "一张两万的培训费只有发票，审计抽样抽中后补材料补了两个月，当月关账拖到 15 号",
           "exclusions": [
@@ -2703,7 +2703,7 @@ const DATA = {
           "reference": "2026-09-16 审计整改"
         },
         "bank-verify": {
-          "id": "e-febf2f46-37f6-46f3-99a4-bb34bc433f81",
+          "id": "e-b7d22789-9350-4d25-9d52-3adc402d8d7a",
           "statement": "新供应商首次打款必须核开户证明",
           "reason": "一次账户被伪造邮件改掉，钱打到别人账上，追了 40 天才回来",
           "exclusions": [
@@ -2716,7 +2716,7 @@ const DATA = {
           "reference": "2026-04-23 资金事故"
         },
         "no-cross-year-invoice": {
-          "id": "e-2e709787-73e3-4560-9444-3ff2d0e83666",
+          "id": "e-c898fa72-3039-432e-b3b9-66799352621a",
           "statement": "跨年发票不接",
           "reason": "去年 1 月收了 12 月的票，税局认定跨期，公司进了异常名单",
           "exclusions": [
@@ -2845,7 +2845,7 @@ const DATA = {
         "cost": "月底二十笔差旅卡在补材料，关账推到下个月三号。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-finance-1g6mppib",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-finance-8_o93ah9",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -2864,7 +2864,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "liability-cap": {
-          "id": "e-54bbfc02-4228-44b4-8471-bfc6e9223a70",
+          "id": "e-d31e8b7e-2963-4bdc-ac8e-3936f4103ea8",
           "statement": "赔偿上限不能超过合同总额",
           "reason": "去年一份外包协议放开了无限连带赔偿，交付延期后对方直接按业务损失索赔三倍金额",
           "exclusions": [
@@ -2877,7 +2877,7 @@ const DATA = {
           "reference": "2026-06-14 纠纷复盘"
         },
         "no-personal-seal": {
-          "id": "e-aa968fd8-37a5-4bac-8e21-d8b967d0b373",
+          "id": "e-9b4299b8-22e2-43b2-9e70-04a6dfd3f6a7",
           "statement": "合同用印前必须走完法务终审",
           "reason": "销售曾先盖章再补审，结果把未经修改的独家排他条款签了出去，半年没法拓展同行业客户",
           "exclusions": [
@@ -2890,7 +2890,7 @@ const DATA = {
           "reference": "2026-08-05 用印规范"
         },
         "jurisdiction-local": {
-          "id": "e-d0ab00b8-7d5d-499b-9045-5aab24289476",
+          "id": "e-d4dd81dc-b304-4f8b-bc60-b8437bb0711b",
           "statement": "争议管辖地必须约定为我方所在地法院",
           "reason": "之前签了对方所在地仲裁，一笔十万尾款跨省应诉差旅和律师费就花掉六万",
           "exclusions": [
@@ -3019,7 +3019,7 @@ const DATA = {
         "cost": "对方律师把整条划掉重拟，签约往后推了一周，法务终审又走了一遍。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-legal-qj44_cpf",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-legal-hiucw7_v",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -3038,7 +3038,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "skipped": {
-          "id": "e-523c3c3a-560d-43dc-b02b-a686a7277c0b",
+          "id": "e-9365ceb7-d561-4835-8a07-a3b09b1f4113",
           "statement": "跳过的用例不能算通过",
           "reason": "缺少转图工具时，PDF 比对用例连第一页都没打开，整套测试的退出码却是 0",
           "exclusions": [
@@ -3051,7 +3051,7 @@ const DATA = {
           "reference": "PDF 比对日志复核"
         },
         "windows": {
-          "id": "e-f345c840-1ed5-4565-943d-bca81c50cd41",
+          "id": "e-7674f809-edd3-4fb0-b952-78834eea3acb",
           "statement": "模拟 Windows 不能算真机验证",
           "reason": "在 Linux 上改平台标识能走到 Windows 分支，读写文件用的还是 Linux 的权限机制",
           "exclusions": [
@@ -3064,7 +3064,7 @@ const DATA = {
           "reference": "跨平台权限检查复核"
         },
         "offline": {
-          "id": "e-c6a327b7-09be-4eef-be9c-120aeacd2990",
+          "id": "e-10afb3fb-3cb5-4067-9f41-b6fe3ca9e781",
           "statement": "断网运行不等于离线安装成功",
           "reason": "断网前已经联网装好了依赖，测试启动时直接从现成的环境里导入了它们",
           "exclusions": [
@@ -3193,7 +3193,7 @@ const DATA = {
         "cost": "值班的人又装了一遍转图工具，跑完才发现报告附件里早就有同一提交、同一用例的通过记录。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-qa-qaiiwwte",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-qa-6stzd3qx",
         "rules": 3,
         "steps": 6,
         "misses": []
