@@ -31,11 +31,26 @@ def main(argv: list[str]) -> int:
         one = scenarios[key]
         steps = one.get("steps") or []
         misses = (one.get("verify") or {}).get("misses") or one.get("misses") or []
-        decided = sum(1 for step in steps if step.get("decided"))
+        fifth = [step for step in steps if not step.get("sixth")]
+        sixth = next((step for step in steps if step.get("sixth")), None)
+        decided = sum(1 for step in fifth if step.get("decided"))
         if misses:
             failures.append(f"{key}: {len(misses)} miss(es) -> {'; '.join(misses)}")
         elif decided != 3:
-            failures.append(f"{key}: expected 3 decisions, got {decided}")
+            failures.append(f"{key}: expected 3 decisions in the first five, got {decided}")
+        if len(steps) != 6:
+            failures.append(f"{key}: expected 6 steps, got {len(steps)}")
+        if not sixth:
+            failures.append(f"{key}: no sixth step (the exception case)")
+        else:
+            if not sixth.get("hits"):
+                failures.append(f"{key}: sixth step does not hit any stored judgment")
+            rule = sixth.get("rule") or {}
+            if not str(rule.get("statement") or "").strip():
+                failures.append(f"{key}: sixth.rule.statement is empty")
+            for field in ("ruleCrash", "costLabel", "action"):
+                if not str(sixth.get(field) or "").strip():
+                    failures.append(f"{key}: sixth.{field} is empty")
         third = one.get("third") or {}
         for field in ("rule_key", "title", "body", "cost"):
             if not str(third.get(field) or "").strip():
@@ -43,7 +58,8 @@ def main(argv: list[str]) -> int:
         if third.get("rule_key") and third["rule_key"] not in (one.get("rules") or {}):
             failures.append(f"{key}: third.rule_key {third['rule_key']!r} is not one of its rules")
         print(
-            f"{key:8s} steps={len(steps)} decided={decided} misses={len(misses)}"
+            f"{key:8s} steps={len(steps)} first5_decided={decided} misses={len(misses)}"
+            f" sixth={'ok' if sixth and sixth.get('hits') else 'missing'}"
             f" third={'ok' if third.get('title') else 'missing'}"
         )
 
@@ -53,7 +69,7 @@ def main(argv: list[str]) -> int:
             print("  " + line, file=sys.stderr)
         return 1
 
-    print(f"\nok: {len(scenarios)} scenarios, each hitting exactly three of five, each naming its third ending")
+    print(f"\nok: {len(scenarios)} scenarios, three hits in the first five, a sixth step that hits, and a third ending")
     return 0
 
 

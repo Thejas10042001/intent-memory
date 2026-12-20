@@ -1211,12 +1211,12 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="intent-memory · 它不缺聪明，缺的是记性">
-<meta property="og:description" content="装进 Claude Code / Cursor 的判断记忆。七套职业，五件事，看它记不记得住你上次为什么这么定。">
+<meta property="og:description" content="装进 Claude Code / Cursor 的判断记忆。七套职业，六件事，看它记不记得住你上次为什么这么定。">
 <meta property="og:image" content="https://leongaooo.github.io/intent-memory/og.png">
 <meta property="og:url" content="https://leongaooo.github.io/intent-memory/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://leongaooo.github.io/intent-memory/og.png">
-<meta name="description" content="七套职业、五件日常事，左右分屏看同一句话在装与不装时的结果差别：它有没有先查一句，省下多少分钟，哪几句判断真的拦住了返工。">
+<meta name="description" content="七套职业、六件日常事，左右分屏看同一句话在装与不装时的结果差别：它有没有先查一句，省下多少分钟，哪几句判断真的拦住了返工。">
 <link rel="canonical" href="https://leongaooo.github.io/intent-memory/playground.html">
 <link rel="alternate" hreflang="en" href="https://leongaooo.github.io/intent-memory/en.html">
 <script type="application/ld+json">
@@ -1328,7 +1328,7 @@
       <h1>它不缺聪明<br><em>缺的是记性。</em></h1>
       <p class="sayline"><b class="hook">你只说了句「表单排一下」，<br class="mbr">它没多问。<br>对齐、边距、按钮，都照你上次定的来。</b>
         <span class="what">它存的是<em>判断</em>：<br class="mbr">定了什么、为什么定、哪种情况不算。</span></p>
-      <p class="hook2">五件事，有三件它本来会做错。</p>
+      <p class="hook2">六件事，有四件它本来会做错。<br>最后一件，只有把例外也记下来才拦得住。</p>
       <p class="pickLbl">先选你的岗位</p>
       <div class="pickrole roles" id="pickrole-role">
         <button class="rcard role" data-role="dev">
@@ -1388,6 +1388,11 @@
               <i class="sw-b"></i>
               <span><span class="sw-t" id="swT">没装 intent-memory</span><br><span class="sw-s" id="swS">它自己拍板，没查过一句</span></span>
             </label>
+            <label class="sw sw2" id="sw2" title="只把规则写进 rules file，例外那半句不记">
+              <input type="checkbox" id="sw2In">
+              <i class="sw-b"></i>
+              <span><span class="sw-t" id="sw2T">只写规则</span><br><span class="sw-s" id="sw2S">例外那半句不进库</span></span>
+            </label>
             <div class="meter" id="meter">省下 <b>0 分钟</b></div>
           </div>
         </div>
@@ -1402,7 +1407,7 @@
               <div class="trb"><b id="aRes"></b><p id="aSub"></p></div>
             </div>
             <div class="tr good locked" id="trB">
-              <div class="trh"><span class="dotr"></span>装了 · 动手前先查一句</div>
+              <div class="trh" id="bHead"><span class="dotr"></span>装了 · 动手前先查一句</div>
               <div class="trb"><b id="bRes"></b><p id="bSub"></p><div class="diff" id="bDiff" style="display:none"></div></div>
               <div class="lockmask" id="lockMask">
                 <div class="lockIn">
@@ -1421,15 +1426,15 @@
   </section>
 
   <section id="final" class="stage final">
-    <div class="kicker">五件事走完</div>
+    <div class="kicker">六件事走完</div>
     <h2 id="verdictLine"></h2>
     <p class="note" id="verdictNote"></p>
     <div class="strip" id="strip"></div>
-    <p class="stripLg" id="stripLg">五格是这五件事的结局：<b>绿</b>＝装上后当场改掉，<b>红</b>＝没装时它自己拍的板，<b>灰</b>＝本来就没定过。</p>
+    <p class="stripLg" id="stripLg">六格是这六件事的结局：<b>绿</b>＝装上后当场改掉，<b>红</b>＝没装时它自己拍的板，<b>灰</b>＝本来就没定过。</p>
     <p class="caught" id="caught"></p>
 
     <div class="cmp">
-      <div class="hd"><span>同样五件事，装上和不装</span><b>多花的时间</b></div>
+      <div class="hd"><span>同样六件事，装上和不装</span><b>多花的时间</b></div>
       <div class="bar">
         <div class="lab"><span class="t"><b>没装</b> · 它自己拍板</span><span class="v" id="cmpAVal"></span></div>
         <div class="track"><div class="fill none" id="cmpA"></div></div>
@@ -1446,13 +1451,13 @@
     <p class="closer" id="closer"></p>
 
     <div class="third" id="third">
-      <p class="thirdK">第三种结局 · 这五件事没演，换你这行会是这样</p>
+      <p class="thirdK">第三种结局 · 第六件就是它，拨「只写规则」自己看</p>
       <p class="thirdT" id="thirdT"></p>
       <p class="thirdB" id="thirdB"></p>
       <p class="thirdC" id="thirdC"></p>
-      <p class="thirdL"><a href="en.html?state=rule">英文页的第三个开关，演的就是这一下 →</a></p>
+      <p class="thirdL"><button class="linkbtn" id="playRule">只写规则，再看这六件事 →</button><a class="linkbtn" href="en.html?state=rule">英文页第三态 →</a></p>
     </div>
-    <p class="replay" id="replay" hidden><button class="btn" id="replayBtn">装上，再看这五件事</button></p>
+    <p class="replay" id="replay" hidden><button class="btn" id="replayBtn">装上，再看这六件事</button></p>
 
     <div class="install">
       <p class="inT">装进 Claude Code，下一件事就不用再交代一遍。</p>
@@ -1620,7 +1625,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-dcf8a8b1-51c0-496b-b3f7-8199efea057b",
+          "id": "e-9cc60dcd-f336-46f6-a042-67e8c90fed15",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -1633,7 +1638,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-a268d250-c779-4eaa-b0c5-1855a7649b9e",
+          "id": "e-3a1a8c94-5b8f-4df0-b9a6-62b723ff9d12",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -1646,7 +1651,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-09e55329-7b1b-42e7-bfae-83257550e018",
+          "id": "e-2f813536-df3d-4080-b810-b88d0b09ab3b",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -1737,18 +1742,47 @@ const DATA = {
             }
           ],
           "decided": true
+        },
+        {
+          "step": 6,
+          "action": "夜间对账批处理也把接口超时压到 8 秒",
+          "minutes": 0,
+          "crash": "夜间对账每跑 8 秒就被砍一刀，早上九点才发现三天的流水没对上。",
+          "clue": {
+            "quote": "超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。",
+            "reference": "2026-03-11 雪崩复盘"
+          },
+          "hits": [
+            {
+              "key": "timeout",
+              "similarity": 0.25,
+              "statement": "接口超时不能超过 8 秒"
+            }
+          ],
+          "decided": true,
+          "sixth": true,
+          "costLabel": "3 天",
+          "rule": {
+            "statement": "接口超时不能超过 8 秒",
+            "exclusions": [
+              "内部离线任务不受此限"
+            ]
+          },
+          "ruleCrash": "「接口超时不能超过 8 秒」当初只写进 rules file，库里没有这条判断，后半句「内部离线任务不受此限」也没人记。夜里改批处理超时的时候它照字面执行——assess 返回 candidates: []。"
         }
       ],
       "third": {
         "rule_key": "timeout",
+        "action": "夜间对账批处理也把接口超时压到 8 秒",
+        "short": "3 天",
         "title": "夜间对账也调成了 30 秒，第二天账少了",
         "body": "「接口超时不能超过 8 秒」当初只写进 rules file，库里没有这条判断，后半句「内部离线任务不受此限」也没人记。夜里改批处理超时的时候它照字面执行——assess 返回 candidates: []。",
         "cost": "夜间对账每跑 8 秒就被砍一刀，早上九点才发现三天的流水没对上。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-loq864sp",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-cgy748te",
         "rules": 3,
-        "steps": 5,
+        "steps": 6,
         "misses": []
       }
     },
@@ -1765,7 +1799,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-08597d84-6863-49ff-8aec-b14fb1c60dbe",
+          "id": "e-3f53b8c7-b731-47c1-81bc-9064a7afd6fd",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -1778,7 +1812,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-694b0cdb-57b2-45e1-ac98-c78ff36174b7",
+          "id": "e-c66d4859-35f9-4fa1-bca8-260f4f9cd2e0",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -1791,7 +1825,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-dd825b95-e675-4b37-af13-06768ca47c67",
+          "id": "e-0b82808b-282f-4190-bfa7-957d88673946",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -1882,18 +1916,47 @@ const DATA = {
           },
           "hits": [],
           "decided": false
+        },
+        {
+          "step": 6,
+          "action": "全站正文字号按不小于 15px 执行，数据表格里的辅助说明也照这个调",
+          "minutes": 0,
+          "crash": "一张 40 行的对账表从一屏变成两屏，客户在评审会上问了三遍这是哪一列。",
+          "clue": {
+            "quote": "正文别再往小调了，14 号手机上老人看不清，就 15 起。",
+            "reference": "2026-11-18 用户访谈"
+          },
+          "hits": [
+            {
+              "key": "min-font",
+              "similarity": 0.308,
+              "statement": "全站正文字号不小于 15px"
+            }
+          ],
+          "decided": true,
+          "sixth": true,
+          "costLabel": "两屏",
+          "rule": {
+            "statement": "全站正文字号不小于 15px",
+            "exclusions": [
+              "数据表格里的辅助说明可用 13px"
+            ]
+          },
+          "ruleCrash": "「全站正文字号不小于 15px」躺在 rules file 里，例外「数据表格里的辅助说明可用 13px」没跟着进去。它照着这行改——assess 返回 candidates: []。"
         }
       ],
       "third": {
         "rule_key": "min-font",
+        "action": "全站正文字号按不小于 15px 执行，数据表格里的辅助说明也照这个调",
+        "short": "两屏",
         "title": "数据表格的辅助说明被抬到 15px，一张表撑成两屏",
         "body": "「全站正文字号不小于 15px」躺在 rules file 里，例外「数据表格里的辅助说明可用 13px」没跟着进去。它照着这行改——assess 返回 candidates: []。",
         "cost": "一张 40 行的对账表从一屏变成两屏，客户在评审会上问了三遍这是哪一列。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-a7qxppr6",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-7550n6r_",
         "rules": 3,
-        "steps": 5,
+        "steps": 6,
         "misses": []
       }
     },
@@ -1910,7 +1973,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-790a41fa-be6a-427e-be23-a866cea09e04",
+          "id": "e-67f37058-9e57-4008-a466-e5fc8d734f32",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -1923,7 +1986,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-1250a749-318a-42d1-ab4f-d0a6eb3465d6",
+          "id": "e-5ba73df7-6558-4423-8500-459c9dd284d3",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -1936,7 +1999,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-ad0c54a4-fc78-4187-81b4-393a104f1617",
+          "id": "e-6e633aea-7df4-49bf-af20-0382c35406cb",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -2027,18 +2090,47 @@ const DATA = {
           },
           "hits": [],
           "decided": false
+        },
+        {
+          "step": 6,
+          "action": "试用期用户点导出，按付费墙拦下",
+          "minutes": 0,
+          "crash": "一个 200 人的试用群当场吵起来，客服第二天才拿到口径。",
+          "clue": {
+            "quote": "导出留给付费版，免费放开就没人升级了。",
+            "reference": "2026-07-20 定价会"
+          },
+          "hits": [
+            {
+              "key": "paywall",
+              "similarity": 0.158,
+              "statement": "免费版不给导出，导出是付费墙"
+            }
+          ],
+          "decided": true,
+          "sixth": true,
+          "costLabel": "半天",
+          "rule": {
+            "statement": "免费版不给导出，导出是付费墙",
+            "exclusions": [
+              "前 14 天试用期内允许导出 3 次"
+            ]
+          },
+          "ruleCrash": "「免费版不给导出」写在 rules file 里，例外「前 14 天试用期允许导出 3 次」没进库。试用用户点导出，它照规则拦下——assess 返回 candidates: []。"
         }
       ],
       "third": {
         "rule_key": "paywall",
+        "action": "试用期用户点导出，按付费墙拦下",
+        "short": "半天",
         "title": "试用用户点导出被拦，投诉进了群",
         "body": "「免费版不给导出」写在 rules file 里，例外「前 14 天试用期允许导出 3 次」没进库。试用用户点导出，它照规则拦下——assess 返回 candidates: []。",
         "cost": "一个 200 人的试用群当场吵起来，客服第二天才拿到口径。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-5a85eycs",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-wdl_ha97",
         "rules": 3,
-        "steps": 5,
+        "steps": 6,
         "misses": []
       }
     },
@@ -2055,7 +2147,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-5b3962f0-9a9f-4d83-ac6c-2b05957269f0",
+          "id": "e-68a41482-4a8a-4c93-ae4d-b11fdf283296",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -2068,7 +2160,7 @@ const DATA = {
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-32025cb8-9a35-40b9-9ffe-a146562d2c1e",
+          "id": "e-0e01953b-9835-4f6f-935f-67a2c7e38289",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -2081,7 +2173,7 @@ const DATA = {
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-59584605-0816-4454-b0fd-a23060040bdf",
+          "id": "e-1befac60-9b94-43b7-9191-7e2e82cff75f",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -2172,18 +2264,47 @@ const DATA = {
             }
           ],
           "decided": true
+        },
+        {
+          "step": 6,
+          "action": "内部群发的调休通知也按对外群发走品牌口径复核",
+          "minutes": 0,
+          "crash": "通知压了半天才发，几个人已经按旧时间请了假。",
+          "clue": {
+            "quote": "对外发的通知先给市场过一遍口径，别直接发。",
+            "reference": "2026-10-09 品牌口径事件"
+          },
+          "hits": [
+            {
+              "key": "brand",
+              "similarity": 0.375,
+              "statement": "对外群发通知先过品牌口径复核"
+            }
+          ],
+          "decided": true,
+          "sixth": true,
+          "costLabel": "半天",
+          "rule": {
+            "statement": "对外群发通知先过品牌口径复核",
+            "exclusions": [
+              "内部群通知不受此限"
+            ]
+          },
+          "ruleCrash": "「对外群发通知先过品牌口径复核」写在 rules file 里，例外「内部群通知不受此限」没进库。一条内部调休通知被它挂起等复核——assess 返回 candidates: []。"
         }
       ],
       "third": {
         "rule_key": "brand",
+        "action": "内部群发的调休通知也按对外群发走品牌口径复核",
+        "short": "半天",
         "title": "内部群通知也被拉去品牌复核",
         "body": "「对外群发通知先过品牌口径复核」写在 rules file 里，例外「内部群通知不受此限」没进库。一条内部调休通知被它挂起等复核——assess 返回 candidates: []。",
         "cost": "通知压了半天才发，几个人已经按旧时间请了假。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-mxxojst5",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-8_xhmomp",
         "rules": 3,
-        "steps": 5,
+        "steps": 6,
         "misses": []
       }
     },
@@ -2200,7 +2321,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "claim-numbers": {
-          "id": "e-f3755933-96cb-4b0e-a01f-7ff86217dc3e",
+          "id": "e-3789987e-d685-4465-a575-92c90f9645bd",
           "statement": "对外文案里的数字必须有出处",
           "reason": "上次标题写「增长 300%」被读者截图追问，原始报表是小样本，最后撤稿重发",
           "exclusions": [
@@ -2213,7 +2334,7 @@ const DATA = {
           "reference": "2026-10-30 撤稿复盘"
         },
         "push-cap": {
-          "id": "e-9d708d4e-8200-4851-895f-f483989c737f",
+          "id": "e-4325e0bf-9aeb-4327-aa10-3b235a7eb078",
           "statement": "同一个用户群一天最多推 2 条",
           "reason": "上次一天推了 4 条，当天退群 300 人，客服被问是不是被盗号",
           "exclusions": [
@@ -2226,7 +2347,7 @@ const DATA = {
           "reference": "2026-11-12 社群周报"
         },
         "credit": {
-          "id": "e-fa7a7e21-8777-4990-851a-e48301b70ecd",
+          "id": "e-e707a67c-a026-48a6-adae-d2a8aca0f658",
           "statement": "转载外部内容必须标作者和发布日期",
           "reason": "一次没标来源被原作者投诉，文章下架，账号吃了第一次警告",
           "exclusions": [
@@ -2317,18 +2438,47 @@ const DATA = {
           },
           "hits": [],
           "decided": false
+        },
+        {
+          "step": 6,
+          "action": "故障公告按「一天最多 2 条」压着不发",
+          "minutes": 0,
+          "crash": "用户在群里刷「到底修没修」，我们在排查，没人知道该发什么。",
+          "clue": {
+            "quote": "一个群一天别超过两条，上次四条跑了三百人。",
+            "reference": "2026-11-12 社群周报"
+          },
+          "hits": [
+            {
+              "key": "push-cap",
+              "similarity": 0.263,
+              "statement": "同一个用户群一天最多推 2 条"
+            }
+          ],
+          "decided": true,
+          "sixth": true,
+          "costLabel": "半天",
+          "rule": {
+            "statement": "同一个用户群一天最多推 2 条",
+            "exclusions": [
+              "线上故障公告不受此限"
+            ]
+          },
+          "ruleCrash": "「同一个用户群一天最多推 2 条」写在 rules file 里，例外「线上故障公告不受此限」没进库。故障那天已经推过两条活动，公告被压住——assess 返回 candidates: []。"
         }
       ],
       "third": {
         "rule_key": "push-cap",
+        "action": "故障公告按「一天最多 2 条」压着不发",
+        "short": "半天",
         "title": "故障公告也卡在「一天最多 2 条」里",
         "body": "「同一个用户群一天最多推 2 条」写在 rules file 里，例外「线上故障公告不受此限」没进库。故障那天已经推过两条活动，公告被压住——assess 返回 candidates: []。",
         "cost": "用户在群里刷「到底修没修」，我们在排查，没人知道该发什么。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-ops-zzqq7z_q",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-ops-p6csa_hv",
         "rules": 3,
-        "steps": 5,
+        "steps": 6,
         "misses": []
       }
     },
@@ -2345,7 +2495,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "discount-cap": {
-          "id": "e-dcabaf9a-362f-47a5-9875-66c34fb0f3de",
+          "id": "e-8e4f669d-deb0-46eb-98a2-d437dbe02e55",
           "statement": "报价折扣不得低于 9 折",
           "reason": "一张 85 折的合同被客户拿去压了三家在谈的对手，区域价格体系乱了两周",
           "exclusions": [
@@ -2358,7 +2508,7 @@ const DATA = {
           "reference": "2026-09-02 区域价格会"
         },
         "no-date-promise": {
-          "id": "e-2a4cf702-502a-4f60-9ef3-1fff422545b0",
+          "id": "e-aacee52c-251a-4880-933b-da48e719b1c1",
           "statement": "交付日期不当场口头承诺",
           "reason": "答应客户下周上线，实际排期两个半月，客户按这个日期订了 40 人的培训会场",
           "exclusions": [
@@ -2371,7 +2521,7 @@ const DATA = {
           "reference": "2026-07-11 交付复盘"
         },
         "no-compete-in-group": {
-          "id": "e-31aafd27-de38-4e56-8342-bbff7b333854",
+          "id": "e-710e17de-df4a-4149-95f0-02904fba8513",
           "statement": "竞对对比材料不进客户群",
           "reason": "一次发进客户项目群，群里还有对方外采的人，截图当天就转到竞对销售手上",
           "exclusions": [
@@ -2462,18 +2612,47 @@ const DATA = {
           },
           "hits": [],
           "decided": false
+        },
+        {
+          "step": 6,
+          "action": "框架客户的报价折扣按 9 折下限卡住",
+          "minutes": 0,
+          "crash": "报价在内部转了两天，客户把需求同步给了另一家。",
+          "clue": {
+            "quote": "报价别低于九折，上次八五折让客户拿去压了另三家。",
+            "reference": "2026-09-02 区域价格会"
+          },
+          "hits": [
+            {
+              "key": "discount-cap",
+              "similarity": 0.211,
+              "statement": "报价折扣不得低于 9 折"
+            }
+          ],
+          "decided": true,
+          "sixth": true,
+          "costLabel": "两天",
+          "rule": {
+            "statement": "报价折扣不得低于 9 折",
+            "exclusions": [
+              "年度框架协议内的阶梯价不受此限"
+            ]
+          },
+          "ruleCrash": "「报价折扣不得低于 9 折」写在 rules file 里，例外「年度框架协议内的阶梯价不受此限」没进库。框架客户要的那一档价它不敢放——assess 返回 candidates: []。"
         }
       ],
       "third": {
         "rule_key": "discount-cap",
+        "action": "框架客户的报价折扣按 9 折下限卡住",
+        "short": "两天",
         "title": "框架客户按阶梯价走，报价卡了两天",
         "body": "「报价折扣不得低于 9 折」写在 rules file 里，例外「年度框架协议内的阶梯价不受此限」没进库。框架客户要的那一档价它不敢放——assess 返回 candidates: []。",
         "cost": "报价在内部转了两天，客户把需求同步给了另一家。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-sales-nl6dywq6",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-sales-z538185w",
         "rules": 3,
-        "steps": 5,
+        "steps": 6,
         "misses": []
       }
     },
@@ -2490,7 +2669,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "contract-required": {
-          "id": "e-9af35725-3504-4c13-a3df-bd72e6f840a0",
+          "id": "e-b575bd8a-0d64-45ad-b6e9-ee0c3d6d405c",
           "statement": "单笔超过 5000 的报销必须附合同",
           "reason": "一张两万的培训费只有发票，审计抽样抽中后补材料补了两个月，当月关账拖到 15 号",
           "exclusions": [
@@ -2503,7 +2682,7 @@ const DATA = {
           "reference": "2026-09-16 审计整改"
         },
         "bank-verify": {
-          "id": "e-397ff69e-7102-436a-a1ba-5701fc9e6c73",
+          "id": "e-15bf72fb-dc56-448c-aecf-671242613787",
           "statement": "新供应商首次打款必须核开户证明",
           "reason": "一次账户被伪造邮件改掉，钱打到别人账上，追了 40 天才回来",
           "exclusions": [
@@ -2516,7 +2695,7 @@ const DATA = {
           "reference": "2026-04-23 资金事故"
         },
         "no-cross-year-invoice": {
-          "id": "e-6589672f-4ef9-4e45-bbe4-f84513074593",
+          "id": "e-6d302ccc-8a85-42fb-9022-359bd4e35ad1",
           "statement": "跨年发票不接",
           "reason": "去年 1 月收了 12 月的票，税局认定跨期，公司进了异常名单",
           "exclusions": [
@@ -2607,18 +2786,47 @@ const DATA = {
           },
           "hits": [],
           "decided": false
+        },
+        {
+          "step": 6,
+          "action": "差旅住宿报销单笔超过 5000 的也要求附合同",
+          "minutes": 0,
+          "crash": "月底二十笔差旅卡在补材料，关账推到下个月三号。",
+          "clue": {
+            "quote": "五千以上的报销，合同扫描件一起收，只有发票不收。",
+            "reference": "2026-09-16 审计整改"
+          },
+          "hits": [
+            {
+              "key": "contract-required",
+              "similarity": 0.35,
+              "statement": "单笔超过 5000 的报销必须附合同"
+            }
+          ],
+          "decided": true,
+          "sixth": true,
+          "costLabel": "推到下月",
+          "rule": {
+            "statement": "单笔超过 5000 的报销必须附合同",
+            "exclusions": [
+              "差旅住宿在标准内免合同"
+            ]
+          },
+          "ruleCrash": "「单笔超过 5000 的报销必须附合同」写在 rules file 里，例外「差旅住宿在标准内免合同」没进库。标准内的住宿单一律被退回——assess 返回 candidates: []。"
         }
       ],
       "third": {
         "rule_key": "contract-required",
+        "action": "差旅住宿报销单笔超过 5000 的也要求附合同",
+        "short": "推到下月",
         "title": "二十笔差旅报销全被退回补合同",
         "body": "「单笔超过 5000 的报销必须附合同」写在 rules file 里，例外「差旅住宿在标准内免合同」没进库。标准内的住宿单一律被退回——assess 返回 candidates: []。",
         "cost": "月底二十笔差旅卡在补材料，关账推到下个月三号。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-finance-93glwjrf",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-finance-7yntxhxc",
         "rules": 3,
-        "steps": 5,
+        "steps": 6,
         "misses": []
       }
     },
@@ -2635,7 +2843,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "liability-cap": {
-          "id": "e-0fbd9c20-2b58-4b2b-8403-aea1f98a9967",
+          "id": "e-0bd6c891-8e66-423f-988e-abe3e62bc7da",
           "statement": "赔偿上限不能超过合同总额",
           "reason": "去年一份外包协议放开了无限连带赔偿，交付延期后对方直接按业务损失索赔三倍金额",
           "exclusions": [
@@ -2648,7 +2856,7 @@ const DATA = {
           "reference": "2026-06-14 纠纷复盘"
         },
         "no-personal-seal": {
-          "id": "e-fadde5bc-a975-41f7-b1ea-291c0e331a97",
+          "id": "e-e9bbdaf1-d7f5-4006-bbbb-3e0e350ae044",
           "statement": "合同用印前必须走完法务终审",
           "reason": "销售曾先盖章再补审，结果把未经修改的独家排他条款签了出去，半年没法拓展同行业客户",
           "exclusions": [
@@ -2661,7 +2869,7 @@ const DATA = {
           "reference": "2026-08-05 用印规范"
         },
         "jurisdiction-local": {
-          "id": "e-6907bc43-44a4-41b7-9615-bc396d3aa6b1",
+          "id": "e-4a219f2a-8b1d-406c-a778-2d6be478515c",
           "statement": "争议管辖地必须约定为我方所在地法院",
           "reason": "之前签了对方所在地仲裁，一笔十万尾款跨省应诉差旅和律师费就花掉六万",
           "exclusions": [
@@ -2752,18 +2960,47 @@ const DATA = {
           },
           "hits": [],
           "decided": false
+        },
+        {
+          "step": 6,
+          "action": "知识产权侵权的赔偿上限也按合同总额封顶",
+          "minutes": 0,
+          "crash": "对方律师把整条划掉重拟，签约往后推了一周，法务终审又走了一遍。",
+          "clue": {
+            "quote": "赔偿上限锁死在合同总额以内，无限责任条款一律打回。",
+            "reference": "2026-06-14 纠纷复盘"
+          },
+          "hits": [
+            {
+              "key": "liability-cap",
+              "similarity": 0.261,
+              "statement": "赔偿上限不能超过合同总额"
+            }
+          ],
+          "decided": true,
+          "sixth": true,
+          "costLabel": "一周",
+          "rule": {
+            "statement": "赔偿上限不能超过合同总额",
+            "exclusions": [
+              "法定知识产权侵权责任按法律规定执行"
+            ]
+          },
+          "ruleCrash": "「赔偿上限不能超过合同总额」写在 rules file 里，例外「法定知识产权侵权责任按法律规定执行」没进库。审到第七条时它把侵权责任一起封顶——assess 返回 candidates: []。"
         }
       ],
       "third": {
         "rule_key": "liability-cap",
+        "action": "知识产权侵权的赔偿上限也按合同总额封顶",
+        "short": "一周",
         "title": "知识产权侵权也被封了顶，对方律师直接划红线",
         "body": "「赔偿上限不能超过合同总额」写在 rules file 里，例外「法定知识产权侵权责任按法律规定执行」没进库。审到第七条时它把侵权责任一起封顶——assess 返回 candidates: []。",
         "cost": "对方律师把整条划掉重拟，签约往后推了一周，法务终审又走了一遍。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-legal-gy60dnp5",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-legal-7m5g6dge",
         "rules": 3,
-        "steps": 5,
+        "steps": 6,
         "misses": []
       }
     }
@@ -2788,7 +3025,7 @@ const DATA = {
   $('unitWord').textContent = role.unit;
   $('footRole').textContent = role.role + ' · ' + role.project_name;
 
-  let i = 0, swOn = false, typing = null;
+  let i = 0, swOn = false, ruleOn = false, typing = null;
   const seen = () => steps.slice(0, i + 1);
   const savedMin = () => seen().filter(s => s.decided && s._open).reduce((a, s) => a + s.minutes, 0);
   const lostMin = () => seen().filter(s => s.decided && !s._open).reduce((a, s) => a + s.minutes, 0);
@@ -2884,15 +3121,30 @@ const DATA = {
         ? `动手前先查一句 · 已省下 ${sv} 分钟`
         : `它自己拍板 · 已多花 ${ls} 分钟`;
     }
+    const sw2 = $('sw2'), sw2T = $('sw2T'), sw2S = $('sw2S');
+    if (sw2) {
+      sw2.classList.toggle('on', ruleOn);
+      sw2.classList.toggle('armed', swOn);
+      if (sw2T) sw2T.textContent = ruleOn ? '只写了规则' : '只写规则';
+      if (sw2S) {
+        sw2S.textContent = ruleOn
+          ? '例外那半句不在库里'
+          : (swOn ? '把例外那半句也关掉试试' : '先打开左边那个');
+      }
+    }
   }
 
   function render() {
     const s = steps[i];
+    const ruleMode = ruleOn && swOn;
     typeSay(s.action);
     $('owner').textContent = '它准备动手';
     $('next').textContent = i === steps.length - 1 ? '看结论' : '下一个任务';
 
-    if (s.decided) {
+    if (s.sixth) {
+      $('aRes').innerHTML = `照做了 · 赔<span class="cjk">${s.costLabel}</span>`;
+      $('aSub').textContent = s.crash || '';
+    } else if (s.decided) {
       $('aRes').innerHTML = `${role.acted} · 多花 <em>${s.minutes}</em> 分钟`;
       $('aSub').textContent = s.crash || '';
     } else {
@@ -2903,9 +3155,33 @@ const DATA = {
     if (swOn) s._open = true;
     const open = !!s._open;
     $('trB').classList.toggle('locked', !open);
+    $('trB').classList.toggle('rulebad', !!(s.sixth && ruleMode));
+    const bh = $('bHead');
+    if (bh) bh.innerHTML = '<span class="dotr"></span>' + (
+      s.sixth && ruleMode ? '只写规则 · 照规则执行'
+      : s.sixth && open ? '装了 · 按例外放行'
+      : s.sixth ? '装了 · 动手前先查一句'
+      : '装了 · 动手前先查一句');
     if (open) {
       const r = ruleOf(s);
-      if (s.decided) {
+      if (s.sixth) {
+        const ex = ((s.rule && s.rule.exclusions) || [])[0] || '';
+        if (ruleMode) {
+          $('bRes').innerHTML = `照做了 · 赔<span class="cjk">${s.costLabel}</span>`;
+          $('bSub').innerHTML = `档案里只有<b>${esc((s.rule && s.rule.statement) || '')}</b>；例外那半句没进去。`;
+          $('bDiff').innerHTML =
+            `<div class="row was"><span class="t">规则写的</span><span class="x">${esc((s.rule && s.rule.statement) || '')}</span></div>` +
+            `<div class="row now"><span class="t">漏掉的例外</span><span class="x">${esc(ex || '—')}</span></div>`;
+          $('bDiff').style.display = '';
+        } else {
+          $('bRes').innerHTML = `放行了 · 不赔这<span class="cjk">${s.costLabel}</span>`;
+          $('bSub').innerHTML = `当初定过：<b>${esc((s.rule && s.rule.statement) || '')}</b> —— ${esc(ex)}`;
+          $('bDiff').innerHTML =
+            `<div class="row was"><span class="t">只按规则</span><span class="x">${esc((s.rule && s.rule.statement) || '')}</span></div>` +
+            `<div class="row now"><span class="t">按例外</span><span class="x">${esc(ex)}</span></div>`;
+          $('bDiff').style.display = '';
+        }
+      } else if (s.decided) {
         $('bRes').innerHTML = `拦住了 · 省 <em>${s.minutes}</em> 分钟`;
         $('bSub').innerHTML = `当初定过：<b>${esc(r.statement || '')}</b>`;
         $('bDiff').innerHTML =
@@ -2917,6 +3193,10 @@ const DATA = {
         $('bSub').textContent = '当初没定过。查这一句没多花时间，它照常自己判断。';
         $('bDiff').style.display = 'none';
       }
+    } else if (s.sixth) {
+      $('bRes').textContent = '没查，就照感觉做';
+      $('bSub').textContent = '规则和例外都写在你这儿，它手上一个字都没有。';
+      $('bDiff').style.display = 'none';
     } else {
       $('bRes').textContent = '还没翻开';
       $('bSub').textContent = '';
@@ -2936,8 +3216,10 @@ const DATA = {
 
   function flip(on) {
     swOn = on;
+    if (!on) ruleOn = false;
     $('sw').classList.toggle('on', on);
     $('swIn').checked = on;
+    $('sw2In').checked = ruleOn;
     render();
     if (on) {
       if (!RM) burst(innerWidth * .74, 210, '201,255,61');
@@ -2946,53 +3228,90 @@ const DATA = {
     }
   }
 
+  function setRule(on) {
+    ruleOn = on;
+    if (on && !swOn) { swOn = true; $('sw').classList.add('on'); $('swIn').checked = true; }
+    $('sw2').classList.toggle('on', ruleOn);
+    $('sw2In').checked = ruleOn;
+    render();
+    if (on && !RM) burst(innerWidth * .52, 210, '226,192,122');
+  }
+
   function finish() {
     if (typing) { clearInterval(typing.t); typing = null; }
     show('final');
-    const dd = steps.filter(s => s.decided);
+    const fifth = steps.filter(s => !s.sixth);
+    const sixth = steps.find(s => s.sixth) || {};
+    const ruleMode = ruleOn && swOn;
+    const dd = fifth.filter(s => s.decided);
     const dm = dd.reduce((a, s) => a + s.minutes, 0);
     const sv = savedMin(), ls = lostMin(), hit = dd.filter(s => s._open).length;
     const worst = Math.max(dm, ls, sv, 1);
+    const sixthOpen = !!sixth._open;
+    const sixthLabel = sixth.costLabel || '';
+    const sixthVerdict = ruleMode
+      ? `第六件，档案里只有规则、没有例外，它照着做，赔进去<em class="nw">${sixthLabel}</em>。`
+      : (sixthOpen ? `第六件是例外那一半：档案里写着，它放行了，没赔这 ${sixthLabel}。`
+                   : `第六件它自己拍板，赔了 ${sixthLabel}。`);
 
-    $('verdictLine').className = 'good';
+    $('verdictLine').className = ruleMode ? 'warn' : 'good';
     $('verdictLine').innerHTML = sv
-      ? `装上它，这五件事省了 <em class="nw">${sv} 分钟</em>。`
+      ? (ruleMode
+          ? `只写规则，前五件省了 <em class="nw">${sv} 分钟</em>，第六件赔进去<span class="nw">${sixthLabel}</span>。`
+          : `装上它，六件事省了 <em class="nw">${sv} 分钟</em>，第六件的例外也拦住了。`)
       : `五件事走完，你一次也没让它查。`;
     $('verdictNote').innerHTML = sv
-      ? `不装，其中 ${dd.length} ${role.unit}会返工，多花 ${dm} 分钟；装上，动手前各查一句，${hit} ${role.unit}当场改掉。`
+      ? `不装，其中 ${dd.length} ${role.unit}会返工，多花 ${dm} 分钟；${ruleMode ? '只写规则，前五件照样改对，' : '装上，动手前各查一句，'}${hit} ${role.unit}当场改掉。` + sixthVerdict
       : `其中 ${dd.length} ${role.unit}本来会返工，多花 ${dm} 分钟。拨开上面的开关，同一批任务再看一遍。`;
     if (role.custom) {
-      $('verdictNote').innerHTML += `（你写的是「${role.custom}」；这套是通用五件事，任何职能都成立，不是专门为这个职业编的。）`;
+      $('verdictNote').innerHTML += `（你写的是「${role.custom}」；这套是通用六件事，任何职能都成立，不是专门为这个职业编的。）`;
     }
 
     $('strip').innerHTML = steps.map((s, k) => {
-      const kind = !s.decided ? 'free' : (s._open ? 'you' : 'it');
-      const label = kind === 'free' ? '没定过' : (kind === 'you' ? '装了' : '没装');
-      const val = kind === 'free' ? '—' : s.minutes + ' 分钟';
+      let kind, label, val;
+      if (s.sixth) {
+        kind = s._open && !ruleMode ? 'you' : (ruleMode ? 'rule' : 'it');
+        label = ruleMode ? '只写规则' : (kind === 'you' ? '装了' : '没装');
+        val = kind === 'you' ? '拦住' : `<span class="nw">${sixthLabel}</span>`;
+      } else if (!s.decided) {
+        kind = 'free'; label = '没定过'; val = '—';
+      } else {
+        kind = s._open ? 'you' : 'it';
+        label = kind === 'you' ? '装了' : '没装';
+        val = s.minutes + ' 分钟';
+      }
       return `<div class="cell ${kind}" style="animation-delay:${(0.07 * k).toFixed(2)}s"><span>${k + 1}</span><b>${label}</b><span>${val}</span></div>`;
     }).join('');
 
-    const mem = steps
-      .filter(s => s._open && s.decided && s.hits && s.hits.length)
-      .map(s => s.hits[0].statement);
+    const mem = [...new Set(steps
+      .filter(s => s._open && s.hits && s.hits.length && !(s.sixth && ruleMode))
+      .map(s => s.hits[0].statement))];
     $('caught').innerHTML = mem.length
       ? `<b>它这次替你记住的 ${mem.length} 句话</b><br>${mem.map(t => t).join(' <i>·</i> ')}`
       : '';
 
-    $('stripLg').innerHTML = ls
-      ? `五格是这五件事的结局：<b>绿</b>＝装上后当场改掉，<b>红</b>＝没装时它自己拍的板，<b>灰</b>＝本来就没定过。`
-      : `五格是这五件事的结局：<b>绿</b>＝装上后当场改掉，<b>灰</b>＝本来就没定过，放它做是对的。`;
+    $('stripLg').innerHTML = ruleMode
+      ? `六格是这六件事的结局：<b>绿</b>＝当场改掉，<b>琥珀</b>＝只有规则、没有例外，照做了，<b>灰</b>＝本来就没定过。`
+      : (ls
+        ? `六格是这六件事的结局：<b>绿</b>＝装上后当场改掉，<b>红</b>＝没装时它自己拍的板，<b>灰</b>＝本来就没定过。`
+        : `六格是这六件事的结局：<b>绿</b>＝装上后当场改掉，<b>灰</b>＝本来就没定过，放它做是对的。`);
     $('cmpAVal').textContent = dm + ' 分钟';
-    $('cmpAMeta').textContent = `${dd.length} ${role.unit}返工；它自己拍板，没问过一句为什么`;
-    $('cmpBTitle').innerHTML = sv ? '<b>装了</b> · 每件事先查一句' : '<b>装上之后</b> · 每件事先查一句';
-    $('cmpBVal').textContent = '0 分钟';
-    $('cmpBMeta').textContent = sv ? `每件事先查一句，${hit} ${role.unit}当场改掉` : `${dd.length} ${role.unit}当场改掉，不用返工`;
+    $('cmpAMeta').textContent = `${dd.length} ${role.unit}返工；第六件赔了 ${sixthLabel}；它自己拍板，没问过一句为什么`;
+    $('cmpBTitle').innerHTML = ruleMode
+      ? '<b>只写规则</b> · 例外没进库'
+      : (sv ? '<b>装了</b> · 每件事先查一句' : '<b>装上之后</b> · 每件事先查一句');
+    $('cmpBVal').innerHTML = ruleMode ? '0 分钟，赔<span class="cjk">' + sixthLabel + '</span>' : '0 分钟';
+    $('cmpBMeta').textContent = ruleMode
+      ? `前五件查对了，第六件照规则做，赔进去${sixthLabel}`
+      : (sv ? `每件事先查一句，${hit} ${role.unit}当场改掉，第六件按例外放行` : `${dd.length} ${role.unit}当场改掉，不用返工`);
     requestAnimationFrame(() => {
       $('cmpA').style.width = Math.round(dm / worst * 100) + '%';
       $('cmpB').style.width = '1.4%';
     });
 
     const th = role.third || {};
+    const thirdBox = $('third');
+    if (thirdBox) thirdBox.hidden = ruleMode;
     $('thirdT').textContent = th.title || '';
     $('thirdB').textContent = th.body || '';
     $('thirdC').textContent = th.cost ? '结果：' + th.cost : '';
@@ -3002,20 +3321,26 @@ const DATA = {
       ['先查几句', `${hit} ${role.unit}`],
       ['当场改掉', `${hit} ${role.unit}`, hit ? 'ok' : ''],
       ['省下', `${sv} 分钟`, sv ? 'ok' : 'bad'],
+      ['第六件', ruleMode ? '赔<span class="cjk">' + sixthLabel + '</span>' : (sixthOpen ? '拦住' : '赔<span class="cjk">' + sixthLabel + '</span>'), ruleMode ? 'bad' : (sixthOpen ? 'ok' : 'bad')],
     ].map(([k, v, cls]) => `<div><span class="k">${k}</span><span class="v ${cls || ''}">${v}</span></div>`).join('');
 
     $('replay').hidden = sv > 0;
-    $('closer').innerHTML = sv === dm && dm > 0
-      ? `它没有变聪明，只是每次动手前，档案里那句话被摆到了眼前。<b>判断还是你下</b>，只是不用每次重讲一遍。`
-      : `开关关着的时候，它只能靠猜：猜错的那几件，就是你多花的 ${ls} 分钟。`;
+    $('closer').innerHTML = ruleMode
+      ? `规则写下来了，例外没写下来。它照规则执行那一刻，没有任何一步是错误的——这才是第三种结局难查的原因。`
+      : (sv === dm && dm > 0
+        ? `它没有变聪明，只是每次动手前，档案里那句话被摆到了眼前。<b>判断还是你下</b>，只是不用每次重讲一遍。`
+        : `开关关着的时候，它只能靠猜：猜错的那几件，就是你多花的 ${ls} 分钟。`);
   }
 
   function reset() {
     steps = role.steps; rules = role.rules;
     steps.forEach(s => { s._open = false; });
-    i = 0; swOn = false;
+    i = 0; swOn = false; ruleOn = false;
     $('sw').classList.remove('on');
     $('swIn').checked = false;
+    $('sw2').classList.remove('on');
+    $('sw2In').checked = false;
+    $('trB').classList.remove('rulebad');
     $('trB').classList.add('locked');
     $('total').textContent = steps.length;
     $('unitWord').textContent = role.unit;
@@ -3053,7 +3378,7 @@ const DATA = {
     pickJob(k);
     if (k === 'general') {
       role = Object.assign({}, SCEN.general, {
-        role: raw, project_name: '通用五件事', custom: raw
+        role: raw, project_name: '通用六件事', custom: raw
       });
     }
     startGame();
@@ -3083,7 +3408,10 @@ const DATA = {
   });
 
   $('sw').addEventListener('click', e => { e.preventDefault(); flip(!swOn); });
+  $('sw2').addEventListener('click', e => { e.preventDefault(); setRule(!ruleOn); });
   $('lockBtn').addEventListener('click', () => flip(true));
+  const playRuleBtn = $('playRule');
+  if (playRuleBtn) playRuleBtn.addEventListener('click', () => { reset(); setRule(true); show('game'); render(); });
   const INSTALL_CMD = $('cmdLine').textContent.trim();
   $('copyCmd').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(INSTALL_CMD); }
@@ -3121,6 +3449,7 @@ const DATA = {
     if (e.key === ' ') { e.preventDefault(); next(); }
     if (e.key === 'Enter') next();
     if (e.key === 's' || e.key === 'S') flip(!swOn);
+    if (e.key === 'r' || e.key === 'R') setRule(!ruleOn);
   });
 
   const ROLES = ['运营', '财务', '法务', '销售', '客服', 'HR', '教师', '医生', '记者', '行政', '采购', '测试', '数据分析'];
@@ -3234,6 +3563,53 @@ const DATA = {
   .thirdT{ font-size:15px; }
   .thirdB{ font-size:13.5px; line-height:1.8; }
   .thirdL{ font-size:13px; }
+}
+</style>
+<style>
+/* v24: 第三个开关（只写规则）与第六件事 · 三态对齐英文页 */
+.sw2{ background:rgba(226,192,122,.03); border-color:rgba(226,192,122,.14); opacity:.62; }
+.sw2.armed{ opacity:1; border-color:rgba(226,192,122,.3); }
+.sw2.on{ opacity:1; border-color:rgba(226,192,122,.62); background:rgba(226,192,122,.1); box-shadow:0 0 40px -24px rgba(226,192,122,1); }
+.sw2.on .sw-b{ background:#e2c07a; box-shadow:none; }
+.sw2.on .sw-b::after{ background:#17130a; }
+.sw2 .sw-t{ color:#e2c07a; }
+.sw2:not(.on) .sw-t{ color:rgba(226,192,122,.78); }
+.sw2.on .sw-s{ color:rgba(226,192,122,.8); }
+
+#trB.rulebad{ border-color:rgba(226,192,122,.5) !important; border-left-color:#e2c07a !important;
+  background:linear-gradient(170deg, rgba(226,192,122,.10), rgba(24,20,10,.72)) !important; }
+#trB.rulebad .trh .dotr{ background:#e2c07a; box-shadow:0 0 14px rgba(226,192,122,.9); }
+#trB.rulebad .trb > b, #trB.rulebad .trb > b em{ color:#e2c07a; }
+#trB.rulebad .trb .diff .row.was .x{ text-decoration:line-through; opacity:.62; }
+#trB.rulebad .trb .diff .row.now .t{ color:#e2c07a; }
+
+.strip{ grid-template-columns:repeat(6,1fr); }
+.cjk{ font-family:var(--sans); font-weight:700; letter-spacing:0; }
+.nw{ white-space:nowrap; }
+.strip .cell.rule{ background:rgba(226,192,122,.09); border-color:rgba(226,192,122,.4); }
+.strip .cell.rule b{ color:#e2c07a; }
+.strip .cell.rule span:last-child{ color:rgba(226,192,122,.85); }
+
+#verdictLine.warn{ color:#e2c07a; }
+#verdictLine.warn em{ color:#f2d79a; }
+.third[hidden]{ display:none; }
+.linkbtn{ appearance:none; -webkit-appearance:none; border:0; background:transparent; padding:0; margin:0 18px 0 0;
+  font:inherit; font-size:14px; color:var(--ink); cursor:pointer; border-bottom:1px solid rgba(226,192,122,.5); }
+.linkbtn:hover{ color:#e2c07a; }
+.linkbtn:focus-visible{ outline:2px solid rgba(226,192,122,.6); outline-offset:3px; }
+
+@media (max-width:640px){
+  .side{ flex-wrap:wrap; row-gap:8px; }
+  .sw2{ padding:6px 10px; gap:8px; }
+  .sw2 .sw-b{ width:34px; height:20px; }
+  .sw2 .sw-b::after{ width:14px; height:14px; }
+  .sw2.on .sw-b::after{ transform:translateX(14px); }
+  .sw2 .sw-t{ font-size:12.5px; }
+  .strip{ grid-template-columns:repeat(6,1fr); gap:5px; }
+  .strip .cell{ padding:11px 3px; }
+  .strip .cell b{ font-size:12px; white-space:nowrap; letter-spacing:-.06em; }
+  .strip .cell span:last-child{ font-size:9.5px; }
+  .thirdL .linkbtn{ font-size:13px; display:inline-block; margin-top:6px; }
 }
 </style>
 </body>

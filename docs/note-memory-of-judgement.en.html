@@ -64,7 +64,7 @@ a:hover{border-bottom-color:var(--lime)}
   <p>Three weeks later, fresh session, same endpoint: it changed 50 back to 20. The reasoning read well — defaults should be conservative, don't pull a huge result set in one go.</p>
   <p>The 50 was mine. Ops exports three thousand orders at a time; 20 rows means a hundred and fifty pages of clicking. The agent didn't know that, and there was nowhere for it to look. Nothing in the repo said "50, because of the export path, 20 makes ops click 150 times."</p>
   <p>It isn't short on brains. What it can't retrieve is who decided this, why, and under what conditions — plus the layer that matters more than any of them: the conditions where the decision stops applying.</p>
-  <p>I call those two layers judgment memory, and I built a small open-source project around them: intent-memory, v0.6.6, MIT.</p>
+  <p>I call those two layers judgment memory, and I built a small open-source project around them: intent-memory, v0.6.7, MIT.</p>
 
   <h2>What a judgment looks like</h2>
   <p>One entry has three fields:</p>
@@ -80,7 +80,7 @@ a:hover{border-bottom-color:var(--lime)}
   <h2>Three things I got wrong</h2>
   <p><b>One.</b> The first demo only had three roles: developer, designer, product manager. The words "ops", "content", "growth" got swallowed by the PM keyword list, so an ops person clicked through and saw cut-the-signup-step, open-the-export, drop-the-price — PM work, not theirs. What an ops person actually trips on looks like this: the headline says "300% growth" with no source, the post goes out, two hours later someone in the comments links the original small-sample report from three months ago, the post comes down, the whole channel calendar shifts a day.</p>
   <p><b>Two.</b> My first version of the consequence line read "the gateway thread pool filled up and the checkout path stalled for 11 minutes." That's an outcome, not a process. You finish reading it knowing I had a bad day, and you've learned nothing you can apply. So I rewrote all eleven: it saw only six months without a commit on that branch, never opened the contract clause promising the export stays until Q1; three customers' exports returned 500 the same day, reconciliation stopped for a day, and the contracts team spent the afternoon explaining.</p>
-  <p><b>Three.</b> Custom job titles. Someone types "lawyer", and the first version dropped them into the generic five tasks while the headline still said lawyer — that's a lie about what the page is. The fix cost nothing: keep their title, and say plainly in the summary that these five tasks are generic and hold for any role, not written for lawyers. One point less of "tailored", zero points of deception.</p>
+  <p><b>Three.</b> Custom job titles. Someone types "lawyer", and the first version dropped them into the generic six tasks while the headline still said lawyer — that's a lie about what the page is. The fix cost nothing: keep their title, and say plainly in the summary that these six tasks are generic and hold for any role, not written for lawyers. One point less of "tailored", zero points of deception.</p>
 
   <h2>What to compare against Mem0, Zep, Cognee</h2>
   <p>One axis only: the time a condition gets forgotten.</p>
