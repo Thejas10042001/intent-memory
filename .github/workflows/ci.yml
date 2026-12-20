@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.13"]
+        python-version: ["3.10", "3.12", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +23,11 @@ jobs:
         run: |
           python -X utf8 scripts/intent.py init
           python -X utf8 scripts/intent.py check
+      - name: The demo command works from a clean install layout
+        run: |
+          python -X utf8 scripts/intent.py demo
+          python -X utf8 -c "import json,subprocess,sys; d=json.loads(subprocess.check_output([sys.executable,'-X','utf8','scripts/intent.py','demo'])); assert d['candidates'][0]['similarity']>0.2"
+
       - name: Build the playground from a real run
         run: python -X utf8 evals/playground_lab.py --output /tmp/playground.html --json /tmp/playground.json
 
