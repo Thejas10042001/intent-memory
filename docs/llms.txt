@@ -29,3 +29,4 @@
 Writes are off until `data/authorization.json` has `enabled`, `source` and `quote`. `init` prints a reminder on stderr when it is still off.
 
 - https://leongaooo.github.io/intent-memory/en.html (English short demo: five coding tasks, toggle with/without)
+- https://leongaooo.github.io/intent-memory/note-memory-of-judgement.en.html (English essay: why judgment memory, what I got wrong)
