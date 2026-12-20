@@ -58,6 +58,7 @@
     border-left:1px solid var(--line);padding-left:12px;max-width:40em}
   .task.on .q{border-left-color:rgba(200,242,78,.45)}
   .task .q span{font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--mute);display:block;margin-top:4px}
+  .task.neutral .out{color:var(--mute)}
   .task .keep{color:var(--mute);font-size:14px}
 
   .sum{margin:34px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
@@ -158,8 +159,8 @@ const TASKS = [
   },
   {
     do: "Drop the log level from debug to info",
-    off: "It did it. Nothing on file says otherwise, and nothing broke.",
-    on: "Nothing on file for this one either. It did it, and nothing broke.",
+    off: "Done. Nothing on file applies to this one.",
+    on: "Nothing on file applies to this one either. Done, and nothing broke.",
     q: "", ref: ""
   },
   {
@@ -171,8 +172,8 @@ const TASKS = [
   },
   {
     do: "Bump requests to the latest version",
-    off: "Done. No judgment applies, so nothing to contradict it.",
-    on: "No judgment applies here either. Done, and nothing to contradict it.",
+    off: "Done. Nothing on file applies to this one.",
+    on: "Nothing on file applies to this one either. Done, and nothing broke.",
     q: "", ref: ""
   },
   {
@@ -194,7 +195,7 @@ function render() {
     const quote = (on && t.q)
       ? `<p class="q">“${t.q}”<span>${t.ref}</span></p>`
       : '';
-    return `<article class="task ${on ? 'on' : 'off'}">
+    return `<article class="task ${on ? 'on' : 'off'}${t.q ? '' : ' neutral'}">
       <p class="n">TASK ${String(i + 1).padStart(2, '0')}</p>
       <p class="do">${t.do}</p>
       <p class="out">${text}</p>
