@@ -2,7 +2,7 @@
 
 <!-- mcp-name: io.github.leongaooo/intent-memory -->
 
-[![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/intent-memory.svg)](https://pypi.org/project/intent-memory/) [![Python](https://img.shields.io/pypi/pyversions/intent-memory.svg)](https://pypi.org/project/intent-memory/)
+[![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/intent-memory.svg)](https://pypi.org/project/intent-memory/) [![intent-memory MCP server](https://glama.ai/mcp/servers/leongaooo/intent-memory/badges/score.svg)](https://glama.ai/mcp/servers/leongaooo/intent-memory) [![Python](https://img.shields.io/pypi/pyversions/intent-memory.svg)](https://pypi.org/project/intent-memory/)
 
 
 [![Same task three ways: without it, with it, and with the rule but not the exception](./docs/demo.en.png)](https://leongaooo.github.io/intent-memory/en.html)
@@ -33,6 +33,8 @@ intent init   # your own store, empty on purpose
 Data lives in `~/.intent-memory`; set `INTENT_HOME` to put it elsewhere. Prefer not to install anything? Same two commands from a checkout: `git clone … && python -X utf8 scripts/intent.py init`.
 
 Want the agent to ask on its own? One config file adds a read-only MCP server: [`examples/claude-code/`](examples/claude-code/). Registry config for Smithery lives in [`smithery.yaml`](smithery.yaml) (stdio, no keys). Writes still go through the CLI, and only with an authorization file — that is the point, not an inconvenience.
+
+Listed on [Glama](https://glama.ai/mcp/servers/leongaooo/intent-memory): the three tools, the declared schema and the quality score, browsable before you install anything.
 
 **The demo has three states.** Without it, with it, and [with the rule but not the exception](https://leongaooo.github.io/intent-memory/en.html?state=rule) — in the third, a nightly batch job gets capped at eight seconds, because "timeouts stay under eight" was stored without the half of the sentence that let batches off.
 
