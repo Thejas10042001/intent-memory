@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "intent-memory"
-version = "0.6.12"
+version = "0.6.13"
 description = "Agent memory that stores the decision with its reason, scope and exceptions, so a stored rule does not get applied where it does not hold."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -34,6 +34,7 @@ Repository = "https://github.com/leongaooo/intent-memory"
 [project.scripts]
 intent = "intent_memory.intent:main"
 intent-mcp = "intent_memory.mcp_server:main"
+intent-memory = "intent_memory.mcp_server:main"
 
 [tool.setuptools]
 packages = ["intent_memory"]
