@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 SERVER_NAME = "intent-memory"
-SERVER_VERSION = "0.6.14"
+SERVER_VERSION = "0.6.15"
 PROTOCOL_VERSION = "2025-06-18"
 
 TOOLS = [

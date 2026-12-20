@@ -1139,15 +1139,15 @@ def main() -> int:
                 raise ValueError("outcome requires application with assessment")
             result = learn(root, event, args.expected_revision)
         elif args.command == "demo":
-            demo = Path(__file__).with_name("demo-store")
-            if not demo.exists():
-                demo = Path(__file__).resolve().parents[1] / "examples/demo-store"
+            bundled = Path(__file__).with_name("demo-store")
+            demo = bundled if bundled.exists() else Path(__file__).resolve().parents[1] / "examples/demo-store"
             state = load_state(demo)
             events = read_events(demo, state)
             result = assess_feedback(
                 state, events, read_json(demo / "proposal.json"), 5
             )
-            result["store"] = "examples/demo-store (read-only, three synthetic judgments)"
+            where = "bundled demo store" if bundled.exists() else "examples/demo-store"
+            result["store"] = f"{where} (read-only, three synthetic judgments)"
         elif args.command in {"brief", "show", "assess"}:
             state = load_state(root)
             events = read_events(root, state)

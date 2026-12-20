@@ -147,9 +147,19 @@ Restart the editor, correct it once on a real task, and it starts asking before 
 
 The retrieval half is exposed over MCP so any client can ask before it acts:
 
+From the package, no checkout needed:
+
+```bash
+claude mcp add intent-memory -- uvx intent-memory
+```
+
+From a clone, if you would rather run the file on disk:
+
 ```bash
 claude mcp add intent-memory -- python -X utf8 /absolute/path/to/intent-memory/scripts/mcp_server.py
 ```
+
+It is listed in the official registry as `io.github.leongaooo/intent-memory`, so clients that read `registry.modelcontextprotocol.io` can find it without a URL.
 
 Three tools: `memory_brief`, `memory_show`, `memory_check`. The server is **read-only** — writing stays on the CLI behind explicit authorization, so mounting it cannot silently mutate your store.
 

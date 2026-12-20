@@ -43,6 +43,12 @@ class PackagingTest(unittest.TestCase):
         self.assertEqual(top["statement"], "接口超时不能超过 8 秒")
         self.assertAlmostEqual(top["similarity"], 0.267, places=3)
         self.assertIn("离线批处理", top["exclusions"][0])
+        # 从 checkout 跑说是 examples/，装进包里就该说 bundled——
+        # 否则 pipx 装完的用户会看到一条自己机器上不存在的路径。
+        self.assertTrue(payload["store"].endswith("(read-only, three synthetic judgments)"))
+        packaged = ROOT / "scripts" / "demo-store"
+        if packaged.exists():
+            self.assertTrue(payload["store"].startswith("bundled demo store"), payload["store"])
 
     def test_demo_writes_nothing(self) -> None:
         # demo 是「装完第一眼看什么」，它不该在用户家里建目录。
