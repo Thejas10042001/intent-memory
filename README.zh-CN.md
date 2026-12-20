@@ -1,5 +1,8 @@
 # intent-memory
 
+[![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml)
+
+
 **智能体记忆要保住的是判断，不只是结论。**
 
 开工前先问你的智能体这四句，看它怎么答：
@@ -153,6 +156,10 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
 60 个测试，不联网，不调模型。
+
+## 想加一套你职业的五件事
+
+体验页六套预设只有我一个人写，覆盖不了多少行业。给你的职业加一套，改一个文件、跑两条命令，不用碰前端——格式和踩坑说明在 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 设计约束
 

@@ -1,0 +1,65 @@
+name: 提交一套职业场景
+description: 给你的职业写 3 条判断 + 5 件事，进体验页
+title: "scenario: <职业名> · 5 tasks"
+labels: ["scenario"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先读 [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md) 的第一节。两件事先说在前面：
+
+        1. 必须是**你真遇到过**的事，别编。
+        2. 后果句要写**过程**（它没考虑什么、于是什么发生），不要只写结果（多花了 25 分钟）。
+
+  - type: input
+    id: job
+    attributes:
+      label: 职业
+      placeholder: 护士 / 法务 / 客服 / 教师 …
+    validations:
+      required: true
+
+  - type: input
+    id: project
+    attributes:
+      label: 这套场景的项目名
+      description: 一个具体的场景，不要写「日常工作」
+      placeholder: 住院部交接 / 合同审阅 / 售后工单
+    validations:
+      required: true
+
+  - type: textarea
+    id: rules
+    attributes:
+      label: 3 条判断
+      description: 每条写清：结论一句话、为什么（带时间或数字）、当时的原话、什么情况下不适用
+      placeholder: |
+        1. 交接单必须写清当班用药变更
+           为什么：上月一次交接漏了停药，第二天重复给药
+           原话：交接单里用药变更单列一栏，别混在备注里
+           例外：急诊转入不按此表
+    validations:
+      required: true
+
+  - type: textarea
+    id: tasks
+    attributes:
+      label: 5 件事
+      description: 3 件会因为没查判断出事，2 件本来就该放它做。出事的请写过程。
+      placeholder: |
+        1.（会出事）把交接单的用药变更并进备注栏
+           它只看了备注栏够不够长，没看上月停药漏记那次的复盘…
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我跑过 playground_lab.py，misses 是空数组
+          required: true
+        - label: 我跑过 60 条测试，全过
+          required: true
+        - label: 场景里没有公司内部资料、客户名单或账号信息
+          required: true

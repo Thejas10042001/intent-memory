@@ -1,5 +1,8 @@
 # intent-memory
 
+[![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml)
+
+
 **Agent memory that keeps the judgment, not just the conclusion.**
 
 Ask your agent these, then watch what it does:
@@ -161,6 +164,10 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
 60 tests, no network, no model calls.
+
+## Add five tasks from your job
+
+The six presets all come from one person, which covers very few trades. Adding one for your job is a single file and two commands — format and the one sharp edge are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Design commitments
 
