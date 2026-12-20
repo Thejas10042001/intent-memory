@@ -1058,7 +1058,20 @@ def main() -> int:
     root = args.root.resolve(strict=True)
     try:
         if args.command == "init":
-            result = {"revision": initialize(root)["revision"]}
+            revision = initialize(root)["revision"]
+            try:
+                authorization = read_json(
+                    safe_path(root, root / "data/authorization.json")
+                )
+            except (OSError, ValueError):
+                authorization = {}
+            if authorization.get("enabled") is not True:
+                print(
+                    "Writes are still off: set enabled, source and quote in "
+                    "data/authorization.json before the first learn.",
+                    file=sys.stderr,
+                )
+            result = {"revision": revision}
         elif args.command in {"asset-save", "asset-use"}:
             result = save_capability_input(
                 root,
