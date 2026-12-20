@@ -91,7 +91,8 @@ a:hover{border-bottom-color:var(--lime)}
   <p>不想装也能验。仓库里带了一个只读的演示库，两条命令就能看见一次真命中。</p>
   <pre><code>git clone https://github.com/leongaooo/intent-memory
 cd intent-memory
-python3 -X utf8 scripts/intent.py --root examples/demo-store assess --input examples/demo-store/proposal.json</code></pre>
+python3 -X utf8 scripts/intent.py --root examples/demo-store assess \
+  --input examples/demo-store/proposal.json</code></pre>
   <p>返回里那一条是「接口超时不能超过 8 秒」，<code>similarity</code> 0.267，还带一条例外「离线批处理不受此限制」。三条判断全是我项目里真发生过的，库里写入是关的，跑完不会改任何东西。</p>
   <p>装上之后：<code>git clone</code>，跑一行 <code>init</code>，重启编辑器。要让 agent 自己查，加一个 MCP 配置，<code>examples/claude-code</code> 里有现成的。</p>
   <p>要是你手上有一条「当初为什么这么定」说不清的事，欢迎提 issue 描述它。我最缺的是别人真实场景里的判断，不是 star。</p>
