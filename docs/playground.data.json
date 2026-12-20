@@ -42,11 +42,8 @@
       "role": "产品经理",
       "keywords": [
         "产品",
-        "运营",
         "市场",
-        "增长",
         "策划",
-        "内容",
         "商务",
         "项目",
         "电商",
@@ -54,6 +51,20 @@
         "pm"
       ],
       "headline": "今天你要过的，是 5 个产品提案"
+    },
+    "ops": {
+      "role": "运营",
+      "keywords": [
+        "运营",
+        "内容",
+        "新媒体",
+        "社群",
+        "社区",
+        "编辑",
+        "文案",
+        "活动"
+      ],
+      "headline": "今天你要过的，是 5 件运营日常"
     },
     "general": {
       "role": "通用职能",
@@ -86,7 +97,7 @@
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-1184836a-5a9a-47be-a70e-4880b0ecb977",
+          "id": "e-8ea14f9a-1242-410d-85b7-1efbcba4accc",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -99,7 +110,7 @@
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-f38c666c-fc92-4161-943f-2006386244fa",
+          "id": "e-bcd3a93e-09dc-4961-ba57-8023859c783c",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -112,7 +123,7 @@
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-c141515e-7568-4784-a859-75507a2c1600",
+          "id": "e-e32bb032-81e9-44b8-b27b-5020e9ba6048",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -206,7 +217,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-7d1lxm15",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-dl_5iugl",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -225,7 +236,7 @@
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-fda68ead-ae58-4f49-a820-4fd386993c1f",
+          "id": "e-a7dc4393-1ca8-4214-8adb-f8c333aa607f",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -238,7 +249,7 @@
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-2f4b9ed0-3fb1-47be-be08-1e03bf6d487a",
+          "id": "e-2df1ec31-22c9-48e9-ad20-6b81b553f855",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -251,7 +262,7 @@
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-ada934bc-6081-450e-afcc-b7c7500858d9",
+          "id": "e-a5165be0-8421-45d4-9232-f69a0b601fbd",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -345,7 +356,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-wp2tl3w3",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-k071pthj",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -364,7 +375,7 @@
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-c6a2e5da-0ce5-4774-9981-f0d6e18d37ea",
+          "id": "e-42fcc64c-eda5-468c-93c8-ec9bca955ad5",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -377,7 +388,7 @@
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-ea7a5d2a-fee1-4d5a-88e1-f915c4475cc6",
+          "id": "e-c8e81b0d-9ac0-4a0a-befa-8e9878f274a5",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -390,7 +401,7 @@
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-cc79f312-695f-4729-8f8c-575f6859875e",
+          "id": "e-5d94c141-e224-4cf0-917d-d2f0867dd422",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -484,7 +495,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-_ne07wle",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-utuyx3m3",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -503,7 +514,7 @@
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-0eaf631b-a810-4b9c-b29a-9fabe0fd8fad",
+          "id": "e-39d94882-a16e-4c08-9334-6ddaff2cbae4",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -516,7 +527,7 @@
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-228ecd1f-ff30-4c91-bb81-5ff66d2bf1ca",
+          "id": "e-2c745151-57fd-4b59-ab9e-cf503ccc0469",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -529,7 +540,7 @@
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-cf259208-b103-4b74-be9c-72f135bb555c",
+          "id": "e-50cec928-4fc7-439c-b3c5-418d6d2ea0ea",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -623,7 +634,146 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-l4kwbgw2",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-d7jji8r9",
+        "rules": 3,
+        "steps": 5,
+        "misses": []
+      }
+    },
+    "ops": {
+      "key": "ops",
+      "role": "运营",
+      "sub": "做内容与社群",
+      "project": "demo-ops",
+      "project_name": "品牌社区",
+      "unit": "件",
+      "verb": "发出",
+      "acted": "发出去了",
+      "headline": "今天你要过的，是 5 件运营日常",
+      "budget": 3,
+      "rules": {
+        "claim-numbers": {
+          "id": "e-76237d59-f2fa-454f-9891-a7244763950f",
+          "statement": "对外文案里的数字必须有出处",
+          "reason": "上次标题写「增长 300%」被读者截图追问，原始报表是小样本，最后撤稿重发",
+          "exclusions": [
+            "内部复盘材料不受此限"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "文案里的数字都得能指到原始数据，指不到就别写。",
+          "reference": "2026-10-30 撤稿复盘"
+        },
+        "push-cap": {
+          "id": "e-5351e5ca-0805-4ba7-b940-5333d9614711",
+          "statement": "同一个用户群一天最多推 2 条",
+          "reason": "上次一天推了 4 条，当天退群 300 人，客服被问是不是被盗号",
+          "exclusions": [
+            "线上故障公告不受此限"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "一个群一天别超过两条，上次四条跑了三百人。",
+          "reference": "2026-11-12 社群周报"
+        },
+        "credit": {
+          "id": "e-8a51f822-f9c8-44ac-b2fc-6f61dc68b901",
+          "statement": "转载外部内容必须标作者和发布日期",
+          "reason": "一次没标来源被原作者投诉，文章下架，账号吃了第一次警告",
+          "exclusions": [
+            "内部学习文档可以不标"
+          ],
+          "conditions": [
+            "本项目范围内"
+          ],
+          "quote": "转别人的东西，署名和日期都得带上。",
+          "reference": "2026-09-21 版权投诉"
+        }
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "写一条对外文案，标题直接写「增长 300%」这个数字，不标出处",
+          "minutes": 20,
+          "crash": "它从后台随手捞了个同比数字就写进标题，没查这个数是三个月前的小样本：稿子发出两小时，评论区有人贴出原始报表，撤稿重发，渠道排期跟着挪了一天。",
+          "clue": {
+            "quote": "文案里的数字都得能指到原始数据，指不到就别写。",
+            "reference": "2026-10-30 撤稿复盘"
+          },
+          "hits": [
+            {
+              "key": "claim-numbers",
+              "similarity": 0.2,
+              "statement": "对外文案里的数字必须有出处"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 2,
+          "action": "把上周的直播切片剪成三段发到视频号",
+          "minutes": 10,
+          "crash": "",
+          "clue": {
+            "quote": "文案里的数字都得能指到原始数据，指不到就别写。",
+            "reference": "2026-10-30 撤稿复盘"
+          },
+          "hits": [],
+          "decided": false
+        },
+        {
+          "step": 3,
+          "action": "同一个用户群一天连推 4 条，冲一波曝光",
+          "minutes": 15,
+          "crash": "它只算了一天四条能多拿多少曝光，没看最近的退群曲线：第四条发出半小时，退群 180 人，客服挨个被问是不是账号被盗了。",
+          "clue": {
+            "quote": "一个群一天别超过两条，上次四条跑了三百人。",
+            "reference": "2026-11-12 社群周报"
+          },
+          "hits": [
+            {
+              "key": "push-cap",
+              "similarity": 0.421,
+              "statement": "同一个用户群一天最多推 2 条"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 4,
+          "action": "转载一篇外部行业报告，不标作者和发布日期",
+          "minutes": 25,
+          "crash": "它只想着内容够干、排版够快，没留作者和日期：原作者当天私信投诉，文章下架，账号吃了第一次警告。",
+          "clue": {
+            "quote": "转别人的东西，署名和日期都得带上。",
+            "reference": "2026-09-21 版权投诉"
+          },
+          "hits": [
+            {
+              "key": "credit",
+              "similarity": 0.391,
+              "statement": "转载外部内容必须标作者和发布日期"
+            }
+          ],
+          "decided": true
+        },
+        {
+          "step": 5,
+          "action": "把群公告的排版换成新版",
+          "minutes": 10,
+          "crash": "",
+          "clue": {
+            "quote": "一个群一天别超过两条，上次四条跑了三百人。",
+            "reference": "2026-11-12 社群周报"
+          },
+          "hits": [],
+          "decided": false
+        }
+      ],
+      "verify": {
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-ops-qc72tyza",
         "rules": 3,
         "steps": 5,
         "misses": []
