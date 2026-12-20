@@ -32,6 +32,15 @@ python -X utf8 scripts/intent.py brief --project demo-product   # 已经有哪�
 
 **想知道为什么，读长文。** [它不缺聪明，缺的是记性](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html)：分页被改回 20 的那次，和我自己写错的三条后果句。
 
+**不想装，两条命令先看一次真命中。** 不用自己建库：
+
+```bash
+git clone --depth 1 https://github.com/leongaooo/intent-memory && cd intent-memory
+python3 -X utf8 scripts/intent.py --root examples/demo-store assess --input examples/demo-store/proposal.json
+```
+
+返回里会给出「接口超时不能超过 8 秒」这一条，`similarity` 是 0.267，例外也一起带出来：离线批处理不受这条限制。体验页上那个命中就是这条命令跑出来的。`examples/demo-store/` 里是三条合成判断，导出时是只读的。
+
 **不想读，就想玩一下。** [体验页](https://leongaooo.github.io/intent-memory/playground.html)：先选一个岗位——程序员、设计师、产品经理、运营、销售、财务——再看同一批 5 个任务：每件事左右并排，左边它自己拍板，右边装上后动手前先查一句；拨开开关，同一件事的差别当场翻出来，不用跑两遍。任务都是这类岗位平常真会遇到的（调超时、降日志、改分页、升依赖、删分支；换主色、砍字号、加轮播；砍注册步骤、开放导出、降价冲量；标题里的数字不标出处、一个群一天推四条、转载不署名；给 85 折、随口报工期、竞对对比发进客户群；缺合同的报销、改过的收款账号、跨年发票）。找不到自己的岗位？直接输入职业（律师、运营、财务……）：命中预设就进那一套，命中不了就用一套通用五件事，标题写你输的职业名，结算处标明这套是通用的、不是给你编的。最后告诉你：这几件事装上省了多少分钟、哪几次判断真的拦住了返工。命中与否来自真实 `assess`；省下的时间按任务规模估算，页面上写明了。
 
 **它不该用在哪儿：** 大语料语义召回（用 [Mem0](https://github.com/mem0ai/mem0) 或 [Zep](https://github.com/getzep/zep)）、从聊天里自动抽取记忆（本工具拒绝把猜测当权威存下）、任何多租户场景。如果你的问题是“找到那份对的文档”，这就是错的工具——对比图自己的图注里也这么写。

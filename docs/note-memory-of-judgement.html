@@ -86,6 +86,7 @@ a:hover{border-bottom-color:var(--lime)}
   <h2>想自己试</h2>
   <p>体验页在这里，不用装：<a href="./playground.html">playground.html</a>。想直接落到某一套，可以带岗位进去，<a href="./playground.html?job=finance">财务</a>、<a href="./playground.html?job=ops">运营</a>、<a href="./playground.html?job=sales">销售</a>都行。</p>
   <p>选岗位，或者直接输入你的职业。五件事，左边它自己拍板，右边装上后动手前先查一句，开关一拨，差别当场出来。命中与否是真的调 <code>assess</code>，省下的分钟数按任务规模估的，页面写明了。</p>
+  <p>不想装也能验。仓库里带了一个只读的演示库，两条命令就能看见一次真命中：先 <code>git clone</code>，再跑 <code>python3 -X utf8 scripts/intent.py --root examples/demo-store assess --input examples/demo-store/proposal.json</code>，返回里那一条是「接口超时不能超过 8 秒」，<code>similarity</code> 0.267。</p>
   <p>装上之后：<code>git clone</code>，跑一行 <code>init</code>，重启编辑器。要让 agent 自己查，加一个 MCP 配置，<code>examples/claude-code</code> 里有现成的。</p>
   <p>要是你手上有一条「当初为什么这么定」说不清的事，欢迎提 issue 描述它。我最缺的是别人真实场景里的判断，不是 star。</p>
 
