@@ -1367,7 +1367,7 @@
           <input id="jobq" type="text" placeholder="不在上面？输入你的职业，如 教师 / 律师 / 医生" autocomplete="off" spellcheck="false">
         </div>
       </div>
-      <div class="go"><button class="btn primary" id="next0" disabled>立即体验</button><span class="keyhint" id="rolePickHint">先选一个岗位</span></div>
+      <div class="go"><button class="btn primary" id="next0" disabled>立即体验</button><span class="keyhint" id="rolePickHint">点上面的卡片，或输入你的职业</span></div>
     </div>
 
   </section>
@@ -1864,6 +1864,19 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   }
 })();
 </script>
+<style>
+/* v16: 首屏那个按钮一开始是灰的，旁边得有人说明它为什么灰 */
+#b0 .go .keyhint{ display:inline; font-size:14px; letter-spacing:.01em; }
+@media (max-width:640px){ #b0 .go .keyhint{ font-size:12.5px; order:-1; } }
+</style>
+<style>
+/* v17: 390 下「它存的是判断」那行掉出一个「算。」，交给浏览器均分而不是硬断 */
+#b0 .what{ text-wrap:balance; }
+@media (max-width:640px){
+  #b0 .what{ text-wrap:balance; }
+  #b0 .what .mbr{ display:none; }
+}
+</style>
 </body>
 </html>
 
