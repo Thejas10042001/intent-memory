@@ -734,6 +734,14 @@ class IntentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             intent.safe_path(self.root, self.root / "../outside.json")
 
+    def test_safe_path_accepts_a_store_inside_a_symlinked_temp_root(self) -> None:
+        """macOS 把 /var 链到 /private/var：根没解析、目标解析过，会误判越界。"""
+        with tempfile.TemporaryDirectory(prefix="intent-safe-path-") as directory:
+            root = Path(directory)
+            root.mkdir(parents=True, exist_ok=True)
+            (root / "data").mkdir()
+            self.assertEqual(intent.safe_path(root, root / "data"), root / "data")
+
     def test_plan_is_pure(self) -> None:
         state = intent.empty_state()
         before = deepcopy(state)
