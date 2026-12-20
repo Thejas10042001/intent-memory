@@ -303,7 +303,7 @@
 <section>
   <h2>The 20 checks, by what they break</h2>
   <p class="sub">Each trial attacks a different failure mode. All five seeds must pass all of them.</p>
-  <table>
+  <table class="t2">
     <thead><tr><th>Failure mode</th><th>What the trial forces</th></tr></thead>
     <tbody>
       <tr><td>Unconsented writes</td><td><code>fresh_install_read_only</code> — a clean clone refuses to learn until authorization exists</td></tr>
@@ -336,7 +336,7 @@ python -c "import json;d=json.load(open('/tmp/sim.json'));print(d['summary'],d['
 
 <section>
   <h2>Three labs, three different questions</h2>
-  <table>
+  <table class="t3">
     <thead><tr><th>Lab</th><th>Question</th><th>What it refuses to claim</th></tr></thead>
     <tbody>
       <tr><td><code>simulation_lab</code></td><td>Does the store obey its own contract under correction, budget, crash and concurrency?</td><td>Model quality. Runs offline; flags <code>synthetic_only</code>.</td></tr>
@@ -372,6 +372,25 @@ claude mcp add intent-memory -- python -X utf8 "$PWD/scripts/mcp_server.py"</pre
 </footer>
 
 </div>
+<style>
+/* 手机上三条命令和对比表都比屏幕宽，让它们各自横滚，不要顶破整页 */
+pre{ overflow-x:auto; max-width:100%; }
+@media (max-width:640px){
+  /* 两列表：手机上竖着排，长标识符自己一行，不用横滚也不用拆词 */
+  .t2 thead{ display:none; }
+  .t2, .t2 tbody{ display:block; width:100%; }
+  .t2 tr{ display:block; padding:14px 0; border-bottom:1px solid var(--line); }
+  .t2 td{ display:block; border:0; padding:2px 0; font-size:14px; }
+  .t2 td:first-child{ color:var(--ink); font-weight:600; }
+  .t2 td:last-child{ color:var(--mute); font-size:13.5px; line-height:1.75; }
+  /* 三列表保留表结构，只把列宽收窄 */
+  .t3{ table-layout:fixed; width:100%; }
+  .t3 th, .t3 td{ white-space:normal !important; overflow-wrap:anywhere; }
+  .t3 th:nth-child(1), .t3 td:nth-child(1){ width:26%; }
+  .t3 th:nth-child(2), .t3 td:nth-child(2){ width:36%; }
+  .t3 th:nth-child(3), .t3 td:nth-child(3){ width:38%; }
+}
+</style>
 </body>
 </html>
 
