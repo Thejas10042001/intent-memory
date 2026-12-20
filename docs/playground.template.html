@@ -1179,7 +1179,7 @@
 </style>
 
 <style>
-/* v8：六套岗位（现在是七套，法务由 PR #5 补进来）。桌面三列两行，手机两列三行，仍是行式，不加卡片装饰 */
+/* v8：六套岗位（现在是八套，法务由 PR #5 补进来，测试由 PR #8 补进来）。桌面三列两行，手机两列三行，仍是行式，不加卡片装饰 */
 .pickrole.roles .rcard .rar{ display:none !important; }
 .caught{ margin:22px 0 0; padding-left:14px; border-left:2px solid rgba(200,242,78,.4); font-size:15px; line-height:1.85; color:var(--dim); }
 .caught b{ color:var(--lime); font-weight:600; }
@@ -1211,12 +1211,12 @@
 </style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="intent-memory · 它不缺聪明，缺的是记性">
-<meta property="og:description" content="装进 Claude Code / Cursor 的判断记忆。七套职业，六件事，看它记不记得住你上次为什么这么定。">
+<meta property="og:description" content="装进 Claude Code / Cursor 的判断记忆。八套职业，六件事，看它记不记得住你上次为什么这么定。">
 <meta property="og:image" content="https://leongaooo.github.io/intent-memory/og.png">
 <meta property="og:url" content="https://leongaooo.github.io/intent-memory/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://leongaooo.github.io/intent-memory/og.png">
-<meta name="description" content="七套职业、六件日常事，左右分屏看同一句话在装与不装时的结果差别：它有没有先查一句，省下多少分钟，哪几句判断真的拦住了返工。">
+<meta name="description" content="八套职业、六件日常事，左右分屏看同一句话在装与不装时的结果差别：它有没有先查一句，省下多少分钟，哪几句判断真的拦住了返工。">
 <link rel="canonical" href="https://leongaooo.github.io/intent-memory/playground.html">
 <link rel="alternate" hreflang="en" href="https://leongaooo.github.io/intent-memory/en.html">
 <script type="application/ld+json">
@@ -1324,7 +1324,7 @@
 
   <section id="intro" class="stage on">
     <div class="brief on" id="b0">
-      <div class="meta"><span>intent-memory</span><i>·</i><span>装进 Claude Code / Cursor 的判断记忆</span><i>·</i><span>5 个真实任务</span></div>
+      <div class="meta"><span>intent-memory</span><i>·</i><span>装进 Claude Code / Cursor 的判断记忆</span><i>·</i><span>6 个真实任务</span></div>
       <h1>它不缺聪明<br><em>缺的是记性。</em></h1>
       <p class="sayline"><b class="hook">你只说了句「表单排一下」，<br class="mbr">它没多问。<br>对齐、边距、按钮，都照你上次定的来。</b>
         <span class="what">它存的是<em>判断</em>：<br class="mbr">定了什么、为什么定、哪种情况不算。</span></p>
@@ -1333,37 +1333,42 @@
       <div class="pickrole roles" id="pickrole-role">
         <button class="rcard role" data-role="dev">
           <span class="rk">01</span>
-          <span class="rtxt"><b>程序员</b><span class="d">5 个开发任务 · 订单服务</span><span class="eg">改超时 · 调分页 · 删旧分支</span></span>
+          <span class="rtxt"><b>程序员</b><span class="d">六件事 · 订单服务</span><span class="eg">改超时 · 调分页 · 删旧分支</span></span>
+          <span class="rar">→</span>
+        </button>
+        <button class="rcard role" data-role="qa">
+          <span class="rk">02</span>
+          <span class="rtxt"><b>测试</b><span class="d">六件事 · 发版前报告</span><span class="eg">跳过算通过 · 模拟当真机 · 断网当离线</span></span>
           <span class="rar">→</span>
         </button>
         <button class="rcard role" data-role="design">
-          <span class="rk">02</span>
-          <span class="rtxt"><b>设计师</b><span class="d">5 版设计稿 · 品牌官网</span><span class="eg">换主色 · 调字号 · 加轮播</span></span>
+          <span class="rk">03</span>
+          <span class="rtxt"><b>设计师</b><span class="d">六件事 · 品牌官网</span><span class="eg">换主色 · 调字号 · 加轮播</span></span>
           <span class="rar">→</span>
         </button>
         <button class="rcard role" data-role="pm">
-          <span class="rk">03</span>
-          <span class="rtxt"><b>产品经理</b><span class="d">5 个提案 · 订阅工具</span><span class="eg">砍步骤 · 开导出 · 降价</span></span>
+          <span class="rk">04</span>
+          <span class="rtxt"><b>产品经理</b><span class="d">六件事 · 订阅工具</span><span class="eg">砍步骤 · 开导出 · 降价</span></span>
           <span class="rar">→</span>
         </button>
         <button class="rcard role" data-role="ops">
-          <span class="rk">04</span>
-          <span class="rtxt"><b>运营</b><span class="d">5 件运营日常 · 品牌社区</span><span class="eg">标题数字 · 群发频次 · 转载署名</span></span>
+          <span class="rk">05</span>
+          <span class="rtxt"><b>运营</b><span class="d">六件事 · 品牌社区</span><span class="eg">标题数字 · 群发频次 · 转载署名</span></span>
           <span class="rar">→</span>
         </button>
         <button class="rcard role" data-role="sales">
-          <span class="rk">05</span>
-          <span class="rtxt"><b>销售</b><span class="d">5 个客户动作 · 企业客户</span><span class="eg">让折扣 · 报工期 · 发对比表</span></span>
+          <span class="rk">06</span>
+          <span class="rtxt"><b>销售</b><span class="d">六件事 · 企业客户</span><span class="eg">让折扣 · 报工期 · 发对比表</span></span>
           <span class="rar">→</span>
         </button>
         <button class="rcard role" data-role="finance">
-          <span class="rk">06</span>
-          <span class="rtxt"><b>财务</b><span class="d">5 笔财务处理 · 月度关账</span><span class="eg">缺合同 · 改账号 · 跨年票</span></span>
+          <span class="rk">07</span>
+          <span class="rtxt"><b>财务</b><span class="d">六件事 · 月度关账</span><span class="eg">缺合同 · 改账号 · 跨年票</span></span>
           <span class="rar">→</span>
         </button>
         <button class="rcard role" data-role="legal">
-          <span class="rk">07</span>
-          <span class="rtxt"><b>法务</b><span class="d">5 份合同审批 · 商业合同</span><span class="eg">赔偿上限 · 用印终审 · 管辖地</span></span>
+          <span class="rk">08</span>
+          <span class="rtxt"><b>法务</b><span class="d">六件事 · 商业合同</span><span class="eg">赔偿上限 · 用印终审 · 管辖地</span></span>
           <span class="rar">→</span>
         </button>
       </div>
@@ -1908,6 +1913,13 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   });
   $('again').addEventListener('click', () => { $('jobq').value = ''; pickJob('dev'); show('intro'); });
   $('replayBtn').addEventListener('click', () => { reset(); flip(true); show('game'); });
+  /* v26: ?state=rule 深链——和英文页一样，打开就落在第三态，不用先点「装上」 */
+  (function () {
+    const q = new URLSearchParams(location.search);
+    if ((q.get('state') || '').toLowerCase() !== 'rule') return;
+    if (!(q.get('job') || '').trim()) pickJob('dev');
+    setTimeout(() => { startGame(); setRule(true); render(); }, 220);
+  })();
   $('next').addEventListener('click', next);
   nextHintInit();
   function nextHintInit() {
@@ -1917,7 +1929,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 
   document.addEventListener('keydown', e => {
     if (stages.intro.classList.contains('on')) {
-      const byDigit = { '1': 'dev', '2': 'design', '3': 'pm', '4': 'ops', '5': 'sales', '6': 'finance' };
+      const byDigit = { '1': 'dev', '2': 'qa', '3': 'design', '4': 'pm', '5': 'ops', '6': 'sales', '7': 'finance', '8': 'legal' };
       if (byDigit[e.key]) { e.preventDefault(); pickJob(byDigit[e.key]); return; }
       if (e.key === 'Enter' && !$('next0').disabled) {
         e.preventDefault();
@@ -1961,7 +1973,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 <script>
 /* v12: 岗位可深链 ?job=finance，分享出去的链接直接落在那一套 */
 (function () {
-  var ROLES = ['dev','design','pm','ops','sales','finance','legal'];
+  var ROLES = ['dev','qa','design','pm','ops','sales','finance','legal'];
   var q = new URLSearchParams(location.search);
   var want = (q.get('job') || '').toLowerCase();
   var sync = function (k) {
@@ -2022,9 +2034,10 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 }
 </style>
 <style>
-/* v22: 七张岗位卡在 390 下最后一张占半格，右边空着像缺了一块 —— 让它独占一行 */
+/* v22: 七张岗位卡在 390 下最后一张占半格，右边空着像缺了一块 —— 让它独占一行
+   v25: 补到八张（测试由 PR #8 补进来），偶数正好两列四行，独占一行反而多出一整行 */
 @media (max-width:640px){
-  .pickrole.roles .rcard[data-role="legal"]{ grid-column:1 / -1; }
+  .pickrole.roles .rcard[data-role="legal"]{ grid-column:auto; }
 }
 </style>
 <style>
