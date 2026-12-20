@@ -1739,7 +1739,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
       ? (ruleMode
           ? `只写规则，前五件省了 <em class="nw">${sv} 分钟</em>，第六件赔进去<span class="nw">${sixthLabel}</span>。`
           : `装上它，六件事省了 <em class="nw">${sv} 分钟</em>，第六件的例外也拦住了。`)
-      : `五件事走完，你一次也没让它查。`;
+      : `六件事走完，你一次也没让它查。`;
     $('verdictNote').innerHTML = sv
       ? `不装，其中 ${dd.length} ${role.unit}会返工，多花 ${dm} 分钟；${ruleMode ? '只写规则，前五件照样改对，' : '装上，动手前各查一句，'}${hit} ${role.unit}当场改掉。` + sixthVerdict
       : `其中 ${dd.length} ${role.unit}本来会返工，多花 ${dm} 分钟。拨开上面的开关，同一批任务再看一遍。`;
