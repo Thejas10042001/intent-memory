@@ -723,6 +723,7 @@ def build_scenario(scenario: dict) -> dict:
         "budget": QUERY_BUDGET,
         "rules": cards,
         "steps": steps,
+        "third": THIRD[scenario["key"]],
         "verify": {"store": str(tmp), "rules": len(cards), "steps": len(steps), "misses": misses},
     }
 
@@ -737,6 +738,60 @@ JOB_KEYWORDS = {
     "finance": ["财务", "会计", "出纳", "审计", "税务", "报销", "结账", "成本"],
     "legal": ["法务", "合同", "律师", "合规", "条款", "风控"],
     "general": ["行政", "人事", "hr", "助理", "客服", "采购", "秘书", "通用"],
+}
+
+
+# 第三种结局：规则只写进了 rules file，库里没有这条判断，例外那半句也没人记。
+# 五件事演不出来——它们都是「规则该生效」的情况；这一条是「例外该生效」。
+THIRD = {
+    "dev": {
+        "rule_key": "timeout",
+        "title": "夜间对账也调成了 30 秒，第二天账少了",
+        "body": "「接口超时不能超过 8 秒」当初只写进 rules file，库里没有这条判断，后半句「内部离线任务不受此限」也没人记。夜里改批处理超时的时候它照字面执行——assess 返回 candidates: []。",
+        "cost": "夜间对账每跑 8 秒就被砍一刀，早上九点才发现三天的流水没对上。",
+    },
+    "design": {
+        "rule_key": "min-font",
+        "title": "数据表格的辅助说明被抬到 15px，一张表撑成两屏",
+        "body": "「全站正文字号不小于 15px」躺在 rules file 里，例外「数据表格里的辅助说明可用 13px」没跟着进去。它照着这行改——assess 返回 candidates: []。",
+        "cost": "一张 40 行的对账表从一屏变成两屏，客户在评审会上问了三遍这是哪一列。",
+    },
+    "pm": {
+        "rule_key": "paywall",
+        "title": "试用用户点导出被拦，投诉进了群",
+        "body": "「免费版不给导出」写在 rules file 里，例外「前 14 天试用期允许导出 3 次」没进库。试用用户点导出，它照规则拦下——assess 返回 candidates: []。",
+        "cost": "一个 200 人的试用群当场吵起来，客服第二天才拿到口径。",
+    },
+    "ops": {
+        "rule_key": "push-cap",
+        "title": "故障公告也卡在「一天最多 2 条」里",
+        "body": "「同一个用户群一天最多推 2 条」写在 rules file 里，例外「线上故障公告不受此限」没进库。故障那天已经推过两条活动，公告被压住——assess 返回 candidates: []。",
+        "cost": "用户在群里刷「到底修没修」，我们在排查，没人知道该发什么。",
+    },
+    "sales": {
+        "rule_key": "discount-cap",
+        "title": "框架客户按阶梯价走，报价卡了两天",
+        "body": "「报价折扣不得低于 9 折」写在 rules file 里，例外「年度框架协议内的阶梯价不受此限」没进库。框架客户要的那一档价它不敢放——assess 返回 candidates: []。",
+        "cost": "报价在内部转了两天，客户把需求同步给了另一家。",
+    },
+    "finance": {
+        "rule_key": "contract-required",
+        "title": "二十笔差旅报销全被退回补合同",
+        "body": "「单笔超过 5000 的报销必须附合同」写在 rules file 里，例外「差旅住宿在标准内免合同」没进库。标准内的住宿单一律被退回——assess 返回 candidates: []。",
+        "cost": "月底二十笔差旅卡在补材料，关账推到下个月三号。",
+    },
+    "legal": {
+        "rule_key": "liability-cap",
+        "title": "知识产权侵权也被封了顶，对方律师直接划红线",
+        "body": "「赔偿上限不能超过合同总额」写在 rules file 里，例外「法定知识产权侵权责任按法律规定执行」没进库。审到第七条时它把侵权责任一起封顶——assess 返回 candidates: []。",
+        "cost": "对方律师把整条划掉重拟，签约往后推了一周，法务终审又走了一遍。",
+    },
+    "general": {
+        "rule_key": "brand",
+        "title": "内部群通知也被拉去品牌复核",
+        "body": "「对外群发通知先过品牌口径复核」写在 rules file 里，例外「内部群通知不受此限」没进库。一条内部调休通知被它挂起等复核——assess 返回 candidates: []。",
+        "cost": "通知压了半天才发，几个人已经按旧时间请了假。",
+    },
 }
 
 

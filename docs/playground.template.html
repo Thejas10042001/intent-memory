@@ -1446,9 +1446,10 @@
     <p class="closer" id="closer"></p>
 
     <div class="third" id="third">
-      <p class="thirdK">第三种结局 · 这五件事没演</p>
-      <p class="thirdT">规则写了一半，它守着 8 秒把夜间任务跑死。</p>
-      <p class="thirdB">当初那半句「离线批处理不算」只写进了 rules file，库里没有。它照规则执行，也没得可查——<code>assess</code> 返回空候选 <code>candidates: []</code>。规则和判断是两样东西，混在一起就是这个下场。</p>
+      <p class="thirdK">第三种结局 · 这五件事没演，换你这行会是这样</p>
+      <p class="thirdT" id="thirdT"></p>
+      <p class="thirdB" id="thirdB"></p>
+      <p class="thirdC" id="thirdC"></p>
       <p class="thirdL"><a href="en.html?state=rule">英文页的第三个开关，演的就是这一下 →</a></p>
     </div>
     <p class="replay" id="replay" hidden><button class="btn" id="replayBtn">装上，再看这五件事</button></p>
@@ -1703,6 +1704,11 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
       $('cmpB').style.width = '1.4%';
     });
 
+    const th = role.third || {};
+    $('thirdT').textContent = th.title || '';
+    $('thirdB').textContent = th.body || '';
+    $('thirdC').textContent = th.cost ? '结果：' + th.cost : '';
+
     $('bill').innerHTML = [
       ['走了', `${steps.length} ${role.unit}`],
       ['先查几句', `${hit} ${role.unit}`],
@@ -1931,6 +1937,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 .thirdT{ margin:10px 0 0; max-width:760px; font-size:16.5px; line-height:1.6; color:var(--ink); }
 .thirdB{ margin:8px 0 0; max-width:780px; font-size:14.5px; line-height:1.85; color:var(--dim); }
 .thirdB code{ font-size:13px; color:var(--ink); background:rgba(255,255,255,.05); padding:1px 5px; border-radius:2px; }
+.thirdC{ margin:10px 0 0; max-width:780px; font-size:14.5px; line-height:1.8; color:#e2c07a; }
 .thirdL{ margin:12px 0 0; font-size:14px; }
 .thirdL a{ color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(226,192,122,.5); }
 .thirdL a:hover{ color:#e2c07a; }

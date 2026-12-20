@@ -36,7 +36,16 @@ def main(argv: list[str]) -> int:
             failures.append(f"{key}: {len(misses)} miss(es) -> {'; '.join(misses)}")
         elif decided != 3:
             failures.append(f"{key}: expected 3 decisions, got {decided}")
-        print(f"{key:8s} steps={len(steps)} decided={decided} misses={len(misses)}")
+        third = one.get("third") or {}
+        for field in ("rule_key", "title", "body", "cost"):
+            if not str(third.get(field) or "").strip():
+                failures.append(f"{key}: third.{field} is empty")
+        if third.get("rule_key") and third["rule_key"] not in (one.get("rules") or {}):
+            failures.append(f"{key}: third.rule_key {third['rule_key']!r} is not one of its rules")
+        print(
+            f"{key:8s} steps={len(steps)} decided={decided} misses={len(misses)}"
+            f" third={'ok' if third.get('title') else 'missing'}"
+        )
 
     if failures:
         print("\nFAILED", file=sys.stderr)
@@ -44,7 +53,7 @@ def main(argv: list[str]) -> int:
             print("  " + line, file=sys.stderr)
         return 1
 
-    print(f"\nok: {len(scenarios)} scenarios, each hitting exactly three of five")
+    print(f"\nok: {len(scenarios)} scenarios, each hitting exactly three of five, each naming its third ending")
     return 0
 
 
