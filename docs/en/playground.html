@@ -196,8 +196,8 @@
     <p class="filed" id="filed"></p>
 
     <div class="row">
-      <button class="btn primary" id="next">Next task</button>
-      <button class="btn" id="ask">What does the store say?</button>
+      <button class="btn primary" id="ask">Ask the store first</button>
+      <button class="btn" id="next" disabled>Next task</button>
       <button class="btn text" id="jump">Skip to the bill →</button>
     </div>
   </section>
@@ -338,7 +338,9 @@ function paint(){
   $("filed").classList.remove("on");
   $("filed").innerHTML = "";
   $("ask").disabled = false;
-  $("ask").textContent = "What does the store say?";
+  $("ask").textContent = "Ask the store first";
+  $("ask").style.display = "";
+  $("next").disabled = true;
   $("next").textContent = i === steps.length - 1 ? "See the bill" : "Next task";
   revealed = false;
   [...$("rail").children].forEach((el, k) => {
@@ -363,6 +365,7 @@ function reveal(){
   }
   $("ask").disabled = true;
   $("ask").textContent = s.verdict === "clear" ? "Nothing on file" : "Answered";
+  $("next").disabled = false;
 }
 
 function next(){
