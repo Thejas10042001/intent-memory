@@ -192,6 +192,8 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 
 The six presets all come from one person, which covers very few trades. Adding one for your job is a single file and two commands — format and the one sharp edge are in [CONTRIBUTING.md](CONTRIBUTING.md). If you would rather start from a working skeleton, [#2](https://github.com/leongaooo/intent-memory/issues/2) has one you can copy, and [#4](https://github.com/leongaooo/intent-memory/issues/4) is the labelled good-first-issue version.
 
+Arguments about the shape belong in [Discussions](https://github.com/leongaooo/intent-memory/discussions) — the first thread is [the third state](https://github.com/leongaooo/intent-memory/discussions/6): a rule stored correctly, looked up correctly, and still wrong.
+
 ## Design commitments
 
 - **Writes require explicit authorization.** Silence is not consent; a public clone starts read-only.
