@@ -3,7 +3,7 @@
   "name": "io.github.leongaooo/intent-memory",
   "title": "Intent Memory",
   "description": "Agent memory that keeps the judgment: the reason, the scope, the exception that stops it applying.",
-  "version": "0.6.13",
+  "version": "0.6.14",
   "websiteUrl": "https://leongaooo.github.io/intent-memory/",
   "repository": {
     "url": "https://github.com/leongaooo/intent-memory",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "intent-memory",
-      "version": "0.6.13",
+      "version": "0.6.14",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
