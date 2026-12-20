@@ -91,7 +91,12 @@
   .inst{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--panel);margin-bottom:14px}
   .inst code{font:500 15px/1.4 var(--mono);color:var(--lime);display:block;margin-bottom:8px;word-break:break-all}
   .inst p{margin:0;color:var(--dim);font-size:14px}
-  .inst p code{font-family:var(--mono);font-size:13px;color:#c3c6bf}
+  .inst p code{display:inline;margin:0;font-family:var(--mono);font-size:13px;color:#c3c6bf}
+  .inst .cmd{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;
+    font:500 15px/1.4 var(--mono);color:var(--lime);margin:0 0 8px;word-break:break-all}
+  .inst .cmd:hover{color:#dcff8e}
+  .inst .cmd.done{color:var(--dim)}
+  .inst .cmd.done::after{content:" · copied";font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
   .fine{color:var(--dim);font-size:13px;line-height:1.65}
   .fine code{font-family:var(--mono);font-size:12.5px;color:#b9beb4}
   footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;display:flex;gap:16px;flex-wrap:wrap}
@@ -156,11 +161,11 @@
     </div>
 
     <div class="inst">
-      <code>pipx install intent-memory</code>
+      <button class="cmd" data-cmd="pipx install intent-memory">pipx install intent-memory</button>
       <p>Then <code style="color:#c3c6bf">intent demo</code> runs the same kind of check on three bundled judgments. No account, no network, no model call.</p>
     </div>
     <div class="inst">
-      <code>claude mcp add intent-memory -- uvx intent-memory</code>
+      <button class="cmd" data-cmd="claude mcp add intent-memory -- uvx intent-memory">claude mcp add intent-memory -- uvx intent-memory</button>
       <p>Four tools: three read, one write that stays refused until <code style="color:#c3c6bf">data/authorization.json</code> says so.</p>
     </div>
 
@@ -176,6 +181,12 @@
 </div>
 
 <script>
+document.querySelectorAll('.cmd').forEach((b) => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.cmd); } catch (e) {}
+  b.classList.add('done');
+  setTimeout(() => b.classList.remove('done'), 1500);
+}));
+
 const steps = [
   {
     action: "Count the skipped test case as passed",
