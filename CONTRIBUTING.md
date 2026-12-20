@@ -32,7 +32,7 @@ python -X utf8 evals/verify_scenarios.py docs/playground.data.json
 python -X utf8 -m unittest discover -s evals -p "test_*.py"
 ```
 
-第二条会逐套打印 `decided/misses`，任何一套的命中数不是 3 就直接失败；第三条 60 条测试要全过。两个都过就可以提 PR，不用碰任何 JS 或 CSS——数据进去，页面自己就有了。
+第二条会逐套打印 `decided/misses`，任何一套的命中数不是 3 就直接失败；第三条 61 条测试要全过。两个都过就可以提 PR，不用碰任何 JS 或 CSS——数据进去，页面自己就有了。
 
 ### 一个必须先说的坑
 

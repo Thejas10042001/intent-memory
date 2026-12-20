@@ -184,7 +184,7 @@ Claude Code 的完整走法（含一条真实判断的种子和会话里会发�
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-60 个测试，不联网，不调模型。
+61 个测试，不联网，不调模型。
 
 ## 想加一套你职业的五件事
 
