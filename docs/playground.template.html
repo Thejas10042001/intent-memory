@@ -1655,7 +1655,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 
     $('verdictLine').className = 'good';
     $('verdictLine').innerHTML = sv
-      ? `装上它，这五件事省了 <em class="nw">${sv}</em> 分钟。`
+      ? `装上它，这五件事省了 <em class="nw">${sv} 分钟</em>。`
       : `五件事走完，你一次也没让它查。`;
     $('verdictNote').innerHTML = sv
       ? `不装，其中 ${dd.length} ${role.unit}会返工，多花 ${dm} 分钟；装上，动手前各查一句，${hit} ${role.unit}当场改掉。`
@@ -1876,6 +1876,10 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   #b0 .what{ text-wrap:balance; }
   #b0 .what .mbr{ display:none; }
 }
+</style>
+<style>
+/* v18: 结算页大标题在手机上被 balance 切成「这五件 / 事省了」，让它自然折行 */
+@media (max-width:640px){ #final h2, #verdictLine{ text-wrap:wrap !important; } }
 </style>
 </body>
 </html>
