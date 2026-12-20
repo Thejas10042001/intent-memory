@@ -1896,6 +1896,18 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   .cmdBox code{ white-space:normal !important; overflow-wrap:anywhere; line-height:1.65; }
 }
 </style>
+<style>
+/* v21: 进度轨的胶囊样式连计数一起吃了，7px 高的框里塞 13.5px 的字，压在刻度上 */
+.rail span{
+  height:auto !important; background:transparent !important; box-shadow:none !important;
+  border-radius:0 !important; padding:0; line-height:1;
+}
+@media (max-width:640px){
+  .hud .rail{ flex-wrap:nowrap; }
+  .rail i{ width:20px !important; }
+  .rail span{ font-size:13px !important; margin-left:6px !important; }
+}
+</style>
 </body>
 </html>
 
