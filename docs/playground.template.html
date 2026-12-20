@@ -1060,6 +1060,36 @@
     .diff .row{ grid-template-columns:1fr !important; gap:5px !important; text-align:left !important; padding:14px !important; }
     .diff .row span{ font-size:11px !important; letter-spacing:.1em; }
   }
+
+  /* v5 输入框：可感知的边框与引导 */
+  .ji-row{ position:relative; }
+  #jobq{
+    height:50px; border:1px solid #2a2e3a; border-radius:8px;
+    background:rgba(255,255,255,.015); color:var(--ink);
+    font-size:14px; letter-spacing:.01em;
+    transition:border-color .25s ease, background .25s ease, box-shadow .3s ease;
+  }
+  #jobq::placeholder{ color:#5f6673; transition:color .25s ease; }
+  #jobq:hover{ border-color:#3b4152; background:rgba(255,255,255,.028); }
+  #jobq:hover::placeholder{ color:#767e8c; }
+  #jobq:focus{
+    outline:none; border-color:rgba(200,242,78,.55);
+    background:rgba(200,242,78,.022); box-shadow:0 0 0 3px rgba(200,242,78,.05);
+  }
+  #jobq:focus::placeholder{ color:#8b93a1; }
+  .ji-row::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+    background:linear-gradient(90deg, transparent, var(--lime), transparent);
+    transform:scaleX(0); opacity:0;
+    transition:transform .5s cubic-bezier(.2,.8,.3,1), opacity .3s ease;
+  }
+  .ji-row:focus-within::after{ transform:scaleX(1); opacity:1; }
+  .ji-row::before{
+    content:"↵"; position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    font-size:13px; color:#3d434f; opacity:0; transition:opacity .25s, color .25s;
+    pointer-events:none;
+  }
+  .ji-row:focus-within::before{ opacity:1; color:var(--lime); }
 </style>
 </head>
 <body>
@@ -1116,7 +1146,7 @@
             <label class="sw" id="sw">
               <input type="checkbox" id="swIn">
               <i class="sw-b"></i>
-              <span><span class="sw-t">装上 intent-memory</span><br><span class="sw-s">动手前先查一句</span></span>
+              <span><span class="sw-t" id="swT">没装 intent-memory</span><br><span class="sw-s" id="swS">它自己拍板，没查过一句</span></span>
             </label>
             <div class="meter" id="meter">省下 <b>0 分钟</b></div>
           </div>
@@ -1296,9 +1326,16 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     const sv = savedMin(), ls = lostMin();
     const m = $('meter');
     m.className = 'meter' + (ls ? ' hot' : ' good');
-    m.innerHTML = ls ? `多花 <b>${ls} 分钟</b>` : `省下 <b>${sv} 分钟</b>`;
+    m.innerHTML = `累计 <b>${ls || sv} 分钟</b>`;
     const h = $('nextHint');
     if (h) h.textContent = swOn ? '按空格继续' : '点「装上看看」，或按 S';
+    const swT = $('swT'), swS = $('swS');
+    if (swT) {
+      swT.textContent = (swOn ? '装上' : '没装') + ' intent-memory';
+      swS.textContent = swOn
+        ? `动手前先查一句 · 已省下 ${sv} 分钟`
+        : `它自己拍板 · 已多花 ${ls} 分钟`;
+    }
   }
 
   function render() {
@@ -1432,7 +1469,6 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.classList.toggle('sel', c.dataset.role === k));
     $('next0').disabled = false;
     if (!$('jobq').value.trim()) $('rolePickHint').textContent = '按「' + role.role + '」开始';
-    $('roleEcho').textContent = role.role + ' · ' + role.headline.replace('今天你要过的，是 ', '');
   };
   const matchJob = raw => {
     const q = String(raw || '').trim().toLowerCase();
@@ -1467,7 +1503,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   $('jobq').addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if ($('jobq').value.trim()) jobGo(); }
   });
-  document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.addEventListener('click', () => pickJob(c.dataset.role)));
+  document.querySelectorAll('#pickrole-role .rcard').forEach(c => c.addEventListener('click', () => { pickJob(c.dataset.role); startGame(); }));
 
   document.querySelectorAll('#pickrole-role .rcard').forEach(c => {
     c.addEventListener('pointermove', e => {
@@ -1517,6 +1553,24 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     if (e.key === 'Enter') next();
     if (e.key === 's' || e.key === 'S') flip(!swOn);
   });
+
+  const ROLES = ['运营', '财务', '法务', '销售', '客服', 'HR', '教师', '医生', '记者', '行政', '采购', '测试', '数据分析'];
+  let phIdx = 0, phTimer = null, phLoopTimer = null;
+  function phType() {
+    const el = $('jobq');
+    if (!el || document.activeElement === el) return;
+    const word = ROLES[phIdx = (phIdx + 1) % ROLES.length];
+    const full = '输入你的职业，如 ' + word;
+    let n = 0;
+    clearInterval(phTimer);
+    el.setAttribute('placeholder', '');
+    phTimer = setInterval(() => {
+      el.setAttribute('placeholder', full.slice(0, ++n));
+      if (n >= full.length) clearInterval(phTimer);
+    }, 40);
+  }
+  phType();
+  phLoopTimer = setInterval(phType, 3000);
 
   if (!DATA || !DATA.scenarios) {
     $('intro').innerHTML = '<h1>数据没注入</h1><p class="sub">跑一遍 <code>evals/playground_lab.py</code>。</p>';
