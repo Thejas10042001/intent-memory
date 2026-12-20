@@ -1853,7 +1853,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
 <script>
 /* v12: 岗位可深链 ?job=finance，分享出去的链接直接落在那一套 */
 (function () {
-  var ROLES = ['dev','design','pm','ops','sales','finance'];
+  var ROLES = ['dev','design','pm','ops','sales','finance','legal'];
   var q = new URLSearchParams(location.search);
   var want = (q.get('job') || '').toLowerCase();
   var sync = function (k) {
@@ -1911,6 +1911,12 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
   .hud .rail{ flex-wrap:nowrap; }
   .rail i{ width:20px !important; }
   .rail span{ font-size:13px !important; margin-left:6px !important; }
+}
+</style>
+<style>
+/* v22: 七张岗位卡在 390 下最后一张占半格，右边空着像缺了一块 —— 让它独占一行 */
+@media (max-width:640px){
+  .pickrole.roles .rcard[data-role="legal"]{ grid-column:1 / -1; }
 }
 </style>
 </body>

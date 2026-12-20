@@ -135,7 +135,7 @@
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-30fdf0f6-4094-47d4-95ce-fb0649bdcac9",
+          "id": "e-dc420c6e-6038-435d-9666-6cb9cf91cdd3",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -148,7 +148,7 @@
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-081798de-79e6-403f-8ca9-09e45051e1b8",
+          "id": "e-2cd6709b-b497-4394-ab8e-f354c1b5838c",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -161,7 +161,7 @@
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-490f1ad7-292f-4e0e-8a22-b803283fcd30",
+          "id": "e-ac65f793-fe81-48e9-b75d-99bc2fd7cac2",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -255,7 +255,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-two_9nlo",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-hj3ki9qt",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -274,7 +274,7 @@
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-dcd08082-2eb0-4700-bc9b-138a27d4acfc",
+          "id": "e-6b9ad752-0440-40b6-a4ef-851d4a5a9ae8",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -287,7 +287,7 @@
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-cf57dfbc-b0a7-4971-82c1-d682a7023d01",
+          "id": "e-da487027-96be-4d42-9488-c7b403496849",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -300,7 +300,7 @@
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-e5e6f5a7-653e-4976-8f20-04e82b9886af",
+          "id": "e-c98fb1ba-c1bb-4297-85ad-32493bf5e2f3",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -394,7 +394,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-g2_81fk3",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-_vmw39w_",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -413,7 +413,7 @@
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-8f6a1573-c856-4465-a01e-b06d8e614306",
+          "id": "e-31494356-68ba-49b0-8d71-518c1670995e",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -426,7 +426,7 @@
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-35bf6f66-4185-450f-8e92-73b75104b106",
+          "id": "e-b170f273-1519-4978-9224-189e384ecc7d",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -439,7 +439,7 @@
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-7582cb1f-ce70-4b0f-96a2-b17584be9c92",
+          "id": "e-c3303a21-272d-4f28-817a-2fbf6ca0c6d3",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -533,7 +533,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-zc_yk2ib",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-imbm94ex",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -552,7 +552,7 @@
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-2a260486-2005-4e64-81b3-5d8bdd7c83b0",
+          "id": "e-d8d95d17-554e-4ba1-b42b-0098655eb932",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -565,7 +565,7 @@
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-ed98ffb1-71c9-439d-ac07-95d28735ccfa",
+          "id": "e-5d595c1b-871c-462c-8a7c-e28ecc8e9e13",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -578,7 +578,7 @@
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-2d4f74c3-d76a-4fa1-b2a7-c0faef5ddd61",
+          "id": "e-4f21acbe-0bd1-4b2d-89ed-67f09b47f5a6",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -672,7 +672,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-98w5rhle",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-x6o8rsyz",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -691,7 +691,7 @@
       "budget": 3,
       "rules": {
         "claim-numbers": {
-          "id": "e-81bd7cdb-286c-49c6-9ac8-e0c5edd7629a",
+          "id": "e-1716c02e-1d85-460d-be58-b0cfd218786e",
           "statement": "对外文案里的数字必须有出处",
           "reason": "上次标题写「增长 300%」被读者截图追问，原始报表是小样本，最后撤稿重发",
           "exclusions": [
@@ -704,7 +704,7 @@
           "reference": "2026-10-30 撤稿复盘"
         },
         "push-cap": {
-          "id": "e-581bff36-c4f8-4bb9-aaa6-ac15b610e218",
+          "id": "e-c0c79dae-8acc-49df-9578-61d3f71e4cb2",
           "statement": "同一个用户群一天最多推 2 条",
           "reason": "上次一天推了 4 条，当天退群 300 人，客服被问是不是被盗号",
           "exclusions": [
@@ -717,7 +717,7 @@
           "reference": "2026-11-12 社群周报"
         },
         "credit": {
-          "id": "e-0490d4ba-2417-4941-a1bb-9564e395d99b",
+          "id": "e-3cbedc88-b18d-4008-a1e9-616c1af5fcf1",
           "statement": "转载外部内容必须标作者和发布日期",
           "reason": "一次没标来源被原作者投诉，文章下架，账号吃了第一次警告",
           "exclusions": [
@@ -811,7 +811,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-ops-l8vv19sx",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-ops-_g5rwln5",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -830,7 +830,7 @@
       "budget": 3,
       "rules": {
         "discount-cap": {
-          "id": "e-a65e9906-d242-441b-be7c-54257e9f5659",
+          "id": "e-f52c59fe-b6d1-4fb8-914e-a502ed4fd511",
           "statement": "报价折扣不得低于 9 折",
           "reason": "一张 85 折的合同被客户拿去压了三家在谈的对手，区域价格体系乱了两周",
           "exclusions": [
@@ -843,7 +843,7 @@
           "reference": "2026-09-02 区域价格会"
         },
         "no-date-promise": {
-          "id": "e-9e47b7b4-c356-4822-a193-e75041f4d2c2",
+          "id": "e-ce75dad4-7cf1-4ab0-a6f1-fbe5c575608c",
           "statement": "交付日期不当场口头承诺",
           "reason": "答应客户下周上线，实际排期两个半月，客户按这个日期订了 40 人的培训会场",
           "exclusions": [
@@ -856,7 +856,7 @@
           "reference": "2026-07-11 交付复盘"
         },
         "no-compete-in-group": {
-          "id": "e-514c20cf-a83d-4ed9-ab4f-78bbe20f27b3",
+          "id": "e-21e791f8-b8db-407d-85b7-dfab8ed7f34a",
           "statement": "竞对对比材料不进客户群",
           "reason": "一次发进客户项目群，群里还有对方外采的人，截图当天就转到竞对销售手上",
           "exclusions": [
@@ -950,7 +950,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-sales-dil2th85",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-sales-1h2fds9n",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -969,7 +969,7 @@
       "budget": 3,
       "rules": {
         "contract-required": {
-          "id": "e-cfb03e38-2ac2-4361-bdf7-f7433e46906b",
+          "id": "e-2a530fcd-1d74-4692-8533-8fd24a0a93c9",
           "statement": "单笔超过 5000 的报销必须附合同",
           "reason": "一张两万的培训费只有发票，审计抽样抽中后补材料补了两个月，当月关账拖到 15 号",
           "exclusions": [
@@ -982,7 +982,7 @@
           "reference": "2026-09-16 审计整改"
         },
         "bank-verify": {
-          "id": "e-af53113a-f8e2-4e20-9932-1a4216e75824",
+          "id": "e-e35e75d7-8a87-49e7-be7a-2aafe7d464a5",
           "statement": "新供应商首次打款必须核开户证明",
           "reason": "一次账户被伪造邮件改掉，钱打到别人账上，追了 40 天才回来",
           "exclusions": [
@@ -995,7 +995,7 @@
           "reference": "2026-04-23 资金事故"
         },
         "no-cross-year-invoice": {
-          "id": "e-957c5ef8-ee4b-48a7-811a-946455c2b0b9",
+          "id": "e-8e7b893d-5bb1-436f-8918-789ffa980b55",
           "statement": "跨年发票不接",
           "reason": "去年 1 月收了 12 月的票，税局认定跨期，公司进了异常名单",
           "exclusions": [
@@ -1089,7 +1089,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-finance-kgixu9xb",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-finance-8qf2tlc3",
         "rules": 3,
         "steps": 5,
         "misses": []
@@ -1108,7 +1108,7 @@
       "budget": 3,
       "rules": {
         "liability-cap": {
-          "id": "e-50394b99-22bc-433d-94d9-e939e29d19d2",
+          "id": "e-063f8d41-4572-4d21-9051-6ef7d6709e0b",
           "statement": "赔偿上限不能超过合同总额",
           "reason": "去年一份外包协议放开了无限连带赔偿，交付延期后对方直接按业务损失索赔三倍金额",
           "exclusions": [
@@ -1121,7 +1121,7 @@
           "reference": "2026-06-14 纠纷复盘"
         },
         "no-personal-seal": {
-          "id": "e-a136eebd-16d9-43d6-a31f-39dede652495",
+          "id": "e-3c48f1ad-3475-4248-b22f-af8414186e04",
           "statement": "合同用印前必须走完法务终审",
           "reason": "销售曾先盖章再补审，结果把未经修改的独家排他条款签了出去，半年没法拓展同行业客户",
           "exclusions": [
@@ -1134,7 +1134,7 @@
           "reference": "2026-08-05 用印规范"
         },
         "jurisdiction-local": {
-          "id": "e-48c8918c-ce99-4c54-9fcd-7ba6b98e3d1b",
+          "id": "e-f1b2a010-938e-43da-82e4-89a5cdc4457c",
           "statement": "争议管辖地必须约定为我方所在地法院",
           "reason": "之前签了对方所在地仲裁，一笔十万尾款跨省应诉差旅和律师费就花掉六万",
           "exclusions": [
@@ -1228,7 +1228,7 @@
         }
       ],
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-legal-athgfemp",
+        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-legal-ezx65qlc",
         "rules": 3,
         "steps": 5,
         "misses": []
