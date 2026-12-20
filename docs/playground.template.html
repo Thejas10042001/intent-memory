@@ -1247,6 +1247,17 @@
 .btn:focus-visible, a.btn:focus-visible{ outline:2px solid var(--lime); outline-offset:3px; }
 #next:focus-visible, #lockBtn:focus-visible{ outline:2px solid var(--lime); outline-offset:3px; }
 </style>
+
+<style>
+/* v11: 360 及以下不裁切顶部小标 */
+@media (max-width:380px){
+  .brief .meta{ white-space:normal !important; flex-wrap:wrap; justify-content:center;
+    font-size:10px !important; letter-spacing:.1em !important; gap:3px 6px; padding:0 6px; }
+  .brief .sayline{ font-size:15px; line-height:1.72; }
+  .brief h1{ font-size:clamp(33px,10.2vw,42px) !important; }
+  .brief .hook2{ font-size:15px; }
+}
+</style>
 </head>
 <body>
 <canvas id="fx"></canvas>
