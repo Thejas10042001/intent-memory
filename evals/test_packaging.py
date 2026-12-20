@@ -1,11 +1,13 @@
-"""打包相关的两条保护：自带演示库和仓库里的副本不许漂移，demo 命令能跑。"""
+"""打包相关的保护：自带演示库和仓库里的副本不许漂移，demo 命令能跑，且不建目录。"""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
+import os
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +43,21 @@ class PackagingTest(unittest.TestCase):
         self.assertEqual(top["statement"], "接口超时不能超过 8 秒")
         self.assertAlmostEqual(top["similarity"], 0.267, places=3)
         self.assertIn("离线批处理", top["exclusions"][0])
+
+    def test_demo_writes_nothing(self) -> None:
+        # demo 是「装完第一眼看什么」，它不该在用户家里建目录。
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp) / "not-yet"
+            env = dict(os.environ, INTENT_HOME=str(home))
+            subprocess.run(
+                [sys.executable, "-X", "utf8", str(CLI), "demo"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                env=env,
+                check=True,
+            )
+            self.assertFalse(home.exists(), "demo 建了 INTENT_HOME 目录")
 
 
 if __name__ == "__main__":

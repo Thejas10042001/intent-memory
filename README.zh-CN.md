@@ -34,7 +34,7 @@ intent init   # 自己的库，空着是有意的
 
 想让智能体自己来问？一个配置文件就能挂上只读的 MCP 服务：[`examples/claude-code/`](examples/claude-code/)。写入仍然只走 CLI，而且必须先有授权文件——这是设计，不是不便。
 
-**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、66 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
+**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、67 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
 
 **想知道为什么，读长文。** [它不缺聪明，缺的是记性](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html)：分页被改回 20 的那次，和我自己写错的三条后果句。
 
@@ -197,7 +197,7 @@ Claude Code 的完整走法（含一条真实判断的种子和会话里会发�
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-66 个测试，不联网，不调模型。
+67 个测试，不联网，不调模型。
 
 ## 想加一套你职业的六件事
 

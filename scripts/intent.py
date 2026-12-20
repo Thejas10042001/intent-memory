@@ -1070,9 +1070,12 @@ def main() -> int:
     exporter.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     # pip 装完第一次跑的时候目录还不存在，建一个空目录再解析，
-    # 免得用户先得 mkdir 才能 init。
-    args.root.mkdir(parents=True, exist_ok=True)
-    root = args.root.resolve(strict=True)
+    # 免得用户先得 mkdir 才能 init。demo 不写库，连目录都不建。
+    if args.command == "demo":
+        root = Path(args.root)
+    else:
+        args.root.mkdir(parents=True, exist_ok=True)
+        root = args.root.resolve(strict=True)
     try:
         if args.command == "init":
             revision = initialize(root)["revision"]
