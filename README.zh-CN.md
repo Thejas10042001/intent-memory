@@ -3,6 +3,8 @@
 [![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml)
 
 
+[![同一句话，装与不装的区别：动手前先查一句](./docs/demo.png)](https://leongaooo.github.io/intent-memory/playground.html)
+
 **智能体记忆要保住的是判断，不只是结论。**
 
 开工前先问你的智能体这四句，看它怎么答：

@@ -3,6 +3,8 @@
 [![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml)
 
 
+[![Same task, with and without it: it looks up one line before it touches the code](./docs/demo.png)](https://leongaooo.github.io/intent-memory/playground.html)
+
 **Agent memory that keeps the judgment, not just the conclusion.**
 
 Ask your agent these, then watch what it does:
