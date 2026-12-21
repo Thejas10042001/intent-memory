@@ -464,7 +464,7 @@ SCENARIOS = [
                 "clue": "discount-cap",
                 "minutes": 10,
                 "crash": "",
-                "decided": False,
+                "decided": True,
             },
             {
                 "action": "交付日期直接承诺下周一上线",
