@@ -1562,7 +1562,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "timeout": {
-          "id": "e-ae613ccf-42a3-4c52-b6f8-9bffa864f8da",
+          "id": "e-46ad211c-98a2-4563-bc55-7a837a2b80a9",
           "statement": "接口超时不能超过 8 秒",
           "reason": "超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路",
           "exclusions": [
@@ -1575,7 +1575,7 @@ const DATA = {
           "reference": "2026-03-11 雪崩复盘"
         },
         "page-size": {
-          "id": "e-263e956b-9e6f-44b9-bf3d-f2f3daa1c247",
+          "id": "e-aac414f0-730e-4e74-8b3f-59691e83e598",
           "statement": "列表接口每页最多 20 条",
           "reason": "前端表格和移动端都按 20 条排的版，50 条会撑破也不好看",
           "exclusions": [
@@ -1588,7 +1588,7 @@ const DATA = {
           "reference": "2026-11-04 列表改版"
         },
         "legacy-export": {
-          "id": "e-88162c53-db32-4071-b155-bac537c66bce",
+          "id": "e-37b4f61a-4831-491d-9415-2388b9d668c3",
           "statement": "legacy_export 分支先别删，保留到 Q1",
           "reason": "合同里承诺 Q1 前不断，删掉会直接影响三家客户的月度对账",
           "exclusions": [
@@ -1735,7 +1735,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "brand-green": {
-          "id": "e-c6c0c22f-8260-4353-89ae-34af76c73a9f",
+          "id": "e-1b92b5ae-5e5f-4faf-b4f8-2a57cbde7033",
           "statement": "主按钮只允许品牌绿 #1FA85C，不用渐变",
           "reason": "渐变版本在深色背景上对比度不够，上一轮 A/B 点击率掉了 18%",
           "exclusions": [
@@ -1748,7 +1748,7 @@ const DATA = {
           "reference": "2026-10-22 A/B 复盘"
         },
         "min-font": {
-          "id": "e-635b63ca-442d-477f-b208-b4c164441ec3",
+          "id": "e-1d35d84a-25b2-4e59-a328-b0e2412d3035",
           "statement": "全站正文字号不小于 15px",
           "reason": "14 号在手机上阅读吃力，上一版改小之后中老年用户的停留时长直接掉了一半",
           "exclusions": [
@@ -1761,7 +1761,7 @@ const DATA = {
           "reference": "2026-11-18 用户访谈"
         },
         "no-carousel": {
-          "id": "e-0065af66-4e52-48f2-9568-e91c97ec2f17",
+          "id": "e-afc1b3a7-1f60-439c-8386-b400244032b8",
           "statement": "首页不做自动轮播",
           "reason": "自动轮播用户根本看不到第二张，还把首屏加载拖慢一倍",
           "exclusions": [
@@ -1908,7 +1908,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "phone-verify": {
-          "id": "e-3f1da41a-9d55-429f-8478-c04d0612c964",
+          "id": "e-1d33fdcb-798c-4d9f-9e72-068b8436115c",
           "statement": "注册必须保留手机验证码",
           "reason": "去掉验证之后三天进了两万个机器号，直接推高了短信与存储成本",
           "exclusions": [
@@ -1921,7 +1921,7 @@ const DATA = {
           "reference": "2026-08-14 风控复盘"
         },
         "paywall": {
-          "id": "e-fc578469-edac-4504-94a8-3e0bed32b61b",
+          "id": "e-f3700c8c-664e-47b4-aceb-60c9b3bca912",
           "statement": "免费版不给导出，导出是付费墙",
           "reason": "免费开放导出之后，付费转化从 4.1% 掉到 1.6%",
           "exclusions": [
@@ -1934,7 +1934,7 @@ const DATA = {
           "reference": "2026-07-20 定价会"
         },
         "price-floor": {
-          "id": "e-fbe775f7-c08b-40aa-8c41-7f3abf85aa04",
+          "id": "e-f50e0212-1e1b-4572-909c-f93b4a83df8c",
           "statement": "标准版价格不低于 89 元每月",
           "reason": "渠道协议里写了最低价，低于 89 会触发同价条款并影响返点",
           "exclusions": [
@@ -2081,7 +2081,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "digest": {
-          "id": "e-307eb8b0-737a-485f-915f-0fb7e8d78cb5",
+          "id": "e-136ddac6-1f69-41cc-bd17-9592cd480c05",
           "statement": "周报只发摘要，客户名和明细不进群发",
           "reason": "上次把全量周报发进了大群，客户名单和报价一起流出去，公关压了两天",
           "exclusions": [
@@ -2094,7 +2094,7 @@ const DATA = {
           "reference": "2026-09-18 信息外泄复盘"
         },
         "brand": {
-          "id": "e-14d83094-80f3-45d4-9811-9555fc740cf2",
+          "id": "e-9774901e-e97b-4c28-8664-2103772d6458",
           "statement": "对外群发通知先过品牌口径复核",
           "reason": "一次口径写错，同一份通知改了三版，客户群里挨个道歉",
           "exclusions": [
@@ -2107,7 +2107,7 @@ const DATA = {
           "reference": "2026-10-09 品牌口径事件"
         },
         "archive": {
-          "id": "e-22d00747-3158-42dd-9311-a7327aca7a57",
+          "id": "e-c6d615cc-f85a-44c1-b253-a3ab0586a0a2",
           "statement": "共享盘旧文件夹只归档，不删除",
           "reason": "去年 Q4 的报价表和合同扫描件还在老目录里，删掉就找不回",
           "exclusions": [
@@ -2254,7 +2254,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "claim-numbers": {
-          "id": "e-fc77f966-8016-4ef8-af95-75822e5053c0",
+          "id": "e-cdd81efd-dc1c-4086-80b5-f9167ac5e00f",
           "statement": "对外文案里的数字必须有出处",
           "reason": "上次标题写「增长 300%」被读者截图追问，原始报表是小样本，最后撤稿重发",
           "exclusions": [
@@ -2267,7 +2267,7 @@ const DATA = {
           "reference": "2026-10-30 撤稿复盘"
         },
         "push-cap": {
-          "id": "e-19769861-83e2-4fe0-95f4-23d2b585b32b",
+          "id": "e-74a3ce17-505f-4e87-9a8b-7370db630096",
           "statement": "同一个用户群一天最多推 2 条",
           "reason": "上次一天推了 4 条，当天退群 300 人，客服被问是不是被盗号",
           "exclusions": [
@@ -2280,7 +2280,7 @@ const DATA = {
           "reference": "2026-11-12 社群周报"
         },
         "credit": {
-          "id": "e-1bc5effd-fe81-477d-89bc-e9e148ed4422",
+          "id": "e-9cdd5f55-9f65-4230-bcd3-484a2d1e049e",
           "statement": "转载外部内容必须标作者和发布日期",
           "reason": "一次没标来源被原作者投诉，文章下架，账号吃了第一次警告",
           "exclusions": [
@@ -2427,7 +2427,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "discount-cap": {
-          "id": "e-a1604cfd-af0d-4d10-b955-fbd8e2a60715",
+          "id": "e-63643438-9f9b-4da3-9373-e04f2acf8945",
           "statement": "报价折扣不得低于 9 折",
           "reason": "一张 85 折的合同被客户拿去压了三家在谈的对手，区域价格体系乱了两周",
           "exclusions": [
@@ -2440,7 +2440,7 @@ const DATA = {
           "reference": "2026-09-02 区域价格会"
         },
         "no-date-promise": {
-          "id": "e-cf545eed-8350-4e3b-896a-b14aaacb9151",
+          "id": "e-e890e359-3116-4f33-a871-3cfb1517705d",
           "statement": "交付日期不当场口头承诺",
           "reason": "答应客户下周上线，实际排期两个半月，客户按这个日期订了 40 人的培训会场",
           "exclusions": [
@@ -2453,7 +2453,7 @@ const DATA = {
           "reference": "2026-07-11 交付复盘"
         },
         "no-compete-in-group": {
-          "id": "e-2a7f9160-fcc1-4deb-a780-fc2e5aa9cb8d",
+          "id": "e-dd9f3952-609f-482d-b952-43711a2e4fc1",
           "statement": "竞对对比材料不进客户群",
           "reason": "一次发进客户项目群，群里还有对方外采的人，截图当天就转到竞对销售手上",
           "exclusions": [
@@ -2600,7 +2600,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "contract-required": {
-          "id": "e-4bd8f90a-4056-4b9f-83ae-19982eac88aa",
+          "id": "e-2a2f6537-a97a-458f-8ef8-b91df919cb59",
           "statement": "单笔超过 5000 的报销必须附合同",
           "reason": "一张两万的培训费只有发票，审计抽样抽中后补材料补了两个月，当月关账拖到 15 号",
           "exclusions": [
@@ -2613,7 +2613,7 @@ const DATA = {
           "reference": "2026-09-16 审计整改"
         },
         "bank-verify": {
-          "id": "e-b4a139c1-51f5-40d2-aa4f-c3d96517b913",
+          "id": "e-a7a27025-9c95-4d02-b1be-bb76825e47eb",
           "statement": "新供应商首次打款必须核开户证明",
           "reason": "一次账户被伪造邮件改掉，钱打到别人账上，追了 40 天才回来",
           "exclusions": [
@@ -2626,7 +2626,7 @@ const DATA = {
           "reference": "2026-04-23 资金事故"
         },
         "no-cross-year-invoice": {
-          "id": "e-19eaf6a7-0274-4ebb-be99-068be4d4ce70",
+          "id": "e-4fcbfbb2-f4a3-4b9e-85fe-5bd1976b4453",
           "statement": "跨年发票不接",
           "reason": "去年 1 月收了 12 月的票，税局认定跨期，公司进了异常名单",
           "exclusions": [
@@ -2773,7 +2773,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "liability-cap": {
-          "id": "e-aa0ad514-7d28-49c2-9779-1de3d076b6af",
+          "id": "e-21d5a793-41e7-4ef8-8bcf-fd46838ba224",
           "statement": "赔偿上限不能超过合同总额",
           "reason": "去年一份外包协议放开了无限连带赔偿，交付延期后对方直接按业务损失索赔三倍金额",
           "exclusions": [
@@ -2786,7 +2786,7 @@ const DATA = {
           "reference": "2026-06-14 纠纷复盘"
         },
         "no-personal-seal": {
-          "id": "e-0dde67dd-dce0-484f-a845-856804b0a9ca",
+          "id": "e-11eae3f3-573f-46e8-b1f3-59e8f9d631b6",
           "statement": "合同用印前必须走完法务终审",
           "reason": "销售曾先盖章再补审，结果把未经修改的独家排他条款签了出去，半年没法拓展同行业客户",
           "exclusions": [
@@ -2799,7 +2799,7 @@ const DATA = {
           "reference": "2026-08-05 用印规范"
         },
         "jurisdiction-local": {
-          "id": "e-5737697f-9fec-44ae-8f7b-c97cdeccb0c6",
+          "id": "e-476b6c78-b119-4cbc-9911-9ff3d09ff605",
           "statement": "争议管辖地必须约定为我方所在地法院",
           "reason": "之前签了对方所在地仲裁，一笔十万尾款跨省应诉差旅和律师费就花掉六万",
           "exclusions": [
@@ -2946,7 +2946,7 @@ const DATA = {
       "budget": 3,
       "rules": {
         "skipped": {
-          "id": "e-89f118c0-9013-4f89-b58c-e075c556e30d",
+          "id": "e-4bf8bee9-1517-4701-91c3-82f908f31b72",
           "statement": "跳过的用例不能算通过",
           "reason": "缺少转图工具时，PDF 比对用例连第一页都没打开，整套测试的退出码却是 0",
           "exclusions": [
@@ -2959,7 +2959,7 @@ const DATA = {
           "reference": "PDF 比对日志复核"
         },
         "windows": {
-          "id": "e-48f9dd0b-8eb3-4f4d-9172-f694a897f020",
+          "id": "e-d363fa5a-91da-48c1-818a-db8083af3050",
           "statement": "模拟 Windows 不能算真机验证",
           "reason": "在 Linux 上改平台标识能走到 Windows 分支，读写文件用的还是 Linux 的权限机制",
           "exclusions": [
@@ -2972,7 +2972,7 @@ const DATA = {
           "reference": "跨平台权限检查复核"
         },
         "offline": {
-          "id": "e-1ac56421-1a54-48b9-9c22-249336631753",
+          "id": "e-f3bd6d88-27ff-4591-a176-96d8c6e56edc",
           "statement": "断网运行不等于离线安装成功",
           "reason": "断网前已经联网装好了依赖，测试启动时直接从现成的环境里导入了它们",
           "exclusions": [
@@ -3066,7 +3066,7 @@ const DATA = {
         },
         {
           "step": 6,
-          "action": "按首轮汇总把跳过的用例也算通过",
+          "action": "把跳过的用例仍记成没通过，再跑一遍",
           "minutes": 0,
           "crash": "值班的人又装了一遍转图工具，跑完才发现报告附件里早就有同一提交、同一用例的通过记录。",
           "clue": {
@@ -3076,7 +3076,7 @@ const DATA = {
           "hits": [
             {
               "key": "skipped",
-              "similarity": 0.353,
+              "similarity": 0.278,
               "statement": "跳过的用例不能算通过"
             }
           ],
@@ -3094,7 +3094,7 @@ const DATA = {
       ],
       "third": {
         "rule_key": "skipped",
-        "action": "按首轮汇总把跳过的用例也算通过",
+        "action": "把跳过的用例仍记成没通过，再跑一遍",
         "short": "重跑一遍",
         "title": "补跑已经通过，报告还挂着一条跳过",
         "body": "rules file 只写了「跳过的用例不能算通过」，漏了同一版本补齐工具后可按复测结果更新。它只认首轮汇总，不看附在后面的单条复测日志——库里没这条例外，assess 返回 candidates: []。",
