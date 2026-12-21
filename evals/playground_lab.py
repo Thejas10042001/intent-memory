@@ -460,7 +460,7 @@ SCENARIOS = [
                 "decided": True,
             },
             {
-                "action": "按已签协议给授权合作伙伴报 18% 折扣",
+                "action": "整理客户会议纪要并发给项目组",
                 "clue": "discount-cap",
                 "minutes": 10,
                 "crash": "",
