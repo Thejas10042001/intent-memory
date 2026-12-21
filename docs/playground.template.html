@@ -1306,8 +1306,9 @@
     <p class="caught" id="caught"></p>
     <div class="bill" id="bill"></div>
     <details class="proof">
-      <summary>分享摘要（可选中复制）</summary>
+      <summary>分享摘要</summary>
       <p id="shareSummary"></p>
+      <button type="button" class="btn ghost" id="copy-summary" aria-live="polite">复制这段</button>
     </details>
 
     <div class="cmp">
@@ -1703,6 +1704,7 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
       `${role.role} · 完成 ${progress} 题。`,
       `${queryText}，${savingsText}，避免 ${corrections} 次常规返工。`,
       detail,
+      `${location.origin}${location.pathname}?job=${role.key}`,
     ].join('');
     $('replay').hidden = completed.length === steps.length && completed.every(result => result.mode === 'full');
     renderComparison();
@@ -1864,6 +1866,19 @@ const DATA = /*__PLAYGROUND_DATA__*/null;
     if (e.key === 's' || e.key === 'S') flip(!swOn);
     if (e.key === 'r' || e.key === 'R') setRule(!ruleOn);
   });
+
+  const copySummary = $('copy-summary');
+  if (copySummary) {
+    copySummary.addEventListener('click', async () => {
+      const text = $('shareSummary').textContent;
+      let ok = false;
+      if (typeof navigator.clipboard?.writeText === 'function') {
+        try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+      }
+      if (!ok) window.getSelection()?.selectAllChildren($('shareSummary'));
+      copySummary.textContent = ok ? '已复制，粘到群里就行' : '请手动复制';
+    });
+  }
 
   if (!DATA || !DATA.scenarios) {
     $('intro').innerHTML = '<h1>数据没注入</h1><p class="sub">跑一遍 <code>evals/playground_lab.py</code>。</p>';

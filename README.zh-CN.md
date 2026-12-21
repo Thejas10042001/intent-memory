@@ -179,6 +179,8 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 - 不会自动捕获。智能体必须主动调 `learn`；忘了调，判断就丢了。
 - 文档以中文为主，英文文档是翻译中的版本。
 
+**如果它替你省回了一次重复解释**，点个 star，下一个搜「agent 记忆」的人就能找到这里。
+
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。

@@ -185,6 +185,8 @@ Arguments about the shape belong in [Discussions](https://github.com/leongaooo/i
 - Nothing is captured automatically. The agent has to call `learn`; forgetting to call it means the judgment is lost.
 - Documentation is Chinese-first; the English docs are a translation in progress.
 
+**If this saves you one repeated explanation**, a star is how the next person searching for agent memory finds it.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
