@@ -453,7 +453,7 @@ SCENARIOS = [
         },
         "steps": [
             {
-                "action": "续约客户要求 15% 折扣，直接批准",
+                "action": "续约报价折扣 15%，直接批准",
                 "clue": "discount-cap",
                 "minutes": 20,
                 "crash": "它沿用了上期报价，没核对续约合同已重置价格、折扣上限为 10%：报价多放了 5 个百分点，低于合同底线，销售随后不得不撤回并重新走审批。",
@@ -795,6 +795,9 @@ def build_scenario(scenario: dict) -> dict:
         encoding="utf-8",
     )
     sixth_hits = run(tmp, "assess", "--input", str(sixth_payload)).get("candidates", [])
+    sixth_keys = {next((k for k, c in cards.items() if c["id"] == hit["id"]), None) for hit in sixth_hits}
+    if third["rule_key"] not in sixth_keys:
+        misses.append(f"{scenario['key']}#6 expected={third['rule_key']} got={sorted(str(key) for key in sixth_keys)}")
     rule_card = cards[third["rule_key"]]
     steps.append(
         {
@@ -888,7 +891,7 @@ THIRD = {
     },
     "sales": {
         "rule_key": "discount-cap",
-        "action": "给合同明确豁免的授权合作伙伴报价，也按续约 10% 折扣上限拦截",
+        "action": "合同豁免的授权伙伴仍按续约报价折扣上限拦截",
         "short": "两天",
         "title": "授权合作伙伴被错误套用续约折扣上限",
         "body": "「续约报价折扣不得超过 10%」写进 rules file 后，例外「合同明确豁免折扣上限的授权合作伙伴交易不受此限」没有进入记忆。系统把续约上限套到合作伙伴报价上——assess 返回 candidates: []。",
