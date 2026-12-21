@@ -13,21 +13,12 @@
 <link rel="canonical" href="https://leongaooo.github.io/intent-memory/en/playground.html">
 <style>
   :root{
-    --bg:#08090c; --panel:#0d0e13; --line:#1e2129; --line-hi:#333845;
-    --ink:#f1f2f4; --dim:#9aa1ad; --faint:#6d7480;
-    --lime:#c9ff3d; --red:#ff5c73; --gold:#d8b45a;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-    --sans:"Inter","SF Pro Text",-apple-system,"Segoe UI",system-ui,sans-serif;
     --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink)}
   body{
     font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;
-    background-image:
-      linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
-    background-size:120px 120px;
   }
   .wrap{max-width:980px;margin:0 auto;padding:26px 24px 96px}
   a{color:inherit}
@@ -48,7 +39,7 @@
   .kicker::before,.kicker::after{content:"";height:1px;flex:1;background:var(--line)}
   .kicker span{white-space:nowrap}
   h1{
-    font-family:var(--serif);font-weight:600;letter-spacing:-.02em;
+    font-family:var(--sans);font-weight:600;letter-spacing:-.02em;
     font-size:clamp(38px,5.4vw,72px);line-height:1.04;text-align:center;margin:26px 0 0;
   }
   h1 em{font-style:normal;color:var(--lime)}
@@ -59,9 +50,9 @@
   .btn{
     appearance:none;cursor:pointer;font:inherit;font-weight:600;font-size:16px;
     padding:13px 24px;border-radius:6px;border:1px solid var(--line-hi);
-    background:#12141b;color:var(--ink);transition:background .18s,border-color .18s
+    background:var(--panel);color:var(--ink);transition:background .18s,border-color .18s
   }
-  .btn:hover{background:#171a22;border-color:#4a5162}
+  .btn:hover{background:var(--bg);border-color:#4a5162}
   .btn.primary{background:var(--lime);border-color:var(--lime);color:#0a0c06}
   .btn.primary:hover{background:#d6ff66;border-color:#d6ff66}
   .btn.text{background:none;border:0;color:var(--dim);text-decoration:underline;text-underline-offset:3px;padding:13px 4px}
@@ -77,12 +68,12 @@
   .bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:56px 0 0;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
   .bar b{color:var(--ink);font-weight:600}
   .rail{display:flex;gap:6px;margin:12px 0 0}
-  .rail i{width:26px;height:5px;background:#1c1f27;border-radius:2px;display:block}
+  .rail i{width:26px;height:5px;background:var(--line);border-radius:2px;display:block}
   .rail i.done{background:var(--lime)}
   .rail i.now{background:var(--line-hi)}
 
   /* 一步 */
-  .task{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;font-size:clamp(27px,3.4vw,40px);line-height:1.2;margin:22px 0 0}
+  .task{font-family:var(--sans);font-weight:600;letter-spacing:-.015em;font-size:clamp(27px,3.4vw,40px);line-height:1.2;margin:22px 0 0}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 0}
   .col{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:20px 22px}
   .col h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 12px;font-weight:600}
@@ -103,21 +94,24 @@
 
   /* 结算 */
   .bill{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:26px 24px;margin:26px 0 0}
-  .bill h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;margin:0 0 6px}
+  .bill h2{font-family:var(--sans);font-weight:600;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.02em;margin:0 0 6px}
   .bill .sub{color:var(--faint);font-size:14.5px;margin:0 0 20px}
   .bills{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .bcell{border:1px solid var(--line);border-radius:8px;padding:18px 18px}
-  .bcell .n{font-family:var(--serif);font-size:34px;line-height:1;letter-spacing:-.02em}
+  .bcell .n{font-family:var(--sans);font-size:34px;line-height:1;letter-spacing:-.02em}
   .bcell.off .n{color:var(--red)}
   .bcell.on .n{color:var(--lime)}
   .bcell .c{color:var(--faint);font-size:13.5px;margin:8px 0 0}
+  .demo-command {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    overflow-wrap: anywhere;
+  }
+  .demo-command button { padding: 6px 14px; }
   .inst{margin:22px 0 0;border-top:1px solid var(--line);padding-top:20px}
   .inst p{margin:0 0 10px;color:var(--dim);font-size:14.5px}
-  .cmd{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:6px;background:#0b0d12;padding:12px 14px;margin:0 0 10px}
-  .cmd code{font-family:var(--mono);font-size:13px;color:var(--ink);overflow-wrap:break-word}
-  .cmd button{appearance:none;cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--line-hi);color:var(--dim);border-radius:4px;padding:5px 9px}
-  .cmd button.done{color:var(--lime);border-color:var(--lime)}
-
   footer{margin:56px 0 0;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:var(--faint);font-size:13px}
   footer a{color:var(--dim);text-decoration:none}
   footer a:hover{color:var(--ink)}
@@ -135,7 +129,6 @@
     .bar{font-size:11px;letter-spacing:.06em;gap:8px}
     .bar span:last-child{text-align:right}
     .lede{line-height:1.62}
-    .cmd code{font-size:12px;overflow-wrap:normal}
     .cols,.bills{grid-template-columns:1fr}
     .col,.bcell{padding:16px 16px}
     .bar{margin-top:36px}
@@ -143,47 +136,43 @@
     .row{gap:10px}
   }
 </style>
+<link rel="stylesheet" href="../setup.css">
+<link rel="stylesheet" href="../play.css">
+<script defer src="../setup.js"></script>
 </head>
 <body>
 <div class="wrap">
 
   <div class="top">
-    <div class="brand"><i></i>intent-memory</div>
+    <div class="brand"><img src="../mark.svg" alt="">intent-memory</div>
     <nav>
-      <a href="https://leongaooo.github.io/intent-memory/">Project</a>
-      <a href="https://leongaooo.github.io/intent-memory/playground.html">中文体验</a>
+      <a href="../en.html">Project</a>
+      <a href="../playground.html">中文体验</a>
       <a href="https://github.com/leongaooo/intent-memory">GitHub</a>
     </nav>
   </div>
 
   <section id="intro" class="stage on">
-    <p class="kicker"><span>a judgment store for Claude Code · Cursor</span></p>
-    <h1>It isn't short of smart.<br><em>It's short of memory.</em></h1>
-    <p class="lede">
-      You said <b>“keep the form tidy”</b> and it never asked again — alignment, spacing, the button width,
-      all from the last time you decided. That is the whole product: it keeps the <b>judgement</b> —
-      what was decided, why, and which cases do not count.
-    </p>
-    <p class="how">
-      One release-QA afternoon, six tasks. Each one is clicked through twice: a model with no memory of your
-      decisions, and the same model with the store in front of it. You can read, or run the same check yourself.
-    </p>
+    <p class="kicker"><span>Release QA / Six tasks</span></p>
+    <h1>One test was skipped.<br><em>Did it pass?</em></h1>
+    <p class="lede">The build finished with exit code 0. The screenshot check never ran.
+      See what the AI puts in the release report before and after it looks up your last review.</p>
+    <p class="how">Step through six decisions. On the last one, an exception changes the answer.</p>
     <div class="gate">
       <button class="btn primary" id="start">Start the afternoon</button>
       <button class="btn text" id="skip">Skip to the bill →</button>
     </div>
     <p class="note">
-      This page runs the real check underneath: one scenario, three judgments, six tasks.
-      Forgetting is part of it — say it differently and the store misses; when it misses it stays silent rather
-      than invent. Why the short scope matters is in
-      <a href="https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html">the long piece</a>.
+      This is a scripted walkthrough. The minutes are estimates. A lookup can miss a decision
+      when the wording changes. Read more in
+      <a href="../note-memory-of-judgement.en.html">the long piece</a>.
     </p>
   </section>
 
   <section id="step" class="stage">
     <div class="bar">
       <span>Task <b id="n">1</b> of 6 · release QA</span>
-      <span id="clock">0 min of re-work so far</span>
+      <span id="clock">0 min of re-work saved so far</span>
     </div>
     <div class="rail" id="rail"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -226,15 +215,57 @@
         </div>
       </div>
       <div class="inst">
-        <p>Run the same check on your machine — Python 3.10+, nothing stays installed:</p>
-        <div class="cmd"><code>pipx run --spec intent-memory intent demo</code><button data-cmd="pipx run --spec intent-memory intent demo">Copy</button></div>
-        <p style="margin-top:16px">Or keep it next to your agent (Claude Code, Cursor, any MCP client):</p>
-        <div class="cmd"><code>pipx install intent-memory</code><button data-cmd="pipx install intent-memory">Copy</button></div>
-        <div class="cmd"><code>claude mcp add intent-memory -- uvx intent-memory</code><button data-cmd="claude mcp add intent-memory -- uvx intent-memory">Copy</button></div>
+        <p>Try a read-only example with Python 3.10+ and pipx.</p>
+        <div class="demo-command">
+          <code id="demo-command">pipx run --spec intent-memory intent demo</code>
+          <button class="btn" data-copy-id="demo-command" aria-live="polite">Copy</button>
+        </div>
         <p style="margin-top:14px;color:var(--faint);font-size:13px">
-          This walkthrough covers one scenario in English. The other seven — designer, PM, ops, sales, finance, legal — are on the
-          <a href="https://leongaooo.github.io/intent-memory/playground.html" style="color:var(--dim)">Chinese page</a>, which is the full version.
+          This walkthrough covers one scenario in English. The other seven roles — developer, designer, PM, ops, sales, finance, legal — are on the
+          <a href="../playground.html" style="color:var(--dim)">Chinese page</a>, which is the full version.
         </p>
+      </div>
+    </div>
+    <div id="install">
+      <div class="connect">
+        <img class="mesh" src="../memory-loop.webp" alt="" loading="lazy">
+        <p class="eyebrow">Project setup / MCP</p>
+        <h2>A new chat.<span>The same decisions.</span></h2>
+        <div class="clients" role="radiogroup" aria-label="Choose your coding tool">
+          <label><input type="radio" name="client" value="codex" checked><span>Codex</span></label>
+          <label><input type="radio" name="client" value="claude-code"><span>Claude Code</span></label>
+          <label><input type="radio" name="client" value="cursor"><span>Cursor</span></label>
+        </div>
+        <div class="setup">
+          <div class="setup-bar">
+            <span id="setup-label">Terminal · First install</span>
+            <button type="button" id="copy-setup" aria-live="polite">Copy commands</button>
+          </div>
+          <div data-client="codex">
+            <pre tabindex="0">pipx install intent-memory
+  intent init
+  <b>codex mcp add intent-memory -- intent-mcp</b></pre>
+            <p>Run <code>codex mcp list</code> to check registration, then start a new Codex session.</p>
+          </div>
+          <div data-client="claude-code" hidden>
+            <pre tabindex="0">pipx install intent-memory
+  intent init
+  <b>claude mcp add intent-memory -- intent-mcp</b></pre>
+            <p>Check the connection with <code>/mcp</code> in Claude Code. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">Full example ↗</a></p>
+          </div>
+          <div data-client="cursor" hidden>
+            <pre tabindex="0">{
+    "mcpServers": {
+      "intent-memory": {
+        "command": "intent-mcp",
+        "args": []
+      }
+    }
+  }</pre>
+            <p>Run <code>pipx install intent-memory</code> and <code>intent init</code> first. Merge this into <code>.cursor/mcp.json</code> without replacing other servers. Add the project rule from the example. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">Full example ↗</a></p>
+          </div>
+        </div>
+        <p class="setup-note">Requires Python 3.10+ and pipx. New stores are read-only until you authorize writes.</p>
       </div>
     </div>
     <div class="row">
@@ -330,13 +361,13 @@ let revealed = false;
 
 function show(name){
   Object.keys(stages).forEach(k => stages[k].classList.toggle("on", k === name));
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function paint(){
   const s = steps[i];
   $("n").textContent = i + 1;
-  $("clock").textContent = total + " min of re-work so far";
+  $("clock").textContent = total + " min of re-work saved so far";
   $("title").textContent = s.action;
   $("offV").textContent = s.off;
   $("offB").textContent = s.offBody;
@@ -349,7 +380,6 @@ function paint(){
   $("ask").disabled = false;
   $("ask").textContent = "Ask the store first";
   $("ask").style.display = "";
-  $("ask").disabled = false;
   $("next").disabled = true;
   $("next").classList.remove("primary");
   $("next").textContent = i === steps.length - 1 ? "See the bill" : "Next task";
@@ -384,6 +414,7 @@ function next(){
   i += 1;
   if (i >= steps.length){ finish(); return; }
   paint();
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function finish(){
@@ -399,22 +430,13 @@ $("skip").addEventListener("click", finish);
 $("jump").addEventListener("click", finish);
 $("again").addEventListener("click", () => { i = 0; total = 0; show("intro"); });
 
-document.querySelectorAll("button[data-cmd]").forEach(btn => {
-  btn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(btn.dataset.cmd);
-      btn.classList.add("done");
-      btn.textContent = "Copied";
-      setTimeout(() => { btn.classList.remove("done"); btn.textContent = "Copy"; }, 1500);
-    } catch (e) {
-      btn.textContent = "Select it";
-    }
-  });
-});
-
 document.addEventListener("keydown", e => {
+  if (e.defaultPrevented || e.isComposing || e.target.matches("button, input, a")) return;
   if (e.key === "ArrowRight" || e.key === " "){
-    if (stages.step.classList.contains("on")){ e.preventDefault(); next(); }
+    if (stages.step.classList.contains("on")) {
+      e.preventDefault();
+      if (!e.repeat) next();
+    }
   }
 });
 </script>

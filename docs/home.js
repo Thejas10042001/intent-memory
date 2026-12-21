@@ -1,0 +1,49 @@
+// English links in the README use the original off/rule/on values.
+// The two radio groups show the same choice at different points in the story.
+const comparison = document.getElementById('comparison');
+const modes = document.querySelectorAll('.modes');
+const publicStates = { none: 'off', rule: 'rule', full: 'on' };
+
+function syncDecision(mode) {
+  for (const group of modes) {
+    group.querySelector(`input[value="${mode}"]`).checked = true;
+  }
+  for (const result of document.querySelectorAll('[data-mode]')) {
+    result.hidden = result.dataset.mode !== mode;
+  }
+}
+
+for (const group of modes) {
+  group.addEventListener('change', event => {
+    const mode = event.target.value;
+    syncDecision(mode);
+    if (comparison && /^https?:$/.test(location.protocol)) {
+      const url = new URL(location.href);
+      url.searchParams.set('state', publicStates[mode]);
+      history.replaceState(history.state, '', url);
+    }
+  });
+}
+
+window.addEventListener('pageshow', () => {
+  const requested = new URLSearchParams(location.search).get('state');
+  const linkedMode = comparison && Object.keys(publicStates).find(mode => publicStates[mode] === requested);
+  syncDecision(linkedMode || document.querySelector('input[name="memory"]:checked').value);
+});
+
+// 每段只在首次进入视口时播放一次，快速滚动和锚点跳转都不等待动画。
+if (/[?&]calm=1(?:&|$)/.test(location.search)) {
+  document.documentElement.classList.add('calm');
+} else if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('arrived');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.15 });
+  for (const section of document.querySelectorAll('.reveal')) {
+    observer.observe(section);
+  }
+}

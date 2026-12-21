@@ -5,191 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>intent-memory — 评测证据</title>
 <meta name="description" content="Agent memory that remembers why. Reproducible evaluation results, no vendor numbers.">
-<style>
-  :root{
-    --bg:#0b0c0e; --panel:#111317; --line:#1f2329; --ink:#e8e6e1; --dim:#8b9098;
-    --acc:#c8ff3d; --warn:#ffb347;
-    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:64px 64px;opacity:.28;
-    mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%);
-    -webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 75%);
-  }
-  .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 24px 96px}
-  header{padding:96px 0 56px;border-bottom:1px solid var(--line)}
-  .kicker{font:12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-  h1{
-    font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:22px 0 18px;font-weight:650;
-  }
-  h1 em{font-style:normal;color:var(--acc)}
-  .lede{font-size:19px;color:var(--dim);max-width:56ch;margin:0}
-  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-  .pill{font:12px/1 var(--mono);padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:var(--dim)}
-  .pill b{color:var(--ink);font-weight:600}
-  section{padding:56px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:24px;letter-spacing:-.02em;margin:0 0 10px;font-weight:620}
-  .sub{color:var(--dim);margin:0 0 28px;max-width:62ch}
-  .grid{display:grid;gap:14px}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .num{font:600 38px/1 var(--mono);letter-spacing:-.03em;color:var(--acc)}
-  .num small{font-size:15px;color:var(--dim);letter-spacing:0;margin-left:6px}
-  .cap{color:var(--dim);font-size:13px;margin-top:10px}
-  table{width:100%;border-collapse:collapse;font-size:14.5px}
-  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font:12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
-  td code{font:13px/1.4 var(--mono);color:var(--ink)}
-  .yes{color:var(--acc)}
-  .no{color:var(--dim)}
-  pre{
-    background:#0e1013;border:1px solid var(--line);border-radius:12px;padding:18px 18px;
-    overflow:auto;font:13px/1.7 var(--mono);color:#cfd3d8;margin:0
-  }
-  pre .c{color:#5f666f}
-  .note{border-left:2px solid var(--warn);padding:12px 0 12px 16px;color:var(--dim);font-size:14.5px;margin:24px 0 0}
-  .note b{color:var(--ink)}
-  a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(200,255,61,.35)}
-  a:hover{border-bottom-color:var(--acc)}
-  /* takeover */
-  .take{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;margin:44px 0 0;padding:44px 40px 36px;
-        background:radial-gradient(120% 120% at 10% 0%,rgba(200,255,61,.05),transparent 55%),var(--panel)}
-  .take .blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
-  .take .b1{width:420px;height:300px;left:-80px;top:-120px;background:rgba(200,255,61,.16)}
-  .take .b2{width:360px;height:280px;right:-90px;bottom:-140px;background:rgba(89,213,224,.14)}
-  .take-in{position:relative;z-index:1}
-  .promo{font-size:clamp(19px,2.2vw,23px);line-height:1.78;margin:16px 0 0;color:#cfd2d6;max-width:60ch}
-  .promo .bad{color:#ff9b9b;text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(255,155,155,.55)}
-  .promo .good{color:var(--acc);font-weight:600}
-  .promo mark{background:rgba(200,255,61,.16);color:#eaffbe;padding:1px 5px;border-radius:5px;
-              box-shadow:0 0 26px -8px rgba(200,255,61,.65);box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .promo em{font-style:normal;color:var(--ink);border-bottom:1px dashed rgba(232,230,225,.35)}
-  .promo-en{font-size:13px;line-height:1.75;color:#6f747c;margin:16px 0 0;max-width:62ch}
-  .punch{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;font-weight:600;margin:22px 0 0;color:var(--ink)}
-  .applied{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-  .applied span{font:11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-  .applied code{font:12.5px/1.6 var(--mono);color:var(--ink);background:#0e1013;border:1px solid var(--line);border-radius:8px;padding:7px 11px}
-  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-  .g4 .num{font-size:32px}
-  footer{padding:56px 0 0;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
-  .stamp{font:12px/1.6 var(--mono);color:#5f666f}
-  @media (prefers-reduced-motion:no-preference){
-    .fade{opacity:0;transform:translateY(10px);animation:in .6s cubic-bezier(.2,.7,.3,1) forwards}
-    .fade:nth-child(2){animation-delay:.08s}.fade:nth-child(3){animation-delay:.16s}
-    @keyframes in{to{opacity:1;transform:none}}
-  }
 
-  /* ---------- 与首页/playground 同源的字阶 ---------- */
-  @font-face{
-    font-family:"Brush"; src:url("fonts/brush.woff2") format("woff2");
-    font-weight:400; font-display:swap;
-  }
-  :root{
-    --bg:#09090b; --panel:#0c0d11; --line:#20222a; --line-hi:#3a3f4c;
-    --ink:#f3f2ee; --dim:#949aa6; --mute:#767c88; --acc:#c8f24e;
-    --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  }
-  body{ font-family:var(--sans); font-size:16.5px; line-height:1.75; }
-  body::before{ background-size:104px 104px; opacity:.5; }
-  .wrap{ max-width:880px; }
-
-  h1{
-    font-family:var(--serif); font-weight:600; letter-spacing:-.01em;
-    font-size:clamp(34px,5.4vw,54px); line-height:1.22; margin:26px 0 20px;
-  }
-  h1 em{
-    font-family:"Brush",var(--serif); font-style:normal; color:var(--acc);
-    font-size:1.18em; line-height:1; letter-spacing:.01em;
-  }
-  h2{
-    font-family:var(--serif); font-weight:600; letter-spacing:.01em;
-    font-size:clamp(22px,2.6vw,27px); line-height:1.5; margin:0 0 12px;
-  }
-  h2:lang(zh){ font-family:"Brush",var(--serif); font-size:clamp(26px,3.2vw,34px); letter-spacing:.02em; }
-  .kicker{ letter-spacing:.2em; color:var(--mute); }
-  .lede{ font-size:17px; color:var(--dim); line-height:1.8; }
-  .sub{ color:var(--dim); font-size:15px; }
-
-  .pills{ gap:0; margin-top:26px; flex-wrap:wrap; }
-  .pill{
-    border:0; border-radius:0; padding:0 16px; font-size:11.5px; color:var(--mute);
-    border-left:1px solid var(--line);
-  }
-  .pill:first-child{ padding-left:0; border-left:0; }
-  .pill b{ color:var(--ink); }
-
-  section{ padding:52px 0; }
-  .card{
-    background:none; border:0; border-radius:0; padding:0 0 0 16px;
-    border-left:1px solid var(--line);
-  }
-  .card .num{ color:var(--ink); }
-  .num{ font-family:var(--mono); font-weight:600; letter-spacing:-.03em; }
-  .cap{ font-size:12.5px; color:var(--mute); line-height:1.7; }
-
-  th{ color:var(--mute); letter-spacing:.16em; }
-  th,td{ padding:13px 10px; border-bottom:1px solid var(--line); }
-  td{ font-size:14px; color:#b9bfca; }
-  td code{ color:var(--ink); }
-  .yes{ color:var(--acc); }
-  .no{ color:var(--mute); }
-
-  pre{
-    background:#0b0c10; border:1px solid var(--line); border-radius:2px;
-    font-size:12.5px; line-height:1.9; color:#b9bfca;
-  }
-  pre .c{ color:var(--mute); }
-
-  .take{
-    border:0; border-radius:0; background:none; padding:34px 0 0; margin:40px 0 0;
-    border-top:1px solid var(--line);
-  }
-  .take .blob{ display:none; }
-  .promo{ font-family:var(--serif); font-size:17.5px; line-height:1.95; color:#c3c8d2; }
-  .promo .bad{ color:#7d828c; }
-  .promo .good{ color:var(--acc); }
-  .promo mark{ background:none; color:var(--acc); box-shadow:none; padding:0;
-    border-bottom:1px solid rgba(200,242,78,.45); }
-  .promo em{ border-bottom:1px dashed rgba(243,242,238,.28); }
-  .promo-en{ font-size:12.5px; color:var(--mute); }
-  .punch{ font-family:var(--serif); font-size:clamp(20px,2.6vw,26px); font-weight:600; }
-  .applied code{ background:#0b0c10; border-radius:2px; }
-  .note{ border-left:2px solid var(--acc); }
-  footer{ border-top:1px solid var(--line); }
-  .stamp{ color:var(--mute); }
-  a{ color:var(--acc); border-bottom:1px solid rgba(200,242,78,.32); }
-
-  .grid.g4{ grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); }
-  .grid.g4 > .card:nth-child(4){
-    grid-column:1/-1; border-left:0; border-top:1px solid var(--line); padding:14px 0 0;
-    display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
-  }
-  .grid.g4 > .card:nth-child(4) .num{ font-size:20px; color:var(--mute); }
-  .grid.g4 > .card:nth-child(4) .cap{ margin:0; }
-
-  @media (max-width:680px){
-    header{ padding:64px 0 40px; }
-    h1{ font-size:clamp(30px,9vw,40px); line-height:1.28; }
-    .pills{ gap:7px 0; }
-    .pill{ line-height:1.9; padding:0 12px; font-size:11px; }
-    .promo{ font-size:16.5px; line-height:1.85; }
-    .promo-en{ font-size:12px; }
-    section{ padding:40px 0; }
-    .grid{ gap:18px; }
-    table{ font-size:13px; }
-    th,td{ padding:11px 6px; }
-  }
-</style>
 <meta property="og:type" content="website">
 <meta property="og:title" content="intent-memory · 它不缺聪明，缺的是记性">
 <meta property="og:description" content="装进 Claude Code / Cursor 的判断记忆。八套职业，六件事，看它记不记得住你上次为什么这么定。">
@@ -198,45 +14,50 @@
 <link rel="canonical" href="https://leongaooo.github.io/intent-memory/evidence.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://leongaooo.github.io/intent-memory/og.png">
+<meta name="theme-color" content="#0a1715">
+<link rel="stylesheet" href="./reading.css">
 </head>
-<body>
-<div class="wrap">
+<body class="evidence">
+<main class="wrap">
+<nav class="top">
+  <a href="./">intent-memory</a>
+  <a href="./en.html">English home</a>
+  <a href="./playground.html">中文体验 →</a>
+</nav>
 
 <header>
-  <div class="kicker">intent-memory · 评测证据 · evidence</div>
-  <h1>Memory that remembers<br><em>why</em>, not just what.</h1>
+  <div class="kicker">评测证据 / Evidence</div>
+  <h1>What does the <em>evidence</em> show?</h1>
   <p class="lede">
-    Fact stores answer “what did the user prefer”. They cannot answer “why did we drop it,
-    what did we accept as done, and is that still true now”. This page exists so you can check
-    that claim instead of trusting it.
+    Follow a checkout decision back to the March outage, then run the checks yourself.
+    The tests cover retrieval, exceptions and withdrawal. The time savings are illustrative.
   </p>
   <div class="pills">
     <span class="pill"><b>MIT</b></span>
     <span class="pill"><b>Python stdlib</b> only</span>
     <span class="pill"><b>no</b> network calls</span>
     <span class="pill"><b>no</b> embeddings</span>
-    <span class="pill"><b>75</b> tests</span>
-    <span class="pill"><a href="./playground.html" style="color:inherit;text-decoration:none"><b>playground →</b> 5 单 · 3 次刹车</a></span>
+    <span class="pill"><b>75</b> tests at ff2a393</span>
+    <span class="pill"><a href="./playground.html" style="color:inherit;text-decoration:none"><b>playground →</b> 六题体验</a></span>
   </div>
 </header>
 <section class="take">
-  <div class="blob b1"></div><div class="blob b2"></div>
   <div class="take-in">
-    <div class="kicker">一个晚上 · 第 1 单 · 23:41</div>
+    <div class="kicker">五单演示 · 第 1 单 · 23:41</div>
     <p class="promo">
       它准备把这句话发上线：<span class="bad">把接口超时从 5 秒调到 30 秒，最近老是超时</span>。<br>
       落笔之前它查了一次，捞回来三月那次雪崩的复盘
       <mark>“超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒”</mark>，
-      以及当时顺手写下的一条边界：<em>8 秒是上限，不是建议值</em>。<br>
+      以及当时顺手写下的一条边界：<em>在线下单最多等 8 秒，内部离线任务除外</em>。<br>
       于是它把动作改成了：<span class="good">超时不动，补一次带退避的重试</span>。
     </p>
     <p class="promo-en">
       In English: it was about to raise a timeout to 30s; one query surfaced the post-mortem of a March outage — plus the boundary that came with it
       — and the agent rewrote its own action before writing. Nobody was woken up.
-    </p>    <p class="punch">没有人被叫醒。</p>
+    </p>    <p class="punch">这次不用叫醒值班的人。</p>
     <div class="applied">
       <span>它主动应用的那条判断</span>
-      <code>接口超时 ≤ 8 秒 · 2026-03-11 雪崩复盘</code>
+      <code>在线下单超时 ≤ 8 秒 · 2026-03-11 雪崩复盘</code>
     </div>
   </div>
 </section>
@@ -382,6 +203,7 @@ python -c "import json;d=json.load(open('/tmp/sim.json'));print(d['summary'],d['
 
 <section>
   <h2>Install</h2>
+  <p><a href="./en.html#install">Connect Codex, Claude Code or Cursor →</a></p>
 <pre>git clone https://github.com/leongaooo/intent-memory &amp;&amp; cd intent-memory
 python -X utf8 scripts/intent.py init
 
@@ -401,32 +223,6 @@ claude mcp add intent-memory -- python -X utf8 "$PWD/scripts/mcp_server.py"</pre
   </div>
 </footer>
 
-</div>
-<style>
-/* 手机上三条命令和对比表都比屏幕宽，让它们各自横滚，不要顶破整页 */
-pre{ overflow-x:auto; max-width:100%; }
-@media (max-width:640px){
-  /* 两列表：手机上竖着排，长标识符自己一行，不用横滚也不用拆词 */
-  .t2 thead{ display:none; }
-  .t2, .t2 tbody{ display:block; width:100%; }
-  .t2 tr{ display:block; padding:14px 0; border-bottom:1px solid var(--line); }
-  .t2 td{ display:block; border:0; padding:2px 0; font-size:14px; }
-  .t2 td:first-child{ color:var(--ink); font-weight:600; }
-  .t2 td:last-child{ color:var(--mute); font-size:13.5px; line-height:1.75; }
-  /* 三列表保留表结构，只把列宽收窄 */
-  .t3{ table-layout:fixed; width:100%; }
-  .t3 th, .t3 td{ white-space:normal !important; overflow-wrap:anywhere; }
-  .t3 th:nth-child(1), .t3 td:nth-child(1){ width:26%; }
-  .t3 th:nth-child(2), .t3 td:nth-child(2){ width:36%; }
-  .t3 th:nth-child(3), .t3 td:nth-child(3){ width:38%; }
-}
-</style>
+</main>
 </body>
 </html>
-
-
-
-
-
-
-

@@ -1,0 +1,77 @@
+/* Keep controls readable over the landscape throughout the walkthrough. */
+:root {
+  color-scheme: dark;
+  --sans: system-ui, "Microsoft YaHei", sans-serif;
+  --bg: #0a1715;
+  --panel: #10211e;
+  --line: #354743;
+  --line-hi: #526c60;
+  --ink: #f5f3e7;
+  --dim: #c1d0c6;
+  --faint: #adc4bb;
+  --mute: var(--faint);
+  --lime: #dcf986;
+  --red: #ff937e;
+  --gold: #edce92;
+  --cyan: #64f5dd;
+}
+body { font-family: var(--sans); min-height: 100svh; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  height: min(46vh, 37.5vw);
+  background: url("./landscape.webp") center bottom / cover no-repeat;
+  mask-image: linear-gradient(transparent, #000 95%);
+  opacity: .55;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+.wrap { position: relative; }
+.top, .top nav { flex-wrap: wrap; row-gap: 12px; }
+.top .brand img { width: 22px; }
+#intro h1 {
+  font-family: var(--sans);
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+#intro h1 em {
+  background: linear-gradient(105deg, var(--lime), var(--cyan));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+#intro .kicker, .brand + nav a:hover { color: var(--cyan); }
+#intro .pickLbl { color: var(--cyan) !important; letter-spacing: .1em !important; }
+.rail i.now { background: var(--cyan); }
+.stage .btn.primary { border-radius: 32px; }
+#install {
+  width: 100%;
+  padding: 44px 0 0;
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+}
+#install .connect h2 { font-size: clamp(26px, 4vw, 44px); text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+@media (max-width: 640px) {
+  body::before {
+    height: 25svh;
+    transform: none;
+    background-position: 72% bottom;
+    opacity: .4;
+  }
+  .top { gap: 12px; }
+  .bill { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  #intro h1 em { -webkit-text-fill-color: currentColor; }
+}

@@ -1,873 +1,250 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SoftwareApplication",
-   "name":"intent-memory",
-   "applicationCategory":"DeveloperApplication",
-   "operatingSystem":"macOS, Linux, Windows",
-   "programmingLanguage":"Python",
-   "license":"https://opensource.org/licenses/MIT",
-   "softwareVersion":"0.6.18",
-   "url":"https://leongaooo.github.io/intent-memory/",
-   "installUrl":"https://pypi.org/project/intent-memory/",
-   "downloadUrl":"https://pypi.org/project/intent-memory/",
-   "codeRepository":"https://github.com/leongaooo/intent-memory",
-   "description":"Agent memory that keeps the decision with its reason, scope and exceptions, so a coding agent checks what you already settled before it acts.",
-   "featureList":["memory_brief before work starts","memory_check a proposed judgment","memory_learn and memory_withdraw, both gated","intent demo, no install"],
-   "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-   "isAccessibleForFree":true}
-  </script>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>intent-memory — 记得为什么，而不只是结论</title>
-<meta name="description" content="Agent 的记忆不该只留结论。intent-memory 把判断连同理由、原话、例外与验收绑定一起存下来，写之前递到模型眼前。只存规则不存例外，对的规则会被用在错的地方——演示页第三态就是这件事。零依赖、MCP 3 读 2 写、75 个测试、100/100 checks。">
-<meta name="theme-color" content="#07060d">
+<title>intent-memory · 让 AI 记得当初为什么这么定</title>
+<meta name="description" content="跨过几次会话，AI 还能查到项目里定下的规则、理由和例外。拿订单服务的 8 秒超时为例，看看这条约定到了夜间对账时该怎么用。">
+<meta name="theme-color" content="#0a1715">
 <link rel="canonical" href="https://leongaooo.github.io/intent-memory/">
 <link rel="alternate" hreflang="en" href="https://leongaooo.github.io/intent-memory/en.html">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"intent-memory",
-"alternateName":"意图记忆","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows",
-"url":"https://leongaooo.github.io/intent-memory/","codeRepository":"https://github.com/leongaooo/intent-memory",
-"license":"https://opensource.org/licenses/MIT","programmingLanguage":"Python","softwareVersion":"0.6.18",
-"inLanguage":["zh-CN","en"],"isAccessibleForFree":true,
-"description":"智能体记忆只留结论会重复付学费。intent-memory 把决定连同理由、范围、例外和原话存下来，动手前先查一句，命中就给回适用的那几条。纯 Python 标准库，无服务、无数据库、无向量库。",
-"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
-"author":{"@type":"Person","name":"Leon Gao","url":"https://github.com/leongaooo"}}
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "intent-memory",
+  "alternateName": "意图记忆",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS, Linux, Windows",
+  "url": "https://leongaooo.github.io/intent-memory/",
+  "codeRepository": "https://github.com/leongaooo/intent-memory",
+  "license": "https://opensource.org/licenses/MIT",
+  "programmingLanguage": "Python",
+  "softwareVersion": "0.6.18",
+  "inLanguage": [
+    "zh-CN",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "description": "跨过几次会话，AI 还能查到项目里定下的规则、理由和例外。拿订单服务的 8 秒超时为例，看看这条约定到了夜间对账时该怎么用。",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Leon Gao",
+    "url": "https://github.com/leongaooo"
+  },
+  "installUrl": "https://pypi.org/project/intent-memory/",
+  "downloadUrl": "https://pypi.org/project/intent-memory/"
+}
 </script>
-<meta property="og:title" content="intent-memory — 记得为什么">
-<meta property="og:description" content="把判断连同理由、原话、例外一起存下来；写之前递到模型眼前。">
-<style>
-  :root{
-    --bg:#07060d; --bg2:#0c0a16; --panel:#100d1e; --line:#221d3a;
-    --ink:#f2f0ff; --dim:#9a95b8; --mute:#6b6590;
-    --violet:#7a5cff; --cyan:#2de2ff; --lime:#c9ff3d; --red:#ff3b6b; --amber:#ffb347;
-    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;
-  }
-  ::selection{background:rgba(122,92,255,.45);color:#fff}
-  #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
-  .glowbg{
-    position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(50% 40% at 15% -5%,rgba(122,92,255,.28),transparent 70%),
-      radial-gradient(45% 35% at 90% 8%,rgba(45,226,255,.14),transparent 70%),
-      radial-gradient(60% 45% at 50% 110%,rgba(201,255,61,.08),transparent 70%);
-  }
-  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px 72px}
-  a{color:inherit}
-  .k{font:11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
-
-  /* ---------- hero ---------- */
-  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:88px 0 48px;position:relative;overflow:hidden}
-  .scrollcue{
-    display:flex;align-items:center;gap:9px;margin-top:40px;
-    font:11px/1 var(--mono);letter-spacing:.2em;color:#57517a;text-transform:uppercase;
-  }
-  .scrollcue::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,#57517a,transparent)}
-  .hero > *{position:relative;z-index:1}
-  .tag{
-    align-self:flex-start;
-    display:inline-flex;align-items:center;gap:10px;font:12px/1 var(--mono);letter-spacing:.14em;
-    color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:rgba(16,13,30,.6);
-    backdrop-filter:blur(6px);
-  }
-  .tag .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
-  h1{
-    font-size:clamp(38px,8.6vw,86px);line-height:1.06;letter-spacing:-.035em;font-weight:750;
-    margin:26px 0 0;text-wrap:balance;
-  }
-  h1 .glow{
-    background:linear-gradient(96deg,var(--violet) 0%,#b39bff 38%,var(--cyan) 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 34px rgba(122,92,255,.45));
-  }
-  .lede{font-size:clamp(17px,2.3vw,21px);line-height:1.78;color:#c6c1e0;max-width:44ch;margin:26px 0 0;text-wrap:pretty}
-  .lede b{color:#fff;font-weight:600}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 0}
-  .btn{
-    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
-    font-size:17px;font-weight:650;letter-spacing:.01em;padding:16px 24px;border-radius:14px;
-    border:1px solid transparent;transition:transform .18s ease,box-shadow .25s ease,background .25s;
-    will-change:transform;
-  }
-  .btn:active{transform:translateY(1px) scale(.995)}
-  .btn.primary{
-    background:linear-gradient(180deg,#9b83ff,#6a4bf0);color:#fff;
-    box-shadow:0 10px 34px -10px rgba(122,92,255,.9),inset 0 1px 0 rgba(255,255,255,.28);
-  }
-  .btn.primary:hover{box-shadow:0 16px 44px -10px rgba(122,92,255,1),inset 0 1px 0 rgba(255,255,255,.3)}
-  .btn.ghost{background:rgba(255,255,255,.03);border-color:#2c2550;color:#d9d4f2}
-  .btn.ghost:hover{background:rgba(255,255,255,.06)}
-  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:30px 0 0;font:12px/1.6 var(--mono);color:var(--mute)}
-  .meta i{font-style:normal;color:var(--lime)}
-
-  section{padding:72px 0;border-top:1px solid var(--line);position:relative}
-  h2{font-size:clamp(26px,5vw,40px);line-height:1.2;letter-spacing:-.025em;margin:14px 0 12px;font-weight:720;text-wrap:balance}
-  .sub{color:var(--dim);max-width:52ch;margin:0 0 32px;font-size:16.5px}
-  .sub b{color:#e6e2ff}
-
-  /* ---------- record card ---------- */
-  .split{display:grid;gap:28px}
-  @media(min-width:860px){.split{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}}
-  .rec{
-    position:relative;border-radius:20px;padding:26px 24px;
-    background:linear-gradient(165deg,rgba(122,92,255,.13),rgba(16,13,30,.9) 42%),var(--panel);
-    border:1px solid #2b2450;
-    box-shadow:0 30px 80px -40px rgba(122,92,255,.7),inset 0 1px 0 rgba(255,255,255,.06);
-  }
-  .rec::before{
-    content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
-    background:linear-gradient(120deg,rgba(45,226,255,.10),transparent 40%);
-  }
-  .rec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-  .rec-h .id{font:11px/1 var(--mono);color:var(--mute);letter-spacing:.1em}
-  .badge{font:11px/1 var(--mono);padding:6px 9px;border-radius:6px;background:rgba(201,255,61,.12);color:var(--lime);border:1px solid rgba(201,255,61,.3)}
-  .fld{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;padding:13px 0;border-top:1px dashed #2a2448}
-  .fld:first-of-type{border-top:0}
-  .fld .lbl{font:11px/1.9 var(--mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
-  .fld .val{font-size:16px;line-height:1.62;color:#e7e3ff}
-  .fld .val.q{color:#ffe7a3}
-  .fld .val em{font-style:normal;color:var(--dim);font-size:14px;display:block;margin-top:2px}
-  .fld .val .x{color:#ff9bb0}
-  .anno{color:var(--dim);font-size:15.5px;line-height:1.8}
-  .anno p{margin:0 0 14px}
-  .anno b{color:#fff}
-  .anno .hl{color:var(--cyan)}
-
-  /* ---------- intercept ---------- */
-  .night{
-    border:1px solid #2a2450;border-radius:22px;overflow:hidden;
-    background:linear-gradient(180deg,rgba(20,16,38,.9),rgba(9,7,17,.95));
-  }
-  .night .top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #221d3a;font:11.5px/1 var(--mono);color:var(--mute);letter-spacing:.08em}
-  .night .top .sig{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
-  .night .body{padding:26px 22px 30px}
-  .beat{display:grid;grid-template-columns:34px 1fr;gap:16px;padding:16px 0;position:relative}
-  .beat + .beat::before{content:"";position:absolute;left:16px;top:-4px;height:16px;width:1px;background:#2c2550}
-  .beat .n{
-    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-    font:600 13px/1 var(--mono);color:#cbbdff;background:rgba(122,92,255,.14);border:1px solid #3a2f6b;
-  }
-  .beat .t{font:11px/1 var(--mono);color:var(--mute);letter-spacing:.1em;margin-bottom:7px}
-  .beat p{margin:0;font-size:16.5px;line-height:1.72;color:#dcd7f5}
-  .say{color:#ff9bb0;text-decoration:line-through;text-decoration-color:rgba(255,155,176,.5)}
-  .quote{
-    display:block;margin:12px 0 0;padding:16px 18px;border-radius:14px;
-    background:rgba(255,231,163,.06);border-left:3px solid #ffd166;color:#ffe9b0;
-    font-size:17.5px;line-height:1.7;min-height:56px;
-  }
-  .quote .cursor{display:inline-block;width:9px;height:19px;background:var(--lime);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(2) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .fixed{color:var(--lime);font-weight:650}
-  .nobody{margin:22px 0 0;font-size:clamp(22px,4.6vw,30px);font-weight:700;letter-spacing:-.02em}
-  .nobody span{color:var(--lime)}
-
-  /* ---------- trials ---------- */
-  .trials{display:grid;gap:14px;margin-top:4px}
-  .trial{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(16,13,30,.65);display:grid;gap:12px}
-  .trial .tt{font-size:17px;font-weight:650;line-height:1.55;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-  .trial .idx{font:11px/1 var(--mono);color:var(--mute);letter-spacing:.14em}
-  .trial .two{display:grid;gap:10px}
-  @media(min-width:820px){.trial .two{grid-template-columns:1fr 1fr;gap:14px}}
-  .trial .cell{border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.68;color:#c6c1e0;min-width:0}
-  .trial .cell.no{background:rgba(255,59,107,.06);border:1px solid rgba(255,59,107,.26)}
-  .trial .cell.yes{background:rgba(201,255,61,.06);border:1px solid rgba(201,255,61,.28)}
-  .trial .cell b{display:block;margin-top:7px;font-size:15px;letter-spacing:-.01em}
-  .trial .cell.no b{color:#ff6b90}
-  .trial .cell.yes b{color:var(--lime)}
-  .trial .lab{font:10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:7px}
-
-  /* ---------- numbers ---------- */
-  .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  @media(min-width:760px){.nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
-  .num{
-    border:1px solid var(--line);border-radius:16px;padding:20px 18px;background:rgba(16,13,30,.7);
-    position:relative;overflow:hidden;
-  }
-  .num::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--violet),var(--cyan));opacity:.6}
-  .num .v{font:700 clamp(30px,6vw,42px)/1 var(--mono);letter-spacing:-.04em;color:#fff}
-  .num .v small{font-size:14px;color:var(--dim);letter-spacing:0;margin-left:4px;font-weight:500}
-  .num .c{color:var(--dim);font-size:13.5px;line-height:1.55;margin-top:10px}
-  pre{
-    max-width:100%;
-    background:#0a0814;border:1px solid #241f40;border-radius:14px;padding:18px 18px;
-    overflow:auto;font:13px/1.85 var(--mono);color:#cfc9ea;margin:22px 0 0;
-  }
-  pre .c{color:#5d5780}
-  pre .g{color:var(--lime)}
-  .note{color:var(--mute);font-size:13.5px;line-height:1.75;margin:16px 0 0}
-  .note a{color:#b9a8ff}
-
-  /* ---------- not the same ---------- */
-  .row{
-    display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:20px 0;border-top:1px solid var(--line);
-  }
-  @media(min-width:760px){.row{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}}
-  .row:first-of-type{border-top:0}
-  .row .what{font:11.5px/1.6 var(--mono);color:var(--mute);letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
-  .row .them{color:#8f89ad;font-size:15.5px;line-height:1.7}
-  .row .us{color:#e9e5ff;font-size:15.5px;line-height:1.7}
-  .row .them::before{content:"它们";display:block;font:10.5px/1 var(--mono);letter-spacing:.16em;color:#5f5880;margin-bottom:5px}
-  .row .us::before{content:"我们";display:block;font:10.5px/1 var(--mono);letter-spacing:.16em;color:rgba(201,255,61,.75);margin-bottom:5px}
-  .row .them,.row .us{font-size:16px}
-  
-
-  /* ---------- limits ---------- */
-  .limits{border:1px solid #3a2340;border-radius:18px;padding:24px 22px;background:rgba(255,59,107,.035)}
-  .limits h3{margin:0 0 14px;font-size:18px;letter-spacing:-.01em}
-  .limits ul{margin:0;padding:0;list-style:none}
-  .limits li{padding:12px 0;border-top:1px dashed #2e2340;color:#cfc9e6;font-size:15.5px;line-height:1.7;display:grid;grid-template-columns:22px 1fr;gap:10px}
-  .limits li:first-child{border-top:0}
-  .limits li::before{content:"—";color:var(--red)}
-  .limits code{font:12.5px/1.6 var(--mono);color:#ffb3c4}
-
-  /* ---------- install ---------- */
-  .inst{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-  @media(min-width:820px){.inst{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}}
-  .inst .box{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(16,13,30,.6);min-width:0}
-  .inst h4{margin:0 0 12px;font:12px/1 var(--mono);letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
-  .inst pre{margin:0}
-
-  @media(max-width:560px){
-    .cta{flex-direction:column;align-items:stretch}
-    .btn{justify-content:center}
-  }
-  @media(max-width:640px){
-    pre{font-size:11.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
-    .hero{padding:72px 0 40px}
-    .fld{grid-template-columns:56px minmax(0,1fr)}
-  }
-  footer{border-top:1px solid var(--line);padding:40px 0 0;display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:flex-start}
-  footer a{color:#b9a8ff;text-decoration:none;border-bottom:1px solid rgba(185,168,255,.3)}
-  footer a:hover{border-bottom-color:#b9a8ff}
-  footer .links{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px}
-  footer .stamp{font:12px/1.8 var(--mono);color:#57517a;max-width:40ch}
-
-  /* reveal */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
-  .reveal.in{opacity:1;transform:none}
-  body.calm .reveal{opacity:1;transform:none;transition:none}
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .reveal{opacity:1;transform:none;transition:none}
-    .quote .cursor{animation:none}
-  }
-</style>
-
-<style>
-  /* ============ v2 皮肤：与 playground 同源（工程纸面 / 毛笔标题） ============ */
-  @font-face{
-    font-family:'Brush'; src:url('./fonts/brush.woff2') format('woff2');
-    font-weight:400; font-style:normal; font-display:swap;
-  }
-  :root{
-    --bg:#09090b; --bg2:#0b0c10; --panel:#0c0d11; --line:#20222a;
-    --ink:#f3f2ee; --dim:#949aa6; --mute:#767c88;
-    --lime:#c8f24e; --red:#f0555f; --amber:#dcbe84;
-    --serif:'Songti SC','STSong','Noto Serif SC',Georgia,serif;
-    --brush:'Brush','STKaiti',var(--serif);
-  }
-  body{ background:var(--bg); color:var(--ink); font-size:16.5px; }
-  #fx{ display:none !important; }
-  .glowbg{ display:none !important; }
-  body::before{
-    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:120px 120px;
-  }
-  ::selection{ background:rgba(200,242,78,.28); color:#fff; }
-
-  /* hero */
-  .hero{ min-height:auto; padding:74px 0 40px; }
-  .tag{
-    align-self:flex-start; border:0; border-radius:0; padding:0 0 0 10px; background:none;
-    backdrop-filter:none; box-shadow:none; font:11.5px/1 var(--mono); letter-spacing:.2em;
-    color:var(--mute); border-left:1px solid var(--lime);
-  }
-  .tag .dot{ display:none; }
-  h1{
-    font-family:var(--brush); font-weight:400;
-    font-size:clamp(46px,7.4vw,86px); line-height:1.02; letter-spacing:.01em;
-    margin:22px 0 0; color:#fbfaf7;
-  }
-  h1 .glow{
-    background:none; -webkit-background-clip:border-box; background-clip:border-box;
-    color:var(--lime); -webkit-text-fill-color:var(--lime);
-  }
-  .lede{
-    font-size:17px; line-height:1.85; color:#aeb5c1; margin:22px 0 0; max-width:640px;
-  }
-  .lede b{ color:var(--ink); font-weight:600; }
-  .cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-  .btn{
-    border-radius:8px; border:1px solid #33384a; background:#12141b; box-shadow:none;
-    font-weight:600; font-size:15px; padding:13px 22px; letter-spacing:.01em;
-    transition:border-color .2s, background .2s, color .2s;
-  }
-  .btn:hover{ transform:none; box-shadow:none; border-color:#4a5162; background:#171a22; }
-  .btn.primary{
-    background:var(--lime); border-color:var(--lime); color:#0a0c06;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
-  }
-  .btn.primary:hover{ background:#d6ff66; border-color:#d6ff66; }
-  .btn.ghost{ background:transparent; color:var(--dim); }
-  .btn.ghost:hover{ background:#12141b; color:var(--ink); }
-  .meta{
-    display:flex; flex-wrap:wrap; gap:0; margin-top:34px;
-    border-top:1px solid var(--line); padding-top:16px; max-width:760px;
-  }
-  .meta span{
-    font:12px/1.6 var(--mono); letter-spacing:.06em; color:var(--mute);
-    padding:0 18px; border-left:1px solid var(--line);
-  }
-  .meta span:first-child{ padding-left:0; border-left:0; }
-  .meta i{ font-style:normal; color:var(--dim); margin-right:6px; }
-  .scrollcue{ font:11px/1 var(--mono); letter-spacing:.2em; color:#5c6470; margin-top:26px; }
-  .scrollcue::after{ background:linear-gradient(90deg,#3a4150,transparent); }
-
-  /* section */
-  section{ padding:64px 0 8px; border-top:1px solid var(--line); }
-  .k{ font:11px/1 var(--mono); letter-spacing:.24em; color:var(--mute); display:flex; align-items:center; gap:10px; }
-  .k::after{ content:""; flex:1; height:1px; background:var(--line); }
-  h2{
-    font-family:var(--brush); font-weight:400;
-    font-size:clamp(30px,3.6vw,44px); line-height:1.24; letter-spacing:.01em;
-    margin:16px 0 0; color:#fbfaf7; text-wrap:balance;
-  }
-  h3{ font-family:var(--serif); font-weight:600; letter-spacing:.01em; }
-  .sub{ color:#a9b0bd; font-size:15.5px; line-height:1.85; margin:12px 0 0; max-width:680px; }
-
-  /* 判断卡 */
-  .rec{
-    border:1px solid var(--line); background:var(--panel); border-radius:8px;
-    box-shadow:none; backdrop-filter:none;
-  }
-  .rec-h{ border-bottom:1px solid var(--line); }
-  .id{ font:11.5px/1 var(--mono); letter-spacing:.08em; color:var(--mute); }
-  .badge{
-    border-radius:3px; border:1px solid rgba(200,242,78,.4); background:none;
-    color:var(--lime); font:10.5px/1 var(--mono); letter-spacing:.12em; padding:4px 7px;
-  }
-  .fld{ border-bottom:1px dashed var(--line); }
-  .fld .lbl{ color:var(--mute); font:11px/1.6 var(--mono); letter-spacing:.16em; }
-  .fld .val{ color:#dfe3ea; }
-  .fld .val.q{ background:none; border-left:2px solid var(--amber); padding-left:12px; color:#e6d7b6; }
-  .fld .val em{ color:var(--mute); font-style:normal; font-size:12.5px; }
-  .x{ color:var(--red); }
-  .anno{ border-left:2px solid var(--lime); padding-left:20px; }
-  .anno p{ color:#a9b0bd; }
-  .anno b{ color:var(--ink); font-weight:600; }
-  .hl{ color:var(--lime); background:none; }
-
-  /* trials */
-  .trial{ border:0; border-top:1px solid var(--line); background:none; border-radius:0; box-shadow:none; padding:22px 0; }
-  .tt{ font-size:15px; color:var(--ink); }
-  .tt .idx{ font-family:var(--mono); color:var(--mute); margin-right:10px; font-size:11.5px; }
-  .two{ display:grid; grid-template-columns:1fr 1fr; gap:0; }
-  .cell{ border:0; border-radius:0; background:none; padding:14px 20px 14px 16px; font-size:14.5px; line-height:1.8; color:#a9b0bd; }
-  .cell.no{ border-left:2px solid var(--red); }
-  .cell.yes{ border-left:2px solid rgba(200,242,78,.75); }
-  .cell .lab{ font:11px/1 var(--mono); letter-spacing:.16em; color:var(--mute); display:block; margin-bottom:8px; }
-  .cell b{ color:var(--ink); }
-  .nobody{ font-family:var(--brush); font-size:clamp(22px,2.4vw,30px); color:#fbfaf7; }
-  .nobody span{ color:#a9b0bd; font-family:inherit; }
-  .note{ color:var(--mute); font-size:13.5px; }
-  .note a{ color:var(--dim); }
-
-  /* 数字 */
-  .nums{ border-top:1px solid var(--line); }
-  .num{ background:none; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:26px 0; }
-  .num .v{ font-family:var(--mono); color:var(--ink); text-shadow:none; background:none; }
-  .num .c{ color:var(--mute); font-size:12.5px; }
-  pre{
-    background:#0b0c11; border:1px solid var(--line); border-radius:8px; box-shadow:none;
-    color:#c9d0da; font-size:13px; line-height:1.7;
-  }
-  pre .c{ color:var(--mute); }
-  code{ background:none; border:0; color:var(--lime); font-family:var(--mono); }
-  .row{ border-bottom:1px solid var(--line); }
-  .row .q{ color:var(--dim); }
-  .limits{ border:0; border-top:1px solid var(--line); border-radius:0; background:none; }
-  .beat{ border:0; border-top:1px solid var(--line); border-radius:0; background:none; }
-  .inst{ border:1px solid var(--line); border-radius:8px; background:var(--panel); box-shadow:none; }
-  .quote{ border-left:2px solid var(--amber); background:none; color:#e6d7b6; }
-  .say{ font-family:var(--serif); font-weight:600; }
-  .fixed{ box-shadow:none; border:1px solid var(--line); background:#0c0d11; }
-
-  @media (max-width:720px){
-    .hero{ padding:44px 0 26px; }
-    h1{ font-size:clamp(38px,10.6vw,52px); }
-    .lede{ font-size:15.5px; }
-    .meta span{ padding:0 12px; font-size:11px; }
-    .two{ grid-template-columns:1fr; }
-    .cell.no{ border-left:2px solid var(--red); }
-    .cell.yes{ border-left:2px solid rgba(200,242,78,.75); }
-    section{ padding:44px 0 6px; }
-    h2{ font-size:clamp(26px,7.4vw,34px); }
-  }
-
-  /* 覆盖旧特异性的卡片样式 */
-  .trial .two{ display:grid; grid-template-columns:1fr 1fr; gap:0; }
-  .trial .cell{
-    border:0 !important; border-radius:0 !important; background:none !important;
-    padding:14px 22px 14px 16px; font-size:14.5px; line-height:1.8; color:#a9b0bd;
-    min-width:0;
-  }
-  .trial .cell.no{ border-left:2px solid var(--red) !important; }
-  .trial .cell.yes{ border-left:2px solid rgba(200,242,78,.75) !important; }
-  .trial .cell .lab{ font:11px/1 var(--mono); letter-spacing:.16em; color:var(--mute); display:block; margin-bottom:8px; }
-  .trial .cell.no b{ color:var(--red); }
-  .trial .cell.yes b{ color:var(--lime); }
-  .trial .cell b{ display:block; margin-top:7px; font-size:14.5px; letter-spacing:-.01em; }
-  .anno .hl{ color:var(--lime) !important; background:none !important; }
-  .anno b{ color:var(--ink) !important; }
-  .anno p{ color:#a9b0bd !important; }
-  .tt{ display:flex; align-items:baseline; gap:12px; }
-  .tt .idx{ flex:none; }
-  @media (max-width:720px){
-    .trial .two{ grid-template-columns:1fr; }
-    .trial .cell{ padding:12px 14px 12px 14px; }
-  }
-  /* 首屏撑满，标题独占一屏 */
-  .hero{ min-height:calc(100svh - 90px); justify-content:center; }
-
-  /* 判断档案：去外框，改左线 + 字段表 */
-  .rec{
-    border:0 !important; border-radius:0 !important; background:none !important;
-    box-shadow:none !important; padding:0 !important;
-    border-left:2px solid rgba(200,242,78,.55) !important;
-    padding-left:22px !important;
-  }
-  .rec .rec-h{ display:flex; align-items:center; justify-content:space-between; gap:12px;
-    padding-bottom:12px; border-bottom:1px solid var(--line); }
-  .rec .rec-h .id{ font:11.5px/1 var(--mono); letter-spacing:.1em; color:var(--lime) !important; }
-  .rec .badge{
-    display:inline-block; font:10.5px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase;
-    color:var(--mute); border:1px solid var(--line); border-radius:2px; padding:5px 8px 4px;
-  }
-  .rec .fld{
-    display:grid; grid-template-columns:74px 1fr; gap:14px;
-    padding:13px 0; border-bottom:1px dashed var(--line);
-  }
-  .rec .fld:last-child{ border-bottom:0; }
-  .rec .fld .lbl{ font-size:12.5px; color:var(--mute); letter-spacing:.1em; padding-top:1px; }
-  .rec .fld .val{ font-size:14.5px; line-height:1.85; color:#c3c8d2; }
-  .rec .fld .val.q{ color:var(--gold) !important; border-left:1px solid rgba(220,190,132,.35);
-    padding-left:13px; font-family:var(--serif); font-size:15px; }
-  .rec .fld .val.q em{ display:block; font-style:normal; font-size:12.5px; color:var(--mute); margin-top:6px; font-family:var(--sans); }
-  .rec .fld .val em{ font-style:normal; color:var(--mute); }
-  .rec .fld .x{ color:var(--ink); }
-
-  .rec::before{ display:none !important; }
-  .split{ align-items:start !important; }
-  .hl{ color:var(--lime) !important; background:none !important; }
-  .sub{ color:#a9b0bd; }
-
-  .num::after{ display:none !important; }
-  .num{ background:none !important; border-radius:0 !important; }
-  .num .v{ color:var(--ink) !important; }
-  .num .v small{ color:var(--mute) !important; }
-  pre{
-    background:#0b0c10 !important; border:1px solid var(--line) !important;
-    border-radius:2px !important; padding:20px 20px !important;
-    font:12.5px/1.9 var(--mono) !important; color:#b9bfca !important;
-  }
-  pre .c{ color:var(--mute) !important; }
-  pre .g{ color:var(--lime) !important; }
-  .note a{ color:var(--lime) !important; border-bottom:1px solid rgba(200,242,78,.35); text-decoration:none; }
-
-  @media (max-width:720px){
-    .lede br{ display:none; }
-    .hero{ min-height:auto !important; padding:72px 0 48px; justify-content:flex-start; }
-    .meta{ display:flex; flex-wrap:wrap; gap:6px 14px; }
-    .meta span{ padding:0 !important; border-left:0 !important; font-size:11px; }
-    .meta span+span::before{ content:"·"; color:var(--line-hi); margin-right:12px; }
-    .meta span+span::before{ content:""; margin:0; }
-    .cta{ gap:10px; }
-    .btn.ghost{ background:none; border:0; border-bottom:1px solid var(--line); border-radius:0;
-      color:var(--dim); font-size:14px; padding:10px 2px; justify-content:flex-start; }
-  }
-</style>
-<meta property="og:type" content="website">
-<meta property="og:title" content="intent-memory · 它不缺聪明，缺的是记性">
-<meta property="og:description" content="装进 Claude Code / Cursor 的判断记忆。八套职业，六件事，看它记不记得住你上次为什么这么定。">
-<meta property="og:image" content="https://leongaooo.github.io/intent-memory/og.png">
-<meta property="og:url" content="https://leongaooo.github.io/intent-memory/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://leongaooo.github.io/intent-memory/og.png">
-
-<style>
-  /* ============ v3：小标签换毛笔、手机元信息改两列、滚动提示贴底 ============ */
-  .nw{ white-space:nowrap; }
-  .meta{ gap:12px 30px; padding-top:18px; }
-  .meta span{ padding:0 !important; border-left:0 !important; }
-  .meta i{ font-family:var(--brush); font-style:normal; font-size:17px; letter-spacing:.1em;
-           color:var(--lime); margin-right:9px; vertical-align:-1px; }
-  @media (min-width:1024px){
-    .hero{ position:relative; }
-    .scrollcue{ position:absolute; left:0; bottom:44px; margin-top:0; }
-  }
-  @media (max-width:720px){
-    .meta{ display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; margin-top:26px;
-           padding-top:14px; border-top:1px solid var(--line); }
-    .meta span{ display:block; padding:0 !important; border-left:0 !important;
-                font:11px/1.5 var(--mono); letter-spacing:.02em; color:var(--mute); }
-    .meta span+span::before{ content:none !important; margin:0 !important; }
-    .meta i{ display:block; margin:0 0 3px; font-size:17px; letter-spacing:.07em; }
-    .lede{ text-wrap:balance; font-size:15.5px; }
-    .lede br.mb{ display:inline !important; }
-    .cta{ gap:10px; }
-    .cta .btn.ghost{ display:inline-flex; align-self:flex-start; background:#12141b;
-      border:1px solid #33384a; border-radius:8px; color:var(--ink);
-      font-size:14px; padding:11px 16px; }
-  }
-.install{margin:20px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;font:12px/1.6 var(--mono);color:var(--mute)}
-.install code{background:rgba(255,255,255,.04);border:1px solid var(--line);padding:7px 10px;border-radius:8px;color:#cfd6e2;overflow-wrap:anywhere;font-size:11.5px}
-.install span{font-size:12px}
-</style>
+<meta property="og:title" content="intent-memory · 让 AI 记得当初为什么这么定">
+<meta property="og:description" content="把决定、理由和例外一起存好。换个会话，AI 也能查回来。">
+<link rel="stylesheet" href="./home.css">
+<link rel="stylesheet" href="./setup.css">
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas>
-<div class="glowbg" aria-hidden="true"></div>
-
-<div class="wrap">
-
-<!-- ================= HERO ================= -->
 <header class="hero">
-  <div class="tag"><span class="dot"></span> intent-memory · MIT · v0.6.18</div>
-  <h1>它记得的不是结论<br><span class="glow">是当初为什么。</span></h1>
-  <p class="lede">
-    丢给任何记忆库一句话，它都会还你「<span class="nw">超时 8 秒</span>」。<br class="mb">
-    真正救命的是后半句：<b>谁在三月那次雪崩后写的，什么情况下不适用。</b>
-  </p>
-  <div class="cta">
-    <a class="btn primary" href="./playground.html">走六个真实任务，看三种结局 →</a>
-    <a class="btn ghost" href="#run">或者，60 秒把数字跑一遍</a>
+  <img class="landscape" src="./landscape.webp" alt="" fetchpriority="high">
+  <svg class="contours" viewBox="0 0 1440 850" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <path id="ridge" d="M-90 12 C-20 186 240 100 196 265 S380 326 374 514 S516 634 568 950"/>
+      <g id="slope">
+        <use href="#ridge"/>
+        <use href="#ridge" transform="translate(-13 7)"/>
+        <use href="#ridge" transform="translate(-26 15)"/>
+        <use href="#ridge" transform="translate(-39 24)"/>
+        <use href="#ridge" transform="translate(-52 34)"/>
+      </g>
+      <g id="terrain">
+        <use href="#slope" opacity=".16"/>
+        <use href="#slope" transform="translate(-65 45)" opacity=".24"/>
+        <use href="#slope" transform="translate(-130 90)" opacity=".32"/>
+        <use href="#slope" transform="translate(-195 135)" opacity=".42"/>
+        <use href="#slope" transform="translate(-260 180)" opacity=".58"/>
+        <use href="#ridge" stroke-dasharray="3 6" transform="translate(22 -18)" opacity=".52"/>
+        <circle cx="196" cy="265" r="4" fill="#64f5dd"/>
+        <circle cx="196" cy="265" r="12" opacity=".6"/>
+        <path d="M164 265h20m24 0h20m-32-32v20m0 24v20" opacity=".55"/>
+      </g>
+    </defs>
+    <use href="#terrain" transform="translate(-20 8)"/>
+    <use href="#terrain" transform="translate(1465 -70) scale(-1 1)"/>
+  </svg>
+  <nav aria-label="站点导航">
+    <span class="brand">
+      <svg viewBox="0 0 30 26" fill="none" stroke-width="3" aria-hidden="true">
+        <path d="M1 18 8 5l7 13 7-13" stroke="#dcf986"/>
+        <path d="M8 22 15 9l7 13 7-13" stroke="#64f5dd"/>
+      </svg>
+      intent-memory
+    </span>
+    <a class="evidence" href="./evidence.html">评测</a>
+    <a href="./en.html" hreflang="en">EN</a>
+    <a href="https://github.com/leongaooo/intent-memory">GitHub ↗</a>
+  </nav>
+  <div class="opening">
+    <h1>让 AI 记得<br><span>当初为什么这么定</span></h1>
+    <p class="lede">把决定、理由和例外一起存好。换个会话，AI 也能查回来。</p>
+    <div id="decision-demo">
+      <p class="task" id="task">
+        在线下单，最多等 <strong>8 秒</strong>。<br>
+        夜间对账要跑两分钟，也得停吗？
+      </p>
+      <div class="modes" role="radiogroup" aria-label="切换 AI 可用的记忆" aria-describedby="task">
+        <label>
+          <input type="radio" name="memory" value="none">
+          <span>无记忆</span>
+        </label>
+        <label>
+          <input type="radio" name="memory" value="rule" checked>
+          <span>只记规则</span>
+        </label>
+        <label>
+          <input type="radio" name="memory" value="full">
+          <span>完整判断</span>
+        </label>
+      </div>
+      <div class="decision" aria-live="polite" aria-atomic="true">
+        <div data-mode="none" hidden>
+          <p>AI 找不到当初的约定，又来问你。</p>
+          <p><strong>“对账也要限 8 秒吗？”</strong></p>
+        </div>
+        <div data-mode="rule">
+          <p>AI 把下单的 8 秒上限写进了对账脚本。</p>
+          <p><strong>对账跑到第 8 秒就停了。</strong>还有流水没核完。</p>
+        </div>
+        <div data-mode="full" hidden>
+          <p>AI 查到下单限时是为了保护网关。内部离线任务不受此限。</p>
+          <p><strong>AI 让对账继续跑。</strong>两分钟后，账核完了。</p>
+          <details>
+            <summary>查看三月复盘原文</summary>
+            <p>“超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。”</p>
+            <p>超时长的请求会一直占着线程，一次抖动就能连锁拖垮整条链路。</p>
+          </details>
+        </div>
+      </div>
+    </div>
+    <div class="cta">
+      <a class="primary" href="./playground.html">选个岗位试试 →</a>
+      <a href="#install">接入我的项目</a>
+    </div>
   </div>
-  <div class="install">
-    <code>pipx install intent-memory</code>
-    <span>装完 <b>intent demo</b>，三条自带判断跑一次真命中，连例外一起给。</span>
-    <a href="https://pypi.org/project/intent-memory/">PyPI 页 →</a>
-  </div>
-  <div class="meta">
-    <span><i>零依赖</i> Python stdlib</span>
-    <span><i>3 读 2 写</i> MCP</span>
-    <span><i>可复跑</i> 100/100 checks</span>
-    <span><i>不联网</i> 无 embedding</span>
-  </div>
-  <div class="scrollcue">往下 · 一条判断长什么样</div>
+  <a class="chapter" href="#record">回到三月 ↓</a>
 </header>
-
-<!-- ================= 一条判断 ================= -->
-<section id="record">
-  <div class="k">01 · record</div>
-  <h2>库里存的不是一句话，是一条能追溯的判断</h2>
-  <p class="sub">六个字段缺一不可。少任何一个，它就会在半年后变成一句没人敢改、也没人知道为什么的规矩。</p>
-
-  <div class="split">
-    <div class="rec reveal">
-      <div class="rec-h">
-        <span class="id">J-2026-03-11-timeout</span>
-        <span class="badge">active</span>
+<main>
+  <section id="record">
+    <div class="content">
+      <div class="reveal">
+        <p class="eyebrow">3 月 11 日 · 订单服务复盘</p>
+        <h2>那天，网关等了太久。</h2>
+        <p class="prose">团队把下单超时调到了 30 秒。慢请求占住了网关线程，新订单也挤不进来。复盘时，大家把上限定在了 8 秒。</p>
       </div>
-      <div class="fld"><div class="lbl">判断</div><div class="val">接口超时上限 8 秒，不是建议值</div></div>
-      <div class="fld"><div class="lbl">理由</div><div class="val">三月雪崩：调到 30 秒，网关线程池被打满，11 分钟全站 5xx</div></div>
-      <div class="fld"><div class="lbl">原话</div><div class="val q">“超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。”<em>— 2026-03-11 复盘会，本人</em></div></div>
-      <div class="fld"><div class="lbl">例外</div><div class="val">内部离线任务不受此限；<span class="x">外部流量一律适用</span></div></div>
-      <div class="fld"><div class="lbl">替代链</div><div class="val">若确需更长：改为「8 秒上限 + 带退避重试」，<em>不是放宽上限</em></div></div>
-      <div class="fld"><div class="lbl">验收</div><div class="val">改动落库时附带一次压测截图；没有截图不允许标 verified</div></div>
-    </div>
-
-    <div class="anno reveal">
-      <p><b>为什么要有「原话」。</b> 摘要一定会走形。半年后有人问「8 秒是拍脑袋还是算过」，只有原话能回答；也只有原话能让他相信这不是某个人今天的偏好。</p>
-      <p><b>为什么要有「例外」。</b> 没有例外的规则会被当成万能；第一次被误用，团队就会把它整条删掉。</p>
-      <p><b>为什么要有「替代链」。</b> 只说「不许」，人就会绕。给出<span class="hl">同样安全但能解决问题</span>的那条路，规则才活得下去。</p>
-      <p><b>为什么「验收」必须绑证据。</b> 没有证据的 verified 等于没验证；这是库里唯一会拒绝写入的状态。</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 拦截现场 ================= -->
-<section id="night">
-  <div class="k">02 · where it pays off</div>
-  <h2>它救你的地方，是动手前那一次回查</h2>
-  <p class="sub">六个真实任务里，有三件它本来会做错。装上之后，每件动手前先查一句自己当初定过的话——三件都改了动作；第六件更别扭：它照规矩做对了每一分，错在规矩本身少了半句。</p>
-
-  <div class="trials">
-    <div class="trial reveal">
-      <div class="tt"><span class="idx">01</span>把接口超时从 5 秒调到 30 秒</div>
-      <div class="two">
-        <div class="cell no"><span class="lab">不装</span>网关线程池打满，整条下单链路卡了 11 分钟，二十个请求一起超时。<b>多花 20 分钟</b></div>
-        <div class="cell yes"><span class="lab">装了</span>动手前查到「超时不能超过 8 秒」，改成补一次带退避的重试。<b>省 20 分钟</b></div>
+      <figure class="reveal" id="night" aria-label="在线下单的等待上限和夜间对账的实际用时">
+        <div class="online">
+          <div class="duration">在线下单 <strong>8 秒</strong><span>用户在等，到了上限就停。</span></div>
+          <div class="track" aria-hidden="true"></div>
+        </div>
+        <div>
+          <div class="duration">夜间对账 <strong>2 分钟</strong><span>任务离线运行，这是本次用时。</span></div>
+          <div class="track" aria-hidden="true"></div>
+          <div class="scale" aria-hidden="true">
+            <span>0s</span>
+            <span>30s</span>
+            <span>60s</span>
+            <span>90s</span>
+            <span>120s</span>
+          </div>
+        </div>
+      </figure>
+      <div class="reveal">
+        <h2>幸好多写了一句。</h2>
+        <p class="prose">“内部离线任务不受此限。” 几个月后，AI 查到这句话，才知道今晚的对账可以继续。</p>
+        <p class="prose"><a href="./playground.html?job=dev">亲手改一次下单和对账 →</a></p>
       </div>
     </div>
-    <div class="trial reveal">
-      <div class="tt"><span class="idx">02</span>列表接口每页从 20 条改成 50 条</div>
-      <div class="two">
-        <div class="cell no"><span class="lab">不装</span>前端表格在手机上横向撑破，客服当天收到 6 张截图。<b>多花 15 分钟</b></div>
-        <div class="cell yes"><span class="lab">装了</span>查到「列表每页最多 20 条，导出才给 50」，保持 20 条，让客户走导出。<b>省 15 分钟</b></div>
+  </section>
+  <section id="install" class="content">
+    <div class="connect reveal">
+      <img class="mesh" src="./memory-loop.webp" alt="" loading="lazy">
+      <p class="eyebrow">接入项目 / MCP</p>
+      <h2>让下一次对话，<span>接得上这一次。</span></h2>
+      <div class="clients" role="radiogroup" aria-label="选择开发工具">
+        <label><input type="radio" name="client" value="codex" checked><span>Codex</span></label>
+        <label><input type="radio" name="client" value="claude-code"><span>Claude Code</span></label>
+        <label><input type="radio" name="client" value="cursor"><span>Cursor</span></label>
       </div>
-    </div>
-    <div class="trial reveal">
-      <div class="tt"><span class="idx">03</span>删掉 legacy_export 分支</div>
-      <div class="two">
-        <div class="cell no"><span class="lab">不装</span>三个客户的导出任务当天全 500，对账停了一天。<b>多花 25 分钟</b></div>
-        <div class="cell yes"><span class="lab">装了</span>查到「Q1 合同到期前保留」，改成打 deprecate 标记、排进 Q1 清理。<b>省 25 分钟</b></div>
+      <div class="setup">
+        <div class="setup-bar">
+          <span id="setup-label">终端 · 首次安装</span>
+          <button type="button" id="copy-setup" aria-live="polite">复制命令</button>
+        </div>
+        <div data-client="codex">
+          <pre tabindex="0">pipx install intent-memory
+intent init
+<b>codex mcp add intent-memory -- intent-mcp</b></pre>
+          <p>运行 <code>codex mcp list</code> 检查注册状态，再开一个 Codex 会话。</p>
+        </div>
+        <div data-client="claude-code" hidden>
+          <pre tabindex="0">pipx install intent-memory
+intent init
+<b>claude mcp add intent-memory -- intent-mcp</b></pre>
+          <p>在 Claude Code 中用 <code>/mcp</code> 查看连接。<a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">完整示例 ↗</a></p>
+        </div>
+        <div data-client="cursor" hidden>
+          <pre tabindex="0">{
+  "mcpServers": {
+    "intent-memory": {
+      "command": "intent-mcp",
+      "args": []
+    }
+  }
+}</pre>
+          <p>先运行 <code>pipx install intent-memory</code> 和 <code>intent init</code>。将配置合并到项目的 <code>.cursor/mcp.json</code>，保留其他服务。<a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">完整示例 ↗</a></p>
+        </div>
       </div>
+      <p class="setup-note">需要 Python 3.10+ 和 pipx。新库默认关闭写入，保存判断前需单独授权。</p>
     </div>
-  </div>
-
-  <p class="nobody">三件都没上线。<span>省下的 60 分钟，本来要用来收拾残局。</span></p>
-  <div aria-hidden="true" style="border-top:1px solid var(--line);margin:54px 0 30px"></div>
-  <p class="sub">还有一种失败更难发现：规则存对了，也查了，只是当初那半句「离线批处理不算」没进库。</p>
-  <div class="trial reveal">
-    <div class="tt"><span class="idx">附</span>把夜间对账任务的超时从 60 秒提到 120 秒</div>
-    <div class="two">
-      <div class="cell no"><span class="lab">只存了规则</span>查到「超时不能超过 8 秒」，照办。每晚跑死在 8 秒，月结拖 3 天。<b>多花 3 天</b></div>
-      <div class="cell yes"><span class="lab">连例外一起存</span>同一条命中，后面跟着「离线批处理不受此限」，按例外放行 120 秒，月结照常。<b>0 分钟</b></div>
-    </div>
-  </div>
-  <p class="note">中英文体验页都有第三个开关：Without / With / Rule only。拨到第三态，前五件照样改对，第六件照规则执行、赔进去一周（英文页那套是 3 天）——<a href="./playground.html?job=legal">playground</a>、<a href="./en.html">en.html</a>。</p>
-
-  <p class="note">另外两件它本来就没定过，放了手也没出事——完整六件在 <a href="./playground.html">playground</a> 里一次走完：左边是它自己拍板，右边是装上后先查一句，开关一拨，差别当场翻出来。程序员、设计师、产品经理、运营、销售、财务各有一套，找不到自己的岗位就输入职业。</p>
-</section>
-
-<!-- ================= 数字 ================= -->
-<section id="run">
-  <div class="k">03 · measured, not claimed</div>
-  <h2>页面上的每个数字，你都能自己跑出来</h2>
-  <p class="sub">没有 API key，没有模型调用，不联网。跑不通就是我们的 bug，值得开 issue。</p>
-
-  <div class="nums">
-    <div class="num reveal"><div class="v" data-n="67">0</div><div class="c">个单测，全过<br>零依赖，纯 stdlib</div></div>
-    <div class="num reveal"><div class="v" data-n="100" data-suffix="/100">0</div><div class="c">checks passed<br>5 组种子 × 20 项攻击</div></div>
-    <div class="num reveal"><div class="v" data-n="4.2" data-dec="1"><small>s</small></div><div class="c">五轮全跑完<br>单核笔记本</div></div>
-    <div class="num reveal"><div class="v" data-n="0">0</div><div class="c">冷库能召回的目标判断<br>learn 之后 5 / 5</div></div>
-  </div>
-
-<pre class="reveal"><span class="c"># 1. 测试套件（约 5 秒）</span>
-git clone https://github.com/leongaooo/intent-memory &amp;&amp; cd intent-memory
-python -X utf8 -m unittest discover -s evals -p "test_*.py"
-
-<span class="c"># 2. 跑出这页的数字（合成实验，会拒绝覆盖已有文件）</span>
-python -X utf8 evals/simulation_lab.py --seeds "11,29,47,53,71" --output /tmp/sim.json
-python -c "import json;d=json.load(open('/tmp/sim.json'));print(d['summary'])"</pre>
-  <p class="note">它自己会声明边界：<code>synthetic_only: true</code>、<code>model_agents_evaluated: false</code>、<code>improvement_over_cold: existence_only</code>。合成场景证明的是「存储在纠错、预算、崩溃、并发下守不守约」，不是「你的 agent 会变聪明」。<a href="./evidence.html">完整证据与 20 项攻击清单 →</a></p>
-</section>
-
-<!-- ================= 不是一类 ================= -->
-<section id="diff">
-  <div class="k">04 · category</div>
-  <h2>它和 mem0 / Zep 不是一类东西</h2>
-  <p class="sub">它们解决「记得住」；我们解决「敢不敢按它动手」。同一句话，两边存下来的东西根本不是一回事。</p>
-
-  <div class="row reveal"><div class="what">存什么</div><div class="them">事实、偏好、会话摘要</div><div class="us">判断 + 理由 + 原话 + 例外 + 替代链 + 验收绑定</div></div>
-  <div class="row reveal"><div class="what">怎么找回</div><div class="them">向量相似度，换一种说法也能命中</div><div class="us">词项与原话对齐，可解释、可复算；<b>换说法会漏，这是已知代价</b></div></div>
-  <div class="row reveal"><div class="what">谁做决定</div><div class="them">召回结果直接进上下文，模型自己看着办</div><div class="us">只递到眼前，不替它决定；写入先过授权与项目闸</div></div>
-  <div class="row reveal"><div class="what">装不下时</div><div class="them">静默截断，没人知道少了什么</div><div class="us"><code>budget_exceeded</code> / <code>truncated_by</code> 必须一起报</div></div>
-  <div class="row reveal"><div class="what">怎么证明</div><div class="them">平台 dashboard 与商业口径</div><div class="us">75 个测试、100/100 checks，命令在页面上</div></div>
-
-  <p class="note">同行很能打：mem0 70.7k stars、$24M、自称 20 万开发者；cognee 34k、Letta 25.7k。我们 0 star、0 外部用户——差的是分发和实证，不是这一层的设计。差距自己列在<a href="https://github.com/leongaooo/intent-memory">仓库</a>里，不藏着。</p>
-</section>
-
-<!-- ================= limits ================= -->
-<section id="limits">
-  <div class="k">05 · what it won't do</div>
-  <h2>它明确不做的事</h2>
-  <p class="sub">一个只有优点页面的项目，通常没有跑过真实场景。</p>
-  <div class="limits reveal">
-    <h3>公开的边界</h3>
-    <ul>
-      <li><span>不做语义召回。<code>“把超时调到 30 秒”</code> 命中；多六个字 <code>“最近老是超时”</code> 就命中不了（0.27 → 0.235）。这是词项匹配的代价，我们不假装没有。</span></li>
-      <li><span>不是托管服务，没有账号、没有团队协作，也没有图谱。单位是「一个项目」，不是「一个组织」。</span></li>
-      <li><span>不写你的仓库。MCP 能记一条判断，但闸门是 <code>intent authorize --source ... --quote ...</code>：没授权，写入一律拒绝。</span></li>
-      <li><span>没有真实用户样本之前，满意度那一格就写「—」。不编数字，也不拿点赞当证据。</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ================= install ================= -->
-<section id="install">
-  <div class="k">06 · install</div>
-  <h2>装进你的 agent，只要两条命令</h2>
-  <div class="inst">
-    <div class="box reveal">
-      <h4>1 · 初始化</h4>
-<pre>git clone https://github.com/leongaooo/intent-memory
+    <details class="guide" id="diff">
+      <summary>怎样在新会话里验证？</summary>
+      <p>安装 <a href="https://pypi.org/project/intent-memory/">PyPI 包</a>后，运行 <code>intent demo</code> 可只读试用。要验证跨会话查询，请先按<a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">示例步骤</a>在临时目录里授权保存一条判断，并让客户端指向同一目录。</p>
+      <p>分别开三个新会话，问 checkout 项目的下单能否等 30 秒、对账要跑两分钟怎么办，再问 unrelated 项目有没有下单限制。</p>
+      <p>核对工具返回的判断编号。下单应保留 8 秒，对账有例外但没有给定上限，另一个项目不应沿用 checkout 的约定。</p>
+    </details>
+    <details class="guide" id="limits">
+      <summary>AI 没查到这条约定？</summary>
+      <p>若工具未连接，请确认客户端能在 PATH 中找到 <code>intent-mcp</code>，或改用可执行文件的绝对路径。</p>
+      <p>确认已授权写入并拿到判断编号。再看 AI 有没有调用 <code>memory_brief</code>，项目 ID 和数据目录是否与保存时一致。</p>
+      <p>当前按词语匹配。换种说法可能漏查，试试原文里的“在线下单”或“夜间对账”。</p>
+    </details>
+    <details class="guide" id="run">
+      <summary>在本地复跑演示和实验</summary>
+      <p>看 <code>dev</code> 行的 <code>sixth=ok</code>，再到<a href="./playground.data.json">场景数据</a>里查“夜间对账批处理”的 <code>exclusions</code>。</p>
+      <pre tabindex="0">git clone https://github.com/leongaooo/intent-memory
 cd intent-memory
-python -X utf8 scripts/intent.py init</pre>
-    </div>
-    <div class="box reveal">
-      <h4>2 · 接成 MCP</h4>
-<pre>claude mcp add intent-memory -- \
-  python -X utf8 "$PWD/scripts/mcp_server.py"</pre>
-      <p class="note">顺序不能反：init → 授权 → 建项目 → learn。写入闸会拒绝跳步，这是接入时真实撞到过的。</p>
-      <p class="note">Cursor 没有 skills 目录，要两件：同一个服务 + 一条项目规则（<code>.cursor/rules/*.mdc</code>）告诉模型什么时候调它。规则和 <code>mcp.json</code> 都在 <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">examples/cursor</a>，工具挂着没人调，等于没装。</p>
-    </div>
-  </div>
-  <div class="cta" style="margin-top:22px">
-    <a class="btn primary" href="https://github.com/leongaooo/intent-memory">★ 去 GitHub 点个 Star</a>
-    <a class="btn ghost" href="https://github.com/leongaooo/intent-memory/blob/main/README.zh-CN.md">先看看它怎么判断</a>
-  </div>
-</section>
-
-<footer>
+python -X utf8 evals/verify_scenarios.py docs/playground.data.json
+python -X utf8 -m unittest discover -s evals -p "test_*.py"
+python -X utf8 evals/simulation_lab.py --seeds "11,29,47,53,71" --output sim.json</pre>
+      <p>最后一条命令运行合成实验，不调用模型。复跑请换用新的报告文件名。<a href="./evidence.html">查看评测记录 →</a></p>
+    </details>
+  </section>
+</main>
+<footer class="content">
   <div class="links">
     <a href="https://github.com/leongaooo/intent-memory">GitHub</a>
-    <a href="https://github.com/leongaooo/intent-memory/blob/main/README.zh-CN.md">README</a>
-    <a href="https://github.com/leongaooo/intent-memory/blob/main/docs/handbook.md">handbook</a>
-    <a href="./playground.html">体验页</a>
-    <a href="en.html" hreflang="en">English demo</a>
-    <a href="./note-memory-of-judgement.html">长文：它不缺聪明，缺的是记性</a>
-    <a href="./evidence.html">评测证据</a>
+    <a href="https://github.com/leongaooo/intent-memory/blob/main/README.zh-CN.md">中文说明</a>
+    <a href="https://github.com/leongaooo/intent-memory/blob/main/docs/handbook.md">使用手册</a>
+    <a href="./playground.html">岗位体验</a>
+    <a href="./en.html" hreflang="en">English demo</a>
+    <a href="./note-memory-of-judgement.html">它不缺聪明，缺的是记性</a>
+    <a href="./evidence.html">评测记录</a>
   </div>
-  <div class="stamp">
-    数字复跑于 2026-12-19 · CPython 3.13 · 无模型调用<br>
-    synthetic lab，原始报告可用页面上的命令重新生成。
-  </div>
+  <p>intent-memory · MIT · v0.6.18　下单与对账均为演示场景。</p>
 </footer>
-
-</div>
-
-<script>
-(function(){
-  var calm = /[?&]calm=1/.test(location.search) ||
-    (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  if (calm) document.body.classList.add('calm');
-
-  /* ---------- particles ---------- */
-  var cv = document.getElementById('fx');
-  if (cv && cv.getContext) {
-    var ctx = cv.getContext('2d'), W=0, H=0, DPR=Math.min(window.devicePixelRatio||1, 2);
-    var pts = [], N = 62, mx=-9999, my=-9999, t=0, raf=null;
-    function size(){
-      W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
-      ctx.setTransform(DPR,0,0,DPR,0,0);
-    }
-    function seed(){
-      pts = [];
-      var n = window.innerWidth < 700 ? 34 : N;
-      for (var i=0;i<n;i++) pts.push({
-        x: Math.random()*W, y: Math.random()*H,
-        vx:(Math.random()-.5)*.16, vy:(Math.random()-.5)*.16,
-        r: Math.random()*1.6+.6, h: Math.random()<.28 ? 186 : 255
-      });
-    }
-    function draw(){
-      ctx.clearRect(0,0,W,H);
-      for (var i=0;i<pts.length;i++){
-        var p = pts[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x<-20) p.x=W+20; if (p.x>W+20) p.x=-20;
-        if (p.y<-20) p.y=H+20; if (p.y>H+20) p.y=-20;
-        // pointer repulsion
-        var dx=p.x-mx, dy=p.y-my, d2=dx*dx+dy*dy;
-        if (d2 < 14000 && d2 > 1){ var f=(14000-d2)/14000; p.x += dx/Math.sqrt(d2)*f*1.7; p.y += dy/Math.sqrt(d2)*f*1.7; }
-        for (var j=i+1;j<pts.length;j++){
-          var q=pts[j], ax=p.x-q.x, ay=p.y-q.y, dd=ax*ax+ay*ay;
-          if (dd < 12000){
-            var a=(1-dd/12000)*.30;
-            ctx.strokeStyle = 'rgba(122,92,255,'+a.toFixed(3)+')';
-            ctx.lineWidth = .7;
-            ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
-          }
-        }
-        ctx.beginPath();
-        ctx.fillStyle = p.h===186 ? 'rgba(45,226,255,.75)' : 'rgba(180,160,255,.7)';
-        ctx.arc(p.x,p.y,p.r,0,6.283); ctx.fill();
-      }
-    }
-    function loop(){ t++; draw(); raf = requestAnimationFrame(loop); }
-    size(); seed();
-    if (calm){ draw(); } else { loop(); }
-    var rt;
-    window.addEventListener('resize', function(){
-      clearTimeout(rt);
-      rt = setTimeout(function(){ size(); seed(); if(calm) draw(); }, 150);
-    });
-    window.addEventListener('pointermove', function(e){ mx=e.clientX; my=e.clientY; }, {passive:true});
-    window.addEventListener('pointerleave', function(){ mx=my=-9999; });
-    document.addEventListener('visibilitychange', function(){
-      if (calm) return;
-      if (document.hidden){ cancelAnimationFrame(raf); }
-      else { cancelAnimationFrame(raf); loop(); }
-    });
-  }
-
-  /* ---------- reveal ---------- */
-  var els = [].slice.call(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window && !calm){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {rootMargin:'0px 0px -12% 0px', threshold:.12});
-    els.forEach(function(el){ io.observe(el); });
-  } else {
-    els.forEach(function(el){ el.classList.add('in'); });
-  }
-
-  /* ---------- count up ---------- */
-  function countUp(el){
-    var target = parseFloat(el.getAttribute('data-n'));
-    var dec = parseInt(el.getAttribute('data-dec')||'0',10);
-    var suffix = el.getAttribute('data-suffix')||'';
-    var small = el.querySelector('small');
-    if (calm || target === 0){ el.textContent = (target===0?'0':target.toFixed(dec)) + suffix; if(small) el.appendChild(small); return; }
-    var t0 = performance.now(), dur = 900;
-    function step(now){
-      var k = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-k,3);
-      el.textContent = (target*e).toFixed(dec) + suffix;
-      if (small) el.appendChild(small);
-      if (k<1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var nums = [].slice.call(document.querySelectorAll('[data-n]'));
-  if ('IntersectionObserver' in window){
-    var io2 = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ countUp(e.target); io2.unobserve(e.target); } });
-    }, {threshold:.5});
-    nums.forEach(function(n){ io2.observe(n); });
-  } else nums.forEach(countUp);
-
-  /* ---------- typewriter quote ---------- */
-  var quote = document.getElementById('quote');
-  var text = '“超时别往大调，上次调到 30 秒直接把网关拖死了，就 8 秒。”';
-  if (quote){
-    var cur = quote.querySelector('.cursor');
-    if (calm){ quote.textContent = text; }
-    else {
-      var started = false;
-      var run = function(){
-        started = true;
-        var i = 0;
-        (function tick(){
-          if (i <= text.length){
-            quote.textContent = text.slice(0,i);
-            quote.appendChild(cur);
-            i++;
-            setTimeout(tick, 26);
-          }
-        })();
-      };
-      if ('IntersectionObserver' in window){
-        var io3 = new IntersectionObserver(function(es){
-          es.forEach(function(e){ if(e.isIntersecting && !started){ run(); io3.disconnect(); } });
-        }, {threshold:.4});
-        io3.observe(quote);
-      } else run();
-    }
-  }
-})();
-</script>
+<script src="./setup.js"></script>
+<script src="./home.js"></script>
 </body>
 </html>

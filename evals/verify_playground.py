@@ -1,17 +1,211 @@
-"""Optional interaction checks for the generated Chinese demo (requires Playwright)."""
+"""Optional browser checks for both homepages and walkthroughs (requires Playwright)."""
 
 import argparse
+import json
 from pathlib import Path
 
 from playwright.sync_api import Page, expect, sync_playwright
 
 
 PLAYGROUND = Path(__file__).resolve().parents[1] / "docs" / "playground.html"
+HOME = PLAYGROUND.with_name("index.html")
+
+
+def check_viewport(page: Page, action: str) -> None:
+    page.evaluate("document.fonts.ready")
+    expect(page.locator(action)).to_be_in_viewport(ratio=1)
+    if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
+        raise AssertionError(f"横向溢出: {page.url} {page.viewport_size}")
+
+
+def check_story_motion(page: Page) -> None:
+    """The chart must tell the same story with and without motion."""
+    page.set_viewport_size({"width": 1366, "height": 768})
+    chart = page.locator("#night")
+    for preference, suffix in (
+        ("no-preference", ""),
+        ("no-preference", "?calm=1"),
+        ("reduce", ""),
+    ):
+        page.emulate_media(reduced_motion=preference)
+        page.goto(HOME.as_uri() + suffix)
+        page.click('.chapter')
+        expect(chart).to_be_in_viewport()
+        expect(chart).to_contain_text("8 秒")
+        expect(chart).to_contain_text("2 分钟")
+        tracks = chart.locator(".track")
+        if preference == "no-preference" and not suffix:
+            page.wait_for_function(
+                """() => document.querySelector('#night')
+                    .getAnimations({subtree: true})
+                    .some(animation => animation.animationName === 'trace')"""
+            )
+        else:
+            assert not page.evaluate("document.getAnimations().length")
+        expect(tracks).to_have_count(2)
+        page.locator("#run summary").click()
+        expect(page.locator("#run pre")).to_be_visible()
+        check_viewport(page, "#run summary")
+    print("PASS 首页滚动、静态模式、减少动态和本地验证入口")
+
+
+def check_first_screen(page: Page) -> None:
+    data = json.loads(PLAYGROUND.with_suffix(".data.json").read_text(encoding="utf-8"))
+    timeout = data["scenarios"]["dev"]["rules"]["timeout"]
+    demo = page.locator("#decision-demo")
+    selected = demo.locator('input[name="memory"]:checked')
+    result = demo.locator("[data-mode]:visible")
+    start = '.hero a[href*="playground"]'
+
+    for width in (1440, 390):
+        page.set_viewport_size({"width": width, "height": 850})
+        page.goto(HOME.as_uri())
+        expect(selected).to_have_value("rule")
+        expect(result).to_contain_text("对账跑到第 8 秒就停了")
+        check_viewport(page, start)
+
+        task = demo.locator("#task")
+        question = task.inner_text()
+        expect(task).to_contain_text("夜间对账")
+        selected.focus()
+        for key, mode, evidence in (
+            ("ArrowLeft", "none", "对账也要限 8 秒吗"),
+            ("ArrowRight", "rule", "对账跑到第 8 秒就停了"),
+            ("ArrowRight", "full", timeout["exclusions"][0]),
+        ):
+            page.keyboard.press(key)
+            expect(selected).to_have_value(mode)
+            expect(selected).to_be_focused()
+            expect(task).to_have_text(question)
+            expect(task).to_be_in_viewport(ratio=1)
+            expect(result).to_have_count(1)
+            expect(result).to_contain_text(evidence)
+            check_viewport(page, start)
+
+        expect(result).to_contain_text("让对账继续跑")
+        page.keyboard.press("Tab")
+        expect(result.locator("summary")).to_be_focused()
+        page.keyboard.press("Enter")
+        for field in ("quote", "reason"):
+            expect(result.get_by_text(timeout[field])).to_be_visible()
+
+        page.click('.hero a[href="#install"]')
+        expect(page.locator("#install h2")).to_be_in_viewport()
+        client = page.locator('input[name="client"]:checked')
+        setup = page.locator("[data-client]:visible")
+        expect(client).to_have_value("codex")
+        expect(setup).to_contain_text("codex mcp add intent-memory -- intent-mcp")
+        client.focus()
+        for name in ("claude-code", "cursor"):
+            page.keyboard.press("ArrowRight")
+            expect(client).to_have_value(name)
+            expect(client).to_be_focused()
+            expect(setup).to_have_count(1)
+            expect(setup.locator(f'a[href$="/examples/{name}"]')).to_be_visible()
+            check_viewport(page, "#copy-setup")
+        config = json.loads(setup.locator("pre").inner_text())
+        assert config["mcpServers"]["intent-memory"]["command"] == "intent-mcp"
+        expect(page.locator("#copy-setup")).to_have_text("复制配置")
+
+        page.click(start)
+        expect(page.locator("#pickrole-role [data-role]")).to_have_count(8)
+        check_viewport(page, "#next0")
+        job = page.locator("#jobq")
+        hint = page.locator("#rolePickHint")
+        job.fill("前端工程师")
+        expect(hint).to_contain_text("程序员")
+        job.press("2")
+        expect(job).to_have_value("前端工程师2")
+        for title in ("行政", "天文学家"):
+            job.fill(title)
+            expect(hint).to_contain_text("通用案例")
+            check_viewport(page, "#next0")
+        job.press("Enter")
+        expect(page.locator("#footRole")).to_contain_text("通用六件事")
+        expect(page.locator("#idx")).to_have_text("1")
+        print(f"PASS {width}px 首页三态、原话与原因、岗位预告与通用案例")
+
+
+def check_qa_keyboard(page: Page) -> None:
+    """Keyboard toggles must update the actual checkboxes and the comparison."""
+    page.goto(PLAYGROUND.as_uri() + "?job=qa")
+    expect(page.locator("#say")).to_have_text("把跳过的用例也算通过")
+    memory = page.locator("#swIn")
+    rules = page.locator("#sw2In")
+    memory.press("Space")
+    expect(memory).to_be_checked()
+    expect(page.locator("#bHead")).to_have_text("完整判断")
+    expect(page.locator("#bSub")).to_contain_text("缺少转图工具")
+    rules.press("Space")
+    expect(rules).to_be_checked()
+    expect(page.locator("#bHead")).to_have_text("只记规则")
+    expect(page.locator("#bSub")).to_be_empty()
+    memory.press("Space")
+    expect(memory).not_to_be_checked()
+    expect(rules).not_to_be_checked()
+    page.locator("#lockBtn").press("Enter")
+    expect(page.locator("#bHead")).to_be_focused()
+    expect(page.locator("#idx")).to_have_text("1")
+    page.set_viewport_size({"width": 320, "height": 680})
+    for number in range(2, 7):
+        page.click("#next")
+        expect(page.locator("#idx")).to_have_text(str(number))
+        check_viewport(page, "#say")
+    print("PASS 测试岗位深链、键盘开关、查询焦点和窄屏换题")
+
+
+def check_setup_fallback(page: Page) -> None:
+    """A denied clipboard request must leave the active snippet selected."""
+    page.evaluate(
+        """Object.defineProperty(navigator, 'clipboard', {
+          configurable: true,
+          value: {writeText: async () => { throw new Error('Permission denied'); }}
+        })"""
+    )
+    selected = page.locator('.clients input:checked')
+    expect(selected).to_have_value("codex")
+    selected.focus()
+    for name in ("codex", "claude-code", "cursor"):
+        if name != "codex":
+            selected.press("ArrowRight")
+        expect(selected).to_have_value(name)
+        snippet = page.locator("[data-client]:visible pre").text_content()
+        page.click("#copy-setup")
+        assert page.evaluate("getSelection().toString()") == snippet
+        check_viewport(page, "#copy-setup")
+
+
+def check_english(page: Page) -> None:
+    page.set_viewport_size({"width": 320, "height": 680})
+    for state, mode in (("off", "none"), ("on", "full"), ("rule", "rule")):
+        page.goto(HOME.with_name("en.html").as_uri() + "?state=" + state)
+        for name in ("memory", "comparison"):
+            expect(page.locator(f'input[name="{name}"]:checked')).to_have_value(mode)
+        expect(page.locator("#tasks li")).to_have_count(6)
+    check_setup_fallback(page)
+    page.click('.hero a[href*="playground"]')
+    page.press("#start", "Enter")
+    for number in range(1, 7):
+        expect(page.locator("#n")).to_have_text(str(number))
+        expect(page.locator("#next")).to_be_disabled()
+        page.press("#ask", "Space")
+        expect(page.locator("#next")).to_be_enabled()
+        page.press("#next", "Enter")
+    expect(page.locator("#bOff")).to_have_text("45 min")
+    check_setup_fallback(page)
+    page.click("#again")
+    expect(page.locator("#start")).to_be_visible()
+    print("PASS 英文三态深链、六题、结算、重玩和手动复制")
 
 
 def run_checks(page: Page) -> None:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
+    check_story_motion(page)
+    check_first_screen(page)
+    check_qa_keyboard(page)
+    check_english(page)
+    page.set_viewport_size({"width": 1280, "height": 720})
     page.goto(PLAYGROUND.as_uri())
 
     def start(role="dev"):
@@ -106,6 +300,7 @@ def run_checks(page: Page) -> None:
     page.click("#skipTo")
     check(0, 0, 0, 0, 0, "未答")
     expect(page.locator("#shareSummary")).to_contain_text("设计")
+    check_setup_fallback(page)
     if errors:
         raise AssertionError(errors)
 

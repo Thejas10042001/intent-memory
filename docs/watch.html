@@ -14,28 +14,23 @@
 <meta name="twitter:card" content="player">
 <meta name="twitter:title" content="15 秒：同一件事，三种结局">
 <meta name="twitter:image" content="https://leongaooo.github.io/intent-memory/media/fifteen-seconds-poster.png">
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #0b0b0b; color: #ededed;
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace; }
-  main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
-  video { width: 100%; display: block; background: #000; border: 1px solid #242424; border-radius: 2px; }
-  h1 { font-size: 20px; font-weight: 600; margin: 0 0 8px; letter-spacing: .01em; }
-  p { font-size: 14px; line-height: 1.75; color: #9a9a9a; margin: 14px 0 0; }
-  a { color: #e2c07a; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .back { display: inline-block; margin-bottom: 18px; font-size: 13px; color: #8a8a8a; }
-  .back:hover { color: #ededed; }
-</style>
+
+<meta name="theme-color" content="#0a1715">
+<link rel="stylesheet" href="./reading.css">
 </head>
-<body>
-<main>
-  <a class="back" href="./playground.html">← 回体验页</a>
-  <h1>15 秒：同一件事，三种结局</h1>
+<body class="watch">
+<main class="wrap">
+  <nav class="top">
+    <a href="./">intent-memory</a>
+    <a href="./playground.html">回体验页 →</a>
+  </nav>
+  <header>
+    <div class="kicker">15 秒录屏 · 测试报告</div>
+    <h1>同一件事，<em>三种结局</em></h1>
+  </header>
   <video src="media/fifteen-seconds.mp4" poster="media/fifteen-seconds-poster.png" controls muted loop playsinline preload="metadata"></video>
-  <p>没装，它自己拍板，报告里写进「通过」；装了，动手前先查一句，当场改掉；只写规则，前五件照样改对，第六件照做，赔一次重跑。</p>
-  <p>数字都在体验页里，一样的六件事：<a href="./playground.html">leongaooo.github.io/intent-memory/playground.html</a></p>
+  <p>一个跳过的用例，能写成“通过”吗？没有记忆，AI 直接写进报告。查到之前的判断，它会改回来。只记规则，到第六题又多了一次重跑。</p>
+  <a href="./playground.html?job=qa">试试录屏里的六个任务 →</a>
 </main>
 </body>
 </html>

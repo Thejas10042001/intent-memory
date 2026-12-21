@@ -21,44 +21,18 @@
 "mainEntityOfPage":"https://leongaooo.github.io/intent-memory/note-memory-of-judgement.en.html",
 "about":{"@type":"SoftwareApplication","name":"intent-memory","url":"https://leongaooo.github.io/intent-memory/"}}
 </script>
-<style>
-:root{--bg:#09090b;--panel:#0c0d11;--line:#20222a;--ink:#f3f2ee;--dim:#949aa6;--mute:#767c88;--lime:#c8f24e;--red:#f0555f;
---serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
-*{box-sizing:border-box;margin:0;padding:0;border:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
- -webkit-font-smoothing:antialiased}
-.wrap{max-width:700px;margin:0 auto;padding:64px 24px 100px}
-.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:44px;
- font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);letter-spacing:.08em}
-.top a{color:var(--mute);text-decoration:none;border-bottom:0}
-.top a:hover{color:var(--lime)}
-h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.12;letter-spacing:-.018em;margin-bottom:16px}
-h1 em{font-style:normal;color:var(--lime)}
-.lede{color:var(--dim);font-size:15.5px;margin-bottom:46px;line-height:1.7}
-h2{font:600 20px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:46px 0 14px}
-p{margin:0 0 18px}
-ul{margin:0 0 18px;padding-left:22px}
-li{margin-bottom:9px;color:#dcded4}
-code{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#14161c;padding:1px 6px;color:#dfe3d6}
-pre{background:#14161c;border:1px solid #20222a;padding:12px 14px;margin:16px 0;overflow-x:auto}
-pre code{background:none;padding:0;font-size:13px;line-height:1.55;white-space:pre}
-blockquote{border-left:3px solid var(--lime);padding:10px 0 10px 18px;margin:0 0 20px;color:#dcded4;font-size:16px}
-blockquote span{display:block;margin-top:6px;color:var(--mute);font:12.5px/1.7 ui-monospace,monospace}
-.hr{border-top:1px solid var(--line);margin:44px 0}
-a{color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(200,242,78,.3)}
-a:hover{border-bottom-color:var(--lime)}
-.next{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
-.next a{border:1px solid var(--line);padding:11px 18px;color:var(--ink);font-size:14px}
-.next a:hover{border-color:var(--lime);color:var(--lime)}
-@media(max-width:520px){h1{font-size:32px;line-height:1.16}.wrap{padding:44px 20px 72px}h2{font-size:18.5px;margin-top:36px}body{font-size:16.5px;line-height:1.7}}
-</style>
+
+<meta name="theme-color" content="#0a1715">
+<link rel="stylesheet" href="./reading.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="top"><a href="./en.html">intent-memory</a><span>2026-12-20 · essay</span></div>
+<main class="wrap">
+  <div class="top"><a href="./en.html">intent-memory</a><span>2026-12-20 · Essay · <a href="note-memory-of-judgement.html" hreflang="zh-CN">中文</a></span></div>
 
-  <h1>It isn't short on brains.<br><em>It's short on memory.</em></h1>
-  <p class="lede">A project about keeping the judgment, not the conclusion — and the three things I got wrong building it.</p>
+  <header>
+    <h1>It isn't short on brains.<br><em>It's short on memory.</em></h1>
+    <p class="lede">A project about keeping the judgment, not the conclusion — and the three things I got wrong building it.</p>
+  </header>
 
   <p>Last week I asked the agent to change the order-list page size from 20 to 50. It did it cleanly.</p>
   <p>Three weeks later, fresh session, same endpoint: it changed 50 back to 20. The reasoning read well — defaults should be conservative, don't pull a huge result set in one go.</p>
@@ -105,6 +79,6 @@ python3 -X utf8 scripts/intent.py --root examples/demo-store assess \
     <a href="https://github.com/leongaooo/intent-memory">GitHub</a>
     <a href="note-memory-of-judgement.html">中文版</a>
   </div>
-</div>
+</main>
 </body>
 </html>
