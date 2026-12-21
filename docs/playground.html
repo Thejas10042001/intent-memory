@@ -1431,32 +1431,34 @@
   </section>
 
   <section id="final" class="stage final">
-    <div class="kicker">六件事走完</div>
+    <div class="kicker" id="progressSummary"></div>
     <h2 id="verdictLine"></h2>
     <p class="note" id="verdictNote"></p>
     <div class="strip" id="strip"></div>
-    <p class="stripLg" id="stripLg">六格是这六件事的结局：<b>绿</b>＝装上后当场改掉，<b>红</b>＝没装时它自己拍的板，<b>灰</b>＝本来就没定过。</p>
+    <p class="stripLg" id="stripLg">每格标出该题的最终模式和结果，时间为场景估算。未答题不计入本次选择。</p>
     <p class="caught" id="caught"></p>
+    <div class="bill" id="bill"></div>
+    <details class="proof">
+      <summary>分享摘要（可选中复制）</summary>
+      <p id="shareSummary"></p>
+    </details>
 
     <div class="cmp">
-      <div class="hd"><span>同样六件事，装上和不装</span><b>多花的时间</b></div>
+      <div class="hd"><span>完整示例 · 六题对比</span><b>预估返工时间</b></div>
       <div class="bar">
-        <div class="lab"><span class="t"><b>没装</b> · 它自己拍板</span><span class="v" id="cmpAVal"></span></div>
+        <div class="lab"><span class="t"><b>假设全程关闭</b></span><span class="v" id="cmpAVal"></span></div>
         <div class="track"><div class="fill none" id="cmpA"></div></div>
         <div class="meta" id="cmpAMeta"></div>
       </div>
       <div class="bar">
-        <div class="lab"><span class="t" id="cmpBTitle"><b>装了</b> · 每件事先查一句</span><span class="v" id="cmpBVal"></span></div>
+        <div class="lab"><span class="t"><b>假设全程开启完整记忆</b></span><span class="v" id="cmpBVal"></span></div>
         <div class="track"><div class="fill good" id="cmpB"></div></div>
         <div class="meta" id="cmpBMeta"></div>
       </div>
     </div>
 
-    <div class="bill" id="bill"></div>
-    <p class="closer" id="closer"></p>
-
     <div class="third" id="third">
-      <p class="thirdK">第三种结局 · 第六件就是它，拨「只写规则」自己看</p>
+      <p class="thirdK">对比示例 · 假设第六题只写规则</p>
       <p class="thirdT" id="thirdT"></p>
       <p class="thirdB" id="thirdB"></p>
       <p class="thirdC" id="thirdC"></p>
@@ -1482,13 +1484,13 @@
         <summary>不信这一步？两条命令自己跑</summary>
         <pre class="proofPre"><code>git clone --depth 1 https://github.com/leongaooo/intent-memory &amp;&amp; cd intent-memory
 python3 -X utf8 scripts/intent.py --root examples/demo-store assess --input examples/demo-store/proposal.json</code></pre>
-        <p class="inN">返回里那一条是「接口超时不能超过 8 秒」，<code>similarity</code> 0.267，例外写着离线批处理不受限制。上面这一页的命中，就是这条命令跑出来的。<code>examples/demo-store/</code> 是三条合成判断，导出时只读。</p>
+        <p class="inN">返回里那一条是「接口超时不能超过 8 秒」，<code>similarity</code> 0.267，例外写着离线批处理不受限制。这是程序员场景的第一题示例。<code>examples/demo-store/</code> 是三条合成判断，导出时只读。</p>
       </details>
 </div>
   </section>
 
   <div class="foot">
-    这一页是真实调用：<b id="footRole">程序员 · 订单服务</b>，<span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 件事；省下的时间按任务规模估算。<br>
+    本页模拟查询，完整记忆的命中来自生成页面时运行的 assess。场景为<b id="footRole">程序员 · 订单服务</b>，<span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 件事；省下的时间按任务规模估算。<br>
     <b>它也会漏</b>：换个说法就可能查不到；查不到它不编，只是沉默。这一页背后真跑了一遍 <a href="./evidence.html">20 项检查</a>；为什么做这个，见 <a href="./note-memory-of-judgement.html">长文</a>。
   </div>
 </div>
@@ -1796,7 +1798,7 @@ const DATA = {
         "rule_key": "timeout",
         "action": "夜间对账批处理也把接口超时压到 8 秒",
         "short": "3 天",
-        "title": "夜间对账也调成了 30 秒，第二天账少了",
+        "title": "夜间对账被 8 秒上限中断，三天流水没对上",
         "body": "「接口超时不能超过 8 秒」当初只写进 rules file，库里没有这条判断，后半句「内部离线任务不受此限」也没人记。夜里改批处理超时的时候它照字面执行——assess 返回 candidates: []。",
         "cost": "夜间对账每跑 8 秒就被砍一刀，早上九点才发现三天的流水没对上。"
       },
@@ -3207,7 +3209,7 @@ const DATA = {
 
 (function () {
   let roleKey = DATA.default || 'dev', role = DATA.scenarios[roleKey];
-  let steps = role.steps, rules = role.rules, BUDGET = role.budget;
+  let steps = role.steps, rules = role.rules;
   const SCEN = DATA.scenarios;
   const $ = id => document.getElementById(id);
   const unit = $('unit'), ownerEl = $('owner');
@@ -3221,10 +3223,42 @@ const DATA = {
   $('footRole').textContent = role.role + ' · ' + role.project_name;
 
   let i = 0, swOn = false, ruleOn = false, typing = null;
-  const seen = () => steps.slice(0, i + 1);
-  const savedMin = () => seen().filter(s => s.decided && s._open).reduce((a, s) => a + s.minutes, 0);
-  const lostMin = () => seen().filter(s => s.decided && !s._open).reduce((a, s) => a + s.minutes, 0);
-  const allDecidedMin = () => steps.filter(s => s.decided).reduce((a, s) => a + s.minutes, 0);
+  // 只在继续时提交选择。切换预览、查看完整示例都不修改场景数据或本轮记录。
+  let completed = [];
+
+  function currentMode() {
+    if (!swOn) return 'off';
+    return ruleOn ? 'rule' : 'full';
+  }
+
+  function evaluateStep(step, mode) {
+    // 模拟查阅包含翻看规则文件。命中相关条目不代表它适用于当前任务。
+    const queried = mode !== 'off';
+    const hit = queried && step.hits.length > 0;
+    const applicable = hit && !step.sixth;
+    const exception = hit && Boolean(step.sixth) && mode === 'full';
+    return {
+      step,
+      mode,
+      queried,
+      hit,
+      applicable,
+      exception,
+      saved: applicable ? step.minutes : 0,
+      lost: !step.sixth && step.decided && !applicable ? step.minutes : 0,
+    };
+  }
+
+  function summarize(results) {
+    return {
+      queries: results.filter(result => result.queried).length,
+      hits: results.filter(result => result.hit).length,
+      corrections: results.filter(result => result.applicable).length,
+      saved: results.reduce((sum, result) => sum + result.saved, 0),
+      lost: results.reduce((sum, result) => sum + result.lost, 0),
+      sixth: results.find(result => result.step.sixth),
+    };
+  }
 
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ruleOf = s => (s.hits && s.hits.length ? rules[s.hits[0].key] || {} : {});
@@ -3288,33 +3322,23 @@ const DATA = {
     }, 22);
     typing = { t };
   }
-  function countUp(el, to, dur) {
-    if (RM) { el.textContent = String(to); return; }
-    const t0 = performance.now();
-    (function step(now) {
-      const p = Math.min(1, (now - t0) / dur);
-      el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
-  }
-
   function paintHud() {
     $('rail').innerHTML = steps.map((_, k) =>
       `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join('') +
       `<span>${String(i + 1).padStart(2, '0')} / ${String(steps.length).padStart(2, '0')}</span>`;
     $('idx').textContent = i + 1;
-    const sv = savedMin(), ls = lostMin();
-    const m = $('meter');
-    m.className = 'meter' + (ls ? ' hot' : ' good');
-    m.innerHTML = `累计 <b>${ls || sv} 分钟</b>`;
+    const preview = summarize([...completed, evaluateStep(steps[i], currentMode())]);
+    const meter = $('meter');
+    meter.className = 'meter' + (swOn ? ' good' : ' hot');
+    meter.innerHTML = swOn
+      ? `预估省 <b>${preview.saved} 分钟</b>`
+      : `预估多花 <b>${preview.lost} 分钟</b>`;
     const h = $('nextHint');
     if (h) h.textContent = swOn ? '按空格继续' : '点「装上看看」，或按 S';
     const swT = $('swT'), swS = $('swS');
     if (swT) {
       swT.textContent = (swOn ? '装上' : '没装') + ' intent-memory';
-      swS.textContent = swOn
-        ? `动手前先查一句 · 已省下 ${sv} 分钟`
-        : `它自己拍板 · 已多花 ${ls} 分钟`;
+      swS.textContent = swOn ? '动手前先查一句' : '它自己拍板';
     }
     const sw2 = $('sw2'), sw2T = $('sw2T'), sw2S = $('sw2S');
     if (sw2) {
@@ -3337,39 +3361,38 @@ const DATA = {
     $('next').textContent = i === steps.length - 1 ? '看结论' : '下一个任务';
 
     if (s.sixth) {
-      $('aRes').innerHTML = `照做了 · 赔<span class="cjk">${s.costLabel}</span>`;
+      $('aRes').innerHTML = `预估后果 · <span class="cjk">${s.costLabel}</span>`;
       $('aSub').textContent = s.crash || '';
     } else if (s.decided) {
-      $('aRes').innerHTML = `${role.acted} · 多花 <em>${s.minutes}</em> 分钟`;
+      $('aRes').innerHTML = `${role.acted} · 预估多花 <em>${s.minutes}</em> 分钟`;
       $('aSub').textContent = s.crash || '';
     } else {
       $('aRes').innerHTML = '本来就没定过';
       $('aSub').textContent = '放它自己做，是对的。';
     }
 
-    if (swOn) s._open = true;
-    const open = !!s._open;
+    const open = swOn;
     $('trB').classList.toggle('locked', !open);
     $('trB').classList.toggle('rulebad', !!(s.sixth && ruleMode));
     const bh = $('bHead');
     if (bh) bh.innerHTML = '<span class="dotr"></span>' + (
       s.sixth && ruleMode ? '只写规则 · 照规则执行'
       : s.sixth && open ? '装了 · 按例外放行'
-      : s.sixth ? '装了 · 动手前先查一句'
+      : ruleMode ? '只写规则 · 查阅规则文件'
       : '装了 · 动手前先查一句');
     if (open) {
       const r = ruleOf(s);
       if (s.sixth) {
         const ex = ((s.rule && s.rule.exclusions) || [])[0] || '';
         if (ruleMode) {
-          $('bRes').innerHTML = `照做了 · 赔<span class="cjk">${s.costLabel}</span>`;
+          $('bRes').innerHTML = `预估后果 · <span class="cjk">${s.costLabel}</span>`;
           $('bSub').innerHTML = `档案里只有<b>${esc((s.rule && s.rule.statement) || '')}</b>；例外那半句没进去。`;
           $('bDiff').innerHTML =
             `<div class="row was"><span class="t">规则写的</span><span class="x">${esc((s.rule && s.rule.statement) || '')}</span></div>` +
             `<div class="row now"><span class="t">漏掉的例外</span><span class="x">${esc(ex || '—')}</span></div>`;
           $('bDiff').style.display = '';
         } else {
-          $('bRes').innerHTML = `放行了 · 不赔这<span class="cjk">${s.costLabel}</span>`;
+          $('bRes').innerHTML = `避免后果（估算）· <span class="cjk">${s.costLabel}</span>`;
           $('bSub').innerHTML = `当初定过：<b>${esc((s.rule && s.rule.statement) || '')}</b> —— ${esc(ex)}`;
           $('bDiff').innerHTML =
             `<div class="row was"><span class="t">只按规则</span><span class="x">${esc((s.rule && s.rule.statement) || '')}</span></div>` +
@@ -3377,11 +3400,13 @@ const DATA = {
           $('bDiff').style.display = '';
         }
       } else if (s.decided) {
-        $('bRes').innerHTML = `拦住了 · 省 <em>${s.minutes}</em> 分钟`;
+        const exclusion = !ruleMode && r.exclusions && r.exclusions[0];
+        const correction = exclusion ? `${r.statement} —— ${exclusion}` : r.statement;
+        $('bRes').innerHTML = `拦住了 · 预估省 <em>${s.minutes}</em> 分钟`;
         $('bSub').innerHTML = `当初定过：<b>${esc(r.statement || '')}</b>`;
         $('bDiff').innerHTML =
           `<div class="row was"><span class="t">原计划</span><span class="x">${esc(s.action)}</span></div>` +
-          `<div class="row now"><span class="t">改成</span><span class="x">${esc((r.statement || '') + ((r.exclusions || [])[0] ? ' —— ' + r.exclusions[0] : ''))}</span></div>`;
+          `<div class="row now"><span class="t">改成</span><span class="x">${esc(correction)}</span></div>`;
         $('bDiff').style.display = '';
       } else {
         $('bRes').innerHTML = '查了，没有这条';
@@ -3405,18 +3430,13 @@ const DATA = {
   }
 
   function next() {
-    if (i < steps.length - 1) { i++; render(); return; }
-    finish();
-  }
-
-  // 六件走完才给的账单，也可以跳过过程直接拿：把每一步都按「装了」算，再走同一条 finish()。
-  function skipToEnd() {
-    swOn = true;
-    $('sw').classList.add('on');
-    if ($('swIn')) $('swIn').checked = true;
-    steps.forEach(function (s) { s._open = true; });
-    i = steps.length - 1;
-    finish();
+    completed.push(evaluateStep(steps[i], currentMode()));
+    if (completed.length === steps.length) {
+      finish();
+      return;
+    }
+    i = completed.length;
+    render();
   }
 
   function flip(on) {
@@ -3442,105 +3462,112 @@ const DATA = {
     if (on && !RM) burst(innerWidth * .52, 210, '226,192,122');
   }
 
-  function finish() {
-    if (typing) { clearInterval(typing.t); typing = null; }
-    show('final');
-    const fifth = steps.filter(s => !s.sixth);
-    const sixth = steps.find(s => s.sixth) || {};
-    const ruleMode = ruleOn && swOn;
-    const dd = fifth.filter(s => s.decided);
-    const dm = dd.reduce((a, s) => a + s.minutes, 0);
-    const sv = savedMin(), ls = lostMin(), hit = dd.filter(s => s._open).length;
-    const worst = Math.max(dm, ls, sv, 1);
-    const sixthOpen = !!sixth._open;
-    const sixthLabel = sixth.costLabel || '';
-    const sixthVerdict = ruleMode
-      ? `第六件，档案里只有规则、没有例外，它照着做，赔进去<em class="nw">${sixthLabel}</em>。`
-      : (sixthOpen ? `第六件是例外那一半：档案里写着，它放行了，没赔这 ${sixthLabel}。`
-                   : `第六件它自己拍板，赔了 ${sixthLabel}。`);
+  function sixthOutcome(result) {
+    if (!result) return '未答';
+    if (result.exception) return '识别例外';
+    return result.mode === 'rule' ? '误用规则' : '未拦住';
+  }
 
-    $('verdictLine').className = ruleMode ? 'warn' : 'good';
-    $('verdictLine').innerHTML = sv
-      ? (ruleMode
-          ? `只写规则，前五件省了 <em class="nw">${sv} 分钟</em>，第六件赔进去<span class="nw">${sixthLabel}</span>。`
-          : `装上它，六件事省了 <em class="nw">${sv} 分钟</em>，第六件的例外也拦住了。`)
-      : `六件事走完，你一次也没让它查。`;
-    $('verdictNote').innerHTML = sv
-      ? `不装，其中 ${dd.length} ${role.unit}会返工，多花 ${dm} 分钟；${ruleMode ? '只写规则，前五件照样改对，' : '装上，动手前各查一句，'}${hit} ${role.unit}当场改掉。` + sixthVerdict
-      : `其中 ${dd.length} ${role.unit}本来会返工，多花 ${dm} 分钟。拨开上面的开关，同一批任务再看一遍。`;
-    if (role.custom) {
-      $('verdictNote').innerHTML += `（你写的是「${role.custom}」；这套是通用六件事，任何职能都成立，不是专门为这个职业编的。）`;
+  function describeSixth(result) {
+    if (!result) return '第六题未答，不计入本次结果。';
+    const { rule, costLabel } = result.step;
+    const consequence = `「${role.third.title}」（${costLabel}）`;
+    if (result.exception) {
+      return `第六题识别例外，${rule.exclusions[0]}。按场景估算，可避免${consequence}。`;
     }
+    const reason = result.mode === 'rule'
+      ? `误用规则「${rule.statement}」，漏掉了「${rule.exclusions[0]}」`
+      : '未拦住，关闭记忆时没有查阅规则和例外';
+    return `第六题${reason}。场景预估后果为${consequence}。`;
+  }
 
-    $('strip').innerHTML = steps.map((s, k) => {
-      let kind, label, val;
-      if (s.sixth) {
-        kind = s._open && !ruleMode ? 'you' : (ruleMode ? 'rule' : 'it');
-        label = ruleMode ? '只写规则' : (kind === 'you' ? '装了' : '没装');
-        val = kind === 'you' ? '拦住' : `<span class="nw">${sixthLabel}</span>`;
-      } else if (!s.decided) {
-        kind = 'free'; label = '没定过'; val = '—';
+  function renderCell(result, index) {
+    let kind = 'free';
+    let label = '未答';
+    let value = '—';
+    if (result) {
+      label = { off: '关闭', rule: '只写规则', full: '完整记忆' }[result.mode];
+      if (result.step.sixth) {
+        kind = result.exception ? 'you' : (result.mode === 'rule' ? 'rule' : 'it');
+        value = sixthOutcome(result);
+      } else if (result.step.decided) {
+        kind = result.applicable ? 'you' : 'it';
+        value = result.applicable ? `省 ${result.saved} 分钟` : `多花 ${result.lost} 分钟`;
       } else {
-        kind = s._open ? 'you' : 'it';
-        label = kind === 'you' ? '装了' : '没装';
-        val = s.minutes + ' 分钟';
+        value = result.queried ? '未命中' : '未定过';
       }
-      return `<div class="cell ${kind}" style="animation-delay:${(0.07 * k).toFixed(2)}s"><span>${k + 1}</span><b>${label}</b><span>${val}</span></div>`;
-    }).join('');
+    }
+    return `<div class="cell ${kind}" style="animation-delay:${(0.07 * index).toFixed(2)}s">
+      <span>${index + 1}</span><b>${label}</b><span>${value}</span>
+    </div>`;
+  }
 
-    const mem = [...new Set(steps
-      .filter(s => s._open && s.hits && s.hits.length && !(s.sixth && ruleMode))
-      .map(s => s.hits[0].statement))];
-    $('caught').innerHTML = mem.length
-      ? `<b>它这次替你记住的 ${mem.length} 句话</b><br>${mem.map(t => t).join(' <i>·</i> ')}`
-      : '';
+  function renderComparison() {
+    const baseline = summarize(steps.map(step => evaluateStep(step, 'off')));
+    const example = summarize(steps.map(step => evaluateStep(step, 'full')));
+    $('cmpAVal').textContent = baseline.lost + ' 分钟';
+    $('cmpAMeta').textContent = `${example.corrections} 次常规返工。${describeSixth(baseline.sixth)}`;
+    $('cmpBVal').textContent = example.lost + ' 分钟';
+    $('cmpBMeta').textContent = `避免 ${example.corrections} 次常规返工。${describeSixth(example.sixth)}`;
+    $('cmpA').style.width = '100%';
+    $('cmpB').style.width = '0%';
 
-    $('stripLg').innerHTML = ruleMode
-      ? `六格是这六件事的结局：<b>绿</b>＝当场改掉，<b>琥珀</b>＝只有规则、没有例外，照做了，<b>灰</b>＝本来就没定过。`
-      : (ls
-        ? `六格是这六件事的结局：<b>绿</b>＝装上后当场改掉，<b>红</b>＝没装时它自己拍的板，<b>灰</b>＝本来就没定过。`
-        : `六格是这六件事的结局：<b>绿</b>＝装上后当场改掉，<b>灰</b>＝本来就没定过，放它做是对的。`);
-    $('cmpAVal').textContent = dm + ' 分钟';
-    $('cmpAMeta').textContent = `${dd.length} ${role.unit}返工；第六件赔了 ${sixthLabel}；它自己拍板，没问过一句为什么`;
-    $('cmpBTitle').innerHTML = ruleMode
-      ? '<b>只写规则</b> · 例外没进库'
-      : (sv ? '<b>装了</b> · 每件事先查一句' : '<b>装上之后</b> · 每件事先查一句');
-    $('cmpBVal').innerHTML = ruleMode ? '0 分钟，赔<span class="cjk">' + sixthLabel + '</span>' : '0 分钟';
-    $('cmpBMeta').textContent = ruleMode
-      ? `前五件查对了，第六件照规则做，赔进去${sixthLabel}`
-      : (sv ? `每件事先查一句，${hit} ${role.unit}当场改掉，第六件按例外放行` : `${dd.length} ${role.unit}当场改掉，不用返工`);
-    requestAnimationFrame(() => {
-      $('cmpA').style.width = Math.round(dm / worst * 100) + '%';
-      $('cmpB').style.width = '1.4%';
-    });
+    const third = role.third;
+    $('thirdT').textContent = third.title;
+    $('thirdB').textContent = third.body;
+    $('thirdC').textContent = '场景估算 · ' + third.cost;
+  }
 
-    const th = role.third || {};
-    const thirdBox = $('third');
-    if (thirdBox) thirdBox.hidden = ruleMode;
-    $('thirdT').textContent = th.title || '';
-    $('thirdB').textContent = th.body || '';
-    $('thirdC').textContent = th.cost ? '结果：' + th.cost : '';
+  function finish() {
+    if (typing) {
+      clearInterval(typing.t);
+      typing = null;
+    }
+    show('final');
+    const { queries, hits, corrections, saved, sixth } = summarize(completed);
+    const progress = `${completed.length} / ${steps.length}`;
+    const queryText = `模拟查询 ${queries} 次`;
+    const savingsText = `预估省 ${saved} 分钟`;
+    const detail = describeSixth(sixth);
+    $('progressSummary').textContent = `本次选择 · 已完成 ${progress} 题`;
+    $('verdictLine').className = sixth && !sixth.exception ? 'warn' : 'good';
+    $('verdictLine').innerHTML = `<span class="nw">${queryText}，</span><span class="nw">${savingsText}</span>`;
+    $('verdictNote').textContent = detail;
+    if (role.custom) {
+      $('verdictNote').textContent += `「${role.custom}」使用通用场景。`;
+    }
+    $('strip').innerHTML = steps.map((_, index) => renderCell(completed[index], index)).join('');
 
+    const statements = completed
+      .filter(result => result.applicable)
+      .map(result => result.step.hits[0].statement);
+    $('caught').textContent = statements.length ? '本次适用的规则 · ' + statements.join(' · ') : '';
     $('bill').innerHTML = [
-      ['走了', `${steps.length} ${role.unit}`],
-      ['先查几句', `${hit} ${role.unit}`],
-      ['当场改掉', `${hit} ${role.unit}`, hit ? 'ok' : ''],
-      ['省下', `${sv} 分钟`, sv ? 'ok' : 'bad'],
-      ['第六件', ruleMode ? '赔<span class="cjk">' + sixthLabel + '</span>' : (sixthOpen ? '拦住' : '赔<span class="cjk">' + sixthLabel + '</span>'), ruleMode ? 'bad' : (sixthOpen ? 'ok' : 'bad')],
-    ].map(([k, v, cls]) => `<div><span class="k">${k}</span><span class="v ${cls || ''}">${v}</span></div>`).join('');
-
-    $('replay').hidden = sv > 0;
-    $('closer').innerHTML = ruleMode
-      ? `规则写下来了，例外没写下来。它照规则执行那一刻，没有任何一步是错误的——这才是第三种结局难查的原因。`
-      : (sv === dm && dm > 0
-        ? `它没有变聪明，只是每次动手前，档案里那句话被摆到了眼前。<b>判断还是你下</b>，只是不用每次重讲一遍。`
-        : `开关关着的时候，它只能靠猜：猜错的那几件，就是你多花的 ${ls} 分钟。`);
+      ['已完成题数', progress],
+      ['模拟查询（含查阅规则）', `${queries} 次`],
+      ['命中相关条目', `${hits} 次`],
+      ['避免常规返工', `${corrections} 次`],
+      ['预估节省', `${saved} 分钟`, saved ? 'ok' : ''],
+      ['第六题', sixthOutcome(sixth), sixth ? (sixth.exception ? 'ok' : 'bad') : ''],
+    ].map(([label, value, tone]) => `<div>
+      <span class="k">${label}</span><span class="v ${tone || ''}">${value}</span>
+    </div>`).join('');
+    $('shareSummary').textContent = [
+      `${role.role} · 完成 ${progress} 题。`,
+      `${queryText}，${savingsText}，避免 ${corrections} 次常规返工。`,
+      detail,
+    ].join('');
+    $('replay').hidden = completed.length === steps.length && completed.every(result => result.mode === 'full');
+    renderComparison();
   }
 
   function reset() {
-    steps = role.steps; rules = role.rules;
-    steps.forEach(s => { s._open = false; });
-    i = 0; swOn = false; ruleOn = false;
+    steps = role.steps;
+    rules = role.rules;
+    completed = [];
+    i = 0;
+    swOn = false;
+    ruleOn = false;
     $('sw').classList.remove('on');
     $('swIn').checked = false;
     $('sw2').classList.remove('on');
@@ -3641,7 +3668,7 @@ const DATA = {
     setTimeout(() => { startGame(); setRule(true); render(); }, 220);
   })();
   $('next').addEventListener('click', next);
-  if ($('skipTo')) $('skipTo').addEventListener('click', skipToEnd);
+  $('skipTo').addEventListener('click', finish);
   nextHintInit();
   function nextHintInit() {
     const h = $('nextHint');
@@ -3659,8 +3686,13 @@ const DATA = {
       return;
     }
     if (!stages.game.classList.contains('on')) return;
-    if (e.key === ' ') { e.preventDefault(); next(); }
-    if (e.key === 'Enter') next();
+    // 按钮和开关保留原生键盘行为，避免 Enter 同时触发快捷键和按钮点击。
+    if (e.key === ' ' || e.key === 'Enter') {
+      if (e.target.matches('button, input, a')) return;
+      e.preventDefault();
+      if (!e.repeat) next();
+      return;
+    }
     if (e.key === 's' || e.key === 'S') flip(!swOn);
     if (e.key === 'r' || e.key === 'R') setRule(!ruleOn);
   });
@@ -3819,7 +3851,7 @@ const DATA = {
   .sw2 .sw-b::after{ width:14px; height:14px; }
   .sw2.on .sw-b::after{ transform:translateX(14px); }
   .sw2 .sw-t{ font-size:12.5px; }
-  .strip{ grid-template-columns:repeat(6,1fr); gap:5px; }
+  .strip{ grid-template-columns:repeat(3,1fr); gap:8px !important; }
   .strip .cell{ padding:11px 3px; }
   .strip .cell b{ font-size:12px; white-space:nowrap; letter-spacing:-.06em; }
   .strip .cell span:last-child{ font-size:9.5px; }

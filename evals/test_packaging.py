@@ -16,7 +16,7 @@ CLI = ROOT / "scripts" / "intent.py"
 
 def json_files(base: Path) -> dict[str, str]:
     return {
-        str(p.relative_to(base)): p.read_text(encoding="utf-8")
+        p.relative_to(base).as_posix(): p.read_text(encoding="utf-8")
         for p in sorted(base.rglob("*.json"))
     }
 

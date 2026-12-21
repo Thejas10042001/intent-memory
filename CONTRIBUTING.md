@@ -1,6 +1,8 @@
 # 参与方式
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
+
+想改进体验页或首次接入流程，可以从[产品与界面迭代计划](docs/product-iteration.md)选一项，按对应的复现步骤和验收用例提交 PR。
 
 这个项目最缺的不是代码，是**别人真实场景里的判断**。代码已经能跑，判断库和体验页的职业套一直不够。
 
@@ -69,7 +71,9 @@ python -X utf8 evals/verify_scenarios.py docs/playground.data.json
 python -X utf8 -m unittest discover -s evals -p "test_*.py"
 ```
 
-第二条会逐套打印 `decided/misses`，任何一套的命中数不是 3 就直接失败；第三条 67 条测试要全过。三条都过就可以提 PR。
+第二条会逐套打印 `decided/misses`，任何一套的命中数不是 3 就直接失败；第三条运行完整单元测试，所有测试都要通过。
+
+改动体验页的开关、答题流程或结算逻辑时，生成页面后还要核对[迭代计划中的 P0-01 八组交互用例](docs/product-iteration.md)。已安装 Python Playwright 和 Edge 时，运行 `python -X utf8 evals/verify_playground.py --channel msedge`。使用 Playwright 自带的 Chromium 时省略 `--channel msedge`。没有浏览器自动化环境时，可打开 `docs/playground.html` 按表逐项检查。
 
 ### 一个必须先说的坑
 
