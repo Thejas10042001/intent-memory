@@ -11,7 +11,7 @@
 | P0-01 | 看懂自己这次操作的真实结果 | Edge 八组交互回归通过 | 已推送 [aed538d](https://github.com/leongaooo/intent-memory/commit/aed538d5a93528cb47a8f8c6ff5824bb4cf180a3) |
 | P0-02 | 确认授权、写入和查询使用同一份数据 | 隔离目录与新会话测试 | 两条路线与 Claude Code 已实测 |
 | P1-01 | 在首屏看懂规则的适用边界 | 山水版三态原型通过 Edge 交互回归 | 中文视觉已确认，待首次用户测试 |
-| P1-02 | 从 README 或体验页顺利进入自己的项目 | 四入口与 Codex 指定调用通过 | 待模型主动查询、Cursor 实连、上线及首次用户验证 |
+| P1-02 | 从 README 或体验页顺利进入自己的项目 | [官网已上线](https://leongaooo.github.io/intent-memory/)，Codex CLI 主动查询和 Cursor CLI 连接通过 | 代理代验完成，待首次用户验证 |
 | P2-01 | 查清自己的判断从何而来、是否仍有效 | 隔离库 CLI 与 MCP 追溯通过 | 代理预演完成，待真人独立验证 |
 
 ## P0-01　先让结算页说准用户做了什么
@@ -115,9 +115,15 @@
 
 **Codex 客户端指定调用 · 2026-12-21**　Windows，Codex CLI 0.144.1，源码路线。按[Codex 指南](../examples/codex/README.md)在临时 `CODEX_HOME` 注册，写入合成样例后关闭写入。用 `codex app-server --stdio` 初始化临时只读会话，调用 `mcpServerStatus/list` 列出五个工具，再通过 `mcpServer/tool/call` 指定六次读取。目录指纹与 CLI 一致，下单和夜间对账均返回 `e-5a5e6aa3-4b21-4700-8058-edcce7d26378` 及例外，详情与样例一致。unrelated 摘要为空，按 ID 展开被拒。客户端探测两个资源列表时收到方法不支持，工具调用正常。隔离环境的模型连接返回 401，未发起模型任务。
 
-**Cursor 模板检查**　Windows 本机的快捷方式目标已不存在，未找到可执行客户端。只替换 [mcp.json](../examples/cursor/mcp.json) 中两个绝对路径占位符，从空目录按模板启动独立 stdio 服务，库路径含空格。五个工具及以上六项读取均符合预期。模板验证未覆盖 Cursor 加载配置或执行项目规则。
+**Cursor 桌面端与模板初查**　Windows 本机的快捷方式目标已不存在，未找到可执行客户端。只替换 [mcp.json](../examples/cursor/mcp.json) 中两个绝对路径占位符，从空目录按模板启动独立 stdio 服务，库路径含空格。五个工具及以上六项读取均符合预期。模板验证未覆盖 Cursor 加载配置或执行项目规则。
 
-**边界**　本轮未重新验证模型主动调用。Claude Code 的历史新会话记录见 P0-02。Codex 模型主动检索、Cursor 实际连接、GitHub Pages 部署和首次用户独立完成率仍待验证。
+**Codex CLI 主动查询 · 2026-12-21**　使用本机已登录的 CLI 0.144.1 和自定义模型服务，在空目录以 `codex exec --ephemeral --sandbox read-only --json` 逐题启动[三个新会话](../examples/claude-code/README.md#test-fresh-sessions)。仅对本轮隔离源码库的三个读取工具设置临时自动批准。默认非交互审批曾取消指定调用。关闭写入后，CLI 与客户端目录指纹一致。问题只给项目 ID 和业务需求，未点名工具。
+
+三次均主动调用 `memory_brief`。前两次返回 `e-a5b50147-b53a-4cae-a22e-d865257e3d9a`，下单题还调用 `memory_show`，引用原话和防止重复下单的理由，拒绝 30 秒。对账题保留例外，未将两分钟当成上限。unrelated 摘要为空，回答未确认时限。首题遇到一次 503 后自动重连成功，三轮库内容不变。未验证默认审批、桌面端或其他模型的表现。
+
+**Cursor CLI 实连 · 2026-12-21**　Windows x64，官方 Cursor Agent CLI `2026.12.15-99da7c2`。在独立用户目录和空库按[命令行检查](../examples/cursor/README.md#optional-connection-check-with-cursor-agent-cli-on-windows)执行。批准前显示 `needs approval`，批准后显示 `ready`，列出 `memory_check`、`memory_brief`、`memory_show`、`memory_learn`、`memory_withdraw`。停用后显示 `disabled`，列工具被拒。未登录 Cursor，未验证桌面端、模型调用或实际读取内容。
+
+**线上代验 · 2026-12-21**　[提交 a1ecce7](https://github.com/leongaooo/intent-memory/commit/a1ecce7fe8877bbc49675dcd9022c66a4c699b2d) 已通过 [CI](https://github.com/leongaooo/intent-memory/actions/runs/50742360259) 和 [Pages 部署](https://github.com/leongaooo/intent-memory/actions/runs/50742358646)。将页面回归入口换成正式网址，Edge 159 通过中英文首页五档三态、英文六题和中文八组结算。另在 390 × 850 通过键盘展开三月原文、进入接入区并查看两项帮助，两个语言版本的三个客户端指南均可访问。代理代验未衡量真实首次用户的完成率或耗时。
 
 <a id="checkout-history"></a>
 
@@ -150,7 +156,9 @@
 
 为排除照抄演示答案，另设 checkout 旧上限 14 秒（旧网关响应慢，来源 `synthetic-review-A17`），新上限 8 秒（订单页第 9 秒会重试，来源 `synthetic-review-B24`），unrelated 上限 30 秒。代理先查“旧支付网关”得到空摘要，按 README 去掉关键词，再展开两次详情，正确区分两版理由、离线例外和官网示例。四次查询均为 revision 5。README 已给出恢复路径，本轮仅验证照公开说明可完成，不能据此推断首次用户能独立发现入口。
 
-**产品决定**　暂不做查看器。代理能完成任务，尚无真实用户独立操作或模型自主选用工具的证据。后续只给参与者题面，观察能否从旧关键词恢复查询、发现替代关系并区分新版理由与原话。若同一步反复需要提示，再试做展示项目范围、判断详情和替代链的本地只读查看器。
+**Codex CLI 自主追溯（2026-12-21）**　在另一份只读合成库里，向全新会话提供 checkout、旧支付网关和业务问题，未指定工具。模型先用 `memory_brief` 找到现行判断，再用 `memory_show` 展开新版，沿 `supersedes` 查看旧版。它准确引用两版原话，说明旧网关响应慢时允许等 14 秒，后来为降低重复提交风险改为 8 秒。离线对账另算，两分钟是本次用时，历史未规定对账上限。查询前后库文件逐字节一致。这是一次模型选用工具的实测，未观察真人操作。
+
+**产品决定**　暂不做查看器。代理和 Codex CLI 都能完成追溯，尚无真人在同一步反复受阻的证据。后续只给参与者题面，观察能否从旧关键词恢复查询、发现替代关系并区分新版理由与原话。若同一步反复需要提示，再试做展示项目范围、判断详情和替代链的本地只读查看器。
 
 ## 如何更新本计划
 

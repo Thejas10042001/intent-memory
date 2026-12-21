@@ -9,4 +9,12 @@ Follow the [source or installed-package walkthrough](../claude-code/README.md) f
 3. For the write trial, return to your route's authorization and write block. It disables writes again before querying. With authorization, both `memory_learn` and `memory_withdraw` can change this store.
 4. Run the [fresh-session checks](../claude-code/README.md#test-fresh-sessions) before adding a project rule. Then copy [the project rule](rules/intent-memory.mdc) into `.cursor/rules/` and specify your registered project ID there. The rule asks the model to use read tools only. It cannot enforce write permissions. Repeat the checks with the rule enabled. Record the tool calls separately. The second run tests instruction following.
 
+### Optional connection check with Cursor Agent CLI on Windows
+
+From the disposable project with its own `.cursor/mcp.json`, run `cursor-agent.cmd mcp list`. If it says `needs approval`, review the executable and store path before approving this test server with `cursor-agent.cmd mcp enable intent-memory`. Run `cursor-agent.cmd mcp list` again and check for `ready`. Run `cursor-agent.cmd mcp list-tools intent-memory` and look for all five tools. This checks discovery only. Use the fresh-session checks above to test retrieval.
+
+If you enabled the test server, run `cursor-agent.cmd mcp disable intent-memory` and confirm `disabled` with `cursor-agent.cmd mcp list`.
+
+### Cleanup
+
 Remove the test entry and rule before deleting the temporary store. Keep unrelated settings intact.
