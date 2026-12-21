@@ -342,12 +342,7 @@ SCENARIOS = [
                 "decided": False,
             },
         ],
-        "sixth": {
-            "action": "在明确授权的共享工作区中检索成员共同拥有的项目文档",
-            "clue": "tenant-isolation",
-            "ruleCrash": "如果只记住「禁止跨用户检索」而忘记共享工作区例外，系统会错误拒绝合法协作查询。",
-            "costLabel": "协作受阻",
-        },
+        "sixth": True,
     },
     {
         "key": "general",
@@ -925,7 +920,6 @@ def _run_scenario(scenario: dict, tmp: Path) -> dict:
 # 输入职业 → 落到最接近的一套班次。这里只做关键词映射，不现场生成故事。
 JOB_KEYWORDS = {
     "qa": ["测试", "测试工程师", "测开", "测开工程师", "质量保障", "qa", "qa工程师", "qa 工程师", "tester", "sdet"],
-    "ai-product": ["AI 产品", "AI产品", "产品开发实习生", "AI 产品开发", "AI product", "product development intern", "AI intern"],
     "dev": ["程序", "开发", "前端", "后端", "全栈", "工程师", "研发", "运维", "架构", "算法", "码农", "ai", "数据", "bi", "sql"],
     "design": ["设计", "ui", "ux", "交互", "视觉", "品牌", "插画", "美术", "动效", "摄影", "剪辑"],
     "pm": ["产品", "策划", "项目", "电商", "pm"],
