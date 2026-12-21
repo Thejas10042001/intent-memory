@@ -2,38 +2,31 @@
 
 [![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/intent-memory.svg)](https://pypi.org/project/intent-memory/) [![intent-memory MCP server](https://glama.ai/mcp/servers/leongaooo/intent-memory/badges/score.svg)](https://glama.ai/mcp/servers/leongaooo/intent-memory) [![Python](https://img.shields.io/pypi/pyversions/intent-memory.svg)](https://pypi.org/project/intent-memory/)
 
+**intent-memory 帮开发者在本地保存项目决定，让 AI 编程助手换个会话也能查回理由和例外。** [English](README.md)
 
-[![同一句话，装与不装的区别：动手前先查一句](./docs/demo.png)](https://leongaooo.github.io/intent-memory/playground.html)
+在线下单最多等 8 秒。夜间对账要跑两分钟，也得停吗？
 
-**[60 秒看明白，什么都不用装 →](https://leongaooo.github.io/intent-memory/en.html)** · **[15 秒录屏，三种结局 →](https://leongaooo.github.io/intent-memory/watch.html)** · **[中文体验页：选你的岗位 →](https://leongaooo.github.io/intent-memory/playground.html)** · **[英文体验页：六件事点着走 →](https://leongaooo.github.io/intent-memory/en/playground.html)**
+| AI 记得什么 | 示例结果 |
+| --- | --- |
+| 无记忆 | 找不到当初的约定，再来问你。 |
+| 只记规则 | 第 8 秒就停了，还有流水没核完。 |
+| 完整判断 | 查到离线任务例外，对账继续。本次用时两分钟。 |
 
-**智能体记忆要保住的是判断，不只是结论。**
+**[运行只读示例](https://leongaooo.github.io/intent-memory/)** · **[接入我的项目](https://leongaooo.github.io/intent-memory/#install)** · [中文体验 · 选个岗位](https://leongaooo.github.io/intent-memory/playground.html) · [English · 六道测试题](https://leongaooo.github.io/intent-memory/en/playground.html)
 
-开工前先问你的智能体这四句，看它怎么答：
-
-- 上个月为什么砍掉 Vercel？
-- 这个页面当时约定“做完”的标准是什么？
-- 迁到 monorepo 之后，那条判断还成立吗？
-- 这个 bug 之前踩过——当时修完又崩了什么？
-
-存事实和偏好的记忆层，一句都答不上。它记住了“我们用 Postgres”，却丢了为什么；三周后新开一个会话，它会一本正经地提议换 MySQL。同一个决定你付两次钱，而且没人说得清它是什么时候定的。
-
-intent-memory 把决定连同理由、范围、例外和原话一起存下来，再记一条 `supersedes` 替代链——一年后还读得懂“我们改主意了，换成了什么”。智能体开工前问一句 `brief`，拿回来的只有当前适用的那几条。
-
-无服务、无数据库、无向量、无 API 调用、不调模型。纯 Python 标准库，无依赖。
-
-**只存规则不存例外，会比不存更危险。** 页面首页有一段的例子：夜间对账任务要 120 秒，库里的规则写的是「超时不能超过 8 秒」，而当初那半句「离线批处理不受此限」没进库——它守规矩地卡在 8 秒，每晚跑死，月结拖三天。英文演示页把这件事做成了第三个开关（`Rule only`），拨过去前五件照样改对，第六件变红。
+已安装 Python 3.10+ 和 pipx 时，也可以在终端运行内置示例。它不会连接客户端或写入你的判断库。
 
 ```bash
-pipx install intent-memory
-intent demo   # 自带三条判断，跑一次命中，连例外一起给
+pipx run --spec intent-memory intent demo
 ```
 
-`demo` 只读内置样例。要保存自己的判断，请按[源码或安装包接入指南](examples/claude-code/)选择一条路线。常规安装包默认使用 `~/.intent-memory`，源码默认使用仓库根目录。两端都可以用同一个绝对路径设置 `INTENT_HOME`，显式 `--root` 优先。初始化、连接客户端和授权写入是三个独立步骤。
+按客户端选择接入指南（英文），建议先在临时目录验证。[Codex](examples/codex/) · [Claude Code](examples/claude-code/) · [Cursor](examples/cursor/)
 
-收录在 [Glama](https://glama.ai/mcp/servers/leongaooo/intent-memory)：三个工具、声明式 schema、质量评分，装之前就能看。
+安装包默认使用 `~/.intent-memory`，源码默认使用仓库根目录。CLI 和 MCP 使用同一个绝对路径作为 `INTENT_HOME`，显式 `--root` 优先。克隆只下载文件，还需用 `init` 建库、单独检查客户端连接。新库默认禁止学习，经你同意后用 `authorize --source … --quote …` 对整个库开启写入，`authorize --off` 关闭写入并保留历史。
 
-**这里的每个数字都能自己跑出来。** [项目页](https://leongaooo.github.io/intent-memory/)先把一条判断长什么样、在哪一秒生效讲清楚；[证据页](https://leongaooo.github.io/intent-memory/evidence.html)放 20 项契约检查 × 5 个种子、75 个单测，以及报告里那段明说本项目**不**支持什么的 `claims`。
+[20 项检查 × 5 个种子](https://leongaooo.github.io/intent-memory/evidence.html)使用合成数据，演示分钟数是估算值。[客户端实测](docs/product-iteration.md#client-checks)覆盖 Claude Code 在合成项目中的新会话查询和 Codex 客户端的指定工具调用。Codex 模型主动查询、Cursor 实际接入均待验证。
+
+[三种结局录屏](https://leongaooo.github.io/intent-memory/watch.html) · [Glama 收录页](https://glama.ai/mcp/servers/leongaooo/intent-memory)
 
 **想知道为什么，读长文。** [它不缺聪明，缺的是记性](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html)：分页被改回 20 的那次，和我自己写错的三条后果句。
 
@@ -46,11 +39,7 @@ python3 -X utf8 scripts/intent.py --root examples/demo-store assess --input exam
 
 返回里会给出「接口超时不能超过 8 秒」这一条，`similarity` 是 0.267，例外也一起带出来：离线批处理不受这条限制。体验页上那个命中就是这条命令跑出来的。`examples/demo-store/` 里是三条合成判断，导出时是只读的。
 
-**不想读，就想玩一下。** [体验页](https://leongaooo.github.io/intent-memory/playground.html)：先选岗位——程序员、测试、设计师、产品经理、运营、销售、财务、法务——再看同一批 6 个任务。每件事左右并排，左边它自己拍板，右边装上后动手前先查一句；拨开关，差别当场翻出来，不用跑两遍。
-
-任务都是这些岗位平常真会遇到的：调超时、降日志、改分页、升依赖、删分支；把跳过的用例算通过、用模拟机顶真机；换主色、砍字号；赔偿上限、用印前先走法务终审。找不到自己的岗位就输入职业名，命中预设进那一套，命中不了用通用六件事，标题写你输的职业，结算处说明这套是通用的。
-
-最后告诉你装上了省多少分钟、哪几次判断真拦住了返工。第六件是留给第三种结局的：规则进了 rules file、例外没进库，`assess` 返回 `candidates: []`；第二个开关拨到「只写规则」，前五件照样查对，第六件照规则执行、赔一周，拨回来就按例外放行。命中与否来自真实 `assess`，省下的时间按任务规模估算，页面上写明了。
+中文体验页使用合成任务预先运行 `assess`，英文测试体验按脚本展示。结算中的预估返工时间不代表用户实测收益。
 
 **给你的职业加一套，一个文件。** 现在八套里有两套是别人提的（测试、法务），提交里带着名字。起骨架、填、跑自检——自检会一件一件跑真实 `assess`，把没命中的点出来：
 
@@ -91,9 +80,11 @@ python -X utf8 evals/new_preset.py --check nurse
 
 ## 在新会话查回第一条判断
 
-[接入指南](examples/claude-code/)提供两条完整路线。源码始终运行 `python -X utf8 scripts/intent.py`，安装包始终运行 `intent`。先在临时目录运行 `init`，再核对客户端的 `--root` 和 CLI 的 `INTENT_HOME`。只读试用到这里即可。
+[共用测试样例与 CLI 步骤](examples/claude-code/README.md#prepare-a-synthetic-decision)提供两条完整路线。源码始终运行 `python -X utf8 scripts/intent.py`，安装包始终运行 `intent`。先在临时目录运行 `init`，再核对客户端的 `--root` 和 CLI 的 `INTENT_HOME`。只读试用到这里即可。
 
 登记项目和写入判断前，先确认保存位置、原话、理由及例外。授权覆盖整个库，使用同一路线的 `authorize --source … --quote …` 开启，`authorize --off` 关闭后保留历史。用 `brief --project checkout --query "夜间对账"` 核对判断 ID 和例外，再用 `show --project checkout --id <判断ID>` 展开理由与原话。
+
+**只记得旧理由，查不到怎么办？** 保留项目 ID，运行 `brief --project checkout`，从有效判断里找相关条目。用 `show` 展开后，沿 `supersedes` 查看前一版的原话和理由。手里已有旧 ID 时，沿 `superseded_by` 查后续版本。若最后一版已撤销，旧版不会自动恢复。[查看查询步骤和限制](examples/claude-code/README.md#trace-a-decision)
 
 少给了东西必须说明原因，不许静默变短：`truncated_by` 取 `"budget"`（预算不够）、`"limit"`（`--limit` 上限）或 `null`（没有省略）；`deferred_count` 是被推迟的条数；`budget_exceeded` 只表示更窄的一种情况——连 global 判断自身都装不下。这两个字段要一起读，单独读任何一个都会把「被截断」误判成「没有」。
 
@@ -107,7 +98,7 @@ git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/ski
 
 ## 接到智能体里（MCP）
 
-按[Claude Code 指南](examples/claude-code/)或 [Cursor 指南](examples/cursor/)配置服务，核对连接状态，并在新会话分别测试在线下单和夜间对账。
+按 [Codex 指南](examples/codex/)、[Claude Code 指南](examples/claude-code/)或 [Cursor 指南](examples/cursor/)配置服务，核对连接状态，并在新会话分别测试在线下单和夜间对账。
 
 官方注册表里叫 `io.github.leongaooo/intent-memory`，读 `registry.modelcontextprotocol.io` 的客户端不用再贴路径。
 
@@ -167,7 +158,7 @@ git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/ski
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-75 个测试，不联网，不调模型。
+单元测试不联网，不调模型。
 
 ## 想加一套你职业的六件事
 

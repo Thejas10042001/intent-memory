@@ -236,8 +236,9 @@ summary { cursor: pointer; }
 #record .eyebrow, #record a { color: #64f5dd; }
 #record .eyebrow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 4px 14px;
 }
 #record .eyebrow::after {
   content: "";
@@ -418,7 +419,14 @@ footer p {
   #comparison li { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {
+  :lang(en) nav { column-gap: 12px; }
   :lang(en) .modes span { font-size: 13px; }
   :lang(en) .modes input:checked + span::before { content: none; }
   :lang(en) .cta a { padding-inline: 10px; }
+}
+@media (max-width: 360px) {
+  :lang(en) .cta a {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
 }

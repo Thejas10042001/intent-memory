@@ -42,7 +42,7 @@
 }
 </script>
 <meta property="og:title" content="intent-memory · 让 AI 记得当初为什么这么定">
-<meta property="og:description" content="把决定、理由和例外一起存好。换个会话，AI 也能查回来。">
+<meta property="og:description" content="开发者把项目决定、理由和例外存在本地，AI 换个会话也能查回来。">
 <link rel="stylesheet" href="./home.css">
 <link rel="stylesheet" href="./setup.css">
 </head>
@@ -88,7 +88,7 @@
   </nav>
   <div class="opening">
     <h1>让 AI 记得<br><span>当初为什么这么定</span></h1>
-    <p class="lede">把决定、理由和例外一起存好。换个会话，AI 也能查回来。</p>
+    <p class="lede">开发者把项目决定、理由和例外存在本地，AI 换个会话也能查回来。</p>
     <div id="decision-demo">
       <p class="task" id="task">
         在线下单，最多等 <strong>8 秒</strong>。<br>
@@ -129,7 +129,7 @@
       </div>
     </div>
     <div class="cta">
-      <a class="primary" href="./playground.html">选个岗位试试 →</a>
+      <a class="primary" href="./playground.html">运行只读示例 →</a>
       <a href="#install">接入我的项目</a>
     </div>
   </div>
@@ -139,7 +139,7 @@
   <section id="record">
     <div class="content">
       <div class="reveal">
-        <p class="eyebrow">3 月 11 日 · 订单服务复盘</p>
+        <p class="eyebrow">3 月 11 日 · 订单服务复盘 <a href="./evidence.html">合成示例</a></p>
         <h2>那天，网关等了太久。</h2>
         <p class="prose">团队把下单超时调到了 30 秒。慢请求占住了网关线程，新订单也挤不进来。复盘时，大家把上限定在了 8 秒。</p>
       </div>
@@ -170,8 +170,14 @@
   <section id="install" class="content">
     <div class="connect reveal">
       <img class="mesh" src="./memory-loop.webp" alt="" loading="lazy">
-      <p class="eyebrow">接入项目 / MCP</p>
+      <p class="eyebrow">接入我的项目 / MCP</p>
       <h2>让下一次对话，<span>接得上这一次。</span></h2>
+      <div class="trial">
+        <p>先运行只读示例。需要 Python 3.10+ 和 pipx，只读内置数据，不写入你的判断库。</p>
+        <code id="demo-command">pipx run --spec intent-memory intent demo</code>
+        <button type="button" data-copy-id="demo-command" aria-live="polite">复制示例命令</button>
+      </div>
+      <p class="setup-note">接入项目时，<code>intent init</code> 默认在本机 <code>~/.intent-memory</code> 建库。若设置 <code>INTENT_HOME</code>，请让 CLI 和 MCP 使用同一绝对路径。新库默认禁止学习。经你同意后，<code>intent authorize --source … --quote …</code> 对整个库开启写入，<code>intent authorize --off</code> 关闭写入并保留历史。</p>
       <div class="clients" role="radiogroup" aria-label="选择开发工具">
         <label><input type="radio" name="client" value="codex" checked><span>Codex</span></label>
         <label><input type="radio" name="client" value="claude-code"><span>Claude Code</span></label>
@@ -179,46 +185,49 @@
       </div>
       <div class="setup">
         <div class="setup-bar">
-          <span id="setup-label">终端 · 首次安装</span>
-          <button type="button" id="copy-setup" aria-live="polite">复制命令</button>
+          <span id="setup-label">终端 · 首次接入</span>
+          <button type="button" id="copy-setup" aria-live="polite">复制接入命令</button>
         </div>
         <div data-client="codex">
           <pre tabindex="0">pipx install intent-memory
 intent init
-<b>codex mcp add intent-memory -- intent-mcp</b></pre>
-          <p>运行 <code>codex mcp list</code> 检查注册状态，再开一个 Codex 会话。</p>
+<b>codex mcp add intent-memory --env PYTHONUTF8=1 -- intent-mcp</b></pre>
+          <p>用 <code>codex mcp list</code> 核对注册。 <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/codex">Codex 指南（英文）↗</a></p>
         </div>
         <div data-client="claude-code" hidden>
           <pre tabindex="0">pipx install intent-memory
 intent init
-<b>claude mcp add intent-memory -- intent-mcp</b></pre>
-          <p>在 Claude Code 中用 <code>/mcp</code> 查看连接。<a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">完整示例 ↗</a></p>
+<b>claude mcp add intent-memory --env PYTHONUTF8=1 -- intent-mcp</b></pre>
+          <p>用 <code>/mcp</code> 核对连接。 <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">Claude Code 指南（英文）↗</a></p>
         </div>
         <div data-client="cursor" hidden>
           <pre tabindex="0">{
   "mcpServers": {
     "intent-memory": {
       "command": "intent-mcp",
-      "args": []
+      "args": [],
+      "env": { "PYTHONUTF8": "1" }
     }
   }
 }</pre>
-          <p>先运行 <code>pipx install intent-memory</code> 和 <code>intent init</code>。将配置合并到项目的 <code>.cursor/mcp.json</code>，保留其他服务。<a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">完整示例 ↗</a></p>
+          <p>先运行 <code>pipx install intent-memory</code> 和 <code>intent init</code>。将 JSON 合并到 <code>.cursor/mcp.json</code>，保留其他服务。 <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">Cursor 指南（英文）↗</a></p>
         </div>
       </div>
-      <p class="setup-note">需要 Python 3.10+ 和 pipx。新库默认关闭写入，保存判断前需单独授权。</p>
+      <p class="setup-note">已接入请按指南核对当前库，在新会话查回判断编号，无需重复注册。Claude Code 在新会话中查回了合成判断。通过 Codex 指定调用工具也查到了该判断。Codex 模型主动查询与 Cursor 接入待验证。 <a href="https://github.com/leongaooo/intent-memory/blob/main/docs/product-iteration.md#client-checks">客户端实测</a> · <a href="./evidence.html">合成评测</a></p>
     </div>
     <details class="guide" id="diff">
       <summary>怎样在新会话里验证？</summary>
-      <p>安装 <a href="https://pypi.org/project/intent-memory/">PyPI 包</a>后，运行 <code>intent demo</code> 可只读试用。要验证跨会话查询，请先按<a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">示例步骤</a>在临时目录里授权保存一条判断，并让客户端指向同一目录。</p>
-      <p>分别开三个新会话，问 checkout 项目的下单能否等 30 秒、对账要跑两分钟怎么办，再问 unrelated 项目有没有下单限制。</p>
-      <p>核对工具返回的判断编号。下单应保留 8 秒，对账有例外但没有给定上限，另一个项目不应沿用 checkout 的约定。</p>
+      <p><strong>已有项目。</strong>保留当前配置。比较 <code>intent check</code> 和客户端 <code>memory_check</code> 返回的目录指纹。旧版没有指纹时，核对两端配置的绝对路径。若不一致，先检查 <code>--root</code> 和 <code>INTENT_HOME</code>，暂停写入。</p>
+      <p>选一条已保存的判断，用 <code>intent brief --project YOUR_ID --query "TOPIC"</code> 查到编号。新开会话，给出同一项目 ID 和关键词，请 AI 调用 <code>memory_brief</code>。核对编号和例外，再用 <code>memory_show</code> 核对原话与理由。无需重新授权。还没有判断时，按客户端指南保存第一条。</p>
+      <p><strong>只想试用。</strong>按客户端指南在独立临时库准备合成样例。分别开三个新会话，明确给出项目 ID。问 checkout 下单能否等 30 秒、checkout 夜间对账跑了两分钟是否应停、unrelated 下单有何限制。</p>
+      <p>前两次应返回同一判断编号。下单上限是 8 秒，夜间对账另算，没有给定上限。unrelated 不应沿用 checkout 的约定。</p>
     </details>
     <details class="guide" id="limits">
       <summary>AI 没查到这条约定？</summary>
       <p>若工具未连接，请确认客户端能在 PATH 中找到 <code>intent-mcp</code>，或改用可执行文件的绝对路径。</p>
       <p>确认已授权写入并拿到判断编号。再看 AI 有没有调用 <code>memory_brief</code>，项目 ID 和数据目录是否与保存时一致。</p>
       <p>当前按词语匹配。换种说法可能漏查，试试原文里的“在线下单”或“夜间对账”。</p>
+      <p>只记得旧理由时，可保留项目 ID，去掉关键词重查。摘要只列有效判断。用 <code>memory_show</code> 展开相关条目，沿 <code>supersedes</code> 查看上一版。查不到不能说明从未有过记录。</p>
     </details>
     <details class="guide" id="run">
       <summary>在本地复跑演示和实验</summary>

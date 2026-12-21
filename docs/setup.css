@@ -13,7 +13,22 @@
 #install *, #install { box-sizing: border-box; }
 #install .connect :is(h2, p) { margin: 0; }
 #install .connect a { color: var(--lime); }
-#install .connect p.setup-note { margin: 14px 0 42px; }
+#install .connect p.setup-note,
+#install .trial {
+  max-width: 610px;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+#install .trial {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--mist);
+  font-size: 14px;
+}
+#install .trial p { width: 100%; }
+#install .trial code { color: #ebffec; }
 #install .connect .eyebrow { margin-bottom: 18px; }
 #install .connect h2 { line-height: 1.2; }
 .connect {
@@ -96,11 +111,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   color: var(--mist);
   font-size: 14px;
   gap: 8px;
 }
-.setup button {
+#install button {
   flex: none;
   background: transparent;
   padding: 5px 10px;
@@ -110,7 +126,7 @@
   font: inherit;
   cursor: pointer;
 }
-.setup button:hover { background: #64f5dd17; }
+#install button:hover { background: #64f5dd17; }
 #install code, #install pre { font: 15px/1.8 Consolas, monospace; }
 #install pre {
   background: #050f0d;

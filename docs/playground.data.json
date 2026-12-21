@@ -305,7 +305,6 @@
         "cost": "夜间对账每跑 8 秒就被砍一刀，早上九点才发现三天的流水没对上。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-wa4mrs_7",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -479,7 +478,6 @@
         "cost": "一张 40 行的对账表从一屏变成两屏，客户在评审会上问了三遍这是哪一列。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-__nvl2v2",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -653,7 +651,6 @@
         "cost": "一个 200 人的试用群当场吵起来，客服第二天才拿到口径。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-fps586gr",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -827,7 +824,6 @@
         "cost": "通知压了半天才发，几个人已经按旧时间请了假。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-d6bjdgct",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -1001,7 +997,6 @@
         "cost": "用户在群里刷「到底修没修」，我们在排查，没人知道该发什么。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-ops-cb6aypc1",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -1175,7 +1170,6 @@
         "cost": "报价在内部转了两天，客户把需求同步给了另一家。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-sales-i89rr_4e",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -1349,7 +1343,6 @@
         "cost": "月底二十笔差旅卡在补材料，关账推到下个月三号。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-finance-x10q11nb",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -1523,7 +1516,6 @@
         "cost": "对方律师把整条划掉重拟，签约往后推了一周，法务终审又走了一遍。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-legal-soltst3u",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -1697,7 +1689,6 @@
         "cost": "值班的人又装了一遍转图工具，跑完才发现报告附件里早就有同一提交、同一用例的通过记录。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-qa-qfcqbtyv",
         "rules": 3,
         "steps": 6,
         "misses": []

@@ -30,7 +30,11 @@ def main(argv: list[str]) -> int:
     for key in sorted(scenarios):
         one = scenarios[key]
         steps = one.get("steps") or []
-        misses = (one.get("verify") or {}).get("misses") or one.get("misses") or []
+        verification = one.get("verify") or {}
+        # The public JSON is also embedded verbatim in the playground page.
+        if "store" in verification:
+            failures.append(f"{key}: remove the local store path from public data")
+        misses = verification.get("misses") or one.get("misses") or []
         fifth = [step for step in steps if not step.get("sixth")]
         sixth = next((step for step in steps if step.get("sixth")), None)
         decided = sum(1 for step in fifth if step.get("decided"))

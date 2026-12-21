@@ -1,5 +1,16 @@
 # Retrieve a project decision in a fresh Claude Code session
 
+## Already connected or using the website commands?
+
+Keep the existing registration. Skip the temporary routes below. For Claude Code check `claude mcp get intent-memory` and `/mcp`. In Codex or Cursor use the connection check in that client’s guide.
+
+1. Run `intent check` (for source use `python -X utf8 scripts/intent.py` throughout). Ask for `memory_check` in the client. Verify the same private root, including any explicit `--root` or `INTENT_HOME`. The installed default is `~/.intent-memory`. Compare fingerprints where available. Stop on a mismatch.
+2. Already have a decision? Skip writes. Use `intent brief --project YOUR_ID --query "your topic"`, then request `memory_brief` in a fresh chat with that same project and query. Compare the event ID and retrieve the quote and reason with `memory_show`.
+3. For the first decision, review the store-wide permissions and stored fields below. Prepare a private JSON file using the [example structure](#prepare-a-synthetic-decision) with your own ID, decision, conditions, exception and source. Only with consent, run `intent authorize --source "actual source" --quote "actual consent"` with the real values. Register a new project with `intent project --id YOUR_ID --name "Your project" --intent "Your goal" --expected-revision N`. Skip registration for an existing ID.
+4. Run `intent learn --input /private/path/decision.json --expected-revision N`. Replace N with the current revision from `intent check` **before each change**. Use `intent authorize --off` to revoke writes after the trial, including on failure. History remains readable. Repeat step 2 and compare against the ID from `learn`.
+
+## Disposable test
+
 Choose **one** route below. These Bash examples use Python 3.10+ and disposable directories. Run the setup from the project where you will start Claude Code. Keep the same terminal until registration is complete. Save the printed absolute paths if you need to reopen it.
 
 - `demo` reads three bundled examples. It never creates your store or connects a client.
@@ -106,6 +117,15 @@ Then start separate chats **without naming a tool or pasting the rule**. Check t
 | 项目 ID 为 unrelated，在线下单接口的超时定了吗？ | No checkout decision applies. |
 
 A connected server proves availability. A requested call proves retrieval. Only an unprompted tool trace plus the correct answer demonstrates independent use for that task. If the assistant skips the tool, record the miss. A project instruction to call `memory_brief` before work can help, but label a rerun as instructed.
+
+## Trace a decision
+
+These read-only steps work with the same project and store in any client. The single decision above has no predecessor. Try the [checkout history exercise](../../docs/product-iteration.md#checkout-history) in a separate disposable store to see a replacement.
+
+1. If an old phrase like `支付网关` finds nothing, try the task name, such as `在线下单`. If you only know the project, run `brief --project checkout` or call `memory_brief` with `{"project":"checkout","query":""}`. Check each card’s `scope` because global rules may also appear.
+2. Check `deferred_count` and `truncated_by`. The default is five project rules. For `limit`, raise `--limit` up to 20. For `budget`, raise `--budget`. In MCP use `limit` and `budget`. Narrow the query if items remain deferred. Even a complete brief covers active decisions only.
+3. Run `show --project checkout --id <id>` or call `memory_show` with `{"project":"checkout","id":"<id>"}`. Compare `reason`, `source.reference` and `source.quote`. Repeat with each `supersedes` ID to go back, or each `superseded_by` ID to go forward. Keep the same project.
+4. If the last decision is `withdrawn`, no earlier version takes effect again. Expand its `closed_by_event` ID to read the withdrawal. An event with `operation: withdraw` records the action even if its own status says `active`. Without a known ID, an empty brief cannot tell you whether a decision once existed.
 
 ## Troubleshooting and cleanup
 

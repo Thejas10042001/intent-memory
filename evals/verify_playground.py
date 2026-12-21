@@ -49,6 +49,37 @@ def check_story_motion(page: Page) -> None:
     print("PASS 首页滚动、静态模式、减少动态和本地验证入口")
 
 
+def check_homepage_actions(page: Page) -> None:
+    """Check both actions before Playwright can scroll a target into view."""
+    demo = page.locator("#decision-demo")
+    # At 374px the English navigation includes Evidence again, just above 370px.
+    sizes = ((1440, 850), (1366, 768), (390, 850), (374, 680), (320, 680))
+    for width, height in sizes:
+        page.set_viewport_size({"width": width, "height": height})
+        for filename, exception in (
+            ("index.html", "内部离线任务不受此限"),
+            ("en.html", "Offline jobs are exempt"),
+        ):
+            page.goto(HOME.with_name(filename).as_uri())
+            for mode in ("rule", "none", "full"):
+                if mode != "rule":
+                    # Native click changes the radio without Playwright's auto-scroll.
+                    radio = demo.locator(f'input[value="{mode}"]')
+                    radio.evaluate("input => input.click()")
+                result = demo.locator("[data-mode]:visible")
+                expect(result).to_have_attribute("data-mode", mode)
+                if mode == "full":
+                    expect(result).to_contain_text(exception)
+                check_viewport(page, "#task")
+                expect(demo.locator(".modes")).to_be_in_viewport(ratio=1)
+                expect(result).to_be_in_viewport(ratio=1)
+                for action in (".primary", 'a[href="#install"]'):
+                    expect(page.locator(f".hero .cta {action}")).to_be_in_viewport(ratio=1)
+                if page.evaluate("scrollY") != 0:
+                    raise AssertionError(f"首屏发生滚动: {filename} {width}×{height} {mode}")
+    print("PASS 中英文首页五种尺寸三态均无需滚动即可看到任务、结果和两个入口")
+
+
 def check_first_screen(page: Page) -> None:
     data = json.loads(PLAYGROUND.with_suffix(".data.json").read_text(encoding="utf-8"))
     timeout = data["scenarios"]["dev"]["rules"]["timeout"]
@@ -94,7 +125,7 @@ def check_first_screen(page: Page) -> None:
         client = page.locator('input[name="client"]:checked')
         setup = page.locator("[data-client]:visible")
         expect(client).to_have_value("codex")
-        expect(setup).to_contain_text("codex mcp add intent-memory -- intent-mcp")
+        expect(setup).to_contain_text("codex mcp add intent-memory --env PYTHONUTF8=1 -- intent-mcp")
         client.focus()
         for name in ("claude-code", "cursor"):
             page.keyboard.press("ArrowRight")
@@ -105,7 +136,8 @@ def check_first_screen(page: Page) -> None:
             check_viewport(page, "#copy-setup")
         config = json.loads(setup.locator("pre").inner_text())
         assert config["mcpServers"]["intent-memory"]["command"] == "intent-mcp"
-        expect(page.locator("#copy-setup")).to_have_text("复制配置")
+        assert config["mcpServers"]["intent-memory"]["env"]["PYTHONUTF8"] == "1"
+        expect(page.locator("#copy-setup")).to_have_text("复制配置 JSON")
 
         page.click(start)
         expect(page.locator("#pickrole-role [data-role]")).to_have_count(8)
@@ -162,6 +194,12 @@ def check_setup_fallback(page: Page) -> None:
           value: {writeText: async () => { throw new Error('Permission denied'); }}
         })"""
     )
+    english = page.locator("html").get_attribute("lang") == "en"
+    demo = page.locator('[data-copy-id="demo-command"]')
+    demo.click()
+    expect(demo).to_have_text("Manually copy demo command" if english else "请手动复制示例命令")
+    assert page.evaluate("getSelection().toString()") == "pipx run --spec intent-memory intent demo"
+
     selected = page.locator('.clients input:checked')
     expect(selected).to_have_value("codex")
     selected.focus()
@@ -169,8 +207,15 @@ def check_setup_fallback(page: Page) -> None:
         if name != "codex":
             selected.press("ArrowRight")
         expect(selected).to_have_value(name)
-        snippet = page.locator("[data-client]:visible pre").text_content()
+        panel = page.locator("[data-client]:visible")
+        expect(panel.locator(f'a[href$="/examples/{name}"]')).to_be_visible()
+        snippet = panel.locator("pre").text_content()
         page.click("#copy-setup")
+        if name == "cursor":
+            feedback = "Manually copy Cursor JSON" if english else "请手动复制配置 JSON"
+        else:
+            feedback = "Manually copy setup commands" if english else "请手动复制接入命令"
+        expect(page.locator("#copy-setup")).to_have_text(feedback)
         assert page.evaluate("getSelection().toString()") == snippet
         check_viewport(page, "#copy-setup")
 
@@ -202,6 +247,7 @@ def run_checks(page: Page) -> None:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     check_story_motion(page)
+    check_homepage_actions(page)
     check_first_screen(page)
     check_qa_keyboard(page)
     check_english(page)

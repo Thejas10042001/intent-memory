@@ -4,41 +4,31 @@
 
 [![ci](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/leongaooo/intent-memory/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/intent-memory.svg)](https://pypi.org/project/intent-memory/) [![intent-memory MCP server](https://glama.ai/mcp/servers/leongaooo/intent-memory/badges/score.svg)](https://glama.ai/mcp/servers/leongaooo/intent-memory) [![Python](https://img.shields.io/pypi/pyversions/intent-memory.svg)](https://pypi.org/project/intent-memory/)
 
+**intent-memory helps developers save project decisions locally so a coding agent can retrieve the reason and exceptions in a new chat.** [简体中文](README.zh-CN.md)
 
-[![Same task three ways: without it, with it, and with the rule but not the exception](./docs/demo.en.png)](https://leongaooo.github.io/intent-memory/en.html)
+Online checkout has an eight-second limit. What happens to a nightly reconciliation job that takes two minutes?
 
-**[60-second demo, nothing to install →](https://leongaooo.github.io/intent-memory/en.html)** · **[Click through the six tasks →](https://leongaooo.github.io/intent-memory/en/playground.html)** · **[中文体验页：选你的岗位 →](https://leongaooo.github.io/intent-memory/playground.html)** · **[15-second clip, three endings →](https://leongaooo.github.io/intent-memory/watch.html)**
+| What the agent remembers | Outcome in this example |
+| --- | --- |
+| No memory | It asks whether the limit applies. |
+| Rule only | It stops reconciliation at eight seconds, leaving payments unchecked. |
+| Full context | It finds the offline exception. This run finishes in two minutes. |
 
-**Agent memory that keeps the judgment, not just the conclusion.**
+**[Run the read-only example](https://leongaooo.github.io/intent-memory/en.html)** · **[Set up my project](https://leongaooo.github.io/intent-memory/en.html#install)** · [Six QA tasks (English)](https://leongaooo.github.io/intent-memory/en/playground.html) · [Eight roles (中文)](https://leongaooo.github.io/intent-memory/playground.html)
 
-Ask your agent these, then watch what it does:
-
-- Why did we drop Vercel last month?
-- What did we agree counts as "done" for this screen?
-- Is that call still valid now that we moved to a monorepo?
-- We hit this exact bug before — what did fixing it break?
-
-A facts-and-preferences store answers none of them. It remembers *"we use Postgres"*, loses the *why*, and three weeks later a fresh session proposes MySQL with a straight face. You pay for the same decision twice, and nobody can tell you when it was settled.
-
-intent-memory stores the decision **with** its reason, scope, exceptions and the quote it came from — plus an explicit `supersedes` history, so "we changed our mind, and here is what replaced it" stays readable a year later. Your agent asks `brief` before it starts work and gets back only what applies.
-
-No service, no database, no embeddings, no API calls, no model calls. Python standard library, no dependencies.
+With Python 3.10+ and pipx, try the bundled examples without connecting a client or writing to your store.
 
 ```bash
-pipx run --spec intent-memory intent demo   # nothing installed, leaves nothing behind
-pipx install intent-memory
-intent demo   # three shipped judgments, one hit, and the exception it keeps
+pipx run --spec intent-memory intent demo
 ```
 
-`demo` only reads bundled examples. To use your own store, follow either the [source or installed-package walkthrough](examples/claude-code/). A standard installation defaults to `~/.intent-memory`, a checkout to its repository root. Set the same absolute `INTENT_HOME` for both processes or pass `--root` explicitly, which takes precedence. Initializing a store, connecting a client and authorizing writes are separate steps. See [Smithery config](smithery.yaml) for stdio setup.
+Choose a guide for a disposable test or your own project. [Codex](examples/codex/) · [Claude Code](examples/claude-code/) · [Cursor](examples/cursor/)
 
-Listed on [Glama](https://glama.ai/mcp/servers/leongaooo/intent-memory): the three tools, the declared schema and the quality score, browsable before you install anything.
+The package defaults to `~/.intent-memory` and source to the repository root. Use the same absolute `INTENT_HOME` for CLI and MCP. An explicit `--root` takes priority. Cloning only downloads files. Run `init` to create the store and check the client connection separately. A fresh store blocks learning until you consent with `authorize --source … --quote …`. This enables writes across the store. Use `authorize --off` to stop writes and keep the history.
 
-**The demo has three states.** Without it, with it, and [with the rule but not the exception](https://leongaooo.github.io/intent-memory/en.html?state=rule) — in the third, a nightly batch job gets capped at eight seconds, because "timeouts stay under eight" was stored without the half of the sentence that let batches off.
+The [20 checks across five seeds](https://leongaooo.github.io/intent-memory/evidence.html) use synthetic data. Demo minutes are estimates. [Client checks (中文)](docs/product-iteration.md#client-checks) cover Claude Code retrieval in fresh chats on synthetic projects and explicit tool calls in Codex. Unprompted Codex retrieval and a live Cursor connection remain unverified.
 
-![Flipping the demo through without / with / rule only](./docs/three-states.gif)
-
-**Every number here is reproducible.** [The project page](https://leongaooo.github.io/intent-memory/) shows what one stored judgment actually looks like and the moment it pays off; the [evidence page](https://leongaooo.github.io/intent-memory/evidence.html) has the 20 contract checks × 5 seeds, 72 unit tests, and a `claims` block in the report that states what this project does *not* support.
+[Watch the three outcomes](https://leongaooo.github.io/intent-memory/watch.html) · [Smithery configuration](smithery.yaml) · [Glama listing](https://glama.ai/mcp/servers/leongaooo/intent-memory)
 
 **Want the why first?** [The essay](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.en.html): the day a page size got reverted to 20, and three things I wrote wrong before this page made sense. [中文版](https://leongaooo.github.io/intent-memory/note-memory-of-judgement.html). [Also on dev.to](https://dev.to/leongaooo/it-isnt-short-on-brains-its-short-on-memory-4a20) if you'd rather read it there with the canonical back to the page. The third state has its own short piece: [when following the rule is the mistake](https://dev.to/leongaooo/the-third-ending-when-following-the-rule-is-the-mistake-3d26).
 
@@ -51,13 +41,7 @@ python3 -X utf8 scripts/intent.py --root examples/demo-store assess --input exam
 
 The reply names one stored line — `接口超时不能超过 8 秒` — at `similarity: 0.267`, with the offline-batch exclusion attached. That is the same `assess` call the playground makes; the store in `examples/demo-store/` is three synthetic judgments and ships read-only.
 
-**Or just play it.** [The English demo](https://leongaooo.github.io/intent-memory/en.html) runs six coding tasks with three toggles — without, with, and with the rule but not the exception — 60 seconds, nothing to install.
-
-[The full playground](https://leongaooo.github.io/intent-memory/playground.html) (Chinese) does the same for eight jobs: developer, testing, designer, product manager, operations, sales, finance, legal. Pick one, then flip the switch — left is the model deciding alone, right is the same task after looking up what was decided. The gap shows on the spot, no second run.
-
-The tasks are ordinary work for that job: bump a timeout, quiet the logs, change a page size, upgrade a dependency, delete a branch; count a skipped test as a pass, treat a Windows VM as the real machine; swap a brand colour, cut a type size; cap liability, seal before the legal sign-off. Type your own job title: if a preset matches you get it, otherwise the generic six with your title kept on screen, and the summary says so instead of pretending.
-
-At the end you see the minutes the switch saved, which lookups stopped rework, and the third ending for your job — the rule written into a rules file without its exception, the `candidates: []` it comes back with, and what that miss cost. Hit or miss is a real `assess` call on a store the lab builds; the saved minutes are an estimate by task size, and the page says so.
+The [Chinese playground](https://leongaooo.github.io/intent-memory/playground.html) uses precomputed `assess` results for synthetic tasks. The [English QA walkthrough](https://leongaooo.github.io/intent-memory/en/playground.html) is scripted.
 
 **Adding your own job takes one file.** Two of the eight presets came from other people (testing and legal, both merged with their names on the commit). Start from the skeleton, fill it in, run the check — it runs a real `assess` per task and names the ones that miss:
 
@@ -100,9 +84,11 @@ The one experiment worth comparing is the moment a condition gets forgotten. Giv
 
 ## Retrieve your first decision in a new session
 
-The [walkthrough](examples/claude-code/) keeps source (`python -X utf8 scripts/intent.py`) and package (`intent`) commands separate. Initialize a disposable store and compare the client's `--root` with the CLI's `INTENT_HOME`. Stop here for read-only use.
+The shared [test fixture and CLI walkthrough](examples/claude-code/README.md#prepare-a-synthetic-decision) keeps source (`python -X utf8 scripts/intent.py`) and package (`intent`) commands separate. Initialize a disposable store and compare the client's `--root` with the CLI's `INTENT_HOME`. Stop here for read-only use.
 
 Review the location, quote, reason and exception before registering a project or saving a decision. Use your route's `authorize --source … --quote …` only with consent. Authorization covers the entire store. `authorize --off` disables writes and preserves history. Check the ID and exception with `brief --project checkout --query "夜间对账"`, then expand the reason and quote with `show --project checkout --id <event_id>`.
+
+**Only remember an old reason?** Run `brief --project checkout` without keywords to browse active decisions. Use `show` and follow `supersedes` to read the previous quote and reason. If you have an old ID, follow `superseded_by` forward. Withdrawing the last version does not restore earlier ones. [See the steps and limits](examples/claude-code/README.md#trace-a-decision).
 
 When something is left out, `brief` says why and never silently shortens: `truncated_by` is `"budget"` (the budget stopped it), `"limit"` (the `--limit` ceiling did), or `null` (nothing omitted). `deferred_count` counts the omitted rules, and `budget_exceeded` is reserved for the narrower case where even the global rules alone do not fit — read it together with `truncated_by`, never alone.
 
@@ -116,7 +102,7 @@ Cloning installs instructions and scripts. Set the skill CLI's `INTENT_HOME` to 
 
 ## Use it from your agent (MCP)
 
-Follow the [Claude Code](examples/claude-code/) or [Cursor](examples/cursor/) guide to connect the server and verify the online checkout rule and its night reconciliation exception in fresh sessions.
+Follow the [Codex](examples/codex/), [Claude Code](examples/claude-code/) or [Cursor](examples/cursor/) guide to connect the server and verify the online checkout rule and its night reconciliation exception in fresh sessions.
 
 It is listed in the official registry as `io.github.leongaooo/intent-memory`, so clients that read `registry.modelcontextprotocol.io` can find it without a URL.
 
@@ -176,7 +162,7 @@ Run them yourself:
 python -X utf8 -m unittest discover -s evals -p "test_*.py" -v
 ```
 
-75 tests, no network, no model calls.
+The unit tests use no network or model calls.
 
 ## Add six tasks from your job
 

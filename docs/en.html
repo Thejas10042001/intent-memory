@@ -86,7 +86,7 @@
   </nav>
   <div class="opening">
     <h1>Help AI remember<br><span>why you decided.</span></h1>
-    <p class="lede">Save the rule, the reason and the exception. Find all three in a new chat.</p>
+    <p class="lede">Keep project decisions, reasons and exceptions locally for your coding agent to find in a new chat.</p>
     <div id="decision-demo">
       <p class="task" id="task">
         Checkout has an <strong>8-second</strong> limit.<br>
@@ -127,7 +127,7 @@
       </div>
     </div>
     <div class="cta">
-      <a class="primary" href="./en/playground.html">Try QA tasks →</a>
+      <a class="primary" href="./en/playground.html">Try read-only QA →</a>
       <a href="#install">Set up my project</a>
     </div>
   </div>
@@ -137,7 +137,7 @@
   <section id="record">
     <div class="content">
       <div class="reveal">
-        <p class="eyebrow">March 11 · Checkout review</p>
+        <p class="eyebrow">March 11 · Checkout review <a href="./evidence.html">Synthetic example (中文)</a></p>
         <h2>The gateway ran out of threads.</h2>
         <p class="prose">The team raised the checkout timeout to 30 seconds. Slow requests held on to every gateway thread. New orders couldn’t get through. The team set an eight-second limit.</p>
       </div>
@@ -164,7 +164,7 @@
         <p class="prose"><a href="#comparison">Compare checkout and reconciliation →</a></p>
       </div>
       <section id="comparison" aria-labelledby="compare-title">
-        <p class="eyebrow">Coding demo</p>
+        <p class="eyebrow">Synthetic coding demo</p>
         <h2 id="compare-title">Six tasks, three ways</h2>
         <div class="modes" role="radiogroup" aria-label="Compare all six tasks">
           <label><input type="radio" name="comparison" value="none"><span>No memory</span></label>
@@ -217,8 +217,14 @@
   <section id="install" class="content">
     <div class="connect reveal">
       <img class="mesh" src="./memory-loop.webp" alt="" loading="lazy">
-      <p class="eyebrow">Project setup / MCP</p>
+      <p class="eyebrow">Set up my project / MCP</p>
       <h2>A new chat.<span>The same decisions.</span></h2>
+      <div class="trial">
+        <p>Run a read-only example with Python 3.10+ and pipx. It uses bundled data and leaves your store untouched.</p>
+        <code id="demo-command">pipx run --spec intent-memory intent demo</code>
+        <button type="button" data-copy-id="demo-command" aria-live="polite">Copy demo command</button>
+      </div>
+      <p class="setup-note">For your project, <code>intent init</code> creates a local store in <code>~/.intent-memory</code> by default. If you set <code>INTENT_HOME</code>, use the same absolute path for CLI and MCP. New stores block learning until you consent with <code>intent authorize --source … --quote …</code>. This enables writes across the store. <code>intent authorize --off</code> stops writes and keeps history.</p>
       <div class="clients" role="radiogroup" aria-label="Choose your coding tool">
         <label><input type="radio" name="client" value="codex" checked><span>Codex</span></label>
         <label><input type="radio" name="client" value="claude-code"><span>Claude Code</span></label>
@@ -226,45 +232,48 @@
       </div>
       <div class="setup">
         <div class="setup-bar">
-          <span id="setup-label">Terminal · First install</span>
-          <button type="button" id="copy-setup" aria-live="polite">Copy commands</button>
+          <span id="setup-label">Terminal · First setup</span>
+          <button type="button" id="copy-setup" aria-live="polite">Copy setup commands</button>
         </div>
         <div data-client="codex">
           <pre tabindex="0">pipx install intent-memory
 intent init
-<b>codex mcp add intent-memory -- intent-mcp</b></pre>
-          <p>Run <code>codex mcp list</code> to check registration, then start a new Codex session.</p>
+<b>codex mcp add intent-memory --env PYTHONUTF8=1 -- intent-mcp</b></pre>
+          <p>Check registration with <code>codex mcp list</code>. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/codex">Codex guide ↗</a></p>
         </div>
         <div data-client="claude-code" hidden>
           <pre tabindex="0">pipx install intent-memory
 intent init
-<b>claude mcp add intent-memory -- intent-mcp</b></pre>
-          <p>Check the connection with <code>/mcp</code> in Claude Code. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">Full example ↗</a></p>
+<b>claude mcp add intent-memory --env PYTHONUTF8=1 -- intent-mcp</b></pre>
+          <p>Check the connection with <code>/mcp</code>. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">Claude Code guide ↗</a></p>
         </div>
         <div data-client="cursor" hidden>
           <pre tabindex="0">{
   "mcpServers": {
     "intent-memory": {
       "command": "intent-mcp",
-      "args": []
+      "args": [],
+      "env": { "PYTHONUTF8": "1" }
     }
   }
 }</pre>
-          <p>Run <code>pipx install intent-memory</code> and <code>intent init</code> first. Merge this into <code>.cursor/mcp.json</code> without replacing other servers. Add the project rule from the example. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">Full example ↗</a></p>
+          <p>Run <code>pipx install intent-memory</code> and <code>intent init</code> first. Merge this JSON into <code>.cursor/mcp.json</code> and keep other servers. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">Cursor guide ↗</a></p>
         </div>
       </div>
-      <p class="setup-note">Requires Python 3.10+ and pipx. New stores are read-only until you authorize writes.</p>
+      <p class="setup-note">Already connected? Keep your current store and follow the guide to verify a decision ID in a fresh chat. Claude Code retrieved a synthetic decision in a fresh chat. Explicit tool calls in Codex also retrieved the sample decision. Cursor and unprompted Codex retrieval remain unverified. <a href="https://github.com/leongaooo/intent-memory/blob/main/docs/product-iteration.md#client-checks">Client checks (中文)</a> · <a href="./evidence.html">Synthetic checks (中文)</a></p>
     </div>
     <details class="guide" id="diff">
       <summary>How can I check it in a new session?</summary>
-      <p>After installing the <a href="https://pypi.org/project/intent-memory/">PyPI package</a>, run <code>intent demo</code> for a read-only example. To test recall, follow the <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">setup guide</a> to authorize a decision in a temporary store. Point your client at that same store.</p>
-      <p>Try three separate chats. In the checkout project, ask if orders can wait 30 seconds, then ask about a two-minute reconciliation run. Switch to an unrelated project and ask about the checkout limit.</p>
-      <p>Check the decision ID in each tool response. Checkout has an eight-second limit. Reconciliation is exempt, with no cap specified. The unrelated project should inherit neither.</p>
+      <p><strong>Existing project.</strong> Keep your current setup. Compare fingerprints from <code>intent check</code> and the client’s <code>memory_check</code>. On older versions without fingerprints, compare the configured absolute paths. If they differ, check <code>--root</code> and <code>INTENT_HOME</code> before writing.</p>
+      <p>Find a saved decision ID with <code>intent brief --project YOUR_ID --query "TOPIC"</code>. In a fresh chat, give the same project ID and keywords and request <code>memory_brief</code>. Compare the ID and exception, then use <code>memory_show</code> to check the quote and reason. Reading needs no new write authorization. If the store is empty, follow your client guide to save a first decision.</p>
+      <p><strong>Disposable trial.</strong> Use the client guide to prepare a synthetic decision in a separate temporary store. In three fresh chats, give the exact project ID. Can checkout orders wait 30 seconds? Should checkout stop a nightly reconciliation that ran for two minutes? What order limit applies in unrelated?</p>
+      <p>The first two calls should return the same decision ID. Checkout orders have an eight-second limit. Nightly reconciliation is exempt and has no stated cap. The unrelated project should inherit neither.</p>
     </details>
     <details class="guide" id="limits">
       <summary>What if the agent misses a decision?</summary>
       <p>Check that the client can find <code>intent-mcp</code> on PATH, or use its absolute path. Confirm the write returned a decision ID, then check that the agent called <code>memory_brief</code> with the right project and store.</p>
       <p>Matching relies on words in common. A paraphrase can miss. Try the original wording in the <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/demo-store">read-only demo store</a>.</p>
+      <p>Only remember an old reason? Keep the project ID and retry with an empty query. The brief lists active decisions only. Expand a relevant ID with <code>memory_show</code> and follow <code>supersedes</code> to the previous version. An empty result cannot rule out past decisions.</p>
     </details>
     <details class="guide" id="run">
       <summary>Run the checks locally</summary>

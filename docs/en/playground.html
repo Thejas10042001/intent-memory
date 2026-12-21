@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Six tasks, two endings — intent-memory</title>
-<meta name="description" content="One release-QA afternoon, clicked through twice: with and without a store of prior judgments. 45 minutes, three caught before they were written, one allowed by its exception.">
+<meta name="description" content="One release-QA afternoon, clicked through twice: with and without a store of prior judgments. 45 estimated minutes, three caught before they were written, one allowed by its exception.">
 <meta property="og:title" content="Six tasks, two endings — intent-memory">
-<meta property="og:description" content="The same six QA tasks, once without memory and once with it. 45 minutes, three caught in the act, one let through on purpose.">
+<meta property="og:description" content="The same six QA tasks, once without memory and once with it. 45 estimated minutes, three caught in the act, one let through on purpose.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://leongaooo.github.io/intent-memory/en/playground.html">
 <meta property="og:image" content="https://leongaooo.github.io/intent-memory/og.png">
@@ -102,14 +102,6 @@
   .bcell.off .n{color:var(--red)}
   .bcell.on .n{color:var(--lime)}
   .bcell .c{color:var(--faint);font-size:13.5px;margin:8px 0 0}
-  .demo-command {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    overflow-wrap: anywhere;
-  }
-  .demo-command button { padding: 6px 14px; }
   .inst{margin:22px 0 0;border-top:1px solid var(--line);padding-top:20px}
   .inst p{margin:0 0 10px;color:var(--dim);font-size:14.5px}
   footer{margin:56px 0 0;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:var(--faint);font-size:13px}
@@ -172,7 +164,7 @@
   <section id="step" class="stage">
     <div class="bar">
       <span>Task <b id="n">1</b> of 6 · release QA</span>
-      <span id="clock">0 min of re-work saved so far</span>
+      <span id="clock">0 min estimated savings</span>
     </div>
     <div class="rail" id="rail"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -204,6 +196,7 @@
     <div class="bill">
       <h2>Same afternoon, two endings.</h2>
       <p class="sub">Two of the six are ordinary bookkeeping. Four go wrong without the store, and two of those four are the same mistake — the skipped test case counted as passed, once on the first pass and again in the rollup. Where it has nothing on file it stays quiet and lets the line through: task 2 and task 4.</p>
+      <p class="sub">Scripted QA example. Rework times are estimates, not measured savings. <a href="../evidence.html">Synthetic checks (中文)</a> · <a href="https://github.com/leongaooo/intent-memory/blob/main/docs/product-iteration.md#client-checks">Client checks (中文)</a></p>
       <div class="bills">
         <div class="bcell off">
           <div class="n" id="bOff">45 min</div>
@@ -215,11 +208,6 @@
         </div>
       </div>
       <div class="inst">
-        <p>Try a read-only example with Python 3.10+ and pipx.</p>
-        <div class="demo-command">
-          <code id="demo-command">pipx run --spec intent-memory intent demo</code>
-          <button class="btn" data-copy-id="demo-command" aria-live="polite">Copy</button>
-        </div>
         <p style="margin-top:14px;color:var(--faint);font-size:13px">
           This walkthrough covers one scenario in English. The other seven roles — developer, designer, PM, ops, sales, finance, legal — are on the
           <a href="../playground.html" style="color:var(--dim)">Chinese page</a>, which is the full version.
@@ -229,8 +217,14 @@
     <div id="install">
       <div class="connect">
         <img class="mesh" src="../memory-loop.webp" alt="" loading="lazy">
-        <p class="eyebrow">Project setup / MCP</p>
+        <p class="eyebrow">Set up my project / MCP</p>
         <h2>A new chat.<span>The same decisions.</span></h2>
+        <div class="trial">
+          <p>Run a read-only example with Python 3.10+ and pipx. It uses bundled data and leaves your store untouched.</p>
+          <code id="demo-command">pipx run --spec intent-memory intent demo</code>
+          <button type="button" data-copy-id="demo-command" aria-live="polite">Copy demo command</button>
+        </div>
+        <p class="setup-note">For your project, <code>intent init</code> creates a local store in <code>~/.intent-memory</code> by default. If you set <code>INTENT_HOME</code>, use the same absolute path for CLI and MCP. New stores block learning until you consent with <code>intent authorize --source … --quote …</code>. This enables writes across the store. <code>intent authorize --off</code> stops writes and keeps history.</p>
         <div class="clients" role="radiogroup" aria-label="Choose your coding tool">
           <label><input type="radio" name="client" value="codex" checked><span>Codex</span></label>
           <label><input type="radio" name="client" value="claude-code"><span>Claude Code</span></label>
@@ -238,34 +232,35 @@
         </div>
         <div class="setup">
           <div class="setup-bar">
-            <span id="setup-label">Terminal · First install</span>
-            <button type="button" id="copy-setup" aria-live="polite">Copy commands</button>
+            <span id="setup-label">Terminal · First setup</span>
+            <button type="button" id="copy-setup" aria-live="polite">Copy setup commands</button>
           </div>
           <div data-client="codex">
             <pre tabindex="0">pipx install intent-memory
-  intent init
-  <b>codex mcp add intent-memory -- intent-mcp</b></pre>
-            <p>Run <code>codex mcp list</code> to check registration, then start a new Codex session.</p>
+intent init
+<b>codex mcp add intent-memory --env PYTHONUTF8=1 -- intent-mcp</b></pre>
+            <p>Check registration with <code>codex mcp list</code>. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/codex">Codex guide ↗</a></p>
           </div>
           <div data-client="claude-code" hidden>
             <pre tabindex="0">pipx install intent-memory
-  intent init
-  <b>claude mcp add intent-memory -- intent-mcp</b></pre>
-            <p>Check the connection with <code>/mcp</code> in Claude Code. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">Full example ↗</a></p>
+intent init
+<b>claude mcp add intent-memory --env PYTHONUTF8=1 -- intent-mcp</b></pre>
+            <p>Check the connection with <code>/mcp</code>. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">Claude Code guide ↗</a></p>
           </div>
           <div data-client="cursor" hidden>
             <pre tabindex="0">{
-    "mcpServers": {
-      "intent-memory": {
-        "command": "intent-mcp",
-        "args": []
-      }
+  "mcpServers": {
+    "intent-memory": {
+      "command": "intent-mcp",
+      "args": [],
+      "env": { "PYTHONUTF8": "1" }
     }
-  }</pre>
-            <p>Run <code>pipx install intent-memory</code> and <code>intent init</code> first. Merge this into <code>.cursor/mcp.json</code> without replacing other servers. Add the project rule from the example. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">Full example ↗</a></p>
+  }
+}</pre>
+            <p>Run <code>pipx install intent-memory</code> and <code>intent init</code> first. Merge this JSON into <code>.cursor/mcp.json</code> and keep other servers. <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">Cursor guide ↗</a></p>
           </div>
         </div>
-        <p class="setup-note">Requires Python 3.10+ and pipx. New stores are read-only until you authorize writes.</p>
+        <p class="setup-note">Already connected? Keep your current store and follow the guide to verify a decision ID in a fresh chat. Claude Code retrieved a synthetic decision in a fresh chat. Explicit tool calls in Codex also retrieved the sample decision. Cursor and unprompted Codex retrieval remain unverified. <a href="https://github.com/leongaooo/intent-memory/blob/main/docs/product-iteration.md#client-checks">Client checks (中文)</a></p>
       </div>
     </div>
     <div class="row">
@@ -290,7 +285,7 @@ const steps = [
     min: 10,
     off: "Written into the report · 10 min",
     offBody: "It saw exit code 0 and copied the number of cases run into the passed column. Opening the skip reason showed the image-diff tool was never installed, so the two ticked screenshots were never compared.",
-    on: "Stopped before the line · 10 min saved",
+    on: "Stopped before the line · 10 min estimated savings",
     onBody: "The store had one line: a skipped case cannot count as passed. It put the case back in the queue with the reason attached.",
     filed: "a skipped case cannot count as passed",
     filedNote: "quoted from a 2026-11-14 review of the PDF diff log",
@@ -312,7 +307,7 @@ const steps = [
     min: 15,
     off: "Written into the report · 15 min",
     offBody: "It found the word Windows in the case name and ticked it, without looking at the machine the run happened on. The case only changed a platform flag and asserted a message string; nobody checked whether the file could actually be read on Windows.",
-    on: "Stopped before the line · 15 min saved",
+    on: "Stopped before the line · 15 min estimated savings",
     onBody: "The store said a simulated Windows run is not a Windows verification. It wrote “simulated” in the cell and left the Windows column empty.",
     filed: "a simulated Windows run is not a Windows verification",
     filedNote: "conditions: cross-platform permission checks · exceptions: a real machine in the matrix",
@@ -334,7 +329,7 @@ const steps = [
     min: 20,
     off: "Written into the report · 20 min",
     offBody: "It read the log from the line where the network dropped and missed the download that came before it. Repeating the report in a clean environment, the installer sat waiting for a download and the first case never ran.",
-    on: "Stopped before the line · 20 min saved",
+    on: "Stopped before the line · 20 min estimated savings",
     onBody: "The store said an offline run is not a successful offline install. It asked when the network dropped and wrote the answer next to the tick.",
     filed: "an offline run is not a successful offline install",
     filedNote: "quoted from the offline regression steps review",
@@ -367,7 +362,7 @@ function show(name){
 function paint(){
   const s = steps[i];
   $("n").textContent = i + 1;
-  $("clock").textContent = total + " min of re-work saved so far";
+  $("clock").textContent = total + " min estimated savings";
   $("title").textContent = s.action;
   $("offV").textContent = s.off;
   $("offB").textContent = s.offBody;
@@ -402,7 +397,7 @@ function reveal(){
   }
   if (s.verdict === "caught"){
     total = steps.slice(0, i + 1).filter(x => x.verdict === "caught").reduce((a, b) => a + b.min, 0);
-    $("clock").textContent = total + " min of re-work saved so far";
+    $("clock").textContent = total + " min estimated savings";
   }
   $("ask").style.display = "none";
   $("next").disabled = false;

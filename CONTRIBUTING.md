@@ -73,6 +73,8 @@ python -X utf8 -m unittest discover -s evals -p "test_*.py"
 
 第二条会逐套打印 `decided/misses`，任何一套的命中数不是 3 就直接失败；第三条运行完整单元测试，所有测试都要通过。
 
+修改接入命令时，同步核对 `docs/index.html`、`docs/en.html`、中文体验模板和 `docs/en/playground.html`。四处复用 `setup.js` 的客户端切换与复制反馈。运行下方浏览器检查，确认所选客户端的命令、指南、手动复制内容一致，并按 [P1-02](docs/product-iteration.md) 用隔离目录核对 README 与结果页的接入路径。
+
 改动体验页的开关、答题流程或结算逻辑时，生成页面后还要核对[迭代计划中的 P0-01 八组交互用例](docs/product-iteration.md)。已安装 Python Playwright 和 Edge 时，运行 `python -X utf8 evals/verify_playground.py --channel msedge`。使用 Playwright 自带的 Chromium 时省略 `--channel msedge`。没有浏览器自动化环境时，可打开 `docs/playground.html` 按表逐项检查。
 
 ### 一个必须先说的坑

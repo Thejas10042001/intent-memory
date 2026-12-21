@@ -1266,7 +1266,7 @@
               <i class="sw-b"></i>
               <span><span class="sw-t" id="sw2T">只记规则</span><br><span class="sw-s" id="sw2S">不查例外</span></span>
             </label>
-            <div class="meter" id="meter">省下 <b>0 分钟</b></div>
+            <div class="meter" id="meter">预估省 <b>0 分钟</b></div>
           </div>
         </div>
 
@@ -1302,7 +1302,7 @@
     <h2 id="verdictLine"></h2>
     <p class="note" id="verdictNote"></p>
     <div class="strip" id="strip"></div>
-    <p class="stripLg" id="stripLg">每格标出该题的最终模式和结果，时间为场景估算。未答题不计入本次选择。</p>
+    <p class="stripLg" id="stripLg">未答题不计入本次选择。合成场景的命中来自预先运行的 assess，分钟数是估算值，不代表实际节省。<a href="./evidence.html">合成评测</a> · <a href="https://github.com/leongaooo/intent-memory/blob/main/docs/product-iteration.md#client-checks">客户端实测</a></p>
     <p class="caught" id="caught"></p>
     <div class="bill" id="bill"></div>
     <details class="proof">
@@ -1336,8 +1336,14 @@
     <div id="install">
       <div class="connect">
         <img class="mesh" src="./memory-loop.webp" alt="" loading="lazy">
-        <p class="eyebrow">接入项目 / MCP</p>
+        <p class="eyebrow">接入我的项目 / MCP</p>
         <h2>让下一次对话，<span>接得上这一次。</span></h2>
+        <div class="trial">
+          <p>先运行只读示例。需要 Python 3.10+ 和 pipx，只读内置数据，不写入你的判断库。</p>
+          <code id="demo-command">pipx run --spec intent-memory intent demo</code>
+          <button type="button" data-copy-id="demo-command" aria-live="polite">复制示例命令</button>
+        </div>
+        <p class="setup-note">接入项目时，<code>intent init</code> 默认在本机 <code>~/.intent-memory</code> 建库。若设置 <code>INTENT_HOME</code>，请让 CLI 和 MCP 使用同一绝对路径。新库默认禁止学习。经你同意后，<code>intent authorize --source … --quote …</code> 对整个库开启写入，<code>intent authorize --off</code> 关闭写入并保留历史。</p>
         <div class="clients" role="radiogroup" aria-label="选择开发工具">
           <label><input type="radio" name="client" value="codex" checked><span>Codex</span></label>
           <label><input type="radio" name="client" value="claude-code"><span>Claude Code</span></label>
@@ -1345,34 +1351,35 @@
         </div>
         <div class="setup">
           <div class="setup-bar">
-            <span id="setup-label">终端 · 首次安装</span>
-            <button type="button" id="copy-setup" aria-live="polite">复制命令</button>
+            <span id="setup-label">终端 · 首次接入</span>
+            <button type="button" id="copy-setup" aria-live="polite">复制接入命令</button>
           </div>
           <div data-client="codex">
             <pre tabindex="0">pipx install intent-memory
-  intent init
-  <b>codex mcp add intent-memory -- intent-mcp</b></pre>
-            <p>运行 <code>codex mcp list</code> 检查注册状态，再开一个 Codex 会话。</p>
+intent init
+<b>codex mcp add intent-memory --env PYTHONUTF8=1 -- intent-mcp</b></pre>
+            <p>用 <code>codex mcp list</code> 核对注册。 <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/codex">Codex 指南（英文）↗</a></p>
           </div>
           <div data-client="claude-code" hidden>
             <pre tabindex="0">pipx install intent-memory
-  intent init
-  <b>claude mcp add intent-memory -- intent-mcp</b></pre>
-            <p>在 Claude Code 中用 <code>/mcp</code> 查看连接。<a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">完整示例 ↗</a></p>
+intent init
+<b>claude mcp add intent-memory --env PYTHONUTF8=1 -- intent-mcp</b></pre>
+            <p>用 <code>/mcp</code> 核对连接。 <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/claude-code">Claude Code 指南（英文）↗</a></p>
           </div>
           <div data-client="cursor" hidden>
             <pre tabindex="0">{
-    "mcpServers": {
-      "intent-memory": {
-        "command": "intent-mcp",
-        "args": []
-      }
+  "mcpServers": {
+    "intent-memory": {
+      "command": "intent-mcp",
+      "args": [],
+      "env": { "PYTHONUTF8": "1" }
     }
-  }</pre>
-            <p>先运行 <code>pipx install intent-memory</code> 和 <code>intent init</code>。将配置合并到项目的 <code>.cursor/mcp.json</code>，保留其他服务。<a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">完整示例 ↗</a></p>
+  }
+}</pre>
+            <p>先运行 <code>pipx install intent-memory</code> 和 <code>intent init</code>。将 JSON 合并到 <code>.cursor/mcp.json</code>，保留其他服务。 <a href="https://github.com/leongaooo/intent-memory/tree/main/examples/cursor">Cursor 指南（英文）↗</a></p>
           </div>
         </div>
-        <p class="setup-note">需要 Python 3.10+ 和 pipx。新库默认关闭写入，保存判断前需单独授权。</p>
+        <p class="setup-note">已接入请按指南核对当前库，在新会话查回判断编号，无需重复注册。Claude Code 在新会话中查回了合成判断。通过 Codex 指定调用工具也查到了该判断。Codex 模型主动查询与 Cursor 接入待验证。 <a href="https://github.com/leongaooo/intent-memory/blob/main/docs/product-iteration.md#client-checks">客户端实测</a></p>
       </div>
     </div>
     <div class="install">
@@ -1380,11 +1387,10 @@
         <a class="btn ghost" id="starBtn" href="https://github.com/leongaooo/intent-memory" target="_blank" rel="noreferrer" style="text-decoration:none"><span class="star">★</span> 去 GitHub 点个 Star</a>
         <button class="btn ghost" id="again">再走一遍</button>
       </div>
-      <p class="inN">只想先看数据、不动编辑器：<code>pipx install intent-memory</code>（<a href="https://pypi.org/project/intent-memory/">PyPI</a>），再 <code>intent demo</code>——自带三条判断，回一条真命中。</p>
       <details class="proof">
-        <summary>以 Claude Code 技能方式安装</summary>
+        <summary>下载 Claude Code 技能文件（不连接 MCP）</summary>
         <pre class="proofPre"><code id="skill-command">git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/skills/intent-memory</code></pre>
-        <button class="btn ghost" data-copy-id="skill-command" aria-live="polite">复制技能命令</button>
+        <button class="btn ghost" data-copy-id="skill-command" aria-live="polite">复制克隆命令</button>
       </details>
       <p class="inN">MIT 开源 · 纯 Python 标准库 · 无服务、无数据库、无向量库</p>
     
@@ -1399,7 +1405,7 @@ python3 -X utf8 scripts/intent.py --root examples/demo-store assess --input exam
 
   <div class="foot">
     本页模拟查询，完整判断的命中来自生成页面时运行的 assess。场景为<b id="footRole">程序员 · 订单服务</b>，<span id="ruleCount">5</span> 条判断、<span id="stepCount">5</span> 件事；省下的时间按任务规模估算。<br>
-    <b>它也会漏</b>：换个说法就可能查不到；查不到它不编，只是沉默。这一页背后真跑了一遍 <a href="./evidence.html">20 项检查</a>；为什么做这个，见 <a href="./note-memory-of-judgement.html">长文</a>。
+    <b>它也会漏</b>：换个说法就可能查不到；查不到它不编，只是沉默。独立合成评测包含 <a href="./evidence.html">20 项检查</a>；为什么做这个，见 <a href="./note-memory-of-judgement.html">长文</a>。
   </div>
 </div>
 
@@ -1711,7 +1717,6 @@ const DATA = {
         "cost": "夜间对账每跑 8 秒就被砍一刀，早上九点才发现三天的流水没对上。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-dev-wa4mrs_7",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -1885,7 +1890,6 @@ const DATA = {
         "cost": "一张 40 行的对账表从一屏变成两屏，客户在评审会上问了三遍这是哪一列。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-design-__nvl2v2",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -2059,7 +2063,6 @@ const DATA = {
         "cost": "一个 200 人的试用群当场吵起来，客服第二天才拿到口径。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-pm-fps586gr",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -2233,7 +2236,6 @@ const DATA = {
         "cost": "通知压了半天才发，几个人已经按旧时间请了假。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-general-d6bjdgct",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -2407,7 +2409,6 @@ const DATA = {
         "cost": "用户在群里刷「到底修没修」，我们在排查，没人知道该发什么。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-ops-cb6aypc1",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -2581,7 +2582,6 @@ const DATA = {
         "cost": "报价在内部转了两天，客户把需求同步给了另一家。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-sales-i89rr_4e",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -2755,7 +2755,6 @@ const DATA = {
         "cost": "月底二十笔差旅卡在补材料，关账推到下个月三号。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-finance-x10q11nb",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -2929,7 +2928,6 @@ const DATA = {
         "cost": "对方律师把整条划掉重拟，签约往后推了一周，法务终审又走了一遍。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-legal-soltst3u",
         "rules": 3,
         "steps": 6,
         "misses": []
@@ -3103,7 +3101,6 @@ const DATA = {
         "cost": "值班的人又装了一遍转图工具，跑完才发现报告附件里早就有同一提交、同一用例的通过记录。"
       },
       "verify": {
-        "store": "/var/folders/_8/slt5l0d55bj23cpsdp2mc_hc0000gn/T/intent-playground-qa-qfcqbtyv",
         "rules": 3,
         "steps": 6,
         "misses": []

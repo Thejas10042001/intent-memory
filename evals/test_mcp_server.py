@@ -69,22 +69,25 @@ class McpLearnTest(unittest.TestCase):
         self.assertNotEqual(local["store_fingerprint"], alternate["store_fingerprint"])
         self.assertRegex(remote["store_fingerprint"], r"^[0-9a-f]{16}$")
 
-    def test_new_stdio_sessions_read_project_exceptions_over_utf8(self):
-        self.authorize()
+    def register_project(self, project, intent, revision):
         mcp.run_cli(
             self.root,
             [
                 "project",
                 "--id",
-                "checkout",
+                project,
                 "--name",
-                "Checkout",
+                project.title(),
                 "--intent",
-                "Online orders",
+                intent,
                 "--expected-revision",
-                "0",
+                str(revision),
             ],
         )
+
+    def test_new_stdio_sessions_read_project_exceptions_over_utf8(self):
+        self.authorize()
+        self.register_project("checkout", "Online orders", 0)
         learned = self.learn(
             project="checkout",
             statement="在线下单接口超时不得超过 8 秒",
@@ -169,7 +172,81 @@ class McpLearnTest(unittest.TestCase):
         brief = mcp.run_cli(self.root, ["brief", "--query", "接口 超时 时间"])
         self.assertEqual(brief["rules"], [])
         shown = mcp.run_cli(self.root, ["show", "--id", target])
-        self.assertNotEqual(shown.get("status"), "active")
+        (retired,) = shown["items"]
+        self.assertEqual(retired["status"], "withdrawn")
+        self.assertEqual(retired["closed_by_event"], result["event_id"])
+
+    def test_project_history_survives_replacements_and_final_withdrawal(self):
+        self.authorize()
+        self.register_project("checkout", "Online orders", 0)
+        self.register_project("unrelated", "Scope control", 1)
+
+        def save_version(seconds, reason, previous=None):
+            statement = f"在线下单最多等 {seconds} 秒"
+            return self.learn(
+                project="checkout",
+                statement=statement,
+                reason=reason,
+                quote=f"{statement}，夜间对账另算。",
+                reference=f"synthetic-checkout-{seconds}",
+                conditions=["在线下单"],
+                exclusions=["夜间对账"],
+                supersedes=previous,
+            )["event_id"]
+
+        def show(event_id, project="checkout"):
+            arguments = {"project": project, "id": event_id}
+            response = mcp.handle_call(self.root, "memory_show", arguments)
+            (item,) = json.loads(response)["items"]
+            return item
+
+        original_id = save_version(15, "为支付网关的慢响应留出时间")
+        middle_id = save_version(10, "缩短等待时间", original_id)
+        current_id = save_version(8, "避免重复下单", middle_id)
+
+        # A phrase unique to a retired version cannot locate it via active rules.
+        project_brief = ["brief", "--project", "checkout"]
+        missed = mcp.run_cli(self.root, [*project_brief, "--query", "支付网关"])
+        self.assertEqual(missed["rules"], [])
+        broad = mcp.run_cli(self.root, project_brief)
+        arguments = {"project": "checkout", "query": ""}
+        self.assertEqual(
+            json.loads(mcp.handle_call(self.root, "memory_brief", arguments)), broad
+        )
+        (card,) = broad["rules"]
+        self.assertEqual(card["id"], current_id)
+        self.assertEqual(card["exclusions"], ["夜间对账"])
+
+        current = show(card["id"])
+        middle = show(current["supersedes"])
+        original = show(middle["supersedes"])
+        self.assertEqual(current["status"], "active")
+        self.assertEqual(current["reason"], "避免重复下单")
+        self.assertEqual(original["source"]["reference"], "synthetic-checkout-15")
+        self.assertEqual(original["reason"], "为支付网关的慢响应留出时间")
+        self.assertEqual(
+            original["source"]["quote"], "在线下单最多等 15 秒，夜间对账另算。"
+        )
+        for record, successor in ((original, middle_id), (middle, current_id)):
+            self.assertEqual(record["status"], "superseded")
+            self.assertEqual(record["superseded_by"], successor)
+
+        # Withdrawing the last version must not reactivate either predecessor.
+        quote = "改为异步重试，取消在线下单的等待上限。"
+        withdrawal = self.withdraw(target=current_id, quote=quote)
+        mcp.run_cli(self.root, ["authorize", "--off"])
+        self.assertEqual(mcp.run_cli(self.root, project_brief)["rules"], [])
+        retired = show(current_id)
+        self.assertEqual(retired["status"], "withdrawn")
+        self.assertNotIn("superseded_by", retired)
+        event = show(retired["closed_by_event"])
+        self.assertEqual(event["operation"], "withdraw")
+        self.assertEqual(event["target"], current_id)
+        self.assertEqual(event["source"]["quote"], quote)
+        for event_id in (original_id, middle_id, current_id, withdrawal["event_id"]):
+            with self.subTest(event_id=event_id):
+                with self.assertRaisesRegex(RuntimeError, "outside the selected project"):
+                    show(event_id, project="unrelated")
 
     def test_withdraw_refuses_unknown_target_and_missing_quote(self):
         self.authorize()

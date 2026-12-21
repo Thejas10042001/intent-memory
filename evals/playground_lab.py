@@ -1,8 +1,7 @@
 """Build the playground page from a real run of the CLI.
 
-Three roles, three nights. Each role gets its own throwaway store, its own
-project, its own five decisions — and every "did it hit" answer on the page
-comes from an actual `assess` call. Nothing about the hits is authored.
+Each scenario runs in a disposable project store. Every hit shown on the
+page comes from an actual `assess` call, including the sixth exception case.
 
     python -X utf8 evals/playground_lab.py --output docs/playground.html
 """
@@ -718,8 +717,13 @@ SCENARIOS = [
 
 
 def build_scenario(scenario: dict) -> dict:
+    """Keep the authorized test store private to this run, even on CLI failure."""
+    with tempfile.TemporaryDirectory(prefix="intent-playground-") as directory:
+        return _run_scenario(scenario, Path(directory))
+
+
+def _run_scenario(scenario: dict, tmp: Path) -> dict:
     project = scenario["project"]
-    tmp = Path(tempfile.mkdtemp(prefix=f"intent-playground-{scenario['key']}-"))
     run(tmp, "init")
     (tmp / "data" / "authorization.json").write_text(
         json.dumps(
@@ -833,7 +837,7 @@ def build_scenario(scenario: dict) -> dict:
         "rules": cards,
         "steps": steps,
         "third": THIRD[scenario["key"]],
-        "verify": {"store": str(tmp), "rules": len(cards), "steps": len(steps), "misses": misses},
+        "verify": {"rules": len(cards), "steps": len(steps), "misses": misses},
     }
 
 
