@@ -189,6 +189,14 @@ Arguments about the shape belong in [Discussions](https://github.com/leongaooo/i
 
 **If this saves you one repeated explanation**, a star is how the next person searching for agent memory finds it.
 
+## People who sent patches
+
+- **wilsonccccc** — the TensorBlock index badge (#9).
+- **exitliqllm** — the QA preset (#8), including the reason its sixth task has to stay unpassed instead of being counted as passed.
+- **chenxiaokeng666-prog** — the legal preset (#5), including a scope question about the same build number that changed how `exclusions` is written.
+
+Both preset PRs had to be fixed up on merge. The fixes are in [CONTRIBUTING.md](CONTRIBUTING.md) so the next one lands cleaner.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
