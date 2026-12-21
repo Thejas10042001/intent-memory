@@ -5,7 +5,9 @@
       "args": [
         "-X",
         "utf8",
-        "/absolute/path/to/intent-memory/scripts/mcp_server.py"
+        "/absolute/path/to/intent-memory/scripts/mcp_server.py",
+        "--root",
+        "/absolute/path/to/private-store"
       ]
     }
   }

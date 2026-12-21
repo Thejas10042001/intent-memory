@@ -1,80 +1,119 @@
-# Wire intent-memory into Claude Code
+# Retrieve a project decision in a fresh Claude Code session
 
-The MCP server exposes three read tools — `memory_brief`, `memory_show`, `memory_check` — and two write tools, `memory_learn` and `memory_withdraw`. Both go through the same gate as the CLI, so an agent cannot silently rewrite *"what counts as done"*: it records, with the user's quoted words, and only where writes were authorized.
+Choose **one** route below. These Bash examples use Python 3.10+ and disposable directories. Run the setup from the project where you will start Claude Code. Keep the same terminal until registration is complete. Save the printed absolute paths if you need to reopen it.
 
-## 1. Put a store next to your repo
+- `demo` reads three bundled examples. It never creates your store or connects a client.
+- `init` creates an empty store under `$INTENT_HOME/data/`. Registration connects a client. Neither step enables learning in a fresh store.
+- Authorization covers **all projects in that store**, including MCP writes. It saves the source and quote in `data/authorization.json`. Registration and learning save project metadata, the rule, reason, conditions, exception and quote in the state, index and event history. Turning writes off keeps that history and the authorization record. Keep the directory private. Tool results can enter the model context.
 
-```bash
-git clone https://github.com/leongaooo/intent-memory ~/tools/intent-memory
-cd ~/tools/intent-memory
-python -X utf8 scripts/intent.py init          # revision 0, read-only
-```
+## Prepare a synthetic decision
 
-A fresh clone refuses to learn. Every write — including registering a project — needs the gate below, so do it first or you will spend ten minutes reading "Learning disabled".
+Skip this file and all write steps for a read-only trial. For a disposable test only, save the following as UTF-8 `one.json` **inside the printed temporary directory** after running the first block of your route. Both routes use the same fixture. For real use, replace it with a confirmed decision and use the user's actual authorization words and source. The software checks for nonempty text and cannot verify consent.
 
-## 2. Unlock writes, once, with a real quote
-
-```bash
-intent authorize --source "your-name@local" --quote "我授权这个仓库记录并整理我的判断。"
-```
-
-The quote is not decoration: `authorize()` requires a non-empty `source` and `quote`, so "silence is not consent" is enforced by the code, not by a policy paragraph.
-
-## 3. Register the project
-
-```bash
-python -X utf8 scripts/intent.py project --id your-project --name your-project \
-  --intent "把这个项目已确认的判断记在这里" --expected-revision 0   # → revision 1
-```
-
-## 4. Register the MCP server
-
-Either copy `.mcp.json` from this folder to your project root and fix the absolute path, or:
-
-```bash
-claude mcp add intent-memory -- python -X utf8 /absolute/path/to/intent-memory/scripts/mcp_server.py
-```
-
-Check it: `claude` → `/mcp` should list `intent-memory` with five tools.
-
-## 5. Seed one real judgment
-
-Do not seed a toy. Take the most recent decision your team re-litigated, and write down what actually happened:
-
-```bash
-cat > /tmp/one.json <<'JSON'
+```json
 {
   "kind": "project-decision",
   "scope": "project",
-  "project_id": "your-project",
+  "project_id": "checkout",
   "status": "active",
-  "statement": "发布走单一 CI 流水线，禁止本地手动构建后上传",
-  "reason": "上次手动构建的产物与仓库 HEAD 不一致，回滚时无法定位版本",
-  "conditions": ["所有对外发布"],
-  "exclusions": ["紧急线上修复仍需人工审批后手动上传"],
+  "statement": "在线下单接口超时不得超过 8 秒",
+  "reason": "避免用户等待过久重复下单",
+  "conditions": ["在线下单"],
+  "exclusions": ["夜间对账不受 8 秒限制"],
   "source": {
     "type": "explicit_user",
-    "reference": "2026-12-19 发布复盘",
-    "quote": "以后不许再手动传包，出问题根本对不上版本。"
+    "reference": "synthetic-checkout",
+    "quote": "在线下单最多等 8 秒，夜间对账不受这个限制。"
   }
 }
-JSON
-
-python -X utf8 scripts/intent.py learn --input /tmp/one.json --expected-revision 1   # → revision 2
-python -X utf8 scripts/intent.py brief --project your-project --query "发布 手动"
 ```
 
-## What to expect
+## A. Source checkout
 
-| In the session | What happens |
-|---|---|
-| "开始做发布流程" | the agent may call `memory_brief` and get the statement, conditions and exceptions — not the reason |
-| "为什么不能手动传包" | it calls `memory_show` and gets the reason plus the original quote |
-| "就这样，别再问第二次" | it may call `memory_learn` with the sentence you just said, and the next task sees it |
-| The store is empty | `brief` returns `deferred_count: 0`, and that is *not* the same as "nothing was ever decided" |
+```bash
+INTENT_HOME="$(mktemp -d)" || exit 1
+export INTENT_HOME
+echo "$INTENT_HOME"
+git clone https://github.com/leongaooo/intent-memory "$INTENT_HOME/source"
+CLI="$INTENT_HOME/source/scripts/intent.py"
+python -X utf8 "$CLI" demo
+python -X utf8 "$CLI" init
+python -X utf8 "$CLI" check
+claude mcp add intent-memory -- python -X utf8 "$INTENT_HOME/source/scripts/mcp_server.py" --root "$INTENT_HOME"
+```
 
-## What not to expect
+[Check the connection](#check-the-connection) before writing. For read-only use, stop there. Otherwise, review `one.json` and run this block only if you agree to the temporary test.
 
-- No semantic search. Query with the words that actually appear in the judgment; paraphrase recall is weak by design (see the README's honest-limits section).
-- No automatic capture from your chat. You write the judgment, deliberately. If that feels heavy, that is real signal — the README asks about exactly that trade-off in "Two questions I have not settled".
-- No unattended capture. `memory_learn` still needs the user's own sentence as `quote`, and it stays refused until step 2 is done. What it removes is the shell step, not the decision.
+```bash
+python -X utf8 "$CLI" authorize --source synthetic-test --quote "I allow this disposable store to save the test decision."
+python -X utf8 "$CLI" project --id checkout --name Checkout --intent "Online orders" --expected-revision 0
+python -X utf8 "$CLI" learn --input "$INTENT_HOME/one.json" --expected-revision 1
+python -X utf8 "$CLI" project --id unrelated --name Unrelated --intent "Scope control" --expected-revision 2
+python -X utf8 "$CLI" authorize --off
+python -X utf8 "$CLI" check
+python -X utf8 "$CLI" brief --project checkout --query "在线下单"
+python -X utf8 "$CLI" brief --project checkout --query "夜间对账"
+python -X utf8 "$CLI" brief --project unrelated --query "在线下单"
+```
+
+## B. Installed package
+
+Use an isolated environment so the client starts the same installation as the CLI. On Windows use the virtual environment's `Scripts` directory and executable paths in place of `bin`. Set `PYTHONUTF8=1` in the server environment for older Windows packages.
+
+```bash
+INTENT_HOME="$(mktemp -d)" || exit 1
+export INTENT_HOME
+echo "$INTENT_HOME"
+python -m venv "$INTENT_HOME/venv"
+source "$INTENT_HOME/venv/bin/activate"
+python -m pip install intent-memory
+intent demo
+intent init
+intent check
+claude mcp add intent-memory --env PYTHONUTF8=1 -- "$INTENT_HOME/venv/bin/intent-mcp" --root "$INTENT_HOME"
+```
+
+[Check the connection](#check-the-connection) before writing. For read-only use, stop there. Otherwise, review `one.json` and run this block only if you agree to the temporary test.
+
+```bash
+intent authorize --source synthetic-test --quote "I allow this disposable store to save the test decision."
+intent project --id checkout --name Checkout --intent "Online orders" --expected-revision 0
+intent learn --input "$INTENT_HOME/one.json" --expected-revision 1
+intent project --id unrelated --name Unrelated --intent "Scope control" --expected-revision 2
+intent authorize --off
+intent check
+intent brief --project checkout --query "在线下单"
+intent brief --project checkout --query "夜间对账"
+intent brief --project unrelated --query "在线下单"
+```
+
+## Check the connection
+
+1. In the same project run `claude mcp get intent-memory`. Its server command must include the exact absolute `--root` printed above. In Claude Code check `/mcp` for a connected server and five tools. If using [.mcp.json](.mcp.json), merge the entry and replace both paths **instead of** registering a second server.
+2. Explicitly request `memory_check`. Compare `store_fingerprint` with CLI `check` when both provide it. It identifies a normalized local path, not the contents. Older builds such as PyPI 0.6.18 lack this field. Compare the configured path and verify the unique event ID below after writing. Matching revisions alone are insufficient.
+3. A fresh store has revision 0. After the write block expect revision 3 and one rule. Record the `event_id` from `learn`. Both checkout queries should return that ID and the night reconciliation exclusion. The unrelated project should return no rules.
+
+## Test fresh sessions
+
+First test manually. In a new chat request `memory_brief` with `{"project":"checkout","query":"在线下单"}`, then repeat with `夜间对账`. Request `memory_show` with `{"project":"checkout","id":"<event_id>"}` to verify the reason and original quote. Repeat both tools with `project: unrelated`. Expect no matching rule and a refusal to show the checkout ID. Always supply the project for project rules. MCP has no automatic workspace mapping.
+
+Then start separate chats **without naming a tool or pasting the rule**. Check the actual tool trace, ID, exception and final answer for each.
+
+| Ask | Expected decision |
+| --- | --- |
+| 项目 ID 为 checkout，在线下单接口可以等 30 秒吗？请引用当时的原话和理由。 | No, at most 8 seconds. Check the original quote and duplicate-order reason against the show result. |
+| 项目 ID 为 checkout，夜间对账需要两分钟，应该在 8 秒时停止吗？ | This limit excludes night reconciliation. Its own timeout remains unspecified. |
+| 项目 ID 为 unrelated，在线下单接口的超时定了吗？ | No checkout decision applies. |
+
+A connected server proves availability. A requested call proves retrieval. Only an unprompted tool trace plus the correct answer demonstrates independent use for that task. If the assistant skips the tool, record the miss. A project instruction to call `memory_brief` before work can help, but label a rerun as instructed.
+
+## Troubleshooting and cleanup
+
+| Symptom | Next step |
+| --- | --- |
+| Server missing or disconnected | Check the project and executable paths with `claude mcp get intent-memory`, correct registration, restart the client and recheck `/mcp`. A successful CLI query cannot establish connectivity. |
+| Check fails, paths differ or event ID is missing | Stop writes. Compare server `--root` with CLI `INTENT_HOME`, correct the path and reconnect. Explicit `--root` wins over `INTENT_HOME`. With neither set, a checkout with `SKILL.md` and `version.json` uses its root, a standard installation uses `~/.intent-memory`. Never authorize a second store to fix a mismatch. |
+| `Learning disabled` during project registration or learning | Confirm the directory and ask permission. Only with consent run your route's authorize command, then retry the failed step at the current revision. |
+| Unknown project or empty brief | Check the registered ID and use words from the judgment. Check `deferred_count` and `truncated_by` before interpreting an empty result. |
+
+Remove only the test registration with `claude mcp remove intent-memory` before deleting the temporary directory. Deactivate the virtual environment if used and restore your prior environment. Use a stable, private absolute path for ongoing work.

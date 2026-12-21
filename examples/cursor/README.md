@@ -1,46 +1,10 @@
 # Wire intent-memory into Cursor
 
-Cursor has no skills directory, so it takes two pieces: the same MCP server, and one project rule that tells the model when to call it. Without the rule, the tools are available and never used.
+Follow the [source or installed-package walkthrough](../claude-code/README.md) for a disposable store. Choose one route and replace only its Claude Code registration and connection steps with the following. Skip all write steps for a read-only trial.
 
-## 1. Put a store somewhere stable
+1. Merge the `intent-memory` entry from [mcp.json](mcp.json) into the project's `.cursor/mcp.json`. For source, replace the script path and the absolute store root printed by the walkthrough. For the package, use the absolute path to the environment's `intent-mcp` executable as `command` and keep only `["--root", "/absolute/path/to/private-store"]` in `args`, replacing the path. For older Windows packages set `"env": {"PYTHONUTF8": "1"}` on that server.
+2. In Cursor's MCP settings check that the server is connected and exposes five tools. Ask for `memory_check` and compare it with your route's CLI check. If disconnected, correct the executable and store paths and restart the client before continuing.
+3. For the write trial, return to your route's authorization and write block. It disables writes again before querying. With authorization, both `memory_learn` and `memory_withdraw` can change this store.
+4. Copy [the project rule](rules/intent-memory.mdc) into `.cursor/rules/` and specify your registered project ID there. The rule asks the model to use read tools only. It cannot enforce write permissions. Repeat the [fresh-session checks](../claude-code/README.md#test-fresh-sessions), noting whether the rule was enabled.
 
-```bash
-git clone https://github.com/leongaooo/intent-memory ~/tools/intent-memory
-cd ~/tools/intent-memory
-python -X utf8 scripts/intent.py init
-```
-
-## 2. Unlock writes once, with a real quote
-
-```bash
-intent authorize --source "your-name@local" --quote "我授权这个仓库记录并整理我的判断。"
-```
-
-Writes stay off until this file exists. A fresh clone is read-only on purpose.
-
-## 3. Register the project and seed one real judgment
-
-```bash
-python -X utf8 scripts/intent.py project --id your-project --name your-project \
-  --intent "把这个项目已确认的判断记在这里" --expected-revision 0   # → revision 1
-```
-
-Then `learn --input <file>` with the decision you most recently re-litigated. Format is in [`../claude-code/README.md`](../claude-code/README.md), step 5.
-
-## 4. Add the MCP server to Cursor
-
-Copy `mcp.json` in this folder into `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (this project), and fix the absolute path. Then Cursor → Settings → MCP should list `intent-memory` with `memory_brief`, `memory_show`, `memory_check`.
-
-## 5. Add the rule
-
-Copy `rules/intent-memory.mdc` into `.cursor/rules/`. `alwaysApply: true` makes it load every session; if you would rather it load on demand, drop that line and name the project id in the description.
-
-## What to expect
-
-- `brief` returns statements, conditions and exceptions under a character budget — not the reason. `show` returns the reason and the quote.
-- No semantic recall: query with the words that appear in the judgment. Paraphrase recall is weak by design.
-- The server cannot write. If a session needs to store something, that goes through the CLI and the authorization file.
-
-## Why the rule file is not optional
-
-An MCP server in the tool list is a possibility, not a habit. In practice the model calls `memory_brief` when a rule tells it to, and skips it when the tools are merely present — which is the same failure the demo is about: the memory exists, and nobody looks.
+Remove the test entry and rule before deleting the temporary store. Keep unrelated settings intact.

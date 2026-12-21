@@ -28,12 +28,9 @@ No service, no database, no embeddings, no API calls, no model calls. Python sta
 pipx run --spec intent-memory intent demo   # nothing installed, leaves nothing behind
 pipx install intent-memory
 intent demo   # three shipped judgments, one hit, and the exception it keeps
-intent init   # your own store, empty on purpose
 ```
 
-Data lives in `~/.intent-memory`; set `INTENT_HOME` to put it elsewhere. Prefer not to install anything? Same two commands from a checkout: `git clone … && python -X utf8 scripts/intent.py init`.
-
-Want the agent to ask on its own? One config file adds an MCP server: three read tools, and two write tools that stay refused until an authorization file enables them. Setup: [`examples/claude-code/`](examples/claude-code/). Registry config for Smithery lives in [`smithery.yaml`](smithery.yaml) (stdio, no keys). Writes need that authorization file — that is the point, not an inconvenience.
+`demo` only reads bundled examples. To use your own store, follow either the [source or installed-package walkthrough](examples/claude-code/). A standard installation defaults to `~/.intent-memory`, a checkout to its repository root. Set the same absolute `INTENT_HOME` for both processes or pass `--root` explicitly, which takes precedence. Initializing a store, connecting a client and authorizing writes are separate steps. See [Smithery config](smithery.yaml) for stdio setup.
 
 Listed on [Glama](https://glama.ai/mcp/servers/leongaooo/intent-memory): the three tools, the declared schema and the quality score, browsable before you install anything.
 
@@ -101,39 +98,11 @@ The one experiment worth comparing is the moment a condition gets forgotten. Giv
 
 `reason` and `source.quote` are mandatory. A conclusion without a reason is not a judgment, it is a guess — and this tool refuses to store guesses as authority. Unknown reasons are stored as `unknown` rather than invented.
 
-## 60 seconds
+## Retrieve your first decision in a new session
 
-```bash
-git clone https://github.com/leongaooo/intent-memory.git
-cd intent-memory
-python -X utf8 scripts/intent.py init
-```
+The [walkthrough](examples/claude-code/) keeps source (`python -X utf8 scripts/intent.py`) and package (`intent`) commands separate. Initialize a disposable store and compare the client's `--root` with the CLI's `INTENT_HOME`. Stop here for read-only use.
 
-Writes are off by default. Turn them on with your own authorization record — the command refuses to run without both the source and the words the user actually said:
-
-```bash
-intent authorize --source chat-2026-12-20 --quote "以后这类判断记下来，不用再问。"
-```
-
-Then:
-
-```bash
-# 1. register the project scope
-python -X utf8 scripts/intent.py project \
-  --id demo-product --name "Demo Product" \
-  --intent "审批流程后台" --expected-revision 0
-
-# 2. save a judgment (checked for duplicates first)
-python -X utf8 scripts/intent.py assess --input examples/feedback-demo.json
-python -X utf8 scripts/intent.py learn  --input examples/feedback-demo.json --expected-revision 1
-
-# 3. before the next task, ask what already applies
-python -X utf8 scripts/intent.py brief --project demo-product --query "审批 列表 状态"
-```
-
-The gate covers registering a project too — do the authorization step before step 1, or you will meet `Learning disabled`.
-
-`brief` returns the statements, conditions, exceptions and kind in scope under a character budget — not a wall of text. `show --id <event>` is what expands the reason and the original quote, so reasons stay one step away rather than bloating every prompt.
+Review the location, quote, reason and exception before registering a project or saving a decision. Use your route's `authorize --source … --quote …` only with consent. Authorization covers the entire store. `authorize --off` disables writes and preserves history. Check the ID and exception with `brief --project checkout --query "夜间对账"`, then expand the reason and quote with `show --project checkout --id <event_id>`.
 
 When something is left out, `brief` says why and never silently shortens: `truncated_by` is `"budget"` (the budget stopped it), `"limit"` (the `--limit` ceiling did), or `null` (nothing omitted). `deferred_count` counts the omitted rules, and `budget_exceeded` is reserved for the narrower case where even the global rules alone do not fit — read it together with `truncated_by`, never alone.
 
@@ -143,33 +112,17 @@ When something is left out, `brief` says why and never silently shortens: `trunc
 git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/skills/intent-memory
 ```
 
-Restart the editor, correct it once on a real task, and it starts asking before it acts. The skill runs `~/.claude/skills/intent-memory/scripts/intent.py`; nothing is installed globally and nothing leaves the machine. If https to GitHub gets reset on your network, the same line works over SSH: `git clone --depth 1 git@github.com:leongaooo/intent-memory.git ~/.claude/skills/intent-memory`.
+Cloning installs instructions and scripts. Set the skill CLI's `INTENT_HOME` to the same store as MCP and verify actual calls in a fresh session.
 
 ## Use it from your agent (MCP)
 
-The store is exposed over MCP so any client can ask before it acts, and record the correction right after:
-
-From the package, no checkout needed:
-
-```bash
-claude mcp add intent-memory -- uvx intent-memory
-```
-
-From a clone, if you would rather run the file on disk:
-
-```bash
-claude mcp add intent-memory -- python -X utf8 /absolute/path/to/intent-memory/scripts/mcp_server.py
-```
+Follow the [Claude Code](examples/claude-code/) or [Cursor](examples/cursor/) guide to connect the server and verify the online checkout rule and its night reconciliation exception in fresh sessions.
 
 It is listed in the official registry as `io.github.leongaooo/intent-memory`, so clients that read `registry.modelcontextprotocol.io` can find it without a URL.
 
 Three read tools — `memory_brief`, `memory_show`, `memory_check` — and two write tools. `memory_learn` records a judgment with the user's own words, its reason, and the exceptions that keep it from overreaching; `memory_withdraw` retires one the user has dropped, and needs their sentence too.
 
-`memory_learn` is the same guarded write path as the CLI: it is refused until the store is authorized with `intent authorize --source ... --quote ...` (or the same three fields in `data/authorization.json`). Mounting the server on a store you have not authorized cannot mutate it.
-
-Step-by-step walkthrough with a real seed judgment and what to expect in a session: [`examples/claude-code/`](examples/claude-code/).
-
-Cursor has no skills directory, so it needs two pieces — the same server plus one project rule that tells the model when to call it: [`examples/cursor/`](examples/cursor/). Tools that sit in the list unused are the failure this project is about.
+Both write tools follow the same authorization gate as the CLI. Check the tool trace for the correct project ID and the answer for the exception, even when the client lists all five tools.
 
 ## Commands
 

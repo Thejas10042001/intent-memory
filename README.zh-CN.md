@@ -27,12 +27,9 @@ intent-memory 把决定连同理由、范围、例外和原话一起存下来，
 ```bash
 pipx install intent-memory
 intent demo   # 自带三条判断，跑一次命中，连例外一起给
-intent init   # 自己的库，空着是有意的
 ```
 
-数据默认落在 `~/.intent-memory`，换地方就设 `INTENT_HOME`。不想装也行，clone 下来跑同样两句：`git clone … && python -X utf8 scripts/intent.py init`。
-
-想让智能体自己来问？一个配置文件就能挂上 MCP 服务：三个读取工具，外加两个写入工具，写入在授权文件打开之前一律拒绝。接入步骤：[`examples/claude-code/`](examples/claude-code/)。写入必须先有授权文件——这是设计，不是不便。
+`demo` 只读内置样例。要保存自己的判断，请按[源码或安装包接入指南](examples/claude-code/)选择一条路线。常规安装包默认使用 `~/.intent-memory`，源码默认使用仓库根目录。两端都可以用同一个绝对路径设置 `INTENT_HOME`，显式 `--root` 优先。初始化、连接客户端和授权写入是三个独立步骤。
 
 收录在 [Glama](https://glama.ai/mcp/servers/leongaooo/intent-memory)：三个工具、声明式 schema、质量评分，装之前就能看。
 
@@ -92,38 +89,11 @@ python -X utf8 evals/new_preset.py --check nurse
 
 `reason` 和 `source.quote` 是必填。只有结论没有理由的不是判断，是猜测——这个工具不允许猜测以权威身份入库；理由缺失就写 `unknown`，不编。
 
-## 60 秒跑通
+## 在新会话查回第一条判断
 
-```bash
-git clone https://github.com/<you>/intent-memory.git
-cd intent-memory
-python -X utf8 scripts/intent.py init
-```
+[接入指南](examples/claude-code/)提供两条完整路线。源码始终运行 `python -X utf8 scripts/intent.py`，安装包始终运行 `intent`。先在临时目录运行 `init`，再核对客户端的 `--root` 和 CLI 的 `INTENT_HOME`。只读试用到这里即可。
 
-写入默认关闭。用自己的授权记录打开：
-
-```bash
-cp templates/authorization.json data/authorization.json
-# 把 enabled 改成 true，填 source（会话/任务标识）和 quote（用户真实原话）
-```
-
-然后：
-
-```bash
-# 1. 登记项目范围
-python -X utf8 scripts/intent.py project \
-  --id demo-product --name "示例产品" \
-  --intent "审批流程后台" --expected-revision 0
-
-# 2. 先查重，再落盘
-python -X utf8 scripts/intent.py assess --input examples/feedback-demo.json
-python -X utf8 scripts/intent.py learn  --input examples/feedback-demo.json --expected-revision 1
-
-# 3. 下次开工前问一遍
-python -X utf8 scripts/intent.py brief --project demo-product --query "审批 列表 状态"
-```
-
-`brief` 在字符预算内返回结论、条件和例外；理由和原始原话用 `show --id` 展开——放在一步之外，而不是每次塞进 prompt。
+登记项目和写入判断前，先确认保存位置、原话、理由及例外。授权覆盖整个库，使用同一路线的 `authorize --source … --quote …` 开启，`authorize --off` 关闭后保留历史。用 `brief --project checkout --query "夜间对账"` 核对判断 ID 和例外，再用 `show --project checkout --id <判断ID>` 展开理由与原话。
 
 少给了东西必须说明原因，不许静默变短：`truncated_by` 取 `"budget"`（预算不够）、`"limit"`（`--limit` 上限）或 `null`（没有省略）；`deferred_count` 是被推迟的条数；`budget_exceeded` 只表示更窄的一种情况——连 global 判断自身都装不下。这两个字段要一起读，单独读任何一个都会把「被截断」误判成「没有」。
 
@@ -133,31 +103,17 @@ python -X utf8 scripts/intent.py brief --project demo-product --query "审批 �
 git clone --depth 1 https://github.com/leongaooo/intent-memory.git ~/.claude/skills/intent-memory
 ```
 
-重启编辑器，在真实任务上纠一次，往后它动手前会先问。skill 跑的是 `~/.claude/skills/intent-memory/scripts/intent.py`，不往全局装东西，数据不出本机。如果网络把 https 掐了，同一条命令换 SSH 也能装：`git clone --depth 1 git@github.com:leongaooo/intent-memory.git ~/.claude/skills/intent-memory`。
+克隆只安装了指令和脚本。要让 skill 与 MCP 读同一份判断，请给 skill 的 CLI 设置同一 `INTENT_HOME`，并在新会话核对实际工具调用。
 
 ## 接到智能体里（MCP）
 
-库已按 MCP 暴露，任何客户端都能在做之前先问一句，纠正完当场把这条记进去：
-
-装好的包，不用 clone：
-
-```bash
-claude mcp add intent-memory -- uvx intent-memory
-```
-
-想直接跑磁盘上的文件也行：
-
-```bash
-claude mcp add intent-memory -- python -X utf8 /绝对路径/intent-memory/scripts/mcp_server.py
-```
+按[Claude Code 指南](examples/claude-code/)或 [Cursor 指南](examples/cursor/)配置服务，核对连接状态，并在新会话分别测试在线下单和夜间对账。
 
 官方注册表里叫 `io.github.leongaooo/intent-memory`，读 `registry.modelcontextprotocol.io` 的客户端不用再贴路径。
 
 三个读取工具：`memory_brief`、`memory_show`、`memory_check`；两个写入工具：`memory_learn` 记的是用户原话、原因，以及让它不外溢的例外，`memory_withdraw` 把用户已经放弃的那条停掉，同样要原话。
 
-`memory_learn` 走的是和 CLI 同一条受控写入路径：没有 `intent authorize --source ... --quote ...`（或 data/authorization.json 里那三个字段）之前，一律拒绝。挂到没授权过的库上，改不动任何东西。
-
-Claude Code 的完整走法（含一条真实判断的种子和会话里会发生什么）在 [`examples/claude-code/`](examples/claude-code/)。Cursor 没有 skills 目录，要两件东西：同一个服务，加一条项目规则告诉模型什么时候该调它——[`examples/cursor/`](examples/cursor/)。工具挂在那儿没人调，正是这个项目要说的那种失败。
+`memory_learn` 和 `memory_withdraw` 遵循 CLI 的同一写入授权。客户端列出工具后，仍需检查助手是否调用了工具、传入了正确的项目 ID 并按例外回答。
 
 ## 命令
 

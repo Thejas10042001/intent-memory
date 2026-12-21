@@ -1,9 +1,10 @@
-"""MCP 面：四个工具、写入走同一条授权路径、写进去的下一问能查到。"""
+"""MCP 面：五个工具、写入走同一条授权路径、写进去的下一问能查到。"""
 
 from __future__ import annotations
 
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -56,6 +57,67 @@ class McpLearnTest(unittest.TestCase):
         }
         args.update(overrides)
         return mcp.learn_call(self.root, args)
+
+    def test_check_identifies_store_even_when_revisions_match(self):
+        other = self.root / "other"
+        mcp.run_cli(other, ["init"])
+        local = mcp.run_cli(self.root, ["check"])
+        remote = json.loads(mcp.handle_call(self.root, "memory_check", {}))
+        alternate = json.loads(mcp.handle_call(other, "memory_check", {}))
+        self.assertEqual(local, remote)
+        self.assertEqual(local["revision"], alternate["revision"])
+        self.assertNotEqual(local["store_fingerprint"], alternate["store_fingerprint"])
+        self.assertRegex(remote["store_fingerprint"], r"^[0-9a-f]{16}$")
+
+    def test_new_stdio_sessions_read_project_exceptions_over_utf8(self):
+        self.authorize()
+        mcp.run_cli(
+            self.root,
+            [
+                "project",
+                "--id",
+                "checkout",
+                "--name",
+                "Checkout",
+                "--intent",
+                "Online orders",
+                "--expected-revision",
+                "0",
+            ],
+        )
+        learned = self.learn(
+            project="checkout",
+            statement="在线下单接口超时不得超过 8 秒",
+            exclusions=["夜间对账不受 8 秒限制"],
+        )
+        mcp.run_cli(self.root, ["authorize", "--off"])
+        # A legacy pipe encoding must not corrupt non-ASCII MCP queries or replies.
+        env = dict(os.environ, INTENT_HOME=str(self.root), PYTHONIOENCODING="ascii")
+        for query in ("在线下单", "夜间对账"):
+            with self.subTest(query=query):
+                request = {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "memory_brief",
+                        "arguments": {"project": "checkout", "query": query},
+                    },
+                }
+                process = subprocess.run(
+                    [sys.executable, str(SKILL_ROOT / "scripts/mcp_server.py")],
+                    input=json.dumps(request, ensure_ascii=False) + "\n",
+                    env=env,
+                    encoding="utf-8",
+                    capture_output=True,
+                    check=True,
+                    timeout=15,
+                )
+                result = json.loads(process.stdout)["result"]
+                self.assertFalse(result["isError"], result)
+                (rule,) = json.loads(result["content"][0]["text"])["rules"]
+                self.assertEqual(rule["id"], learned["event_id"])
+                self.assertEqual(rule["exclusions"], ["夜间对账不受 8 秒限制"])
 
     def test_tools_list_carries_a_write_tool(self):
         names = [tool["name"] for tool in mcp.TOOLS]

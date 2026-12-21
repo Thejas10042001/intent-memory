@@ -693,13 +693,16 @@ def load_state(root: Path) -> dict:
     return state
 
 
+WRITE_HINT = (
+    "Use the same CLI and store as init. Only with the user's consent, run "
+    'the authorize subcommand with --source <file-or-chat> --quote "their words".'
+)
+
+
 def authorize(root: Path) -> None:
     authorization = read_json(safe_path(root, root / "data/authorization.json"))
     if authorization.get("enabled") is not True:
-        raise ValueError(
-            "Learning disabled; ask the user, then run: intent authorize "
-            "--source <file-or-chat> --quote \"their words\""
-        )
+        raise ValueError(f"Learning disabled. {WRITE_HINT}")
     require_text(authorization.get("source"), "authorization.source")
     require_text(authorization.get("quote"), "authorization.quote")
 
@@ -991,6 +994,11 @@ def export_bundle(root: Path, mode: str, output: Path) -> dict:
 
 
 def check(root: Path) -> dict:
+    if not safe_path(root, root / "data/state.json").exists():
+        raise ValueError(
+            "Store is not initialized. Compare --root and INTENT_HOME with the "
+            "client configuration before running init on a new store."
+        )
     state = load_state(root)
     catalog = read_capabilities(root, state)
     events = {}
@@ -1017,8 +1025,11 @@ def check(root: Path) -> dict:
     index = safe_path(root, root / "data/index.md").read_text(encoding="utf-8")
     if index != render_index(state):
         raise ValueError("Index stale; run index to rebuild")
+    # Compare local CLI and MCP paths without sending the user's home path to the model.
+    normalized_root = os.path.normcase(str(root.resolve()))
     return {
         "ok": True,
+        "store_fingerprint": hashlib.sha256(os.fsencode(normalized_root)).hexdigest()[:16],
         "revision": state["revision"],
         "rules": len(state["rules"]),
         "pending_events": len(set(events) - set(state["applied_events"])),
@@ -1132,11 +1143,7 @@ def main() -> int:
             except (OSError, ValueError):
                 authorization = {}
             if authorization.get("enabled") is not True:
-                print(
-                    "Writes are still off: run intent authorize --source "
-                    "<file-or-chat> --quote \"their words\" once the user agrees.",
-                    file=sys.stderr,
-                )
+                print(f"Writes are still off. {WRITE_HINT}", file=sys.stderr)
             result = {"revision": revision}
         elif args.command in {"asset-save", "asset-use"}:
             result = save_capability_input(

@@ -31,7 +31,11 @@ TOOLS = [
         "description": (
             "Return the judgments, conditions and exceptions that already apply "
             "to a task, within a character budget. Call this once before starting "
-            "substantive work on a project that may have prior decisions."
+            "substantive work on a project that may have prior decisions. "
+            "Pass the user's registered project ID verbatim in project. Never guess "
+            "it from a directory or put it only in query. Omitting project reads "
+            "global rules only. For reasons or original quotes, call memory_show "
+            "with the returned rule ID and the same project. Brief omits both."
         ),
         "inputSchema": {
             "type": "object",
@@ -42,7 +46,7 @@ TOOLS = [
                 },
                 "project": {
                     "type": "string",
-                    "description": "Registered project id. Omit to use workspace mapping or global only.",
+                    "description": "Registered project id. Omit for global rules only.",
                 },
                 "limit": {"type": "integer", "minimum": 1, "maximum": 20, "default": 5},
                 "budget": {
@@ -77,7 +81,7 @@ TOOLS = [
     },
     {
         "name": "memory_check",
-        "description": "Verify store consistency: schema, inbox, index freshness.",
+        "description": "Verify store consistency and compare store_fingerprint with CLI check.",
         "inputSchema": {"type": "object", "properties": {}},
     },
     {
@@ -187,18 +191,17 @@ def _default_root() -> Path:
 
 def run_cli(root: Path, argv: list[str]) -> dict:
     """Call the skill CLI and return its parsed JSON result."""
-    beside = Path(__file__).resolve().with_name("intent.py")
-    script = root / "scripts" / "intent.py"
-    if script.exists():
-        cmd = [sys.executable, "-X", "utf8", str(script), "--root", str(root)]
-    elif beside.exists():
-        # pip 安装且数据目录在别处：脚本就在包内，root 指到用户目录
-        cmd = [sys.executable, "-X", "utf8", str(beside), "--root", str(root)]
-    else:
-        # 只剩模块导入这一条路
-        cmd = [sys.executable, "-X", "utf8", "-m", "intent_memory.intent", "--root", str(root)]
-    cmd.extend(argv)
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    # The store selects data only. Use the CLI shipped with this server even
+    # when the store happens to be a different source checkout.
+    script = Path(__file__).resolve().with_name("intent.py")
+    cmd = [sys.executable, "-X", "utf8", str(script), "--root", str(root), *argv]
+    # PYTHONIOENCODING overrides -X utf8 for redirected CLI streams.
+    proc = subprocess.run(
+        cmd,
+        capture_output=True,
+        encoding="utf-8",
+        env=dict(os.environ, PYTHONIOENCODING="utf-8"),
+    )
     out = (proc.stdout or "").strip()
     if not out:
         raise RuntimeError((proc.stderr or "empty CLI output").strip())
@@ -243,7 +246,7 @@ def handle_call(root: Path, name: str, args: dict) -> str:
 def current_revision(root: Path) -> int:
     path = root / "data" / "state.json"
     if not path.exists():
-        raise ValueError("Store is not initialized; run `intent init` first")
+        raise ValueError("Store is not initialized. Check --root and INTENT_HOME before running init.")
     return json.loads(path.read_text(encoding="utf-8-sig"))["revision"]
 
 
@@ -299,7 +302,7 @@ def find_rule(root: Path, event_id: str) -> dict:
     """从 state.json 取一条判断，撤它的时候要把它的范围原样带上。"""
     path = root / "data" / "state.json"
     if not path.exists():
-        raise ValueError("Store is not initialized; run `intent init` first")
+        raise ValueError("Store is not initialized. Check --root and INTENT_HOME before running init.")
     state = json.loads(path.read_text(encoding="utf-8-sig"))
     for rule in state.get("rules", []):
         if rule.get("id") == event_id:
@@ -416,9 +419,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--root", type=Path, default=_default_root(),
-        help="Skill directory holding data/. Defaults to the parent of scripts/.",
+        help="Store containing data/. Defaults to INTENT_HOME, checkout root or ~/.intent-memory.",
     )
     args = parser.parse_args()
+    # Installed entry points may inherit a legacy Windows code page on pipes.
+    sys.stdin.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
     return serve(args.root.resolve())
 
 
