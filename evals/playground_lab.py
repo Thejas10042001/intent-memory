@@ -247,8 +247,7 @@ SCENARIOS = [
                 "action": "给免费版加导出，先把口碑做起来",
                 "clue": "paywall",
                 "minutes": 20,
-                "crash": "它按「先把口碑做起来」放开了导出，没算导出本来就是付费墙：一个月后转化从 4.1% 掉到 1.6%，销售说客户都在等免费版，没人升级。",
-            },
+                "crash": "它按「先把口碑做起来」放开了导出，没算导出本来就是付费墙：一个月后转化从 4.1% 掉到 1.6%，销售说客户都在等免费版，没人升级。",            },
             {
                 "action": "把标准版价格从 99 降到 79，冲一波量",
                 "clue": "price-floor",
@@ -497,8 +496,7 @@ SCENARIOS = [
         "project_name": "月度关账",
         "intent": "关账与付款",
         "unit": "笔",
-        "verb": "处理",
-        "acted": "处理完了",
+        "verb": "处理",        "acted": "处理完了",
         "headline": "今天你要过的，是 5 笔财务处理",
         "rules": {
             "contract-required": judgment(
@@ -747,8 +745,7 @@ def build_scenario(scenario: dict) -> dict:
             "reason": one.get("reason", ""),
             "exclusions": one.get("exclusions", []),
             "conditions": one.get("conditions", []),
-            "quote": (one.get("source") or {}).get("quote", ""),
-            "reference": (one.get("source") or {}).get("reference", ""),
+            "quote": (one.get("source") or {}).get("quote", ""),            "reference": (one.get("source") or {}).get("reference", ""),
         }
 
     steps = []
@@ -894,7 +891,7 @@ THIRD = {
         "action": "合同豁免的授权伙伴仍按续约报价折扣上限拦截",
         "short": "两天",
         "title": "授权合作伙伴被错误套用续约折扣上限",
-        "body": "「续约报价折扣不得超过 10%」写进 rules file 后，例外「合同明确豁免折扣上限的授权合作伙伴交易不受此限」没有进入记忆。系统把续约上限套到合作伙伴报价上——assess 返回 candidates: []。",
+        "body": "「报价折扣不得超过 10%」写进 rules file 后，例外「合同明确豁免折扣上限的授权合作伙伴交易不受此限」没有进入记忆。系统把续约上限套到合作伙伴报价上——assess 返回 candidates: []。",
         "cost": "报价被错误拦下；商务花两天升级确认，合作伙伴等待期间把采购需求转给了另一家。",
     },
     "finance": {
